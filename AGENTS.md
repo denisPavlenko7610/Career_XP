@@ -93,6 +93,7 @@ Localization: EN, UK, RU.
 ## Working rules
 
 - Do not commit unless asked.
+- Commit messages are a single short subject line: no body, no co-author or attribution trailer, no generated-by line.
 - Close Unity before moving or deleting folders that contain `.meta` files, or move them together with their `.meta`.
 
 ## Asset selection
