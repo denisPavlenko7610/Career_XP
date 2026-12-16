@@ -155,7 +155,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - Создать asmdef на уровне основных слоёв и тестов; Gameplay без UnityEngine.
   - **Приёмка:** Компиляция проходит, тест зависимостей запрещает ссылки Gameplay на SDK/UI.
 
-- [ ] **A01.04 — Аудит UnityTemplates**
+- [x] **A01.04 — Аудит UnityTemplates**
   - Проверить доступные версии CSV, Localization, Save/Load, Tutorial, Tween, Input, Pause и Web/Android совместимость.
   - **Приёмка:** Таблица модулей с решением reuse/adapt/omit, версиями и причинами; нет выдуманных API.
 
@@ -163,7 +163,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - Настроить VContainer в Bootstrap; зарегистрировать сервисы сессионного состояния и порты.
   - **Приёмка:** Запуск Main сцены создаёт одну сессию; повторный запуск не дублирует подписки.
 
-- [ ] **A01.06 — Документация кода**
+- [x] **A01.06 — Документация кода**
   - Создать ARCHITECTURE.md, CODING_GUIDELINES.md, SIMULATION.md; уточнить правила AGENTS.md.
   - **Приёмка:** Описаны зависимости, владение состоянием, обработка ошибок, тесты и команды сборки.
 

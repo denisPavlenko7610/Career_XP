@@ -6,6 +6,8 @@
 - [ARCHITECTURE.md](ARCHITECTURE.md) holds the layers, assembly rules and composition.
 - [ASSET_REGISTRY.md](ASSET_REGISTRY.md) lists every third-party asset with its source and license. Add a row before committing one.
 - [CODING_GUIDELINES.md](CODING_GUIDELINES.md) holds the naming, class, async and lifetime rules.
+- [SIMULATION.md](SIMULATION.md) holds the clock, command order, state ownership, errors and formulas.
+- [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) lists the folders. [UNITYTEMPLATES_AUDIT.md](UNITYTEMPLATES_AUDIT.md) records the module decisions.
 - Write new documents in English, in Markdown, and keep each one focused on a single topic.
 - Planned companions named in the GDD (section 12) and the backlog (A00, A01): `REFERENCE.md` (what is confirmed about
   the reference game and what is a hypothesis), `PROJECT_STRUCTURE.md`, `SIMULATION.md` (clock, command order and
