@@ -1,0 +1,29 @@
+{
+    "name": "CareerXP.EditModeTests",
+    "rootNamespace": "CareerXP.Tests",
+    "references": [
+        "CareerXP.Gameplay",
+        "CareerXP.Application",
+        "CareerXP.Infrastructure",
+        "CareerXP.Presentation",
+        "CareerXP.Bootstrap",
+        "CareerXP.Editor",
+        "RD.Save",
+        "RD.Csv",
+        "RD.Localization"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

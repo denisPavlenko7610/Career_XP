@@ -1,0 +1,17 @@
+# AGENTS.md: Docs
+
+- [Career_XP_GDD.md](Career_XP_GDD.md) is the product source of truth. Change it before changing behavior in code.
+- [Career_XP_Development_Backlog.md](Career_XP_Development_Backlog.md) is the task list derived from the GDD.
+  Keep the two in step: a changed mechanic updates the GDD, then the affected backlog tasks.
+- [ARCHITECTURE.md](ARCHITECTURE.md) holds the layers, assembly rules and composition.
+- [ASSET_REGISTRY.md](ASSET_REGISTRY.md) lists every third-party asset with its source and license. Add a row before committing one.
+- [CODING_GUIDELINES.md](CODING_GUIDELINES.md) holds the naming, class, async and lifetime rules.
+- Write new documents in English, in Markdown, and keep each one focused on a single topic.
+- Planned companions named in the GDD (section 12) and the backlog (A00, A01): `REFERENCE.md` (what is confirmed about
+  the reference game and what is a hypothesis), `PROJECT_STRUCTURE.md`, `SIMULATION.md` (clock, command order and
+  formulas) and, for stage D, `ERAS.md` and `CONTENT_PIPELINE.md`. Create each when its backlog task starts and update it
+  together with the GDD.
+- Record every deliberate departure from the GDD in the GDD itself, next to the affected mechanic.
+- After completing a task, mark it as done in the backlog or tasks list.
+- Get GameData from the GameData folder.
+- First, get the assets from this project. If you don't find what you're looking for, then try downloading a free asset with a compatible license.
