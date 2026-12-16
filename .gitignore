@@ -11,6 +11,7 @@
 *.so
 *.dylib
 *.dll
+!/Assets/GoogleMobileAds/**/*.dll
 
 # Static libraries
 *.a

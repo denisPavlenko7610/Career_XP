@@ -5,9 +5,11 @@ Modules/Core/Save
 Modules/Core/SceneFlow
 Modules/Core/Settings
 Modules/Core/Startup
+Modules/Framework/Cheats
 Modules/Framework/Localization
 Modules/Framework/Tutorials
 Modules/Presentation/Haptics
+Modules/Presentation/Notifications
 Modules/Presentation/ScreenNavigation
 Modules/Utils/Csv
 EditorTools

@@ -2,7 +2,7 @@
 
 **Версия 1.0 · 16.12.2026 · Для Unity / Codex**
 
-Основание: [Career_XP_GDD.md](Career_XP_GDD.md) v2.1, особенно §3–14, §17–24; [Career_XP_Development_Backlog.md](Career_XP_Development_Backlog.md) v2.1 (514 задач). Реализация: [Career_XP_UI_Backlog.md](Career_XP_UI_Backlog.md).
+Основание: [Career_XP_GDD.md](Career_XP_GDD.md) v2.1, особенно §3–14, §17–24; [Tasks.md](Tasks.md) v2.1 (514 задач). Реализация: [Tasks.md](Tasks.md).
 
 Документ уточняет Presentation, не заменяет игровые требования, не изменяет баланс и не добавляет обязательные игровые механики. При конфликте GDD определяет правила игры; данный документ определяет представление. Все размеры, палитры, layout и ID экранов ниже — предлагаемые проектные контракты для реализации, проверяемые прототипом. Фактический репозиторий и UnityTemplates не проверены. Назначения иконок старой игры реконструированы по одному скриншоту и GDD; перед реализацией сверить A00 / REFERENCE.md. Не переносить оригинальные изображения, тексты и оформление буквально.
 
@@ -365,9 +365,9 @@ Assets/_Project/
     PlayMode/Presentation/
 Docs/
   Career_XP_GDD.md
-  Career_XP_Development_Backlog.md
+  Tasks.md
   Career_XP_UI_Specification.md
-  Career_XP_UI_Backlog.md
+  Tasks.md
 ```
 
 Presentation зависит от Application. UI не получает mutable Gameplay state, не пишет SaveData напрямую, не обращается к SDK, не вычисляет зарплату, random era, XP, доступность и баланс. ViewModel хранит отображаемые значения, стабильные ID, UI-фильтры, busy/selection и текущий revision. Query DTO не содержит VisualElement, Sprite или локализованного route ID. Сервисы форматирования отображают валюту, единицы, даты, период оплаты. Темы применяются через классы USS и ссылки на ресурсы (точный механизм токенов выбрать после проверки версии Unity); семантический стиль не зависит от имени профессии.

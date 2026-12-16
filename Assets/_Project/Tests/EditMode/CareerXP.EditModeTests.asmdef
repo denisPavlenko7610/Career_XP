@@ -10,7 +10,9 @@
         "CareerXP.Editor",
         "RD.Save",
         "RD.Csv",
-        "RD.Localization"
+        "RD.Localization",
+        "RD.Foundation",
+        "VContainer"
     ],
     "includePlatforms": [
         "Editor"

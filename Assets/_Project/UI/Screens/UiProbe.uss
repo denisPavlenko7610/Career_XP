@@ -1,0 +1,61 @@
+.probe-root {
+	flex-grow: 1;
+	background-color: var(--color-background);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Regular SDF.asset");
+	color: var(--color-text);
+	font-size: var(--font-size-body);
+}
+
+.probe-content {
+	flex-grow: 1;
+	width: 100%;
+	max-width: 720px;
+	align-self: center;
+	padding: var(--space-medium);
+}
+
+.probe-title {
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+	font-size: var(--font-size-title);
+	margin-bottom: var(--space-small);
+}
+
+.probe-muted {
+	color: var(--color-text-muted);
+	margin-bottom: var(--space-small);
+	white-space: normal;
+}
+
+.probe-button {
+	min-height: var(--touch-target);
+	margin-bottom: var(--space-small);
+	background-color: var(--color-accent);
+	color: var(--color-accent-text);
+	border-width: 0;
+	border-radius: 8px;
+	font-size: var(--font-size-body);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.probe-button:hover {
+	background-color: rgb(52, 208, 198);
+}
+
+.probe-button:focus {
+	border-width: 2px;
+	border-color: var(--color-text);
+}
+
+.probe-list {
+	flex-grow: 1;
+	background-color: var(--color-surface);
+	border-radius: 8px;
+}
+
+.probe-row {
+	min-height: var(--touch-target);
+	-unity-text-align: middle-left;
+	padding-left: var(--space-medium);
+	border-bottom-width: 1px;
+	border-bottom-color: var(--color-surface-raised);
+}

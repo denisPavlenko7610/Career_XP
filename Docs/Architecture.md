@@ -33,6 +33,7 @@ direction are unchanged.
 - Content reaches the game as an immutable, typed catalog built by Infrastructure from files in `Content`.
 - UI shows state from view models and sends intents as Application commands. It never changes Gameplay state directly.
 - Every platform difference (Android, Web, Windows) hides behind a port and an Infrastructure implementation.
+- Ad SDK types stay in `Infrastructure/Advertising` behind `#if UNITY_ANDROID`; other platforms register `UnavailableAdvertising`. The package `com.unity.external-dependency-manager` resolves the Android libraries.
 
 ## Stage D extension
 
@@ -44,14 +45,14 @@ actions is enforced in Gameplay and Application through an `EraContext`, not onl
 ## Reusable modules
 
 Linked from UnityTemplates (see `UnityTemplates.txt`): Foundation (Timers, Pause), Audio, Input, Save, SceneFlow,
-Settings, Startup, Localization, Tutorials, Haptics, ScreenNavigation, Csv and EditorTools. Each is used from
+Settings, Startup, Localization, Tutorials, Haptics, ScreenNavigation, Notifications, Cheats (development builds only), Csv and EditorTools. Each is used from
 Infrastructure, Presentation or Bootstrap; Gameplay and Application never reference them.
 
 ## Composition
 
 ```
-Boot scene
-  ApplicationLifetimeScope   (singletons for the whole app)
+Root prefab (Settings/ApplicationLifetimeScope.prefab, set in Settings/VContainerSettings.asset)
+  ApplicationLifetimeScope   (singletons for the whole app, parent of every scene scope)
     save store, settings, localization, audio, content catalogs, ad and purchase adapters
     startup pipeline (RD.Startup)
 Main scene
@@ -59,6 +60,12 @@ Main scene
     clock, character, wallet, command handlers, simulation
     screens, view models and navigation (RD.ScreenNavigation)
 ```
+
+`ApplicationInstaller` and `SessionInstaller` hold the registrations, so EditMode tests build the same containers without
+scenes. `GameSession` is `Lifetime.Scoped`: one per `SessionLifetimeScope`, disposed with it. Subscriptions are handed to
+`GameSession.Track` and released on dispose, so reloading Main never duplicates them. `VContainerSettings` has
+`DisableScriptModifier` on, because the modifier overwrites scope scripts with empty stubs on import. Ports with no
+adapter yet (advertising, purchases, analytics) are bound to `Unavailable*` adapters.
 
 ## Persistence
 

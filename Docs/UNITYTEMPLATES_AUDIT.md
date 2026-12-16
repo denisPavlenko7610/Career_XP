@@ -36,8 +36,9 @@ Decisions: reuse = use as is, adapt = use behind an own adapter or wrapper, omit
 | Analytics | omit for now | Analytics and ads belong to stage B or release (B10). |
 | Menus | omit | Main, pause and settings screens follow the own UI specification; Settings and ScreenNavigation already cover the logic. |
 | Events | omit | AGENTS.md forbids a global event bus. |
-| Attributes, Extensions, Addressables | omit | Editor and inspector helpers or asset streaming not needed for a UI-only game. |
-| Achievements | omit | Own pure C# Gameplay is required (GDD achievements catalog); the module has no cents-safe or save-schema fit. |
+| Attributes, Extensions | omit | Editor and inspector helpers not needed for a UI-only game. |
+| Addressables | omit | Own 30-line `AddressablesTextSource` calls the native API: one startup load per CSV, each handle released right after the text is copied, so the module's leases add nothing. Linking needs Unity closed. Revisit when prefabs or remote content are loaded. |
+| Achievements | omit | Achievements are part of Gameplay, which stays free of engine and library references. Revisit only if the module proves engine-free. |
 
 ## Findings
 

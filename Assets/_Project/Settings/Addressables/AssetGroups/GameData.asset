@@ -1,0 +1,1300 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: GameData
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: GameData
+  m_GUID: 39a486a417cce204bbc3b538fb482002
+  m_SerializeEntries:
+  - m_GUID: 007aa92fcc8b9874b914eeee8e475af1
+    m_Address: Eras/far_future/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0092e639569ec0740a72904f6581ed10
+    m_Address: Eras/digital_dawn/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 04cd188d5a82f4a4295b594d0bcced84
+    m_Address: Eras/classical/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 05051cf7856d8d74d8c2fd3dee759470
+    m_Address: Eras/far_future/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0552da3b0c604ac47a0505feeb66d608
+    m_Address: Eras/modern_early/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 065016cfc59d92049a3366bebd95e10b
+    m_Address: Eras/medieval/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 069554e07e37c1d4b9b4dfc621fdc983
+    m_Address: Eras/modern_early/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0734a031cc9e75847a123335b173476e
+    m_Address: Eras/classical/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0762b8ae0fc572e4eaf8fc9b3d9f1abe
+    m_Address: Eras/far_future/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 078b84aa99cc10b478dfd24f4cdd5777
+    m_Address: Eras/early_modern/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 07ae0558f22e8bc44aff0da4214e34b9
+    m_Address: Eras/modern/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 081ff6d0202bbfd4388930ded843d4b7
+    m_Address: Eras/early_modern/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 088d7b3222611f842824df54af4f7a22
+    m_Address: Eras/stone_age/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0adefa29b9f750342873beafcc1b30c5
+    m_Address: Eras/neolithic/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0c9d1ca712eaf5d4fad8432c19114ed4
+    m_Address: Eras/modern_early/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 0d2589d7f05e27f4b85b04f23a4295f7
+    m_Address: Eras/early_modern/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 15b3b9eb3098ef04e878f45b2f5e7346
+    m_Address: Eras/industrial/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 163db44b61a578f40a26a8d98e1a5d5a
+    m_Address: Eras/modern_early/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1654dbfca3e4fef4fb31d02ad71f8a38
+    m_Address: Eras/industrial/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 17a349334dde3a2448573363a0545972
+    m_Address: Eras/neolithic/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1926845f5b7d8b54d88b772a5693d1cd
+    m_Address: Eras/industrial/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1a7542109a89e4a48afca7024fc53643
+    m_Address: Eras/industrial/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1a8c8fef47ad370459dc99b4375eb004
+    m_Address: Catalogs/Programmer/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1ac379edab1da604eae96b874e87a9b7
+    m_Address: Eras/far_future/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1d1a8833a5131494fb2b25ea78a83004
+    m_Address: Eras/far_future/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 1e01deca7ff141b438ddd394a806bfdb
+    m_Address: Catalogs/Classic/Businesses.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2018f1176a5b1ae4a893bdf7606b688b
+    m_Address: Eras/industrial/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 226a469f7bc4607479f0f7e57f4cc0c7
+    m_Address: Eras/modern/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 261883d4f5f970b4aa6fdd37b7e833b7
+    m_Address: Eras/classical/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2949762ff76ac2d488204b1caef2a65d
+    m_Address: Eras/near_future/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 29755a93af3c87b418dc8838fae2a894
+    m_Address: Eras/digital_dawn/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2af08643892ba214ca059454270a294a
+    m_Address: Balance/Classic.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2ba04b4f8217d79438d22b9c48abeccd
+    m_Address: Eras/near_future/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2bbba32773288ee47b89ee55fd31fab1
+    m_Address: Eras/digital_dawn/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2c114c420d031ed488ddf1a94fb98ea6
+    m_Address: Eras/medieval/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2c3cb2b16a93ec64d8dc9e220d7f7de0
+    m_Address: Eras/neolithic/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2e17f7369a305a7499482020d870a853
+    m_Address: Eras/industrial/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2e337dd20a6a1b044bc79a8496bb76e2
+    m_Address: Eras/medieval/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 31cdd9c270897214b955261b980010b3
+    m_Address: Eras/early_metals/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3425c149706f30048bd5d332a8de436f
+    m_Address: Eras/near_future/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 342f5cd8393af9e4792a57af8501fcb6
+    m_Address: Catalogs/Classic/PcPresets.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 344a4110c7c167243acd13a8d41fa2cf
+    m_Address: Eras/digital_dawn/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 344e50e8a296334449a285ddb84e59db
+    m_Address: Eras/modern/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 354e7cfc1e6226c44bd30ee92b6ced3e
+    m_Address: Eras/classical/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 35845148e25a5c84b8f1d8f9c73323cc
+    m_Address: Eras/classical/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 36533caa2ccc5cf43aa036cee969e1dc
+    m_Address: Eras/far_future/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 375949ff54f4af84588aaef427a0f709
+    m_Address: Eras/stone_age/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 38a04202a81f46242a473d53b612ccba
+    m_Address: Eras/stone_age/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 38bd28c1f78fcf647be1ac32d13b5a36
+    m_Address: Eras/digital_dawn/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 39343579d562e2749b57f06ee9012a1a
+    m_Address: Eras/early_metals/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 39b08f38c0b73e5468d5a79539e20b7a
+    m_Address: Settings/GameplayDefaults.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 39f5447f889a86b46af1db5633d2e9c8
+    m_Address: Eras/classical/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3a50ada8bc79786418437d47b9821629
+    m_Address: Eras/digital_dawn/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3c0624a5a6e925241a0fad06a0751f8d
+    m_Address: Eras/neolithic/ScenarioResources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3df29c33ee4d1064a90b5975bb211600
+    m_Address: Eras/near_future/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3e0fd8e29dda16546823181841213712
+    m_Address: Eras/classical/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 40ce3bab515922b45ba55c29552e42d1
+    m_Address: Eras/modern_early/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4162ce5eb5996a8429b607c102dddee3
+    m_Address: Eras/early_metals/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 41981e2851adbb1428cc80636ff24786
+    m_Address: Eras/early_metals/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 421639fcc745f044092d69575623e73e
+    m_Address: Eras/early_metals/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 425158e31effc6b418012a842dcbd230
+    m_Address: Catalogs/Classic/Equipment.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 429a6e53d6754e64a8474fa1e8211458
+    m_Address: Eras/medieval/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 43b1eb2d1c858284cb163f81d73b0d9d
+    m_Address: Eras/neolithic/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4613761b835bbab4388a49712e3c75a3
+    m_Address: Settings/Modes.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 47dffc562d8a5584d82adba3057c64c9
+    m_Address: Eras/early_metals/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4817f0c6ae2be034fb710e24516d83b8
+    m_Address: Eras/digital_dawn/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 48d9bcd17de976a42a915d861a9c1a5d
+    m_Address: Eras/modern/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 491a92280d03ae34788e9125e52d66ca
+    m_Address: Eras/modern/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4a0904083f210cd4abf37d3eba877392
+    m_Address: Eras/stone_age/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4a72980b3ad525d45907f1c2a3b5cadf
+    m_Address: Eras/early_metals/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4abb272ca8e8ef544a1e3d0ed0a30f8b
+    m_Address: Catalogs/Classic/Courses.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4adc267745721a1449576883af439d10
+    m_Address: Eras/stone_age/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4b386f068ed394f4f8e0fef68e9f01e8
+    m_Address: Eras/classical/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4b986ca05e9e4344587a753850c2d659
+    m_Address: Eras/early_modern/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4bb8f9afae02da346924d7638d73f594
+    m_Address: Eras/digital_dawn/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4bdeea8cabd3823428ec8e5223c27167
+    m_Address: Eras/stone_age/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4e3ab33175335c34389f6243a557639f
+    m_Address: Eras/medieval/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4f30d71df7f6d7143bae2392574eeac9
+    m_Address: Eras/industrial/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 52ea59be915c1c64da984770b158ec4c
+    m_Address: Eras/modern_early/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 53dda2acb6c1b604684a30fe93fcb77d
+    m_Address: Catalogs/Classic/Education.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 53fab7fc85b7c684094e36c6fdfc0374
+    m_Address: Eras/far_future/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5441381638428c642a840902c9d03371
+    m_Address: Eras/early_modern/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 54c1ad1379152bf468e4fe6c92089c2b
+    m_Address: Eras/classical/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 54fff7567af7f1645adf78d70ed41da4
+    m_Address: Eras/modern/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 569a1175028bc4349b9b0e392261121e
+    m_Address: Eras/far_future/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5707ff251f11c9d4eb0b7fa1d04e39f0
+    m_Address: Eras/modern/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 58ba68345eb55ab47916d601f617d856
+    m_Address: Eras/industrial/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5a2bf8afc37ada34e8713a4e8f11c7be
+    m_Address: Eras/early_metals/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5b8a1ba3fa3855843b493b9d5faeae19
+    m_Address: Eras/near_future/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5e15169c7fdbdaa4c988af41fbb28e60
+    m_Address: Catalogs/Programmer/Perks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5edc7f0e48768084d90bbfccd54aa2eb
+    m_Address: Eras/digital_dawn/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5f273ef86e9ddf44f8ba41f54c41f64c
+    m_Address: Eras/stone_age/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6057514309a0dc747a62c88d9ba9da5d
+    m_Address: Eras/industrial/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 60ebb450f4f4dca41a08c8b1056fbe55
+    m_Address: Eras/industrial/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 616a6411b218d5747aa4a65a160e9da2
+    m_Address: Eras/modern/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 62d03103a7f63f44ca5adbecfa77391b
+    m_Address: Eras/modern/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6456e350cea1d1342bbbc086b9cef9e2
+    m_Address: Eras/far_future/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 646e5ff92d5250f46a455c77e129c1c9
+    m_Address: Eras/neolithic/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 65a24d33eb9be344480976aba17755b7
+    m_Address: Eras/neolithic/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 67d82051f08974547a6db5b249416cc2
+    m_Address: Eras/classical/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 67d98b66b5175654e89f4c298a95c197
+    m_Address: Catalogs/Classic/Actions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6899a3f2438679f4cbcd12c652974dd0
+    m_Address: Catalogs/Classic/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 69da77aade63e2049abd2b55abc886d0
+    m_Address: Catalogs/Classic/Tournaments.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6c1e53e9741ccb743a697a0ec6a0a8a5
+    m_Address: Eras/far_future/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6d7e4809225a4e941abc3527b016e9f8
+    m_Address: Eras/near_future/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6e2e5a50296ee1342a6351664319ea79
+    m_Address: Eras/stone_age/ScenarioResources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7099d76fdac409e459340d3b62174dcc
+    m_Address: Eras/stone_age/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 70e22ce73fc80ff4b896b946349d06aa
+    m_Address: Catalogs/Classic/QuizQuestions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 751dfb927ba87a74f8e0e99efaa4a01c
+    m_Address: Catalogs/Classic/Software.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 76b4b6eeab46aad4b9edde7e6c62b97f
+    m_Address: Eras/early_modern/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7899d863590b277488237c2574c61f7e
+    m_Address: Eras/modern_early/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 79ab0a00a16ec4041b1e3f595344355d
+    m_Address: Eras/early_metals/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 79f805f57158d714f9bdb0ed2e57e3b5
+    m_Address: Eras/modern_early/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7a550675ab6a7a44ca8397c69f804c57
+    m_Address: Eras/early_modern/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7d6b126afd0575541b023cce3b026067
+    m_Address: Eras/modern_early/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7e6382ded27cce54785e74d3db527270
+    m_Address: Eras/neolithic/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7e9fc93f7a0f6164aae26398193531f1
+    m_Address: Eras/near_future/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7f62370bfc1f60c4dbdc5157532d3f08
+    m_Address: Eras/neolithic/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7f6bfbc93d630c64899261b094ab30cf
+    m_Address: Eras/classical/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7fdaa472f018b9243a2d3d8a306d5424
+    m_Address: Eras/early_metals/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8218af7a2f4262b4e9beaeee4e3941ee
+    m_Address: Eras/near_future/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8303d3e5f0422ac469a479bba7a20d6d
+    m_Address: Eras/medieval/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 890d7e96115585d45a3cd5f7a0f66a43
+    m_Address: Eras/near_future/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8a17b75f7f294b64bb8e8b8c5d1b34a2
+    m_Address: Eras/stone_age/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8a8865e39d8ce514296e9a7bcb01c6f7
+    m_Address: Eras/neolithic/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8c3ee395f58047844b4d056979bf7747
+    m_Address: Eras/early_modern/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8daaae3ae904fbd4182f5878bab11b9c
+    m_Address: Eras/far_future/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8df192718b8a98348976821c60509381
+    m_Address: Eras/modern/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f6334a7dbe400d4c9b0a0df30167afe
+    m_Address: Eras/neolithic/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 90a414a6da5bc4a4882f656564ca289d
+    m_Address: Eras/modern/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 90ab5052c7c0ff14eb481f3b26095a78
+    m_Address: Localization/Strings.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 91d48d8653f04b14991a1ae53ad6df9c
+    m_Address: Eras/stone_age/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 95c76342658ec514fa2cb74c91eb11ef
+    m_Address: Eras/medieval/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9616a47f273eb544b9fa5ccc46265ccd
+    m_Address: Eras/far_future/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 96a13a90c8e15df4287885564a2241fa
+    m_Address: Eras/early_modern/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 97de28d0b88f34340913b25a28c13b50
+    m_Address: Eras/classical/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9928b3bc3fa03ab4c8e043261fcbafc8
+    m_Address: Eras/industrial/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 992f7d4d79df76446b1e9cbf85efe19e
+    m_Address: Eras/medieval/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9a7fdff8d32c0b5499cac643d3dec28a
+    m_Address: Eras/early_modern/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9a88cd47235276443be2dd1e296e787b
+    m_Address: Catalogs/Classic/Housing.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9a9f539e447b6c54fa888a4c9b24ce6e
+    m_Address: Eras/neolithic/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9bba4fd1738b60c46a1788405febf250
+    m_Address: Eras/near_future/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9cf57426fe6443c4990ca4e153c72ebf
+    m_Address: Eras/stone_age/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9d2721c0aa4d4cc42bec687772389b43
+    m_Address: Eras/neolithic/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9e022b353fd5a7e488933c76ff81800b
+    m_Address: Eras/near_future/Skills.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9ec03ce5f9dbc0940bcfd2f1da986331
+    m_Address: Eras/stone_age/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a23f4035a1dc68643a5bead3af844b67
+    m_Address: Eras/neolithic/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a3254111a5c6b794c81c0d379d205b79
+    m_Address: Eras/medieval/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a5e3ac840e3287448b2be59e45aa87dc
+    m_Address: Eras/modern_early/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aab3ad3f97487d6418732f61e3a8965d
+    m_Address: Eras/stone_age/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aabb141d2363a614ab7dd35dfcdce91a
+    m_Address: Eras/modern/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: aafec118b3d50424b97472148ded9df8
+    m_Address: Catalogs/Classic/Rest.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ab4c6e84d308e7340be0b006802dc10d
+    m_Address: Eras/classical/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ab93aa0ca4e4183419a0df131bbf68fe
+    m_Address: Eras/early_modern/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ac8e58bced9b7ed4c95b6da3ebae2c89
+    m_Address: Eras/early_metals/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ad345e0bb2e058049bc49de39c13524e
+    m_Address: Eras/digital_dawn/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: af34c6a9fc361e944ae9ca2ba170f0bc
+    m_Address: Eras/far_future/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: af4ad7a8fe31d6d4f8a9982f03e16a08
+    m_Address: Eras/medieval/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: af730d238d7f79542ad09e8807aa5a54
+    m_Address: Eras/classical/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: af80e3659f354454fa2e9e2ec378d543
+    m_Address: Catalogs/Classic/Food.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: afa9178dae1de0245a164e3ade729d5e
+    m_Address: Eras/modern_early/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b702b780181f6c5489d835e365db8dc4
+    m_Address: Eras/early_modern/WorkOffers.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b75f399c13219ee4f946597527e1c080
+    m_Address: Eras/far_future/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b823300ac364a8346b9ce993f6c58373
+    m_Address: Eras/neolithic/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b835ad8eda2269146b803c2f0867bbc8
+    m_Address: Eras/early_metals/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b8e3f78483373a846b3ae9684678568c
+    m_Address: Eras/early_metals/ScenarioResources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: baf1bd727c1bd9648b0fc024b5fecb92
+    m_Address: Eras/far_future/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bba4b342dcfac7b428ea0fa503c62e2b
+    m_Address: Eras/modern_early/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bbbf6c868d5b1fe4399975322f6171b8
+    m_Address: Eras/industrial/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bfe2ec0487348e54e9717f42ad3f5e4e
+    m_Address: Eras/digital_dawn/Scenarios.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c1daaccd6eda1ca4ca70ceeef976bc60
+    m_Address: Catalogs/Programmer/ProductScopes.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c28705fabd4a96a4b861c01e967c9cbe
+    m_Address: Eras/industrial/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c3dc4ea074d1dec449ec50a4b53c057f
+    m_Address: Eras/early_modern/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c57b76a6513590e44b313d04c7d0ce46
+    m_Address: Eras/medieval/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c800cc76b238a924bb34b881f805fe7c
+    m_Address: Eras/early_modern/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c84d4be51a21f454db31d03355ce4450
+    m_Address: Eras/digital_dawn/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cd31edbed6cb6374588d765048fadbab
+    m_Address: Eras/industrial/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cd5df2d1b1d30514e99557a8d4a545b9
+    m_Address: Eras/modern/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cd936459a7885eb42bae214be803fe6e
+    m_Address: Catalogs/Classic/Gigs.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cf2266254ee722f498dfd3e807daee84
+    m_Address: Eras/modern_early/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d14ce8604774a4948afe3435df620c7f
+    m_Address: Localization/Languages.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d1c42b99a52aa8542ae4ead8f422b7af
+    m_Address: Catalogs/Classic/Achievements.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d1fe4150ba0be284f9acf6e274407883
+    m_Address: Eras/modern/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d3bad9298edd32d4f8e85c48c8eaf6cb
+    m_Address: Eras/modern_early/Professions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d61dc374f426f8a4ca62c7bdcb1949a5
+    m_Address: Eras/early_modern/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d99d54761a5cc9448ac3524bcbcc99a2
+    m_Address: Catalogs/Eras.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dcd3962a7d0dc4045a36a08d14730bbe
+    m_Address: Eras/medieval/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: dd06f18b7279e194c938301b60d805db
+    m_Address: Catalogs/Programmer/ProductTypes.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: def84419d4c3e2f489b5c0d8a6c6545c
+    m_Address: Catalogs/Classic/KarmaRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e0964a96e27a8364a9b6bf4343ba02e4
+    m_Address: Eras/early_metals/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e0bd2011922237f4da5f969301e82da2
+    m_Address: Eras/industrial/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e0c524e09e5b9be46945be541e360a00
+    m_Address: Eras/stone_age/WorkActions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e173162160128ba499c1b0302a7b8199
+    m_Address: Eras/digital_dawn/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e1c90f5dbbc85504b9c3fa0a06c233fc
+    m_Address: Eras/near_future/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e1df4e84861878543bac2e63ea2d7eeb
+    m_Address: Eras/neolithic/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e7a5d9419cab61245b0fafa30d6e765d
+    m_Address: Eras/modern_early/Training.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e93785c7250594440a9909a7c7a80e09
+    m_Address: Eras/early_metals/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e955d4fca0a382745aabbba6dca32a41
+    m_Address: CatalogManifest.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eab80938735ecae458b523777dcda056
+    m_Address: Catalogs/Classic/Transport.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: eb5f507e5d413ed4ca50a98333c7296b
+    m_Address: Eras/early_metals/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ec2bc68e9c50b0141be6a4ecc647f49d
+    m_Address: Eras/medieval/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ede7f4d3dd948924294a02557af093d9
+    m_Address: Eras/stone_age/Goals.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: ef201782d4abec54b9707de29acdc9a0
+    m_Address: Eras/near_future/WorldEvents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f11ce4546b8155043a5292f26e8fc90b
+    m_Address: Catalogs/Classic/PcPresetItems.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f17db182dbd78f64f82fc5a27db9029b
+    m_Address: Eras/near_future/ProviderProfessions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f2b251b89adc09c48b50a825312548ee
+    m_Address: Eras/digital_dawn/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f46c99788fb8bf84e97eb28c0cdb2ef9
+    m_Address: Eras/digital_dawn/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f59ab9b50c7820c4c936014e65ed21dd
+    m_Address: Eras/medieval/NewsTemplates.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f6404c8a26834334792cb3b672a01878
+    m_Address: Eras/near_future/CareerRanks.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f824aa2803a949a40b942143cf6bedf3
+    m_Address: Eras/modern/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fa6e37b103ace8142a26df367e322a80
+    m_Address: Eras/medieval/Regions.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fc01c322e5e410446add2310046b5bf2
+    m_Address: Eras/classical/WorkProviders.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: ee1b28803f4dbb944912ed0c36ef3de8, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: beb85e72c62439f4196c5308b359719e, type: 2}
+    - {fileID: 11400000, guid: cfa2943be1c6cdf48b57dbc61f32915e, type: 2}
+    m_SchemaDisplayOrder:
+    - GameData_BundledAssetGroupSchema
+    - GameData_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

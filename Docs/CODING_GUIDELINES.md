@@ -19,10 +19,16 @@
   `CareerXP.Bootstrap` per layer.
 - Content ids are lowercase `snake_case` segments and never change after release. From stage D they carry an era
   prefix and a dot, for example `modern.prof.programmer` or `stone_age.tool.flint_knife`.
+- `ContentId` (Gameplay) is the typed form: one or more dot-separated segments of `a-z`, `0-9` and `_`, at most 128
+  characters, no empty segment. Stage A ids carry the `classic.` prefix and may end in a number (`classic.food.1`).
+  `RD.Foundation.StringId` is not used in Gameplay because it references UnityEngine.
+- Saves store `ContentId.Value`, never a display string. `nameKey` columns are localization keys, not ids, so renaming
+  a text changes neither the id nor a save. Renaming or removing an id needs a migration table entry (A02.07).
+- Balance keys such as `startMoneyMinor` are settings names, not content ids.
 
 ## Classes
 
-- Prefer small classes with one reason to change. Constructor injection for services; method injection only for
+- Prefer small classes with one reason to change. Constructor injection through VContainer for services; method injection only for
   MonoBehaviours that Unity creates.
 - Validate constructor arguments with `ArgumentNullException` for services that tests or scopes construct.
 - No interface for a single implementation unless a test double or a platform switch needs it, except Application

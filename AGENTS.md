@@ -8,7 +8,7 @@ Localization: EN, UK, RU.
 
 - Write everything in English except localization: code, identifiers, this file, docs, commit messages, test names and
   assertion messages.
-- Exception: [Docs/Career_XP_GDD.md](Docs/Career_XP_GDD.md) and [Docs/Career_XP_Development_Backlog.md](Docs/Career_XP_Development_Backlog.md)
+- Exception: [Docs/Career_XP_GDD.md](Docs/Career_XP_GDD.md) and [Docs/Tasks.md](Docs/Tasks.md)
   are written in Russian and stay that way.
 - Player-visible text lives only in localization tables (`key, en, uk, ru`), never in logic or UI code.
 
@@ -25,11 +25,12 @@ Localization: EN, UK, RU.
 
 - [Docs/Career_XP_GDD.md](Docs/Career_XP_GDD.md) holds the product requirements, balance targets and the roadmap
   (sections 15 and 24). Change the GDD first, then the code and tests.
-- [Docs/Career_XP_Development_Backlog.md](Docs/Career_XP_Development_Backlog.md) is the task list (ids such as `A04.02`,
-  all `[ ]` until the acceptance criterion is met). Work on one id at a time: check its inputs and the existing code, name
+- [Docs/Tasks.md](Docs/Tasks.md) is the only task list: always take the next task from it first (main ids such as
+  `A04.02`, then the UI ids `UI-A01.01`; the `[ ]` items in order, respecting gates), never from memory or other files. Every task
+  stays `[ ]` until the acceptance criterion is met. Work on one id at a time: check its inputs and the existing code, name
   the files you will change, implement the task with tests for the normal path, refusal and boundaries, and report the id,
   changes, commands and results. Do not mark `[x]` before the acceptance criterion holds.
-- Both files are large (about 108 KB and 232 KB): search for the heading or task id and read only that section. Re-read
+- Both files are large (GDD about 108 KB, Tasks.md about 320 KB): search for the heading or task id and read only that section. Re-read
   the exact section before editing it, and never cite a file you only searched.
 - Stages: A Classic, B Programmer, C Life, D Ages. Finish A (gate A4) before B, and C (gate C6) before D. Start with one
   small vertical slice: one job, food, sleep, XP, one upgrade, save and load. Do not generate hundreds of files before the
@@ -43,7 +44,12 @@ Localization: EN, UK, RU.
 - Layers: Presentation → Application → Gameplay. Infrastructure implements Application ports and may reference Gameplay.
   Bootstrap composes everything. Details and the assembly table are in [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md).
 - Gameplay and Application are pure C# (`noEngineReferences`): no Unity, VContainer, UI, save format, SDK or ad types.
-- Use constructor injection. No global event bus, no heavy singletons, no ECS, no network server.
+- VContainer is the only DI container (UPM git package `jp.hadashikick.vcontainer`, version pinned in
+  `Packages/manifest.json`). Register every service in the installers under `Bootstrap/LifetimeScopes`, use
+  `Lifetime.Singleton` for application-wide services and `Lifetime.Scoped` for per-session state, and take dependencies
+  through the constructor. `[Inject]` methods only on MonoBehaviours that VContainer creates. Never call `Resolve`, build
+  a container, `new` a service or use a static `Instance` outside Bootstrap and tests. No service locator.
+- No global event bus, no heavy singletons, no ECS, no network server.
 - Few large assemblies per layer, not one asmdef per mechanic. No Domain layer, ECS, global event bus or server without
   an ADR.
 - Stage D adds `World`, `Eras`, `Technology` and `Legacy` inside Gameplay and `Content/Eras/<era_id>` inside Content
@@ -74,6 +80,10 @@ Localization: EN, UK, RU.
   After changing it, close Unity and run `../UnityTemplates/Tools/Link-UnityTemplates.ps1` from this folder.
 - Linked folders are the source checkout itself and stay out of Git. Never edit them from here unless you mean to change
   the shared library, and never also install the same module through the Package Manager.
+- Before writing any reusable code (parsing, saves, settings, audio, input, navigation, toasts, timers, localization,
+  startup and so on), check [Docs/UNITYTEMPLATES_CATALOG.md](Docs/UNITYTEMPLATES_CATALOG.md) (linked status) and the full
+  `../UnityTemplates/Assets/UnityTemplates/Documentation/ModulesCatalog.md`, then the module README, for an existing module. Reuse or adapt it, and write own code only when no module fits (record why in
+  [Docs/UNITYTEMPLATES_AUDIT.md](Docs/UNITYTEMPLATES_AUDIT.md)). Linked modules never enter Gameplay or Application.
 - Read the module README before using a module. See [Assets/UnityTemplates/AGENTS.md](Assets/UnityTemplates/AGENTS.md).
 
 ## Testing
@@ -93,6 +103,7 @@ Localization: EN, UK, RU.
 ## Working rules
 
 - Do not commit unless asked.
+- Report task results in the chat reply only. Never create report, summary or status files for a task (for example `*_Report.md`, `*_SUMMARY.md`, `TASK_RESULT.md`).
 - Commit messages are a single short subject line: no body, no co-author or attribution trailer, no generated-by line.
 - Close Unity before moving or deleting folders that contain `.meta` files, or move them together with their `.meta`.
 

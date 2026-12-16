@@ -1,0 +1,14 @@
+:root {
+	--color-background: rgb(18, 24, 33);
+	--color-surface: rgb(30, 39, 52);
+	--color-surface-raised: rgb(40, 52, 69);
+	--color-text: rgb(232, 238, 245);
+	--color-text-muted: rgb(150, 164, 181);
+	--color-accent: rgb(32, 178, 170);
+	--color-accent-text: rgb(8, 20, 24);
+	--space-small: 8px;
+	--space-medium: 16px;
+	--touch-target: 48px;
+	--font-size-body: 18px;
+	--font-size-title: 24px;
+}

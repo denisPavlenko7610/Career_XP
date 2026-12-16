@@ -7,7 +7,7 @@ Assembly `CareerXP.Infrastructure`. Implements Application ports. May reference 
 | Folder | Holds |
 |--------|-------|
 | `Persistence` | Save store over `RD.Save`: atomic local write, backup slot, migrations, Web browser adapter |
-| `Content` | Loading and mapping CSV, JSON and ScriptableObject data into immutable catalogs |
+| `Content` | Loading and mapping CSV, JSON and ScriptableObject data into immutable catalogs. `AddressablesTextSource` reads CSV text through Addressables, `ClassicCatalogProvider` builds `ClassicCatalog` from it |
 | `Localization` | `RD.Localization` and Unity Localization adapters for EN, UK, RU |
 | `Platform` | Android, Web and Windows specifics, safe areas, haptics, input |
 | `Advertising` | Ad adapter: rewarded only in stage A, interstitial disabled |

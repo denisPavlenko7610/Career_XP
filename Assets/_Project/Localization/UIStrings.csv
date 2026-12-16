@@ -1,0 +1,9 @@
+key,en,uk,ru
+probe.title,UI Toolkit check,Перевірка UI Toolkit,Проверка UI Toolkit
+probe.tap,Tap or click,Торкніться або натисніть,Нажмите или коснитесь
+probe.taps,Presses: {0},Натискань: {0},Нажатий: {0}
+probe.language,Language: {0},Мова: {0},Язык: {0}
+probe.input,Last input: {0},Останнє введення: {0},Последний ввод: {0}
+probe.size,Panel: {0} x {1},Панель: {0} x {1},Панель: {0} x {1}
+probe.sample,"Sample: AaBb 0123 !?","Зразок: ЇїЄєІіҐґ АаБб 0123 !?","Образец: ЁёЪъЫы АаБб 0123 !?"
+probe.row,Row {0},Рядок {0},Строка {0}

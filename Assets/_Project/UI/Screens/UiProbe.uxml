@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+	<ui:VisualElement name="probe-root" class="probe-root">
+		<ui:Style src="project://database/Assets/_Project/UI/Theme/Tokens.uss" />
+		<ui:Style src="project://database/Assets/_Project/UI/Screens/UiProbe.uss" />
+		<ui:VisualElement class="probe-content">
+			<ui:Label name="probe-title" class="probe-title" />
+			<ui:Label name="probe-sample" class="probe-muted" />
+			<ui:Label name="probe-taps" class="probe-muted" />
+			<ui:Label name="probe-input" class="probe-muted" />
+			<ui:Label name="probe-size" class="probe-muted" />
+			<ui:Button name="probe-tap" class="probe-button" />
+			<ui:Button name="probe-language" class="probe-button" />
+			<ui:ListView name="probe-list" class="probe-list" fixed-item-height="48" virtualization-method="FixedHeight" show-border="false" selection-type="None" />
+		</ui:VisualElement>
+	</ui:VisualElement>
+</ui:UXML>

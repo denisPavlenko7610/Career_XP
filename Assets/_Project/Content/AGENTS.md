@@ -11,6 +11,11 @@ Data and balance. Code reads it through immutable typed catalogs built in Infras
 | `Balance` | Prices, XP thresholds, income curves, growth targets |
 | `Editions` | Per-platform or per-edition overrides (for example Windows Premium) |
 
+`GameData` holds the CSV data (catalogs, balance, eras, localization, settings; `validate_gamedata.py` checks it). The
+Editor menu `Career XP/Content/Sync GameData Addressables` puts every CSV in the Addressables group `GameData` with the
+address equal to its path inside `GameData`, for example `Catalogs/Classic/Actions.csv`. Run it after adding or removing
+a CSV. Addressables settings live in `Settings/Addressables`.
+
 ## Catalog fields
 
 | Catalog | Key fields |

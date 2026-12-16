@@ -31,3 +31,5 @@ taps from Profile. Hide unopened features in stage B instead of showing dead but
 - Visual direction: dark graphite-blue background, teal accent, green for income, amber for warnings. Readability and
   data density beat decoration.
 - Create the `ScreenNavigator` once per UI lifetime and dispose it with its owner.
+- Receive services through VContainer constructor injection (`[Inject]` method on MonoBehaviours only). Never resolve
+  from a container or build one here; registration lives in Bootstrap.
