@@ -1,0 +1,27 @@
+{
+    "name": "CareerXP.PlayModeTests",
+    "rootNamespace": "CareerXP.Tests",
+    "references": [
+        "CareerXP.Gameplay",
+        "CareerXP.Application",
+        "CareerXP.Infrastructure",
+        "CareerXP.Presentation",
+        "CareerXP.Bootstrap",
+        "RD.Save",
+        "RD.Localization",
+        "RD.ScreenNavigation",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

@@ -1,0 +1,4 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+early_metals.prof.miner,early_metals.prof.miner.name,early_metals,early_metals.prof.miner.skill,early_metals.prof.miner.training,D2
+early_metals.prof.smith,early_metals.prof.smith.name,early_metals,early_metals.prof.smith.skill,early_metals.prof.smith.training,D2
+early_metals.prof.carrier,early_metals.prof.carrier.name,early_metals,early_metals.prof.carrier.skill,early_metals.prof.carrier.training,D2

@@ -1,0 +1,5 @@
+id,nameKey,maxLevel,xpPerLevel
+stone_age.skill.general,stone_age.skill.general.name,20,100
+stone_age.prof.gatherer.skill,stone_age.prof.gatherer.skill.name,20,100
+stone_age.prof.tracker.skill,stone_age.prof.tracker.skill.name,20,100
+stone_age.prof.toolmaker.skill,stone_age.prof.toolmaker.skill.name,20,100

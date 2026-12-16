@@ -1,0 +1,13 @@
+id,nameKey,professionId,rank,xpRequired
+industrial.prof.factory_worker.rank.1,industrial.prof.factory_worker.rank.1.name,industrial.prof.factory_worker,1,0
+industrial.prof.factory_worker.rank.2,industrial.prof.factory_worker.rank.2.name,industrial.prof.factory_worker,2,100
+industrial.prof.factory_worker.rank.3,industrial.prof.factory_worker.rank.3.name,industrial.prof.factory_worker,3,400
+industrial.prof.factory_worker.rank.4,industrial.prof.factory_worker.rank.4.name,industrial.prof.factory_worker,4,1000
+industrial.prof.mechanic.rank.1,industrial.prof.mechanic.rank.1.name,industrial.prof.mechanic,1,0
+industrial.prof.mechanic.rank.2,industrial.prof.mechanic.rank.2.name,industrial.prof.mechanic,2,100
+industrial.prof.mechanic.rank.3,industrial.prof.mechanic.rank.3.name,industrial.prof.mechanic,3,400
+industrial.prof.mechanic.rank.4,industrial.prof.mechanic.rank.4.name,industrial.prof.mechanic,4,1000
+industrial.prof.train_driver.rank.1,industrial.prof.train_driver.rank.1.name,industrial.prof.train_driver,1,0
+industrial.prof.train_driver.rank.2,industrial.prof.train_driver.rank.2.name,industrial.prof.train_driver,2,100
+industrial.prof.train_driver.rank.3,industrial.prof.train_driver.rank.3.name,industrial.prof.train_driver,3,400
+industrial.prof.train_driver.rank.4,industrial.prof.train_driver.rank.4.name,industrial.prof.train_driver,4,1000

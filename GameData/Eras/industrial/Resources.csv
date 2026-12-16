@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+industrial.resource.payment,industrial.resource.payment.name,currency,100,100
+industrial.resource.coal,industrial.resource.coal.name,material,1,100
+industrial.resource.steel,industrial.resource.steel.name,material,1,200
+industrial.resource.wrench,industrial.resource.wrench.name,tool,1,300
+industrial.resource.machine_parts,industrial.resource.machine_parts.name,material,1,400

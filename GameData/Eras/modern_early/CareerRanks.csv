@@ -1,0 +1,13 @@
+id,nameKey,professionId,rank,xpRequired
+modern_early.prof.electrician.rank.1,modern_early.prof.electrician.rank.1.name,modern_early.prof.electrician,1,0
+modern_early.prof.electrician.rank.2,modern_early.prof.electrician.rank.2.name,modern_early.prof.electrician,2,100
+modern_early.prof.electrician.rank.3,modern_early.prof.electrician.rank.3.name,modern_early.prof.electrician,3,400
+modern_early.prof.electrician.rank.4,modern_early.prof.electrician.rank.4.name,modern_early.prof.electrician,4,1000
+modern_early.prof.journalist.rank.1,modern_early.prof.journalist.rank.1.name,modern_early.prof.journalist,1,0
+modern_early.prof.journalist.rank.2,modern_early.prof.journalist.rank.2.name,modern_early.prof.journalist,2,100
+modern_early.prof.journalist.rank.3,modern_early.prof.journalist.rank.3.name,modern_early.prof.journalist,3,400
+modern_early.prof.journalist.rank.4,modern_early.prof.journalist.rank.4.name,modern_early.prof.journalist,4,1000
+modern_early.prof.radio_technician.rank.1,modern_early.prof.radio_technician.rank.1.name,modern_early.prof.radio_technician,1,0
+modern_early.prof.radio_technician.rank.2,modern_early.prof.radio_technician.rank.2.name,modern_early.prof.radio_technician,2,100
+modern_early.prof.radio_technician.rank.3,modern_early.prof.radio_technician.rank.3.name,modern_early.prof.radio_technician,3,400
+modern_early.prof.radio_technician.rank.4,modern_early.prof.radio_technician.rank.4.name,modern_early.prof.radio_technician,4,1000

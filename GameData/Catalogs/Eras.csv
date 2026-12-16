@@ -1,0 +1,13 @@
+id,nameKey,calendarId,economyModelId,themeId,nextEraId,releaseGate,eligibleForRandomStart,fictional
+stone_age,stone_age.name,season,barter,stone_age,neolithic,D1,true,false
+neolithic,neolithic.name,season,barter,neolithic,early_metals,D2,true,false
+early_metals,early_metals.name,season,barter,early_metals,classical,D2,true,false
+classical,classical.name,civil,money,classical,medieval,D2,true,false
+medieval,medieval.name,civil,money,medieval,early_modern,D2,true,false
+early_modern,early_modern.name,civil,money,early_modern,industrial,D3,true,false
+industrial,industrial.name,civil,money,industrial,modern_early,D3,true,false
+modern_early,modern_early.name,civil,money,modern_early,digital_dawn,D3,true,false
+digital_dawn,digital_dawn.name,civil,money,digital_dawn,modern,D3,true,false
+modern,modern.name,civil,money,modern,near_future,C6,true,false
+near_future,near_future.name,civil,money,near_future,far_future,D4,true,true
+far_future,far_future.name,civil,money,far_future,,D4,true,true

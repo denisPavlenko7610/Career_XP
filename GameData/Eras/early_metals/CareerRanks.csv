@@ -1,0 +1,13 @@
+id,nameKey,professionId,rank,xpRequired
+early_metals.prof.miner.rank.1,early_metals.prof.miner.rank.1.name,early_metals.prof.miner,1,0
+early_metals.prof.miner.rank.2,early_metals.prof.miner.rank.2.name,early_metals.prof.miner,2,100
+early_metals.prof.miner.rank.3,early_metals.prof.miner.rank.3.name,early_metals.prof.miner,3,400
+early_metals.prof.miner.rank.4,early_metals.prof.miner.rank.4.name,early_metals.prof.miner,4,1000
+early_metals.prof.smith.rank.1,early_metals.prof.smith.rank.1.name,early_metals.prof.smith,1,0
+early_metals.prof.smith.rank.2,early_metals.prof.smith.rank.2.name,early_metals.prof.smith,2,100
+early_metals.prof.smith.rank.3,early_metals.prof.smith.rank.3.name,early_metals.prof.smith,3,400
+early_metals.prof.smith.rank.4,early_metals.prof.smith.rank.4.name,early_metals.prof.smith,4,1000
+early_metals.prof.carrier.rank.1,early_metals.prof.carrier.rank.1.name,early_metals.prof.carrier,1,0
+early_metals.prof.carrier.rank.2,early_metals.prof.carrier.rank.2.name,early_metals.prof.carrier,2,100
+early_metals.prof.carrier.rank.3,early_metals.prof.carrier.rank.3.name,early_metals.prof.carrier,3,400
+early_metals.prof.carrier.rank.4,early_metals.prof.carrier.rank.4.name,early_metals.prof.carrier,4,1000

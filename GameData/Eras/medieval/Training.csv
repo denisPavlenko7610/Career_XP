@@ -1,0 +1,4 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+medieval.prof.baker.training,medieval.prof.baker.training.name,medieval.prof.baker,medieval.prof.baker.skill,120,0,100
+medieval.prof.weaver.training,medieval.prof.weaver.training.name,medieval.prof.weaver,medieval.prof.weaver.skill,120,0,100
+medieval.prof.merchant.training,medieval.prof.merchant.training.name,medieval.prof.merchant,medieval.prof.merchant.skill,120,0,100

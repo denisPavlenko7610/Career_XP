@@ -1,0 +1,7 @@
+id,nameKey,maxLevel,xpPerLevel
+digital_dawn.skill.general,digital_dawn.skill.general.name,20,100
+digital_dawn.prof.pc_operator.skill,digital_dawn.prof.pc_operator.skill.name,20,100
+digital_dawn.prof.computer_technician.skill,digital_dawn.prof.computer_technician.skill.name,20,100
+digital_dawn.prof.programmer.skill,digital_dawn.prof.programmer.skill.name,20,100
+digital_dawn.prof.retail_worker.skill,digital_dawn.prof.retail_worker.skill.name,20,100
+digital_dawn.prof.mechanic.skill,digital_dawn.prof.mechanic.skill.name,20,100

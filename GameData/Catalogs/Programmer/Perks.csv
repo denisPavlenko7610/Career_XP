@@ -1,0 +1,6 @@
+id,nameKey,requiredSkillId,requiredLevel,effectId,multiplierBps
+modern.perk.fast_learning,modern.perk.fast_learning.name,modern.skill.programming,3,learning_xp,11000
+modern.perk.clean_code,modern.perk.clean_code.name,modern.skill.architecture,3,defect_chance,9000
+modern.perk.negotiator,modern.perk.negotiator.name,modern.skill.negotiation,3,contract_pay,10500
+modern.perk.automation,modern.perk.automation.name,modern.skill.programming,8,unlock_schedule,10000
+modern.perk.mentor,modern.perk.mentor.name,modern.skill.communication,5,unlock_mentoring,10000

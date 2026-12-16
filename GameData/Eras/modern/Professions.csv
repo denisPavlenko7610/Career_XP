@@ -1,0 +1,16 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+modern.prof.programmer,modern.prof.programmer.name,modern,modern.prof.programmer.skill,modern.prof.programmer.training,B
+modern.prof.designer,modern.prof.designer.name,modern,modern.prof.designer.skill,modern.prof.designer.training,C
+modern.prof.qa_engineer,modern.prof.qa_engineer.name,modern,modern.prof.qa_engineer.skill,modern.prof.qa_engineer.training,B
+modern.prof.creator,modern.prof.creator.name,modern,modern.prof.creator.skill,modern.prof.creator.training,C
+modern.prof.cook,modern.prof.cook.name,modern,modern.prof.cook.skill,modern.prof.cook.training,C
+modern.prof.courier,modern.prof.courier.name,modern,modern.prof.courier.skill,modern.prof.courier.training,C
+modern.prof.retail_worker,modern.prof.retail_worker.name,modern,modern.prof.retail_worker.skill,modern.prof.retail_worker.training,C
+modern.prof.engineer,modern.prof.engineer.name,modern,modern.prof.engineer.skill,modern.prof.engineer.training,C
+modern.prof.musician,modern.prof.musician.name,modern,modern.prof.musician.skill,modern.prof.musician.training,C
+modern.prof.writer,modern.prof.writer.name,modern,modern.prof.writer.skill,modern.prof.writer.training,C
+modern.prof.ai_developer,modern.prof.ai_developer.name,modern,modern.prof.ai_developer.skill,modern.prof.ai_developer.training,B
+modern.prof.devops_engineer,modern.prof.devops_engineer.name,modern,modern.prof.devops_engineer.skill,modern.prof.devops_engineer.training,B
+modern.prof.logistics_specialist,modern.prof.logistics_specialist.name,modern,modern.prof.logistics_specialist.skill,modern.prof.logistics_specialist.training,C
+modern.prof.service_administrator,modern.prof.service_administrator.name,modern,modern.prof.service_administrator.skill,modern.prof.service_administrator.training,C
+modern.prof.entrepreneur,modern.prof.entrepreneur.name,modern,modern.prof.entrepreneur.skill,modern.prof.entrepreneur.training,C

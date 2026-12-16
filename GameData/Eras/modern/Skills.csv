@@ -1,0 +1,17 @@
+id,nameKey,maxLevel,xpPerLevel
+modern.skill.general,modern.skill.general.name,20,100
+modern.prof.programmer.skill,modern.prof.programmer.skill.name,20,100
+modern.prof.designer.skill,modern.prof.designer.skill.name,20,100
+modern.prof.qa_engineer.skill,modern.prof.qa_engineer.skill.name,20,100
+modern.prof.creator.skill,modern.prof.creator.skill.name,20,100
+modern.prof.cook.skill,modern.prof.cook.skill.name,20,100
+modern.prof.courier.skill,modern.prof.courier.skill.name,20,100
+modern.prof.retail_worker.skill,modern.prof.retail_worker.skill.name,20,100
+modern.prof.engineer.skill,modern.prof.engineer.skill.name,20,100
+modern.prof.musician.skill,modern.prof.musician.skill.name,20,100
+modern.prof.writer.skill,modern.prof.writer.skill.name,20,100
+modern.prof.ai_developer.skill,modern.prof.ai_developer.skill.name,20,100
+modern.prof.devops_engineer.skill,modern.prof.devops_engineer.skill.name,20,100
+modern.prof.logistics_specialist.skill,modern.prof.logistics_specialist.skill.name,20,100
+modern.prof.service_administrator.skill,modern.prof.service_administrator.skill.name,20,100
+modern.prof.entrepreneur.skill,modern.prof.entrepreneur.skill.name,20,100

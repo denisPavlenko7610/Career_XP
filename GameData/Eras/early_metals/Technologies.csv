@@ -1,0 +1,2 @@
+id,nameKey,prerequisiteTechnologyId,unlockSkillId,researchMinutes
+early_metals.tech.method,early_metals.tech.method.name,,early_metals.skill.general,240

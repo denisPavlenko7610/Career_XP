@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+classical.resource.payment,classical.resource.payment.name,currency,100,100
+classical.resource.wax_tablet,classical.resource.wax_tablet.name,material,1,100
+classical.resource.grain,classical.resource.grain.name,material,1,200
+classical.resource.chisel,classical.resource.chisel.name,tool,1,300
+classical.resource.cloth,classical.resource.cloth.name,material,1,400

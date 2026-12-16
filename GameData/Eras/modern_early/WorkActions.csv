@@ -1,0 +1,4 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+modern_early.prof.electrician.work,modern_early.prof.electrician.work.name,modern_early.prof.electrician,60,8,25,work
+modern_early.prof.journalist.work,modern_early.prof.journalist.work.name,modern_early.prof.journalist,60,8,25,work
+modern_early.prof.radio_technician.work,modern_early.prof.radio_technician.work.name,modern_early.prof.radio_technician,60,8,25,work

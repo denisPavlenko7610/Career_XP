@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+digital_dawn.resource.payment,digital_dawn.resource.payment.name,currency,100,100
+digital_dawn.resource.floppy_disk,digital_dawn.resource.floppy_disk.name,material,1,100
+digital_dawn.resource.pc,digital_dawn.resource.pc.name,material,1,200
+digital_dawn.resource.printer,digital_dawn.resource.printer.name,tool,1,300
+digital_dawn.resource.network_card,digital_dawn.resource.network_card.name,material,1,400

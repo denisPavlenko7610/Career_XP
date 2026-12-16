@@ -1,0 +1,13 @@
+id,nameKey,professionId,rank,xpRequired
+classical.prof.scribe.rank.1,classical.prof.scribe.rank.1.name,classical.prof.scribe,1,0
+classical.prof.scribe.rank.2,classical.prof.scribe.rank.2.name,classical.prof.scribe,2,100
+classical.prof.scribe.rank.3,classical.prof.scribe.rank.3.name,classical.prof.scribe,3,400
+classical.prof.scribe.rank.4,classical.prof.scribe.rank.4.name,classical.prof.scribe,4,1000
+classical.prof.farmer.rank.1,classical.prof.farmer.rank.1.name,classical.prof.farmer,1,0
+classical.prof.farmer.rank.2,classical.prof.farmer.rank.2.name,classical.prof.farmer,2,100
+classical.prof.farmer.rank.3,classical.prof.farmer.rank.3.name,classical.prof.farmer,3,400
+classical.prof.farmer.rank.4,classical.prof.farmer.rank.4.name,classical.prof.farmer,4,1000
+classical.prof.artisan.rank.1,classical.prof.artisan.rank.1.name,classical.prof.artisan,1,0
+classical.prof.artisan.rank.2,classical.prof.artisan.rank.2.name,classical.prof.artisan,2,100
+classical.prof.artisan.rank.3,classical.prof.artisan.rank.3.name,classical.prof.artisan,3,400
+classical.prof.artisan.rank.4,classical.prof.artisan.rank.4.name,classical.prof.artisan,4,1000

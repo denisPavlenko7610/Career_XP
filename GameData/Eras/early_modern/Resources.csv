@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+early_modern.resource.payment,early_modern.resource.payment.name,currency,100,100
+early_modern.resource.paper,early_modern.resource.paper.name,material,1,100
+early_modern.resource.ink,early_modern.resource.ink.name,material,1,200
+early_modern.resource.compass,early_modern.resource.compass.name,tool,1,300
+early_modern.resource.timber,early_modern.resource.timber.name,material,1,400

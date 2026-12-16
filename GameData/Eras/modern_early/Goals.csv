@@ -1,0 +1,4 @@
+id,nameKey,professionId,metric,target
+modern_early.prof.electrician.goal,modern_early.prof.electrician.goal.name,modern_early.prof.electrician,professionXp,400
+modern_early.prof.journalist.goal,modern_early.prof.journalist.goal.name,modern_early.prof.journalist,professionXp,400
+modern_early.prof.radio_technician.goal,modern_early.prof.radio_technician.goal.name,modern_early.prof.radio_technician,professionXp,400

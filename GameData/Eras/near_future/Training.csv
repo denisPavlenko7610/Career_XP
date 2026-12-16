@@ -1,0 +1,6 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+near_future.prof.robot_operator.training,near_future.prof.robot_operator.training.name,near_future.prof.robot_operator,near_future.prof.robot_operator.skill,120,0,100
+near_future.prof.ai_specialist.training,near_future.prof.ai_specialist.training.name,near_future.prof.ai_specialist,near_future.prof.ai_specialist.skill,120,0,100
+near_future.prof.energy_technician.training,near_future.prof.energy_technician.training.name,near_future.prof.energy_technician,near_future.prof.energy_technician.skill,120,0,100
+near_future.prof.service_specialist.training,near_future.prof.service_specialist.training.name,near_future.prof.service_specialist,near_future.prof.service_specialist.skill,120,0,100
+near_future.prof.logistics_specialist.training,near_future.prof.logistics_specialist.training.name,near_future.prof.logistics_specialist,near_future.prof.logistics_specialist.skill,120,0,100

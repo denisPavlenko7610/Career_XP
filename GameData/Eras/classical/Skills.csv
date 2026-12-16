@@ -1,0 +1,5 @@
+id,nameKey,maxLevel,xpPerLevel
+classical.skill.general,classical.skill.general.name,20,100
+classical.prof.scribe.skill,classical.prof.scribe.skill.name,20,100
+classical.prof.farmer.skill,classical.prof.farmer.skill.name,20,100
+classical.prof.artisan.skill,classical.prof.artisan.skill.name,20,100

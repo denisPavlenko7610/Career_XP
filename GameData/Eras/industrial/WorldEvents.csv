@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+industrial.event.1,industrial.region.local,industrial.news.1,local,10,7,21,offer_count,12000
+industrial.event.2,industrial.region.local,industrial.news.2,local,10,7,21,demand,11500
+industrial.event.3,industrial.region.local,industrial.news.3,local,10,7,21,offer_count,8500

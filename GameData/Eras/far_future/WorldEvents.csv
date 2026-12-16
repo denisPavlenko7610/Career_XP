@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+far_future.event.1,far_future.region.local,far_future.news.1,local,10,7,21,offer_count,12000
+far_future.event.2,far_future.region.local,far_future.news.2,local,10,7,21,demand,11500
+far_future.event.3,far_future.region.local,far_future.news.3,local,10,7,21,offer_count,8500

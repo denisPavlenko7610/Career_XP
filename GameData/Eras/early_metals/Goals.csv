@@ -1,0 +1,4 @@
+id,nameKey,professionId,metric,target
+early_metals.prof.miner.goal,early_metals.prof.miner.goal.name,early_metals.prof.miner,professionXp,400
+early_metals.prof.smith.goal,early_metals.prof.smith.goal.name,early_metals.prof.smith,professionXp,400
+early_metals.prof.carrier.goal,early_metals.prof.carrier.goal.name,early_metals.prof.carrier,professionXp,400

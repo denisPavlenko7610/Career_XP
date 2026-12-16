@@ -1,0 +1,6 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+digital_dawn.prof.pc_operator.offer,digital_dawn.prof.pc_operator.offer.name,digital_dawn.prof.pc_operator,digital_dawn.provider.local,digital_dawn.prof.pc_operator.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+digital_dawn.prof.computer_technician.offer,digital_dawn.prof.computer_technician.offer.name,digital_dawn.prof.computer_technician,digital_dawn.provider.local,digital_dawn.prof.computer_technician.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+digital_dawn.prof.programmer.offer,digital_dawn.prof.programmer.offer.name,digital_dawn.prof.programmer,digital_dawn.provider.local,digital_dawn.prof.programmer.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+digital_dawn.prof.retail_worker.offer,digital_dawn.prof.retail_worker.offer.name,digital_dawn.prof.retail_worker,digital_dawn.provider.local,digital_dawn.prof.retail_worker.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+digital_dawn.prof.mechanic.offer,digital_dawn.prof.mechanic.offer.name,digital_dawn.prof.mechanic,digital_dawn.provider.local,digital_dawn.prof.mechanic.work,employment,0,60,2400,money,,50000,monthly,7,none,D3

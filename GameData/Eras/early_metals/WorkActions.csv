@@ -1,0 +1,4 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+early_metals.prof.miner.work,early_metals.prof.miner.work.name,early_metals.prof.miner,60,8,25,work
+early_metals.prof.smith.work,early_metals.prof.smith.work.name,early_metals.prof.smith,60,8,25,work
+early_metals.prof.carrier.work,early_metals.prof.carrier.work.name,early_metals.prof.carrier,60,8,25,work

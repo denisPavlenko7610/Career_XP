@@ -1,0 +1,13 @@
+id,nameKey,professionId,rank,xpRequired
+stone_age.prof.gatherer.rank.1,stone_age.prof.gatherer.rank.1.name,stone_age.prof.gatherer,1,0
+stone_age.prof.gatherer.rank.2,stone_age.prof.gatherer.rank.2.name,stone_age.prof.gatherer,2,100
+stone_age.prof.gatherer.rank.3,stone_age.prof.gatherer.rank.3.name,stone_age.prof.gatherer,3,400
+stone_age.prof.gatherer.rank.4,stone_age.prof.gatherer.rank.4.name,stone_age.prof.gatherer,4,1000
+stone_age.prof.tracker.rank.1,stone_age.prof.tracker.rank.1.name,stone_age.prof.tracker,1,0
+stone_age.prof.tracker.rank.2,stone_age.prof.tracker.rank.2.name,stone_age.prof.tracker,2,100
+stone_age.prof.tracker.rank.3,stone_age.prof.tracker.rank.3.name,stone_age.prof.tracker,3,400
+stone_age.prof.tracker.rank.4,stone_age.prof.tracker.rank.4.name,stone_age.prof.tracker,4,1000
+stone_age.prof.toolmaker.rank.1,stone_age.prof.toolmaker.rank.1.name,stone_age.prof.toolmaker,1,0
+stone_age.prof.toolmaker.rank.2,stone_age.prof.toolmaker.rank.2.name,stone_age.prof.toolmaker,2,100
+stone_age.prof.toolmaker.rank.3,stone_age.prof.toolmaker.rank.3.name,stone_age.prof.toolmaker,3,400
+stone_age.prof.toolmaker.rank.4,stone_age.prof.toolmaker.rank.4.name,stone_age.prof.toolmaker,4,1000

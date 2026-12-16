@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+medieval.event.1,medieval.region.local,medieval.news.1,local,10,7,21,offer_count,12000
+medieval.event.2,medieval.region.local,medieval.news.2,local,10,7,21,demand,11500
+medieval.event.3,medieval.region.local,medieval.news.3,local,10,7,21,offer_count,8500

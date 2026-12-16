@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+early_modern.event.1,early_modern.region.local,early_modern.news.1,local,10,7,21,offer_count,12000
+early_modern.event.2,early_modern.region.local,early_modern.news.2,local,10,7,21,demand,11500
+early_modern.event.3,early_modern.region.local,early_modern.news.3,local,10,7,21,offer_count,8500

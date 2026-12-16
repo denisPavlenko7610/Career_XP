@@ -1,0 +1,11 @@
+id,nameKey,purchaseMinor,rentMinorMonthly,comfort
+classic.housing.01,classic.housing.01.name,0,0,10
+classic.housing.02,classic.housing.02.name,0,10000,20
+classic.housing.03,classic.housing.03.name,0,25000,30
+classic.housing.04,classic.housing.04.name,0,45000,40
+classic.housing.05,classic.housing.05.name,0,85000,50
+classic.housing.06,classic.housing.06.name,3500000,0,60
+classic.housing.07,classic.housing.07.name,7500000,0,70
+classic.housing.08,classic.housing.08.name,15000000,0,80
+classic.housing.09,classic.housing.09.name,40000000,0,90
+classic.housing.10,classic.housing.10.name,100000000,0,100

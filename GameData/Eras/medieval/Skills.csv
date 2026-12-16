@@ -1,0 +1,5 @@
+id,nameKey,maxLevel,xpPerLevel
+medieval.skill.general,medieval.skill.general.name,20,100
+medieval.prof.baker.skill,medieval.prof.baker.skill.name,20,100
+medieval.prof.weaver.skill,medieval.prof.weaver.skill.name,20,100
+medieval.prof.merchant.skill,medieval.prof.merchant.skill.name,20,100

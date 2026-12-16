@@ -1,0 +1,31 @@
+{
+    "name": "CareerXP.Bootstrap",
+    "rootNamespace": "CareerXP.Bootstrap",
+    "references": [
+        "CareerXP.Gameplay",
+        "CareerXP.Application",
+        "CareerXP.Infrastructure",
+        "CareerXP.Presentation",
+        "RD.Foundation",
+        "RD.Startup",
+        "RD.SceneFlow",
+        "RD.Settings",
+        "RD.Pause",
+        "RD.Audio",
+        "RD.Localization",
+        "RD.Localization.Unity",
+        "Unity.Localization",
+        "Unity.Addressables",
+        "Unity.ResourceManager",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,6 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+far_future.prof.habitat_technician.training,far_future.prof.habitat_technician.training.name,far_future.prof.habitat_technician,far_future.prof.habitat_technician.skill,120,0,100
+far_future.prof.cargo_drone_pilot.training,far_future.prof.cargo_drone_pilot.training.name,far_future.prof.cargo_drone_pilot,far_future.prof.cargo_drone_pilot.skill,120,0,100
+far_future.prof.synthesis_operator.training,far_future.prof.synthesis_operator.training.name,far_future.prof.synthesis_operator,far_future.prof.synthesis_operator.skill,120,0,100
+far_future.prof.supply_coordinator.training,far_future.prof.supply_coordinator.training.name,far_future.prof.supply_coordinator,far_future.prof.supply_coordinator.skill,120,0,100
+far_future.prof.colony_services_specialist.training,far_future.prof.colony_services_specialist.training.name,far_future.prof.colony_services_specialist,far_future.prof.colony_services_specialist.skill,120,0,100

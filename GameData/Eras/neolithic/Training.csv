@@ -1,0 +1,4 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+neolithic.prof.farmer.training,neolithic.prof.farmer.training.name,neolithic.prof.farmer,neolithic.prof.farmer.skill,120,0,100
+neolithic.prof.herder.training,neolithic.prof.herder.training.name,neolithic.prof.herder,neolithic.prof.herder.skill,120,0,100
+neolithic.prof.potter.training,neolithic.prof.potter.training.name,neolithic.prof.potter,neolithic.prof.potter.skill,120,0,100

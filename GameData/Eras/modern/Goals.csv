@@ -1,0 +1,16 @@
+id,nameKey,professionId,metric,target
+modern.prof.programmer.goal,modern.prof.programmer.goal.name,modern.prof.programmer,professionXp,400
+modern.prof.designer.goal,modern.prof.designer.goal.name,modern.prof.designer,professionXp,400
+modern.prof.qa_engineer.goal,modern.prof.qa_engineer.goal.name,modern.prof.qa_engineer,professionXp,400
+modern.prof.creator.goal,modern.prof.creator.goal.name,modern.prof.creator,professionXp,400
+modern.prof.cook.goal,modern.prof.cook.goal.name,modern.prof.cook,professionXp,400
+modern.prof.courier.goal,modern.prof.courier.goal.name,modern.prof.courier,professionXp,400
+modern.prof.retail_worker.goal,modern.prof.retail_worker.goal.name,modern.prof.retail_worker,professionXp,400
+modern.prof.engineer.goal,modern.prof.engineer.goal.name,modern.prof.engineer,professionXp,400
+modern.prof.musician.goal,modern.prof.musician.goal.name,modern.prof.musician,professionXp,400
+modern.prof.writer.goal,modern.prof.writer.goal.name,modern.prof.writer,professionXp,400
+modern.prof.ai_developer.goal,modern.prof.ai_developer.goal.name,modern.prof.ai_developer,professionXp,400
+modern.prof.devops_engineer.goal,modern.prof.devops_engineer.goal.name,modern.prof.devops_engineer,professionXp,400
+modern.prof.logistics_specialist.goal,modern.prof.logistics_specialist.goal.name,modern.prof.logistics_specialist,professionXp,400
+modern.prof.service_administrator.goal,modern.prof.service_administrator.goal.name,modern.prof.service_administrator,professionXp,400
+modern.prof.entrepreneur.goal,modern.prof.entrepreneur.goal.name,modern.prof.entrepreneur,professionXp,400

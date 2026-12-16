@@ -1,0 +1,6 @@
+id,nameKey,fixedEraId,randomStartPolicy
+classic,ui.classic,modern,fixed
+modern_career,ui.modern_career,modern,fixed
+era_sandbox,ui.era_sandbox,,profile_setting
+chronicle,ui.chronicle,,scenario
+challenge,ui.challenge,,scenario

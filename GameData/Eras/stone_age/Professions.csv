@@ -1,0 +1,4 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+stone_age.prof.gatherer,stone_age.prof.gatherer.name,stone_age,stone_age.prof.gatherer.skill,stone_age.prof.gatherer.training,D1
+stone_age.prof.tracker,stone_age.prof.tracker.name,stone_age,stone_age.prof.tracker.skill,stone_age.prof.tracker.training,D1
+stone_age.prof.toolmaker,stone_age.prof.toolmaker.name,stone_age,stone_age.prof.toolmaker.skill,stone_age.prof.toolmaker.training,D1

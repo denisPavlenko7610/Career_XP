@@ -1,0 +1,4 @@
+id,nameKey,difficulty,requiredXp,rewardMinor,rewardXp,questionCount,passCount,cooldownDays
+classic.tournament.1,classic.tournament.1.name,1,0,4000,40,5,4,7
+classic.tournament.2,classic.tournament.2.name,2,350,12000,100,5,4,7
+classic.tournament.3,classic.tournament.3.name,3,1500,35000,250,5,4,7

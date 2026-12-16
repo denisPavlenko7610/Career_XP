@@ -1,0 +1,6 @@
+id,nameKey,metric,target
+classic.achievement.first_job,classic.achievement.first_job.name,completed_gigs,1
+classic.achievement.junior,classic.achievement.junior.name,career_rank,5
+classic.achievement.expert,classic.achievement.expert.name,career_rank,10
+classic.achievement.first_business,classic.achievement.first_business.name,owned_businesses,1
+classic.achievement.corporation,classic.achievement.corporation.name,corporation_created,1

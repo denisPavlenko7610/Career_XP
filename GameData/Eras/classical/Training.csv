@@ -1,0 +1,4 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+classical.prof.scribe.training,classical.prof.scribe.training.name,classical.prof.scribe,classical.prof.scribe.skill,120,0,100
+classical.prof.farmer.training,classical.prof.farmer.training.name,classical.prof.farmer,classical.prof.farmer.skill,120,0,100
+classical.prof.artisan.training,classical.prof.artisan.training.name,classical.prof.artisan,classical.prof.artisan.skill,120,0,100

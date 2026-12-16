@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+neolithic.event.1,neolithic.region.local,neolithic.news.1,local,10,7,21,resource_yield,8000
+neolithic.event.2,neolithic.region.local,neolithic.news.2,local,10,7,21,demand,11500
+neolithic.event.3,neolithic.region.local,neolithic.news.3,local,10,7,21,offer_count,8500

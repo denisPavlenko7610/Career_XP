@@ -1,0 +1,13 @@
+id,nameKey,professionId,rank,xpRequired
+medieval.prof.baker.rank.1,medieval.prof.baker.rank.1.name,medieval.prof.baker,1,0
+medieval.prof.baker.rank.2,medieval.prof.baker.rank.2.name,medieval.prof.baker,2,100
+medieval.prof.baker.rank.3,medieval.prof.baker.rank.3.name,medieval.prof.baker,3,400
+medieval.prof.baker.rank.4,medieval.prof.baker.rank.4.name,medieval.prof.baker,4,1000
+medieval.prof.weaver.rank.1,medieval.prof.weaver.rank.1.name,medieval.prof.weaver,1,0
+medieval.prof.weaver.rank.2,medieval.prof.weaver.rank.2.name,medieval.prof.weaver,2,100
+medieval.prof.weaver.rank.3,medieval.prof.weaver.rank.3.name,medieval.prof.weaver,3,400
+medieval.prof.weaver.rank.4,medieval.prof.weaver.rank.4.name,medieval.prof.weaver,4,1000
+medieval.prof.merchant.rank.1,medieval.prof.merchant.rank.1.name,medieval.prof.merchant,1,0
+medieval.prof.merchant.rank.2,medieval.prof.merchant.rank.2.name,medieval.prof.merchant,2,100
+medieval.prof.merchant.rank.3,medieval.prof.merchant.rank.3.name,medieval.prof.merchant,3,400
+medieval.prof.merchant.rank.4,medieval.prof.merchant.rank.4.name,medieval.prof.merchant,4,1000

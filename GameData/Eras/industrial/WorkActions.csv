@@ -1,0 +1,4 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+industrial.prof.factory_worker.work,industrial.prof.factory_worker.work.name,industrial.prof.factory_worker,60,8,25,work
+industrial.prof.mechanic.work,industrial.prof.mechanic.work.name,industrial.prof.mechanic,60,8,25,work
+industrial.prof.train_driver.work,industrial.prof.train_driver.work.name,industrial.prof.train_driver,60,8,25,work

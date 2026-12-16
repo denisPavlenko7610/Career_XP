@@ -1,0 +1,5 @@
+id,nameKey,maxLevel,xpPerLevel
+modern_early.skill.general,modern_early.skill.general.name,20,100
+modern_early.prof.electrician.skill,modern_early.prof.electrician.skill.name,20,100
+modern_early.prof.journalist.skill,modern_early.prof.journalist.skill.name,20,100
+modern_early.prof.radio_technician.skill,modern_early.prof.radio_technician.skill.name,20,100

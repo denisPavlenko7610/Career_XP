@@ -1,0 +1,13 @@
+id,nameKey,professionId,rank,xpRequired
+early_modern.prof.printer.rank.1,early_modern.prof.printer.rank.1.name,early_modern.prof.printer,1,0
+early_modern.prof.printer.rank.2,early_modern.prof.printer.rank.2.name,early_modern.prof.printer,2,100
+early_modern.prof.printer.rank.3,early_modern.prof.printer.rank.3.name,early_modern.prof.printer,3,400
+early_modern.prof.printer.rank.4,early_modern.prof.printer.rank.4.name,early_modern.prof.printer,4,1000
+early_modern.prof.cartographer.rank.1,early_modern.prof.cartographer.rank.1.name,early_modern.prof.cartographer,1,0
+early_modern.prof.cartographer.rank.2,early_modern.prof.cartographer.rank.2.name,early_modern.prof.cartographer,2,100
+early_modern.prof.cartographer.rank.3,early_modern.prof.cartographer.rank.3.name,early_modern.prof.cartographer,3,400
+early_modern.prof.cartographer.rank.4,early_modern.prof.cartographer.rank.4.name,early_modern.prof.cartographer,4,1000
+early_modern.prof.shipwright.rank.1,early_modern.prof.shipwright.rank.1.name,early_modern.prof.shipwright,1,0
+early_modern.prof.shipwright.rank.2,early_modern.prof.shipwright.rank.2.name,early_modern.prof.shipwright,2,100
+early_modern.prof.shipwright.rank.3,early_modern.prof.shipwright.rank.3.name,early_modern.prof.shipwright,3,400
+early_modern.prof.shipwright.rank.4,early_modern.prof.shipwright.rank.4.name,early_modern.prof.shipwright,4,1000

@@ -1,0 +1,7 @@
+id,nameKey,priceMinor,durationMinutes,energyGain
+classic.rest.1,classic.rest.1.name,0,120,25
+classic.rest.2,classic.rest.2.name,0,480,85
+classic.rest.3,classic.rest.3.name,300,60,12
+classic.rest.4,classic.rest.4.name,0,60,15
+classic.rest.5,classic.rest.5.name,1000,120,35
+classic.rest.6,classic.rest.6.name,0,60,10

@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+medieval.resource.payment,medieval.resource.payment.name,currency,100,100
+medieval.resource.flour,medieval.resource.flour.name,material,1,100
+medieval.resource.yarn,medieval.resource.yarn.name,material,1,200
+medieval.resource.loom,medieval.resource.loom.name,tool,1,300
+medieval.resource.bread,medieval.resource.bread.name,material,1,400

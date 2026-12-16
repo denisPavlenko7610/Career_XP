@@ -98,6 +98,7 @@ playground.xcworkspace
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 
 ### Windows
@@ -140,6 +141,8 @@ x86/
 *.nupkg
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
+!/Packages/manifest.json
+!/Packages/packages-lock.json
 *.nuget.props
 *.nuget.targets
 
@@ -159,3 +162,53 @@ x86/
 
 # Built Visual Studio Code Extensions
 *.vsix
+/Assets/UnityTemplates/**/Runtime/
+/Assets/UnityTemplates/**/Editor/
+/Assets/UnityTemplates/**/Demo/
+/Assets/UnityTemplates/**/Tests/
+
+### Unity extras
+/[Rr]ecordings/
+sysinfo.txt
+*.booproj
+*.svd
+*.pidb
+*.mdb
+*.opendb
+*.VC.db
+crashlytics-build.properties
+InitTestScene*.unity*
+/[Aa]ssets/[Ss]ceneDependencyCache*
+ExportedObj/
+
+### Android / Gradle build output
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+.gradle/
+local.properties
+
+### IDEs
+.idea/
+*.DotSettings.user
+_ReSharper*/
+*.sln.DotSettings.user
+.vscode/.browse*
+
+### Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+### Claude / agents (keep shared skills, ignore local state)
+.claude/settings.local.json
+.claude/worktrees/
+.claude/projects/
+CLAUDE.local.md
+
+### OS
+.DS_Store
+*.swp
+*~

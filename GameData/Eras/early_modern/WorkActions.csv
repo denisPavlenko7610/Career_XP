@@ -1,0 +1,4 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+early_modern.prof.printer.work,early_modern.prof.printer.work.name,early_modern.prof.printer,60,8,25,work
+early_modern.prof.cartographer.work,early_modern.prof.cartographer.work.name,early_modern.prof.cartographer,60,8,25,work
+early_modern.prof.shipwright.work,early_modern.prof.shipwright.work.name,early_modern.prof.shipwright,60,8,25,work

@@ -1,0 +1,10 @@
+id,nameKey,setupCostMinor,grossMonthlyMinor,upkeepMonthlyMinor,requiredRankId,maxLevel
+classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.02,5
+classic.business.02,classic.business.02.name,300000,24000,9000,classic.rank.03,5
+classic.business.03,classic.business.03.name,800000,64000,24000,classic.rank.04,5
+classic.business.04,classic.business.04.name,1500000,120000,45000,classic.rank.05,5
+classic.business.05,classic.business.05.name,3000000,240000,90000,classic.rank.06,5
+classic.business.06,classic.business.06.name,6000000,480000,180000,classic.rank.07,5
+classic.business.07,classic.business.07.name,12000000,960000,360000,classic.rank.08,5
+classic.business.08,classic.business.08.name,25000000,2000000,750000,classic.rank.09,5
+classic.business.09,classic.business.09.name,50000000,4000000,1500000,classic.rank.10,5

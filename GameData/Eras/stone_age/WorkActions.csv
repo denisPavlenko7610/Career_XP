@@ -1,0 +1,4 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+stone_age.prof.gatherer.work,stone_age.prof.gatherer.work.name,stone_age.prof.gatherer,60,8,25,work
+stone_age.prof.tracker.work,stone_age.prof.tracker.work.name,stone_age.prof.tracker,60,8,25,work
+stone_age.prof.toolmaker.work,stone_age.prof.toolmaker.work.name,stone_age.prof.toolmaker,60,8,25,work

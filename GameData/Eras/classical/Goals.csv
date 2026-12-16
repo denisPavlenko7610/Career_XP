@@ -1,0 +1,4 @@
+id,nameKey,professionId,metric,target
+classical.prof.scribe.goal,classical.prof.scribe.goal.name,classical.prof.scribe,professionXp,400
+classical.prof.farmer.goal,classical.prof.farmer.goal.name,classical.prof.farmer,professionXp,400
+classical.prof.artisan.goal,classical.prof.artisan.goal.name,classical.prof.artisan,professionXp,400

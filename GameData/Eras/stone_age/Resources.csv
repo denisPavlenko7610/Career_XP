@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+stone_age.resource.payment,stone_age.resource.payment.name,payment_resource,1,100
+stone_age.resource.basket,stone_age.resource.basket.name,material,1,100
+stone_age.resource.flint,stone_age.resource.flint.name,material,1,200
+stone_age.resource.stone_scraper,stone_age.resource.stone_scraper.name,tool,1,300
+stone_age.resource.hide,stone_age.resource.hide.name,material,1,400

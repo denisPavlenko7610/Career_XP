@@ -1,0 +1,4 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+classical.prof.scribe,classical.prof.scribe.name,classical,classical.prof.scribe.skill,classical.prof.scribe.training,D2
+classical.prof.farmer,classical.prof.farmer.name,classical,classical.prof.farmer.skill,classical.prof.farmer.training,D2
+classical.prof.artisan,classical.prof.artisan.name,classical,classical.prof.artisan.skill,classical.prof.artisan.training,D2

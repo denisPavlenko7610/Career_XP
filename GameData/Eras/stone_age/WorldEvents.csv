@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+stone_age.event.1,stone_age.region.local,stone_age.news.1,local,10,7,21,resource_yield,8000
+stone_age.event.2,stone_age.region.local,stone_age.news.2,local,10,7,21,demand,11500
+stone_age.event.3,stone_age.region.local,stone_age.news.3,local,10,7,21,offer_count,8500

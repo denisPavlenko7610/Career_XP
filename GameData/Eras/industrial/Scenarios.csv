@@ -1,0 +1,3 @@
+id,nameKey,eraId,regionId,startDay,startMinute,startMoneyMinor,startSatiety,startEnergy,eligibleForRandomStart,initialProfessionId,initialEngagementId
+industrial.scenario.1,industrial.scenario.1.name,industrial,industrial.region.local,1,480,15000,80,85,true,,
+industrial.scenario.2,industrial.scenario.2.name,industrial,industrial.region.local,1,480,15000,80,85,true,,

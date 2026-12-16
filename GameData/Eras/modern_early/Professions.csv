@@ -1,0 +1,4 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+modern_early.prof.electrician,modern_early.prof.electrician.name,modern_early,modern_early.prof.electrician.skill,modern_early.prof.electrician.training,D3
+modern_early.prof.journalist,modern_early.prof.journalist.name,modern_early,modern_early.prof.journalist.skill,modern_early.prof.journalist.training,D3
+modern_early.prof.radio_technician,modern_early.prof.radio_technician.name,modern_early,modern_early.prof.radio_technician.skill,modern_early.prof.radio_technician.training,D3

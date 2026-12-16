@@ -1,0 +1,4 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+stone_age.prof.gatherer.offer,stone_age.prof.gatherer.offer.name,stone_age.prof.gatherer,stone_age.provider.local,stone_age.prof.gatherer.work,community_task,0,60,0,resource,stone_age.resource.payment,3,per_block,7,none,D1
+stone_age.prof.tracker.offer,stone_age.prof.tracker.offer.name,stone_age.prof.tracker,stone_age.provider.local,stone_age.prof.tracker.work,community_task,0,60,0,resource,stone_age.resource.payment,3,per_block,7,none,D1
+stone_age.prof.toolmaker.offer,stone_age.prof.toolmaker.offer.name,stone_age.prof.toolmaker,stone_age.provider.local,stone_age.prof.toolmaker.work,community_task,0,60,0,resource,stone_age.resource.payment,3,per_block,7,none,D1

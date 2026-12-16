@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+modern_early.resource.payment,modern_early.resource.payment.name,currency,100,100
+modern_early.resource.wire,modern_early.resource.wire.name,material,1,100
+modern_early.resource.notebook,modern_early.resource.notebook.name,material,1,200
+modern_early.resource.radio_parts,modern_early.resource.radio_parts.name,tool,1,300
+modern_early.resource.multimeter,modern_early.resource.multimeter.name,material,1,400

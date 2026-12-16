@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+near_future.resource.payment,near_future.resource.payment.name,currency,100,100
+near_future.resource.battery_module,near_future.resource.battery_module.name,material,1,100
+near_future.resource.compute_unit,near_future.resource.compute_unit.name,material,1,200
+near_future.resource.sensor,near_future.resource.sensor.name,tool,1,300
+near_future.resource.repair_kit,near_future.resource.repair_kit.name,material,1,400

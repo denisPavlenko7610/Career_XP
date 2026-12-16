@@ -1,0 +1,4 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+neolithic.prof.farmer.offer,neolithic.prof.farmer.offer.name,neolithic.prof.farmer,neolithic.provider.local,neolithic.prof.farmer.work,community_task,0,60,0,resource,neolithic.resource.payment,3,per_block,7,none,D2
+neolithic.prof.herder.offer,neolithic.prof.herder.offer.name,neolithic.prof.herder,neolithic.provider.local,neolithic.prof.herder.work,community_task,0,60,0,resource,neolithic.resource.payment,3,per_block,7,none,D2
+neolithic.prof.potter.offer,neolithic.prof.potter.offer.name,neolithic.prof.potter,neolithic.provider.local,neolithic.prof.potter.work,community_task,0,60,0,resource,neolithic.resource.payment,3,per_block,7,none,D2

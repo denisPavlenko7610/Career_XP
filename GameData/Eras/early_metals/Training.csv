@@ -1,0 +1,4 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+early_metals.prof.miner.training,early_metals.prof.miner.training.name,early_metals.prof.miner,early_metals.prof.miner.skill,120,0,100
+early_metals.prof.smith.training,early_metals.prof.smith.training.name,early_metals.prof.smith,early_metals.prof.smith.skill,120,0,100
+early_metals.prof.carrier.training,early_metals.prof.carrier.training.name,early_metals.prof.carrier,early_metals.prof.carrier.skill,120,0,100

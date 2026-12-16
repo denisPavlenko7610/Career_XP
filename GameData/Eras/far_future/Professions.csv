@@ -1,0 +1,6 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+far_future.prof.habitat_technician,far_future.prof.habitat_technician.name,far_future,far_future.prof.habitat_technician.skill,far_future.prof.habitat_technician.training,D4
+far_future.prof.cargo_drone_pilot,far_future.prof.cargo_drone_pilot.name,far_future,far_future.prof.cargo_drone_pilot.skill,far_future.prof.cargo_drone_pilot.training,D4
+far_future.prof.synthesis_operator,far_future.prof.synthesis_operator.name,far_future,far_future.prof.synthesis_operator.skill,far_future.prof.synthesis_operator.training,D4
+far_future.prof.supply_coordinator,far_future.prof.supply_coordinator.name,far_future,far_future.prof.supply_coordinator.skill,far_future.prof.supply_coordinator.training,D4
+far_future.prof.colony_services_specialist,far_future.prof.colony_services_specialist.name,far_future,far_future.prof.colony_services_specialist.skill,far_future.prof.colony_services_specialist.training,D4

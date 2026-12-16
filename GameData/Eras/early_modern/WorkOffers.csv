@@ -1,0 +1,4 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+early_modern.prof.printer.offer,early_modern.prof.printer.offer.name,early_modern.prof.printer,early_modern.provider.local,early_modern.prof.printer.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+early_modern.prof.cartographer.offer,early_modern.prof.cartographer.offer.name,early_modern.prof.cartographer,early_modern.provider.local,early_modern.prof.cartographer.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+early_modern.prof.shipwright.offer,early_modern.prof.shipwright.offer.name,early_modern.prof.shipwright,early_modern.provider.local,early_modern.prof.shipwright.work,employment,0,60,2400,money,,50000,monthly,7,none,D3

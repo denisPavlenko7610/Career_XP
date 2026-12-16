@@ -1,0 +1,3 @@
+id,nameKey,eraId,regionId,startDay,startMinute,startMoneyMinor,startSatiety,startEnergy,eligibleForRandomStart,initialProfessionId,initialEngagementId
+early_modern.scenario.1,early_modern.scenario.1.name,early_modern,early_modern.region.local,1,480,15000,80,85,true,,
+early_modern.scenario.2,early_modern.scenario.2.name,early_modern,early_modern.region.local,1,480,15000,80,85,true,,

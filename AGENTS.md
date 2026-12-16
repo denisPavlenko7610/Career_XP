@@ -1,0 +1,120 @@
+# AGENTS.md
+
+Career XP is a 2D, UI-driven career and economy simulator (Programmer Simulator, later Life Simulator) for Android, Web
+and Windows / Microsoft Store. Unity 7000.0.0b1, URP 2D, UI Toolkit, VContainer. No 3D world, no mandatory server.
+Localization: EN, UK, RU.
+
+## Language
+
+- Write everything in English except localization: code, identifiers, this file, docs, commit messages, test names and
+  assertion messages.
+- Exception: [Docs/Career_XP_GDD.md](Docs/Career_XP_GDD.md) and [Docs/Career_XP_Development_Backlog.md](Docs/Career_XP_Development_Backlog.md)
+  are written in Russian and stay that way.
+- Player-visible text lives only in localization tables (`key, en, uk, ru`), never in logic or UI code.
+
+## Code formatting
+
+- Use tabs for indentation in C# files, with a tab width of 4, as specified in `.editorconfig`.
+- Separate logical blocks of code with a blank line: between members, between groups of statements, after a closing
+  brace of an `if`, `for`, `foreach`, `while`, `switch` or `try` block, and before `return`.
+- Declare locals with explicit types, never `var`, even when the type is obvious from the right-hand side.
+- Apply these rules to code you add or edit. Do not reformat untouched lines.
+- Do not add code comments or XML docs. Put explanations in `Docs/`.
+
+## Design source of truth
+
+- [Docs/Career_XP_GDD.md](Docs/Career_XP_GDD.md) holds the product requirements, balance targets and the roadmap
+  (sections 15 and 24). Change the GDD first, then the code and tests.
+- [Docs/Career_XP_Development_Backlog.md](Docs/Career_XP_Development_Backlog.md) is the task list (ids such as `A04.02`,
+  all `[ ]` until the acceptance criterion is met). Work on one id at a time: check its inputs and the existing code, name
+  the files you will change, implement the task with tests for the normal path, refusal and boundaries, and report the id,
+  changes, commands and results. Do not mark `[x]` before the acceptance criterion holds.
+- Both files are large (about 108 KB and 232 KB): search for the heading or task id and read only that section. Re-read
+  the exact section before editing it, and never cite a file you only searched.
+- Stages: A Classic, B Programmer, C Life, D Ages. Finish A (gate A4) before B, and C (gate C6) before D. Start with one
+  small vertical slice: one job, food, sleep, XP, one upgrade, save and load. Do not generate hundreds of files before the
+  loop works, and do not create empty folders for later stages.
+- Every number in the GDD is an initial design value, not data from the reference game. Rebalance prices, XP
+  thresholds and payout speed in batches based on measured playtests, never with ads.
+- Never copy the reference game's APK, source, texts, art, name or exact layout. All content is created from scratch.
+
+## Architecture
+
+- Layers: Presentation → Application → Gameplay. Infrastructure implements Application ports and may reference Gameplay.
+  Bootstrap composes everything. Details and the assembly table are in [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md).
+- Gameplay and Application are pure C# (`noEngineReferences`): no Unity, VContainer, UI, save format, SDK or ad types.
+- Use constructor injection. No global event bus, no heavy singletons, no ECS, no network server.
+- Few large assemblies per layer, not one asmdef per mechanic. No Domain layer, ECS, global event bus or server without
+  an ADR.
+- Stage D adds `World`, `Eras`, `Technology` and `Legacy` inside Gameplay and `Content/Eras/<era_id>` inside Content
+  (GDD section 12). It extends the existing tree and never replaces a layer.
+
+## Simulation rules
+
+- One shared game clock in whole minutes drives needs, work, study and business. A day has 24 hours; never wait for
+  real time.
+- A command runs in this order: check requirements, reserve the cost, advance time to the next event or period
+  boundary, apply the result, process overdue obligations, save. A failure leaves no partial purchase.
+- Money is stored as integer cents. XP and rewards are calculated in one place. Durations are never negative.
+- The player can never be locked out: free sleep and minimal free food are always available, and unpaid rent moves the
+  player to basic housing instead of ending the game.
+- Bank interest accrues once per game month. Buying and selling must not create money.
+- Randomness comes from a seeded generator whose state is saved, so runs are deterministic.
+
+## Data and saves
+
+- Content is data: CSV for flat tables, JSON or ScriptableObject for nested structures, stable ids independent of
+  names. See [Assets/_Project/Content/AGENTS.md](Assets/_Project/Content/AGENTS.md).
+- Save after each successful command, atomically, with a backup slot, `schemaVersion` and migrations. Purchases and
+  entitlements are stored apart from in-game money.
+
+## UnityTemplates
+
+- Reusable modules are linked from `../UnityTemplates` with directory junctions. The selection is `UnityTemplates.txt`.
+  After changing it, close Unity and run `../UnityTemplates/Tools/Link-UnityTemplates.ps1` from this folder.
+- Linked folders are the source checkout itself and stay out of Git. Never edit them from here unless you mean to change
+  the shared library, and never also install the same module through the Package Manager.
+- Read the module README before using a module. See [Assets/UnityTemplates/AGENTS.md](Assets/UnityTemplates/AGENTS.md).
+
+## Testing
+
+- Pure C# rules get EditMode tests. See [Assets/_Project/Tests/AGENTS.md](Assets/_Project/Tests/AGENTS.md).
+- Re-run the balance probe after changing any price, threshold or formula and compare against GDD section 07.
+- Definition of done: the project compiles, tests pass, the log has no new errors, UI is localized, saves load or
+  migrate, data validates and new dependencies are documented.
+
+## Release
+
+- Ads only through an adapter that may return `Unavailable`. Rewarded ads are voluntary, idempotent and granted only
+  after SDK confirmation. Windows Premium carries no ad dependencies. No paid energy limits, loot boxes or forced
+  subscription.
+- Re-check store rules and trademark availability before a commercial release (GDD section 16).
+
+## Working rules
+
+- Do not commit unless asked.
+- Close Unity before moving or deleting folders that contain `.meta` files, or move them together with their `.meta`.
+
+## Asset selection
+
+- First search the project for existing assets and use suitable ones. Only if none fits should you download free assets
+  that match the project's needs and visual direction; verify from the authoritative source that the license permits
+  commercial use, and retain required attribution and license records.
+
+## Folder guides
+
+| Folder | Guide |
+|--------|-------|
+| `Docs` | [AGENTS.md](Docs/AGENTS.md) |
+| `Assets/_Project` | [AGENTS.md](Assets/_Project/AGENTS.md) |
+| `Assets/_Project/Runtime/Gameplay` | [AGENTS.md](Assets/_Project/Runtime/Gameplay/AGENTS.md) |
+| `Assets/_Project/Runtime/Application` | [AGENTS.md](Assets/_Project/Runtime/Application/AGENTS.md) |
+| `Assets/_Project/Runtime/Infrastructure` | [AGENTS.md](Assets/_Project/Runtime/Infrastructure/AGENTS.md) |
+| `Assets/_Project/Runtime/Presentation` | [AGENTS.md](Assets/_Project/Runtime/Presentation/AGENTS.md) |
+| `Assets/_Project/Runtime/Bootstrap` | [AGENTS.md](Assets/_Project/Runtime/Bootstrap/AGENTS.md) |
+| `Assets/_Project/Content` | [AGENTS.md](Assets/_Project/Content/AGENTS.md) |
+| `Assets/_Project/Localization` | [AGENTS.md](Assets/_Project/Localization/AGENTS.md) |
+| `Assets/_Project/UI` | [AGENTS.md](Assets/_Project/UI/AGENTS.md) |
+| `Assets/_Project/Editor` | [AGENTS.md](Assets/_Project/Editor/AGENTS.md) |
+| `Assets/_Project/Tests` | [AGENTS.md](Assets/_Project/Tests/AGENTS.md) |
+| `Assets/UnityTemplates` | [AGENTS.md](Assets/UnityTemplates/AGENTS.md) |

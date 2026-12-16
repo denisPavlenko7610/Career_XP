@@ -1,0 +1,2 @@
+id,nameKey,prerequisiteTechnologyId,unlockSkillId,researchMinutes
+neolithic.tech.method,neolithic.tech.method.name,,neolithic.skill.general,240

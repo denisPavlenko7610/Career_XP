@@ -1,0 +1,4 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+medieval.prof.baker.work,medieval.prof.baker.work.name,medieval.prof.baker,60,8,25,work
+medieval.prof.weaver.work,medieval.prof.weaver.work.name,medieval.prof.weaver,60,8,25,work
+medieval.prof.merchant.work,medieval.prof.merchant.work.name,medieval.prof.merchant,60,8,25,work

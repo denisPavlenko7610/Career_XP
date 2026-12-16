@@ -1,0 +1,4 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+early_metals.prof.miner.offer,early_metals.prof.miner.offer.name,early_metals.prof.miner,early_metals.provider.local,early_metals.prof.miner.work,community_task,0,60,0,resource,early_metals.resource.payment,3,per_block,7,none,D2
+early_metals.prof.smith.offer,early_metals.prof.smith.offer.name,early_metals.prof.smith,early_metals.provider.local,early_metals.prof.smith.work,community_task,0,60,0,resource,early_metals.resource.payment,3,per_block,7,none,D2
+early_metals.prof.carrier.offer,early_metals.prof.carrier.offer.name,early_metals.prof.carrier,early_metals.provider.local,early_metals.prof.carrier.work,community_task,0,60,0,resource,early_metals.resource.payment,3,per_block,7,none,D2

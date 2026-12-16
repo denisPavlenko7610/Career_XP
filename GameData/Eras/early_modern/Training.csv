@@ -1,0 +1,4 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+early_modern.prof.printer.training,early_modern.prof.printer.training.name,early_modern.prof.printer,early_modern.prof.printer.skill,120,0,100
+early_modern.prof.cartographer.training,early_modern.prof.cartographer.training.name,early_modern.prof.cartographer,early_modern.prof.cartographer.skill,120,0,100
+early_modern.prof.shipwright.training,early_modern.prof.shipwright.training.name,early_modern.prof.shipwright,early_modern.prof.shipwright.skill,120,0,100

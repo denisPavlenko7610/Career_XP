@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+early_metals.event.1,early_metals.region.local,early_metals.news.1,local,10,7,21,offer_count,12000
+early_metals.event.2,early_metals.region.local,early_metals.news.2,local,10,7,21,demand,11500
+early_metals.event.3,early_metals.region.local,early_metals.news.3,local,10,7,21,offer_count,8500

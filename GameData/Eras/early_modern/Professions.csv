@@ -1,0 +1,4 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+early_modern.prof.printer,early_modern.prof.printer.name,early_modern,early_modern.prof.printer.skill,early_modern.prof.printer.training,D3
+early_modern.prof.cartographer,early_modern.prof.cartographer.name,early_modern,early_modern.prof.cartographer.skill,early_modern.prof.cartographer.training,D3
+early_modern.prof.shipwright,early_modern.prof.shipwright.name,early_modern,early_modern.prof.shipwright.skill,early_modern.prof.shipwright.training,D3

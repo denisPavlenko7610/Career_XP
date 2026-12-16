@@ -1,0 +1,4 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+industrial.prof.factory_worker,industrial.prof.factory_worker.name,industrial,industrial.prof.factory_worker.skill,industrial.prof.factory_worker.training,D3
+industrial.prof.mechanic,industrial.prof.mechanic.name,industrial,industrial.prof.mechanic.skill,industrial.prof.mechanic.training,D3
+industrial.prof.train_driver,industrial.prof.train_driver.name,industrial,industrial.prof.train_driver.skill,industrial.prof.train_driver.training,D3

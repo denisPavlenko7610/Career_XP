@@ -1,0 +1,4 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+neolithic.prof.farmer,neolithic.prof.farmer.name,neolithic,neolithic.prof.farmer.skill,neolithic.prof.farmer.training,D2
+neolithic.prof.herder,neolithic.prof.herder.name,neolithic,neolithic.prof.herder.skill,neolithic.prof.herder.training,D2
+neolithic.prof.potter,neolithic.prof.potter.name,neolithic,neolithic.prof.potter.skill,neolithic.prof.potter.training,D2

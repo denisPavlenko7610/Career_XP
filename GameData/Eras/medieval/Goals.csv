@@ -1,0 +1,4 @@
+id,nameKey,professionId,metric,target
+medieval.prof.baker.goal,medieval.prof.baker.goal.name,medieval.prof.baker,professionXp,400
+medieval.prof.weaver.goal,medieval.prof.weaver.goal.name,medieval.prof.weaver,professionXp,400
+medieval.prof.merchant.goal,medieval.prof.merchant.goal.name,medieval.prof.merchant,professionXp,400

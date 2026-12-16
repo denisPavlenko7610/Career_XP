@@ -1,0 +1,5 @@
+id,nameKey,maxLevel,xpPerLevel
+neolithic.skill.general,neolithic.skill.general.name,20,100
+neolithic.prof.farmer.skill,neolithic.prof.farmer.skill.name,20,100
+neolithic.prof.herder.skill,neolithic.prof.herder.skill.name,20,100
+neolithic.prof.potter.skill,neolithic.prof.potter.skill.name,20,100

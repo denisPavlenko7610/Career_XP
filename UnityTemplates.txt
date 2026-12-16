@@ -1,0 +1,13 @@
+Foundation
+Modules/Core/Audio
+Modules/Core/Input
+Modules/Core/Save
+Modules/Core/SceneFlow
+Modules/Core/Settings
+Modules/Core/Startup
+Modules/Framework/Localization
+Modules/Framework/Tutorials
+Modules/Presentation/Haptics
+Modules/Presentation/ScreenNavigation
+Modules/Utils/Csv
+EditorTools

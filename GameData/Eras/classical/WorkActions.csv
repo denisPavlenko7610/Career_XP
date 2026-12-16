@@ -1,0 +1,4 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+classical.prof.scribe.work,classical.prof.scribe.work.name,classical.prof.scribe,60,8,25,work
+classical.prof.farmer.work,classical.prof.farmer.work.name,classical.prof.farmer,60,8,25,work
+classical.prof.artisan.work,classical.prof.artisan.work.name,classical.prof.artisan,60,8,25,work

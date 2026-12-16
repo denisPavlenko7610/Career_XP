@@ -1,0 +1,4 @@
+id,nameKey,professionId,metric,target
+neolithic.prof.farmer.goal,neolithic.prof.farmer.goal.name,neolithic.prof.farmer,professionXp,400
+neolithic.prof.herder.goal,neolithic.prof.herder.goal.name,neolithic.prof.herder,professionXp,400
+neolithic.prof.potter.goal,neolithic.prof.potter.goal.name,neolithic.prof.potter,professionXp,400

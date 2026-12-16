@@ -1,0 +1,6 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+digital_dawn.prof.pc_operator.training,digital_dawn.prof.pc_operator.training.name,digital_dawn.prof.pc_operator,digital_dawn.prof.pc_operator.skill,120,0,100
+digital_dawn.prof.computer_technician.training,digital_dawn.prof.computer_technician.training.name,digital_dawn.prof.computer_technician,digital_dawn.prof.computer_technician.skill,120,0,100
+digital_dawn.prof.programmer.training,digital_dawn.prof.programmer.training.name,digital_dawn.prof.programmer,digital_dawn.prof.programmer.skill,120,0,100
+digital_dawn.prof.retail_worker.training,digital_dawn.prof.retail_worker.training.name,digital_dawn.prof.retail_worker,digital_dawn.prof.retail_worker.skill,120,0,100
+digital_dawn.prof.mechanic.training,digital_dawn.prof.mechanic.training.name,digital_dawn.prof.mechanic,digital_dawn.prof.mechanic.skill,120,0,100

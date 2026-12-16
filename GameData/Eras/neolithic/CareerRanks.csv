@@ -1,0 +1,13 @@
+id,nameKey,professionId,rank,xpRequired
+neolithic.prof.farmer.rank.1,neolithic.prof.farmer.rank.1.name,neolithic.prof.farmer,1,0
+neolithic.prof.farmer.rank.2,neolithic.prof.farmer.rank.2.name,neolithic.prof.farmer,2,100
+neolithic.prof.farmer.rank.3,neolithic.prof.farmer.rank.3.name,neolithic.prof.farmer,3,400
+neolithic.prof.farmer.rank.4,neolithic.prof.farmer.rank.4.name,neolithic.prof.farmer,4,1000
+neolithic.prof.herder.rank.1,neolithic.prof.herder.rank.1.name,neolithic.prof.herder,1,0
+neolithic.prof.herder.rank.2,neolithic.prof.herder.rank.2.name,neolithic.prof.herder,2,100
+neolithic.prof.herder.rank.3,neolithic.prof.herder.rank.3.name,neolithic.prof.herder,3,400
+neolithic.prof.herder.rank.4,neolithic.prof.herder.rank.4.name,neolithic.prof.herder,4,1000
+neolithic.prof.potter.rank.1,neolithic.prof.potter.rank.1.name,neolithic.prof.potter,1,0
+neolithic.prof.potter.rank.2,neolithic.prof.potter.rank.2.name,neolithic.prof.potter,2,100
+neolithic.prof.potter.rank.3,neolithic.prof.potter.rank.3.name,neolithic.prof.potter,3,400
+neolithic.prof.potter.rank.4,neolithic.prof.potter.rank.4.name,neolithic.prof.potter,4,1000

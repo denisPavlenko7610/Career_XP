@@ -1,0 +1,5 @@
+id,nameKey,maxLevel,xpPerLevel
+early_metals.skill.general,early_metals.skill.general.name,20,100
+early_metals.prof.miner.skill,early_metals.prof.miner.skill.name,20,100
+early_metals.prof.smith.skill,early_metals.prof.smith.skill.name,20,100
+early_metals.prof.carrier.skill,early_metals.prof.carrier.skill.name,20,100

@@ -1,0 +1,5 @@
+id,nameKey,maxLevel,xpPerLevel
+early_modern.skill.general,early_modern.skill.general.name,20,100
+early_modern.prof.printer.skill,early_modern.prof.printer.skill.name,20,100
+early_modern.prof.cartographer.skill,early_modern.prof.cartographer.skill.name,20,100
+early_modern.prof.shipwright.skill,early_modern.prof.shipwright.skill.name,20,100

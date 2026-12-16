@@ -1,0 +1,5 @@
+id,nameKey,costMinor,durationMinutes,rewardXp,prerequisiteId
+classic.education.1,classic.education.1.name,0,0,0,
+classic.education.2,classic.education.2.name,30000,2400,500,classic.education.1
+classic.education.3,classic.education.3.name,120000,7200,1600,classic.education.2
+classic.education.4,classic.education.4.name,300000,9600,2800,classic.education.3

@@ -1,0 +1,6 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+digital_dawn.prof.pc_operator,digital_dawn.prof.pc_operator.name,digital_dawn,digital_dawn.prof.pc_operator.skill,digital_dawn.prof.pc_operator.training,D3
+digital_dawn.prof.computer_technician,digital_dawn.prof.computer_technician.name,digital_dawn,digital_dawn.prof.computer_technician.skill,digital_dawn.prof.computer_technician.training,D3
+digital_dawn.prof.programmer,digital_dawn.prof.programmer.name,digital_dawn,digital_dawn.prof.programmer.skill,digital_dawn.prof.programmer.training,D3
+digital_dawn.prof.retail_worker,digital_dawn.prof.retail_worker.name,digital_dawn,digital_dawn.prof.retail_worker.skill,digital_dawn.prof.retail_worker.training,D3
+digital_dawn.prof.mechanic,digital_dawn.prof.mechanic.name,digital_dawn,digital_dawn.prof.mechanic.skill,digital_dawn.prof.mechanic.training,D3

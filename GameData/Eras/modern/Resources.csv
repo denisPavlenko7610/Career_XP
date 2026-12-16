@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+modern.resource.payment,modern.resource.payment.name,currency,100,100
+modern.resource.laptop,modern.resource.laptop.name,material,1,100
+modern.resource.phone,modern.resource.phone.name,material,1,200
+modern.resource.headset,modern.resource.headset.name,tool,1,300
+modern.resource.tool_kit,modern.resource.tool_kit.name,material,1,400

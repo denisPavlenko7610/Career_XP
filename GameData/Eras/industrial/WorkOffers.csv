@@ -1,0 +1,4 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+industrial.prof.factory_worker.offer,industrial.prof.factory_worker.offer.name,industrial.prof.factory_worker,industrial.provider.local,industrial.prof.factory_worker.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+industrial.prof.mechanic.offer,industrial.prof.mechanic.offer.name,industrial.prof.mechanic,industrial.provider.local,industrial.prof.mechanic.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+industrial.prof.train_driver.offer,industrial.prof.train_driver.offer.name,industrial.prof.train_driver,industrial.provider.local,industrial.prof.train_driver.work,employment,0,60,2400,money,,50000,monthly,7,none,D3

@@ -1,0 +1,14 @@
+id,nativeName,fallbackLocale,status
+en,English,,starter_full
+uk,Українська,en,starter_full
+ru,Русский,en,starter_full
+es,Español,en,starter_full
+pt-BR,Português (Brasil),en,starter_full
+de,Deutsch,en,starter_full
+fr,Français,en,starter_full
+pl,Polski,en,starter_full
+tr,Türkçe,en,starter_full
+ja,日本語,en,starter_full
+ko,한국어,en,starter_full
+zh-Hans,简体中文,en,starter_full
+it,Italiano,en,starter_full

@@ -1,0 +1,6 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+digital_dawn.prof.pc_operator.work,digital_dawn.prof.pc_operator.work.name,digital_dawn.prof.pc_operator,60,8,25,work
+digital_dawn.prof.computer_technician.work,digital_dawn.prof.computer_technician.work.name,digital_dawn.prof.computer_technician,60,8,25,work
+digital_dawn.prof.programmer.work,digital_dawn.prof.programmer.work.name,digital_dawn.prof.programmer,60,8,25,work
+digital_dawn.prof.retail_worker.work,digital_dawn.prof.retail_worker.work.name,digital_dawn.prof.retail_worker,60,8,25,work
+digital_dawn.prof.mechanic.work,digital_dawn.prof.mechanic.work.name,digital_dawn.prof.mechanic,60,8,25,work

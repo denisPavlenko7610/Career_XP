@@ -1,0 +1,4 @@
+id,nameKey,professionId,metric,target
+stone_age.prof.gatherer.goal,stone_age.prof.gatherer.goal.name,stone_age.prof.gatherer,professionXp,400
+stone_age.prof.tracker.goal,stone_age.prof.tracker.goal.name,stone_age.prof.tracker,professionXp,400
+stone_age.prof.toolmaker.goal,stone_age.prof.toolmaker.goal.name,stone_age.prof.toolmaker,professionXp,400

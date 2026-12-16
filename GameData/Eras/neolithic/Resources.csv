@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+neolithic.resource.payment,neolithic.resource.payment.name,payment_resource,1,100
+neolithic.resource.clay,neolithic.resource.clay.name,material,1,100
+neolithic.resource.seed,neolithic.resource.seed.name,material,1,200
+neolithic.resource.hoe,neolithic.resource.hoe.name,tool,1,300
+neolithic.resource.jar,neolithic.resource.jar.name,material,1,400

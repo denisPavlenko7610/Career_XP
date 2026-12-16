@@ -1,0 +1,4 @@
+id,nameKey,professionId,metric,target
+early_modern.prof.printer.goal,early_modern.prof.printer.goal.name,early_modern.prof.printer,professionXp,400
+early_modern.prof.cartographer.goal,early_modern.prof.cartographer.goal.name,early_modern.prof.cartographer,professionXp,400
+early_modern.prof.shipwright.goal,early_modern.prof.shipwright.goal.name,early_modern.prof.shipwright,professionXp,400

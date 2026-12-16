@@ -1,0 +1,4 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+medieval.prof.baker,medieval.prof.baker.name,medieval,medieval.prof.baker.skill,medieval.prof.baker.training,D2
+medieval.prof.weaver,medieval.prof.weaver.name,medieval,medieval.prof.weaver.skill,medieval.prof.weaver.training,D2
+medieval.prof.merchant,medieval.prof.merchant.name,medieval,medieval.prof.merchant.skill,medieval.prof.merchant.training,D2

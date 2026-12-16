@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+early_metals.resource.payment,early_metals.resource.payment.name,payment_resource,1,100
+early_metals.resource.charcoal,early_metals.resource.charcoal.name,material,1,100
+early_metals.resource.hammer,early_metals.resource.hammer.name,material,1,200
+early_metals.resource.metal_ingot,early_metals.resource.metal_ingot.name,tool,1,300
+early_metals.resource.cart,early_metals.resource.cart.name,material,1,400

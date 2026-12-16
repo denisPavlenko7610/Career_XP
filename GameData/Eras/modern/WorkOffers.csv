@@ -1,0 +1,16 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+modern.prof.programmer.offer,modern.prof.programmer.offer.name,modern.prof.programmer,modern.provider.local,modern.prof.programmer.work,employment,0,60,2400,money,,50000,monthly,7,none,B
+modern.prof.designer.offer,modern.prof.designer.offer.name,modern.prof.designer,modern.provider.local,modern.prof.designer.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.qa_engineer.offer,modern.prof.qa_engineer.offer.name,modern.prof.qa_engineer,modern.provider.local,modern.prof.qa_engineer.work,employment,0,60,2400,money,,50000,monthly,7,none,B
+modern.prof.creator.offer,modern.prof.creator.offer.name,modern.prof.creator,modern.provider.local,modern.prof.creator.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.cook.offer,modern.prof.cook.offer.name,modern.prof.cook,modern.provider.local,modern.prof.cook.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.courier.offer,modern.prof.courier.offer.name,modern.prof.courier,modern.provider.local,modern.prof.courier.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.retail_worker.offer,modern.prof.retail_worker.offer.name,modern.prof.retail_worker,modern.provider.local,modern.prof.retail_worker.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.engineer.offer,modern.prof.engineer.offer.name,modern.prof.engineer,modern.provider.local,modern.prof.engineer.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.musician.offer,modern.prof.musician.offer.name,modern.prof.musician,modern.provider.local,modern.prof.musician.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.writer.offer,modern.prof.writer.offer.name,modern.prof.writer,modern.provider.local,modern.prof.writer.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.ai_developer.offer,modern.prof.ai_developer.offer.name,modern.prof.ai_developer,modern.provider.local,modern.prof.ai_developer.work,employment,0,60,2400,money,,50000,monthly,7,none,B
+modern.prof.devops_engineer.offer,modern.prof.devops_engineer.offer.name,modern.prof.devops_engineer,modern.provider.local,modern.prof.devops_engineer.work,employment,0,60,2400,money,,50000,monthly,7,none,B
+modern.prof.logistics_specialist.offer,modern.prof.logistics_specialist.offer.name,modern.prof.logistics_specialist,modern.provider.local,modern.prof.logistics_specialist.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.service_administrator.offer,modern.prof.service_administrator.offer.name,modern.prof.service_administrator,modern.provider.local,modern.prof.service_administrator.work,employment,0,60,2400,money,,50000,monthly,7,none,C
+modern.prof.entrepreneur.offer,modern.prof.entrepreneur.offer.name,modern.prof.entrepreneur,modern.provider.local,modern.prof.entrepreneur.work,employment,0,60,2400,money,,50000,monthly,7,none,C

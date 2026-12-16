@@ -1,0 +1,16 @@
+id,nameKey,maxLevel,xpPerLevel
+modern.skill.programming,modern.skill.programming.name,20,100
+modern.skill.csharp,modern.skill.csharp.name,20,100
+modern.skill.cpp,modern.skill.cpp.name,20,100
+modern.skill.python,modern.skill.python.name,20,100
+modern.skill.js,modern.skill.js.name,20,100
+modern.skill.sql,modern.skill.sql.name,20,100
+modern.skill.algorithms,modern.skill.algorithms.name,20,100
+modern.skill.architecture,modern.skill.architecture.name,20,100
+modern.skill.networks,modern.skill.networks.name,20,100
+modern.skill.testing,modern.skill.testing.name,20,100
+modern.skill.optimization,modern.skill.optimization.name,20,100
+modern.skill.communication,modern.skill.communication.name,20,100
+modern.skill.english,modern.skill.english.name,20,100
+modern.skill.negotiation,modern.skill.negotiation.name,20,100
+modern.skill.management,modern.skill.management.name,20,100

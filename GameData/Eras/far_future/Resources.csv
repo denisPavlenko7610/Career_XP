@@ -1,0 +1,6 @@
+id,nameKey,kind,unitScale,baseTradeValueMinor
+far_future.resource.payment,far_future.resource.payment.name,currency,100,100
+far_future.resource.recycled_feedstock,far_future.resource.recycled_feedstock.name,material,1,100
+far_future.resource.energy_cell,far_future.resource.energy_cell.name,material,1,200
+far_future.resource.filter,far_future.resource.filter.name,tool,1,300
+far_future.resource.cargo_pod,far_future.resource.cargo_pod.name,material,1,400

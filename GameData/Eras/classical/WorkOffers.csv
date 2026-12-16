@@ -1,0 +1,4 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+classical.prof.scribe.offer,classical.prof.scribe.offer.name,classical.prof.scribe,classical.provider.local,classical.prof.scribe.work,employment,0,60,2400,money,,50000,monthly,7,none,D2
+classical.prof.farmer.offer,classical.prof.farmer.offer.name,classical.prof.farmer,classical.provider.local,classical.prof.farmer.work,employment,0,60,2400,money,,50000,monthly,7,none,D2
+classical.prof.artisan.offer,classical.prof.artisan.offer.name,classical.prof.artisan,classical.provider.local,classical.prof.artisan.work,employment,0,60,2400,money,,50000,monthly,7,none,D2

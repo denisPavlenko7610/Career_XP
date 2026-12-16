@@ -1,0 +1,3 @@
+id,nameKey,eraId,regionId,startDay,startMinute,startMoneyMinor,startSatiety,startEnergy,eligibleForRandomStart,initialProfessionId,initialEngagementId
+near_future.scenario.1,near_future.scenario.1.name,near_future,near_future.region.local,1,480,15000,80,85,true,,
+near_future.scenario.2,near_future.scenario.2.name,near_future,near_future.region.local,1,480,15000,80,85,true,,

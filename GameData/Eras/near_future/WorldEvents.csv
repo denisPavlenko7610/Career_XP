@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+near_future.event.1,near_future.region.local,near_future.news.1,local,10,7,21,offer_count,12000
+near_future.event.2,near_future.region.local,near_future.news.2,local,10,7,21,demand,11500
+near_future.event.3,near_future.region.local,near_future.news.3,local,10,7,21,offer_count,8500

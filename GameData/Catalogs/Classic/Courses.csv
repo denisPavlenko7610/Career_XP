@@ -1,0 +1,11 @@
+id,nameKey,costMinor,durationMinutes,rewardXp,prerequisiteCourseId,blockMinutes
+classic.course.basics,classic.course.basics.name,0,120,60,,60
+classic.course.csharp,classic.course.csharp.name,4000,240,100,classic.course.basics,60
+classic.course.cpp,classic.course.cpp.name,10000,360,180,classic.course.basics,60
+classic.course.python,classic.course.python.name,3500,180,80,classic.course.basics,60
+classic.course.js,classic.course.js.name,4500,240,100,classic.course.basics,60
+classic.course.sql,classic.course.sql.name,7000,240,130,classic.course.basics,60
+classic.course.algorithms,classic.course.algorithms.name,20000,480,300,classic.course.cpp,60
+classic.course.networks,classic.course.networks.name,9000,300,140,classic.course.basics,60
+classic.course.testing,classic.course.testing.name,6500,240,120,classic.course.basics,60
+classic.course.management,classic.course.management.name,25000,360,200,classic.course.basics,60

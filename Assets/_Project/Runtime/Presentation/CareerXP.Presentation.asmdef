@@ -1,0 +1,27 @@
+{
+    "name": "CareerXP.Presentation",
+    "rootNamespace": "CareerXP.Presentation",
+    "references": [
+        "CareerXP.Application",
+        "CareerXP.Gameplay",
+        "RD.Foundation",
+        "RD.ScreenNavigation",
+        "RD.Tutorials",
+        "RD.Pause",
+        "RD.Timers",
+        "RD.Localization",
+        "RD.Settings",
+        "RD.Haptics",
+        "Unity.InputSystem",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

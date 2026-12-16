@@ -1,0 +1,4 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+modern_early.prof.electrician.offer,modern_early.prof.electrician.offer.name,modern_early.prof.electrician,modern_early.provider.local,modern_early.prof.electrician.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+modern_early.prof.journalist.offer,modern_early.prof.journalist.offer.name,modern_early.prof.journalist,modern_early.provider.local,modern_early.prof.journalist.work,employment,0,60,2400,money,,50000,monthly,7,none,D3
+modern_early.prof.radio_technician.offer,modern_early.prof.radio_technician.offer.name,modern_early.prof.radio_technician,modern_early.provider.local,modern_early.prof.radio_technician.work,employment,0,60,2400,money,,50000,monthly,7,none,D3

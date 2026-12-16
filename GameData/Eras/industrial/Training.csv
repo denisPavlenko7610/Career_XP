@@ -1,0 +1,4 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+industrial.prof.factory_worker.training,industrial.prof.factory_worker.training.name,industrial.prof.factory_worker,industrial.prof.factory_worker.skill,120,0,100
+industrial.prof.mechanic.training,industrial.prof.mechanic.training.name,industrial.prof.mechanic,industrial.prof.mechanic.skill,120,0,100
+industrial.prof.train_driver.training,industrial.prof.train_driver.training.name,industrial.prof.train_driver,industrial.prof.train_driver.skill,120,0,100

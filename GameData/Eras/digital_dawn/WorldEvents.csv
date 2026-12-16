@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+digital_dawn.event.1,digital_dawn.region.local,digital_dawn.news.1,local,10,7,21,offer_count,12000
+digital_dawn.event.2,digital_dawn.region.local,digital_dawn.news.2,local,10,7,21,demand,11500
+digital_dawn.event.3,digital_dawn.region.local,digital_dawn.news.3,local,10,7,21,offer_count,8500

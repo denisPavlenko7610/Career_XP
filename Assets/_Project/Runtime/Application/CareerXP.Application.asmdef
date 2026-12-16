@@ -1,0 +1,16 @@
+{
+    "name": "CareerXP.Application",
+    "rootNamespace": "CareerXP",
+    "references": [
+        "CareerXP.Gameplay"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

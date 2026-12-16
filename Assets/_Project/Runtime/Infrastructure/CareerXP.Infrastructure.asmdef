@@ -1,0 +1,30 @@
+{
+    "name": "CareerXP.Infrastructure",
+    "rootNamespace": "CareerXP.Infrastructure",
+    "references": [
+        "CareerXP.Application",
+        "CareerXP.Gameplay",
+        "RD.Foundation",
+        "RD.Save",
+        "RD.Settings",
+        "RD.Audio",
+        "RD.Haptics",
+        "RD.Input",
+        "RD.Csv",
+        "RD.Localization",
+        "RD.Localization.Unity",
+        "Unity.Localization",
+        "Unity.Addressables",
+        "Unity.ResourceManager",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

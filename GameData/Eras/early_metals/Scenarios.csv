@@ -1,0 +1,3 @@
+id,nameKey,eraId,regionId,startDay,startMinute,startMoneyMinor,startSatiety,startEnergy,eligibleForRandomStart,initialProfessionId,initialEngagementId
+early_metals.scenario.1,early_metals.scenario.1.name,early_metals,early_metals.region.local,1,480,0,80,85,true,,
+early_metals.scenario.2,early_metals.scenario.2.name,early_metals,early_metals.region.local,1,480,0,80,85,true,,

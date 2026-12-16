@@ -1,0 +1,2 @@
+id,nameKey,prerequisiteTechnologyId,unlockSkillId,researchMinutes
+industrial.tech.method,industrial.tech.method.name,,industrial.skill.general,240

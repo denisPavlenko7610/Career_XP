@@ -1,0 +1,3 @@
+id,nameKey,eraId,regionId,startDay,startMinute,startMoneyMinor,startSatiety,startEnergy,eligibleForRandomStart,initialProfessionId,initialEngagementId
+neolithic.scenario.1,neolithic.scenario.1.name,neolithic,neolithic.region.local,1,480,0,80,85,true,,
+neolithic.scenario.2,neolithic.scenario.2.name,neolithic,neolithic.region.local,1,480,0,80,85,true,,

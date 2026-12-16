@@ -1,0 +1,6 @@
+id,nameKey,professionId,metric,target
+digital_dawn.prof.pc_operator.goal,digital_dawn.prof.pc_operator.goal.name,digital_dawn.prof.pc_operator,professionXp,400
+digital_dawn.prof.computer_technician.goal,digital_dawn.prof.computer_technician.goal.name,digital_dawn.prof.computer_technician,professionXp,400
+digital_dawn.prof.programmer.goal,digital_dawn.prof.programmer.goal.name,digital_dawn.prof.programmer,professionXp,400
+digital_dawn.prof.retail_worker.goal,digital_dawn.prof.retail_worker.goal.name,digital_dawn.prof.retail_worker,professionXp,400
+digital_dawn.prof.mechanic.goal,digital_dawn.prof.mechanic.goal.name,digital_dawn.prof.mechanic,professionXp,400

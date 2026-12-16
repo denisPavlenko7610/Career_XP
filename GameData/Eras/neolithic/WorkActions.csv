@@ -1,0 +1,4 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+neolithic.prof.farmer.work,neolithic.prof.farmer.work.name,neolithic.prof.farmer,60,8,25,work
+neolithic.prof.herder.work,neolithic.prof.herder.work.name,neolithic.prof.herder,60,8,25,work
+neolithic.prof.potter.work,neolithic.prof.potter.work.name,neolithic.prof.potter,60,8,25,work

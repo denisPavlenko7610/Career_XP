@@ -1,0 +1,11 @@
+id,nameKey,basePriceMinor,baseUpkeepMinor,incomeModel
+modern.product.website,modern.product.website.name,999,100,sales
+modern.product.app,modern.product.app.name,999,100,sales
+modern.product.game,modern.product.game.name,999,100,sales
+modern.product.plugin,modern.product.plugin.name,999,100,sales
+modern.product.asset,modern.product.asset.name,999,100,sales
+modern.product.library,modern.product.library.name,999,100,sales
+modern.product.saas,modern.product.saas.name,1500,500,subscription
+modern.product.ai,modern.product.ai.name,999,500,subscription
+modern.product.course,modern.product.course.name,999,100,sales
+modern.product.tool,modern.product.tool.name,999,100,sales

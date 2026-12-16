@@ -1,0 +1,4 @@
+id,nameKey,professionId,metric,target
+industrial.prof.factory_worker.goal,industrial.prof.factory_worker.goal.name,industrial.prof.factory_worker,professionXp,400
+industrial.prof.mechanic.goal,industrial.prof.mechanic.goal.name,industrial.prof.mechanic,professionXp,400
+industrial.prof.train_driver.goal,industrial.prof.train_driver.goal.name,industrial.prof.train_driver,professionXp,400

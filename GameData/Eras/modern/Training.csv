@@ -1,0 +1,16 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+modern.prof.programmer.training,modern.prof.programmer.training.name,modern.prof.programmer,modern.prof.programmer.skill,120,0,100
+modern.prof.designer.training,modern.prof.designer.training.name,modern.prof.designer,modern.prof.designer.skill,120,0,100
+modern.prof.qa_engineer.training,modern.prof.qa_engineer.training.name,modern.prof.qa_engineer,modern.prof.qa_engineer.skill,120,0,100
+modern.prof.creator.training,modern.prof.creator.training.name,modern.prof.creator,modern.prof.creator.skill,120,0,100
+modern.prof.cook.training,modern.prof.cook.training.name,modern.prof.cook,modern.prof.cook.skill,120,0,100
+modern.prof.courier.training,modern.prof.courier.training.name,modern.prof.courier,modern.prof.courier.skill,120,0,100
+modern.prof.retail_worker.training,modern.prof.retail_worker.training.name,modern.prof.retail_worker,modern.prof.retail_worker.skill,120,0,100
+modern.prof.engineer.training,modern.prof.engineer.training.name,modern.prof.engineer,modern.prof.engineer.skill,120,0,100
+modern.prof.musician.training,modern.prof.musician.training.name,modern.prof.musician,modern.prof.musician.skill,120,0,100
+modern.prof.writer.training,modern.prof.writer.training.name,modern.prof.writer,modern.prof.writer.skill,120,0,100
+modern.prof.ai_developer.training,modern.prof.ai_developer.training.name,modern.prof.ai_developer,modern.prof.ai_developer.skill,120,0,100
+modern.prof.devops_engineer.training,modern.prof.devops_engineer.training.name,modern.prof.devops_engineer,modern.prof.devops_engineer.skill,120,0,100
+modern.prof.logistics_specialist.training,modern.prof.logistics_specialist.training.name,modern.prof.logistics_specialist,modern.prof.logistics_specialist.skill,120,0,100
+modern.prof.service_administrator.training,modern.prof.service_administrator.training.name,modern.prof.service_administrator,modern.prof.service_administrator.skill,120,0,100
+modern.prof.entrepreneur.training,modern.prof.entrepreneur.training.name,modern.prof.entrepreneur,modern.prof.entrepreneur.skill,120,0,100

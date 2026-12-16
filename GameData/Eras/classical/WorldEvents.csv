@@ -1,0 +1,4 @@
+id,regionId,newsTemplateId,scope,weight,durationDays,cooldownDays,metric,multiplierBps
+classical.event.1,classical.region.local,classical.news.1,local,10,7,21,offer_count,12000
+classical.event.2,classical.region.local,classical.news.2,local,10,7,21,demand,11500
+classical.event.3,classical.region.local,classical.news.3,local,10,7,21,offer_count,8500

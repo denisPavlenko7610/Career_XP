@@ -1,0 +1,4 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+stone_age.prof.gatherer.training,stone_age.prof.gatherer.training.name,stone_age.prof.gatherer,stone_age.prof.gatherer.skill,120,0,100
+stone_age.prof.tracker.training,stone_age.prof.tracker.training.name,stone_age.prof.tracker,stone_age.prof.tracker.skill,120,0,100
+stone_age.prof.toolmaker.training,stone_age.prof.toolmaker.training.name,stone_age.prof.toolmaker,stone_age.prof.toolmaker.skill,120,0,100

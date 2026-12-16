@@ -1,0 +1,4 @@
+id,nameKey,baseDurationMinutes
+modern.scope.small,modern.scope.small.name,2400
+modern.scope.medium,modern.scope.medium.name,9600
+modern.scope.large,modern.scope.large.name,38400

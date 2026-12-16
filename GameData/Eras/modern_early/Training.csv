@@ -1,0 +1,4 @@
+id,nameKey,professionId,skillId,durationMinutes,costMinor,rewardXp
+modern_early.prof.electrician.training,modern_early.prof.electrician.training.name,modern_early.prof.electrician,modern_early.prof.electrician.skill,120,0,100
+modern_early.prof.journalist.training,modern_early.prof.journalist.training.name,modern_early.prof.journalist,modern_early.prof.journalist.skill,120,0,100
+modern_early.prof.radio_technician.training,modern_early.prof.radio_technician.training.name,modern_early.prof.radio_technician,modern_early.prof.radio_technician.skill,120,0,100

@@ -1,0 +1,4 @@
+id,nameKey,professionId,providerId,actionId,engagementType,minSkillLevel,workBlockMinutes,weeklyTargetMinutes,rewardKind,rewardResourceId,rewardAmount,paymentPeriod,expiryDays,assessmentType,releaseGate
+medieval.prof.baker.offer,medieval.prof.baker.offer.name,medieval.prof.baker,medieval.provider.local,medieval.prof.baker.work,employment,0,60,2400,money,,50000,monthly,7,none,D2
+medieval.prof.weaver.offer,medieval.prof.weaver.offer.name,medieval.prof.weaver,medieval.provider.local,medieval.prof.weaver.work,employment,0,60,2400,money,,50000,monthly,7,none,D2
+medieval.prof.merchant.offer,medieval.prof.merchant.offer.name,medieval.prof.merchant,medieval.provider.local,medieval.prof.merchant.work,employment,0,60,2400,money,,50000,monthly,7,none,D2

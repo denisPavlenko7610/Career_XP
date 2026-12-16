@@ -1,0 +1,16 @@
+id,nameKey,professionId,durationMinutes,energyCost,rewardXp,handlerId
+modern.prof.programmer.work,modern.prof.programmer.work.name,modern.prof.programmer,60,8,25,work
+modern.prof.designer.work,modern.prof.designer.work.name,modern.prof.designer,60,8,25,work
+modern.prof.qa_engineer.work,modern.prof.qa_engineer.work.name,modern.prof.qa_engineer,60,8,25,work
+modern.prof.creator.work,modern.prof.creator.work.name,modern.prof.creator,60,8,25,work
+modern.prof.cook.work,modern.prof.cook.work.name,modern.prof.cook,60,8,25,work
+modern.prof.courier.work,modern.prof.courier.work.name,modern.prof.courier,60,8,25,work
+modern.prof.retail_worker.work,modern.prof.retail_worker.work.name,modern.prof.retail_worker,60,8,25,work
+modern.prof.engineer.work,modern.prof.engineer.work.name,modern.prof.engineer,60,8,25,work
+modern.prof.musician.work,modern.prof.musician.work.name,modern.prof.musician,60,8,25,work
+modern.prof.writer.work,modern.prof.writer.work.name,modern.prof.writer,60,8,25,work
+modern.prof.ai_developer.work,modern.prof.ai_developer.work.name,modern.prof.ai_developer,60,8,25,work
+modern.prof.devops_engineer.work,modern.prof.devops_engineer.work.name,modern.prof.devops_engineer,60,8,25,work
+modern.prof.logistics_specialist.work,modern.prof.logistics_specialist.work.name,modern.prof.logistics_specialist,60,8,25,work
+modern.prof.service_administrator.work,modern.prof.service_administrator.work.name,modern.prof.service_administrator,60,8,25,work
+modern.prof.entrepreneur.work,modern.prof.entrepreneur.work.name,modern.prof.entrepreneur,60,8,25,work

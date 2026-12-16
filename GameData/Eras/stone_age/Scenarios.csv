@@ -1,0 +1,3 @@
+id,nameKey,eraId,regionId,startDay,startMinute,startMoneyMinor,startSatiety,startEnergy,eligibleForRandomStart,initialProfessionId,initialEngagementId
+stone_age.scenario.1,stone_age.scenario.1.name,stone_age,stone_age.region.local,1,480,0,80,85,true,,
+stone_age.scenario.2,stone_age.scenario.2.name,stone_age,stone_age.region.local,1,480,0,80,85,true,,

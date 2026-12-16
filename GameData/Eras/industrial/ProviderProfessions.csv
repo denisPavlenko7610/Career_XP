@@ -1,0 +1,4 @@
+providerId,professionId
+industrial.provider.local,industrial.prof.factory_worker
+industrial.provider.local,industrial.prof.mechanic
+industrial.provider.local,industrial.prof.train_driver

@@ -1,0 +1,6 @@
+id,nameKey,eraId,skillId,trainingId,releaseGate
+near_future.prof.robot_operator,near_future.prof.robot_operator.name,near_future,near_future.prof.robot_operator.skill,near_future.prof.robot_operator.training,D4
+near_future.prof.ai_specialist,near_future.prof.ai_specialist.name,near_future,near_future.prof.ai_specialist.skill,near_future.prof.ai_specialist.training,D4
+near_future.prof.energy_technician,near_future.prof.energy_technician.name,near_future,near_future.prof.energy_technician.skill,near_future.prof.energy_technician.training,D4
+near_future.prof.service_specialist,near_future.prof.service_specialist.name,near_future,near_future.prof.service_specialist.skill,near_future.prof.service_specialist.training,D4
+near_future.prof.logistics_specialist,near_future.prof.logistics_specialist.name,near_future,near_future.prof.logistics_specialist.skill,near_future.prof.logistics_specialist.training,D4
