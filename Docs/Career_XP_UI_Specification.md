@@ -71,26 +71,96 @@ CLASSIC / portrait                         WIDE / B–D (пример)
 
 Схемы — wireframes, не окончательный арт.
 
-## 04. Визуальная система
+### UI-A01.04 — Classic screen wireframes
 
-Предлагаемая базовая тема Classic/Modern: графитово-синий фон, спокойные карточки и яркие оригинальные иконки предметов. Избегать мелких серых подписей, кислотных неоновых рамок вокруг всего UI и градиентов на каждой панели. Цветовые токены следует проверять на контраст в фактическом шрифте и состоянии.
+These are logical-unit layouts, not pixel-perfect assets. The example amount is illustrative; runtime money remains
+localized and must be shown in full without rounding or truncation.
 
-| Токен | Цвет | Назначение |
-|---|---|---|
-| background | `#101722` | Фон |
-| surface | `#192433` | Карточки |
-| surfaceRaised | `#243449` | Выделение, диалоги |
-| border | `#43546A` | Разделители/контуры |
-| textPrimary | `#F1F5F9` | Основной текст |
-| textSecondary | `#B6C4D5` | Описание |
-| accent | `#5EEAD4` | Основное действие, выбранная вкладка |
-| onAccent | `#102822` | Текст на акцентной кнопке |
-| positive | `#86EFAC` | Доход/улучшение |
-| warning | `#FCD34D` | Риск, требования |
-| negative | `#FCA5A5` | Расход, отказ |
-| focus | `#93C5FD` | Видимая клавиатурная рамка |
+| Viewport width | Shared shell and navigation |
+|---|---|
+| 320 | Fixed 52–56 header; one scrollable content column with 12-unit page padding; fixed six-item bottom navigation, about 53 units per item plus the safe-area inset. Keep each hit area at least 48×48; use compact labels with a full localized accessible name. |
+| 390 | Fixed 56–64 header; one scrollable content column with 12-unit page padding; fixed six-item bottom navigation with localized labels and safe-area inset. |
+| 1280 | Fixed header and persistent six-route left navigation, 208–248 units wide; centered content column; optional 260–320-unit context rail only when the remaining content width stays usable. |
 
-Spacing: 4/8/12/16/24/32; page padding 12 compact / 20 medium / 24 wide; gap карточек 8–12; радиусы 8/12/16. Типографика: display 28–32; screen title 22–24; card title 16–18; body 14–16; caption ≥12; финансовые значения 22–28, табличные цифры где доступны. Один основной шрифт с кириллицей/латиницей, проверенные лицензии и fallback. Иконки 20/24/32, иллюстрации 64/96; одинаковая оптическая толщина. Иконка не заменяет подпись критической операции. Состояния default/hover/focus/pressed/selected/disabled/busy/success/error. Анимации 100–200 мс, прирост XP/денег до 350 мс; настройка уменьшения движения (предлагаемая UI-настройка) убирает лишние анимации, не задерживая commit. Звук и вибрация опциональны, отключаемы.
+| Screen | 320 | 390 | 1280 |
+|---|---|---|---|
+| Profile | Header with full balance and game date → XP/rank/karma card → hunger and energy bars → quick actions in a 2×2 grid → six-tab bottom navigation. | Same order with comfortable card spacing; keep the four quick actions together below the status cards. | Left navigation → profile summary and needs in the center → work/study/food/rest actions beside the summary; optional context rail is nonessential. |
+| Work | Header → current-job card → filters in a sheet → stacked offer cards, each showing pay period, requirements and a visible action → bottom navigation. | Header → current-job card → compact filter row → stacked offer cards with full pay and action visible. | Left navigation → filters and offer list in the center → selected-offer details in the right rail when space permits; keep the apply action on the offer card. |
+| PC | Header → compact PC summary → one slot per row → upgrade cards stacked with full price and effect → compare in a sheet → bottom navigation. | Same single-column order; slot values and upgrade prices remain visible without horizontal scrolling. | Left navigation → build summary and slot list in the center → selected part comparison and requirements in the optional right rail. |
+| Finance / bank | Header → full balance card → bank actions/account → property and business cards stacked vertically → bottom navigation. | Same single-column order with the balance prominent and account actions immediately below it. | Left navigation → balance and account/ledger in the center → property and business cards in the adjacent content column or context rail. |
+
+At every width, the six Classic routes remain Profile, Finance, Computer, Programs, Study/Work and Rest/Life; narrow labels
+may be abbreviated visually but retain their full localized accessible names. The Work route is one tap from the persistent
+navigation or the Profile quick action; an offer card exposes its action directly, so applying from Profile takes at most
+two taps. Format the entire localized money value (for example, `$1,234.56`) as a single readable amount; allow wrapping
+or a taller card rather than clipping, ellipsizing or shrinking financial text below the specification.
+
+## 04. Visual system
+
+Approved Classic/Modern tokens follow GDD section 11: graphite-blue surfaces, teal actions, green positive states,
+amber warnings and red negative states. Keep labels readable; avoid neon outlines and decorative gradients. These
+opaque sRGB values are the canonical values for `Assets/_Project/UI/Theme/Tokens.uss`.
+
+| Token | USS variable | Value | Use |
+|---|---|---|---|
+| Background | `--color-background` | `#101722` | Page background |
+| Surface | `--color-surface` | `#192433` | Cards and list surfaces |
+| Raised surface | `--color-surface-raised` | `#243449` | Selected surfaces and dialogs |
+| Border | `--color-border` | `#43546A` | Decorative dividers only |
+| Primary text | `--color-text-primary` | `#F1F5F9` | Main labels and values |
+| Secondary text | `--color-text-secondary` | `#B6C4D5` | Supporting text |
+| Accent | `--color-accent` | `#5EEAD4` | Primary action and selected route |
+| On accent | `--color-on-accent` | `#102822` | Text on accent controls |
+| Accent hover | `--color-accent-hover` | `#34D0C6` | Hover-only accent state |
+| Positive | `--color-positive` | `#86EFAC` | Income and improvements |
+| Warning | `--color-warning` | `#FCD34D` | Risk and requirements |
+| Negative | `--color-negative` | `#FCA5A5` | Costs and refusal |
+| Focus | `--color-focus` | `#93C5FD` | Visible keyboard focus indicator |
+
+| Token group | Approved values |
+|---|---|
+| Spacing | 4 / 8 / 12 / 16 / 24 / 32 logical units (`--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-6`, `--space-8`) |
+| Page padding | 12 compact / 20 medium / 24 wide logical units |
+| Card gap | 8–12 logical units |
+| Corner radius | 8 / 12 / 16 logical units |
+| Minimum touch target | 48 × 48 logical units |
+| Type sizes | Caption 12; body 16; card title 18; screen title 24; display 32; financial value 24 logical units |
+
+Use the bundled static Noto Sans files for all launch locales: Regular for body/caption, Medium for labels, SemiBold for
+card titles/buttons, and Bold for screen titles/financial values. The font covers English, Ukrainian and Russian. Its
+SIL Open Font License 1.1 is recorded in [ASSET_REGISTRY.md](ASSET_REGISTRY.md) and kept at
+`Assets/_Project/Art/Fonts/OFL.txt`; bundling is permitted, selling the font by itself is not, and modified versions
+must follow the Reserved Font Name condition. No additional fallback font is required for EN/UK/RU.
+
+Contrast was calculated from the opaque sRGB token values using relative luminance and the WCAG contrast-ratio
+formula, rounded to two decimals. The project target is at least 4.5:1 for normal text and 3:1 for large text and
+important visual boundaries. All listed text and focus combinations exceed their applicable target:
+
+| Foreground | Background | Ratio |
+|---|---|---:|
+| Primary text `#F1F5F9` | Background `#101722` / surface `#192433` / raised `#243449` | 16.42 / 14.29 / 11.53:1 |
+| Secondary text `#B6C4D5` | Background `#101722` / surface `#192433` / raised `#243449` | 10.14 / 8.83 / 7.13:1 |
+| On-accent text `#102822` | Accent `#5EEAD4` / hover `#34D0C6` | 10.53 / 8.14:1 |
+| Accent `#5EEAD4` | Background `#101722` / surface `#192433` | 12.16 / 10.58:1 |
+| Positive `#86EFAC` | Background `#101722` / surface `#192433` | 12.81 / 11.15:1 |
+| Warning `#FCD34D` | Background `#101722` / surface `#192433` | 12.47 / 10.86:1 |
+| Negative `#FCA5A5` | Background `#101722` / surface `#192433` | 9.48 / 8.25:1 |
+| Focus `#93C5FD` | Background `#101722` / surface `#192433` / raised `#243449` | 9.97 / 8.68 / 7.01:1 |
+
+The border color is only decorative (2.33:1 against the background and 2.02:1 against a surface); never use it as the
+sole indicator of focus, selection, availability or status. Pair status colors with text, icons or signs. These are
+static color checks, not rendered-text or platform accessibility certification.
+
+For the first UI slice, keep `PanelSettings` at `ConstantPhysicalSize` with reference/fallback DPI 160 so touch targets
+have a physical-size target; choose responsive layouts from the post-scale available width. Editor/Game View at a
+reported 110 DPI differs from a 160 DPI target, so do not treat it as device-scale proof. Real Android and Web checks
+remain under `UI-A01.03`.
+
+Implementation decision: replace the probe's earlier palette with these canonical tokens; use USS variables for colors,
+spacing, radii, focus width and type sizes. The GDD visual direction is unchanged. Icon sizes remain 20/24/32 and
+illustrations 64/96 logical units; a critical action always retains a text label. Support default/hover/focus/pressed/
+selected/disabled/busy/success/error states. Respect reduced-motion settings; keep ordinary animations to 100–200 ms
+and progression feedback at or below 350 ms. Sound and haptics remain optional and disableable.
 
 ## 05. Библиотека компонентов
 

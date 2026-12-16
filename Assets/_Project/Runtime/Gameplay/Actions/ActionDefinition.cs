@@ -2,15 +2,15 @@ namespace CareerXP
 {
 	public sealed class ActionDefinition : IContentDefinition
 	{
-		public ActionDefinition(ContentId id, string nameKey, int durationMinutes, long costMinor, int rewardXp, int energyDelta, int satietyDelta, string handlerId)
+		public ActionDefinition(ContentId id, string nameKey, int durationMinutes, long costMinor, ActionRequirement requirements, ActionEffect effects, int cooldownMinutes, string handlerId)
 		{
 			Id = DefinitionGuard.Id(id);
 			NameKey = DefinitionGuard.Text(id, "nameKey", nameKey);
 			DurationMinutes = DefinitionGuard.Positive(id, "durationMinutes", durationMinutes);
 			CostMinor = DefinitionGuard.NotNegative(id, "costMinor", costMinor);
-			RewardXp = DefinitionGuard.NotNegative(id, "rewardXp", rewardXp);
-			EnergyDelta = energyDelta;
-			SatietyDelta = satietyDelta;
+			Requirements = requirements;
+			Effects = effects;
+			CooldownMinutes = DefinitionGuard.NotNegative(id, "cooldownMinutes", cooldownMinutes);
 			HandlerId = DefinitionGuard.Text(id, "handlerId", handlerId);
 		}
 
@@ -22,11 +22,26 @@ namespace CareerXP
 
 		public long CostMinor { get; }
 
-		public int RewardXp { get; }
+		public ActionRequirement Requirements { get; }
 
-		public int EnergyDelta { get; }
+		public ActionEffect Effects { get; }
 
-		public int SatietyDelta { get; }
+		public int CooldownMinutes { get; }
+
+		public int RewardXp
+		{
+			get { return Effects.RewardXp; }
+		}
+
+		public int EnergyDelta
+		{
+			get { return Effects.EnergyDelta; }
+		}
+
+		public int SatietyDelta
+		{
+			get { return Effects.SatietyDelta; }
+		}
 
 		public string HandlerId { get; }
 	}

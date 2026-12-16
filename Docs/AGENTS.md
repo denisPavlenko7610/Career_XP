@@ -10,6 +10,7 @@
 - [UI_TOOLKIT_CHECK.md](UI_TOOLKIT_CHECK.md) records the UI Toolkit probe screen and its platform findings (A01.07).
 - [CODING_GUIDELINES.md](CODING_GUIDELINES.md) holds the naming, class, async and lifetime rules.
 - [SIMULATION.md](SIMULATION.md) holds the clock, command order, state ownership, errors and formulas.
+- `Tools/Invoke-Check.ps1` runs the EditMode, PlayMode and build checks; see the Commands section of SIMULATION.md.
 - [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) lists the folders. [UNITYTEMPLATES_AUDIT.md](UNITYTEMPLATES_AUDIT.md) records the module decisions.
 - Write new documents in English, in Markdown, and keep each one focused on a single topic.
 - Planned companions named in the GDD (section 12) and the backlog (A00, A01): `REFERENCE.md` (what is confirmed about

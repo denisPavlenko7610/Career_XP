@@ -36,6 +36,18 @@ namespace CareerXP.Infrastructure.Content
 			return value;
 		}
 
+		public int? GetOptionalInt(string column)
+		{
+			string value = GetString(column);
+
+			if (value.Length == 0)
+			{
+				return null;
+			}
+
+			return GetInt(column);
+		}
+
 		public int GetInt(string column)
 		{
 			return Read(column, () => _row.GetInt32(column));

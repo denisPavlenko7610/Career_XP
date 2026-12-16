@@ -12,10 +12,22 @@ and a 100-row `ListView`.
 |----------|-------|--------|
 | Editor (Play mode) | n/a | Layout, Noto font, Ukrainian and Russian text, button presses and language cycle verified; 6 PlayMode and 89 EditMode tests pass |
 | Windows standalone | `Builds/UiProbe-Windows` built, 134 MB | Starts and stays running; the player log has no exception. Pointer and scroll were not exercised by hand |
-| Web | not built | Pending: needs a WebGL platform switch of the open Editor and a browser check |
+| Web | `Builds/UiProbe-Web` built, 16.8 MB (Brotli) | Loads in the browser pane over a local server. Mouse click raises the counter and shows `mouse`; wheel scrolls the list; Ukrainian text renders after the language switch. Touch not exercised |
 | Android | not built | Pending: needs an Android build and a real touch device |
 
-A01.07 stays open until Web and Android builds are checked with mouse, touch and scrolling.
+A01.07 stays open until the Android build is checked with touch and scrolling on a real device, and Web with touch.
+
+## Web findings
+
+- **Server.** The Web build is Brotli compressed: the host must send `Content-Encoding: br` for `.br` files and the
+  right MIME types (`application/wasm`, `application/javascript`). A plain static server fails to start the player.
+- **Addressables.** The player requests `StreamingAssets/aa/StandaloneWindows64/gamedata_assets_all_*.bundle` and gets
+  404: the `GameData` group was last built for Windows. Rebuild the Addressables content for each target before a
+  player build (belongs to A01.08 automation and A02 content loading). The probe screen does not use it.
+- **Panel size.** The panel reports 1600 x 999 inside a canvas about 750 px wide: the DPI fallback makes the physical
+  size scaling differ from the Editor. Same open scaling decision as in the panel scale finding above.
+- **Wheel.** Five wheel ticks move the list by about two rows; tune the scroll step with the list tokens.
+- **Burst.** The WebGL build writes `Data/Plugins/lib_burst_generated.*` in the project root; it is ignored in Git.
 
 ## Findings
 

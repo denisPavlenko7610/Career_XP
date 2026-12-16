@@ -22,15 +22,20 @@ namespace CareerXP.Infrastructure.Content
 
 		public ClassicCatalog Load()
 		{
-			ContentCatalog<ActionDefinition> actions = Build(ActionsPath, row => new ActionDefinition(
-				Id(row, "id"),
-				row.GetString("nameKey"),
-				row.GetInt("durationMinutes"),
-				row.GetLong("costMinor"),
-				row.GetInt("rewardXp"),
-				row.GetInt("energyDelta"),
-				row.GetInt("satietyDelta"),
-				row.GetString("handlerId")));
+			ContentCatalog<ActionDefinition> actions = Build(ActionsPath, row =>
+			{
+				ContentId id = Id(row, "id");
+
+				return new ActionDefinition(
+					id,
+					row.GetString("nameKey"),
+					row.GetInt("durationMinutes"),
+					row.GetLong("costMinor"),
+					new ActionRequirement(id, row.GetInt("minimumEnergy"), row.GetInt("minimumSatiety"), row.GetOptionalInt("maximumSatiety")),
+					new ActionEffect(id, row.GetInt("rewardXp"), row.GetInt("energyDelta"), row.GetInt("satietyDelta")),
+					row.GetInt("cooldownMinutes"),
+					row.GetString("handlerId"));
+			});
 
 			ContentCatalog<FoodDefinition> food = Build(FoodPath, row => new FoodDefinition(
 				Id(row, "id"),

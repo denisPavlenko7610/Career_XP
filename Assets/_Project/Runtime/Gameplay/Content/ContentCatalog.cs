@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 
 namespace CareerXP
 {
 	public sealed class ContentCatalog<T> where T : IContentDefinition
 	{
-		private readonly List<T> _items;
+		private readonly ReadOnlyCollection<T> _items;
 		private readonly Dictionary<ContentId, T> _byId;
 
 		public ContentCatalog(IEnumerable<T> items)
@@ -15,7 +16,7 @@ namespace CareerXP
 				throw new ArgumentNullException(nameof(items));
 			}
 
-			_items = new List<T>();
+			List<T> catalogItems = new List<T>();
 			_byId = new Dictionary<ContentId, T>();
 
 			foreach (T item in items)
@@ -25,13 +26,20 @@ namespace CareerXP
 					throw new ArgumentException("Catalog contains a null definition", nameof(items));
 				}
 
+				if (!item.Id.IsValid)
+				{
+					throw new ArgumentException("Catalog contains a definition with an invalid id", nameof(items));
+				}
+
 				if (!_byId.TryAdd(item.Id, item))
 				{
 					throw new ArgumentException("Duplicate id " + item.Id.Value, nameof(items));
 				}
 
-				_items.Add(item);
+				catalogItems.Add(item);
 			}
+
+			_items = catalogItems.AsReadOnly();
 		}
 
 		public int Count

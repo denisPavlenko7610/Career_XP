@@ -214,3 +214,6 @@ CLAUDE.local.md
 *.swp
 *~
 /TestResults/
+
+# Burst WebGL output
+/Data/

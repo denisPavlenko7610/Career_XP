@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using CareerXP.Infrastructure.Content;
@@ -8,7 +9,15 @@ namespace CareerXP.Tests
 {
 	public sealed class ClassicCatalogTests
 	{
-		private const string ActionsHeader = "id,nameKey,durationMinutes,costMinor,rewardXp,energyDelta,satietyDelta,handlerId\n";
+		private sealed class InvalidDefinition : IContentDefinition
+		{
+			public ContentId Id
+			{
+				get { return default; }
+			}
+		}
+
+		private const string ActionsHeader = "id,nameKey,durationMinutes,costMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId\n";
 		private const string FoodHeader = "id,nameKey,priceMinor,durationMinutes,satietyGain\n";
 		private const string RestHeader = "id,nameKey,priceMinor,durationMinutes,energyGain\n";
 		private const string RanksHeader = "id,nameKey,rank,xpRequired,payMinorPerHour,minPcRating,requiredCourseId,minKarma,tournamentWinsRequired\n";
@@ -21,7 +30,7 @@ namespace CareerXP.Tests
 
 		private static ClassicCatalogLoader Loader(string actions = null, string food = null, string rest = null, string ranks = null, string gigs = null)
 		{
-			string a = actions ?? ActionsHeader + "classic.action.study,k,60,0,12,-5,0,always\n";
+			string a = actions ?? ActionsHeader + "classic.action.study,k,60,0,0,0,,12,-5,0,0,always\n";
 			string f = food ?? FoodHeader + "classic.food.1,k,500,30,35\n";
 			string r = rest ?? RestHeader + "classic.rest.1,k,0,120,25\n";
 			string k = ranks ?? RanksHeader + "classic.rank.01,k,1,0,800,10,,-100,0\n";
@@ -68,6 +77,55 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Load_RealGameData_ActionRequirementsAndEffects_AreTyped()
+		{
+			ClassicCatalogLoader loader = new ClassicCatalogLoader(path => File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8));
+			ClassicCatalog catalog = loader.Load();
+			ActionDefinition study = catalog.Actions.Get(ContentId.Create("classic.action.study"));
+			ActionDefinition foodAid = catalog.Actions.Get(ContentId.Create("classic.action.food_aid"));
+			ActionDefinition work = catalog.Actions.Get(ContentId.Create("classic.action.work_1"));
+
+			Assert.AreEqual(12, study.Effects.RewardXp);
+			Assert.AreEqual(-5, study.Effects.EnergyDelta);
+			Assert.AreEqual(0, study.CooldownMinutes);
+			Assert.AreEqual(99, foodAid.Requirements.MaximumSatiety.Value);
+			Assert.AreEqual(15, work.Requirements.MinimumEnergy);
+			Assert.AreEqual(20, work.Requirements.MinimumSatiety);
+		}
+
+		[Test]
+		public void Load_ActionRequirementBoundaryValues_AreAccepted()
+		{
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.boundary,k,60,0,0,100,100,0,0,0,0,always\n");
+
+			ActionRequirement requirements = loader.Load().Actions.Get(ContentId.Create("classic.action.boundary")).Requirements;
+
+			Assert.AreEqual(0, requirements.MinimumEnergy);
+			Assert.AreEqual(100, requirements.MinimumSatiety);
+			Assert.AreEqual(100, requirements.MaximumSatiety.Value);
+		}
+
+		[Test]
+		public void Load_ActionRequirementAboveBoundary_IsRefusedWithPathLineIdAndField()
+		{
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.work_1,k,60,0,101,20,,0,-8,0,0,rank_work\n");
+
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
+
+			StringAssert.Contains(ClassicCatalogLoader.ActionsPath, exception.Message);
+			StringAssert.Contains("classic.action.work_1.minimumEnergy", exception.Message);
+			Assert.AreEqual(2, exception.Line);
+		}
+
+		[Test]
+		public void Load_ActionMaximumBelowMinimum_IsRefused()
+		{
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.food_aid,k,60,0,0,20,19,0,0,15,0,food_aid_if_needed\n");
+
+			Assert.Throws<CatalogImportException>(() => loader.Load());
+		}
+
+		[Test]
 		public void Load_GigWithUnknownRank_IsRefusedWithIdAndField()
 		{
 			ClassicCatalogLoader loader = Loader(gigs: GigsHeader + "classic.gig.01,k,60,1200,10,8,classic.rank.99,10,\n");
@@ -111,7 +169,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_MalformedId_IsRefused()
 		{
-			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "Bad Id,k,60,0,12,-5,0,always\n");
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "Bad Id,k,60,0,0,0,,12,-5,0,0,always\n");
 
 			Assert.Throws<CatalogImportException>(() => loader.Load());
 		}
@@ -124,6 +182,23 @@ namespace CareerXP.Tests
 			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
 
 			Assert.AreEqual(2, exception.Line);
+		}
+
+		[Test]
+		public void Catalog_InvalidDefinitionId_IsRefused()
+		{
+			Assert.Throws<ArgumentException>(() => new ContentCatalog<InvalidDefinition>(new[] { new InvalidDefinition() }));
+		}
+
+		[Test]
+		public void Catalog_All_CannotBeModifiedThroughCollectionInterface()
+		{
+			ContentCatalog<ActionDefinition> catalog = Loader().Load().Actions;
+			IList<ActionDefinition> items = catalog.All as IList<ActionDefinition>;
+
+			Assert.IsNotNull(items);
+			Assert.Throws<NotSupportedException>(() => items.Clear());
+			Assert.AreEqual(1, catalog.Count);
 		}
 
 		[Test]

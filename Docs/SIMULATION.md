@@ -77,11 +77,27 @@ No call to `UnityEngine.Random` or system time in Gameplay and Application.
 
 ## Commands
 
-Run from the project folder with the Unity Editor closed:
+Run from the project folder with the Unity Editor closed. `Tools/Invoke-Check.ps1` wraps `unity test` and `unity build`,
+writes the Editor log to `Logs/` and the test report to `TestResults/`, and returns the Unity exit code (non-zero on any
+failure; `6` when the project is already open in an Editor).
 
 ```powershell
-unity test --mode EditMode -o TestResults/editmode.xml
-unity test --mode PlayMode -o TestResults/playmode.xml
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Invoke-Check.ps1 -Task EditMode
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Invoke-Check.ps1 -Task PlayMode
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Invoke-Check.ps1 -Task Build -Target WebGL
 ```
 
-Batchmode build scripts and exit codes are added in A01.08.
+Build targets are `StandaloneWindows64`, `Android` and `WebGL`; `-Output` overrides the default under `Builds/`.
+The build runs `CareerXP.Editor.Build.BuildCommand.Build`, which syncs and builds the Addressables content for the
+requested target, builds the enabled Build Settings scenes and exits with a code:
+
+| Code | Meaning |
+|------|---------|
+| 0 | Success |
+| 1 | Player build failed |
+| 2 | Missing or invalid `-buildTarget` or `-buildOutput` |
+| 3 | Active build target differs from the requested one (the CLI passes `-buildTarget`, so this means a bad launch) |
+| 4 | No enabled scenes in Build Settings |
+| 5 | Addressables content build failed |
+
+On any failure the reason is written to `Logs/BuildErrors.txt`. `Logs/`, `TestResults/` and `Builds/` are ignored by Git.

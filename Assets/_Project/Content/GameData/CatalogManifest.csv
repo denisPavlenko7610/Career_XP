@@ -1,5 +1,6 @@
 path,rowCount,schemaVersion,status
 Balance/Classic.csv,19,1,draft
+ContentVersion.csv,1,1,draft
 Catalogs/Classic/Achievements.csv,5,1,draft
 Catalogs/Classic/Actions.csv,5,1,draft
 Catalogs/Classic/Businesses.csv,9,1,draft

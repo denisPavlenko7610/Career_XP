@@ -36,14 +36,19 @@ exact layout.
 
 Per-tab matrix:
 
-| Tab (assumed name) | Assumed content | Status |
-|--------------------|-----------------|--------|
-| Profile | XP, rank, karma, money, hunger, energy, quick actions | Assumption |
-| Finance | Bank, balance, property, business | Assumption |
-| Computer | Components, internet, specs | Assumption |
-| Programs | Software, tools, licenses | Assumption |
-| Study / work | Courses, education, career, side jobs, tournaments | Assumption |
-| Rest / life | Food, rest, entertainment, housing, transport | Assumption |
+The screenshot is described in GDD figure 1 and A00.01: it confirms a character card with money, IT XP, legal reputation,
+hunger and fatigue, plus six tabs. The screenshot itself is not embedded here, and no legal reference copy was available
+(A00.02). The order and scopes below follow the project's proposed IA in GDD section 11; they are not confirmed original
+tab names or mappings. No original per-tab actions are confirmed.
+
+| Proposed order | Project tab (assumed name) | Proposed content | Confirmed from reference | Unknown |
+|----------------|---------------------------|-----------------|--------------------------|---------|
+| 1 | Profile | XP, rank, karma, money, satiety, energy, quick actions | Character-card fields listed above; tab assignment is unconfirmed | Original name, icon, position and available actions |
+| 2 | Finance | Bank, balance, property, business | Six-tab count only; no mapping to this tab | Original name, icon, position, content and available actions |
+| 3 | Computer | Components, internet, specs | Six-tab count only; no mapping to this tab | Original name, icon, position, content and available actions |
+| 4 | Programs | Software, tools, licenses | Six-tab count only; no mapping to this tab | Original name, icon, position, content and available actions |
+| 5 | Study / work | Courses, education, career, side jobs, tournaments | Six-tab count only; no mapping to this tab | Original name, icon, position, content and available actions |
+| 6 | Rest / life | Food, rest, entertainment, housing, transport | Six-tab count only; no mapping to this tab | Original name, icon, position, content and available actions |
 
 ## A00.02 Availability check
 
