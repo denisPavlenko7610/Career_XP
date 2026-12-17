@@ -121,12 +121,26 @@ class ValidateGameDataTests(unittest.TestCase):
 
 	def test_action_stat_boundaries_are_accepted(self) -> None:
 		files = {
-			"Catalogs/Classic/Actions.csv": "id,nameKey,durationMinutes,costMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId\n"
-			"classic.action.boundary,classic.action.boundary.name,0,0,0,100,100,0,-5,0,0,always\n",
+			"Catalogs/Classic/Actions.csv": "id,nameKey,durationMinutes,costMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId,targetPcRating\n"
+			"classic.action.boundary,classic.action.boundary.name,0,0,0,100,100,0,-5,0,0,always,120\n",
 			"Localization/Strings.csv": "key,en,uk,ru\nclassic.action.boundary.name,Boundary,Boundary,Boundary\n",
 		}
 
 		self._with_temporary_game_data(files, lambda issues: self.assertEqual([], issues))
+
+	def test_target_pc_rating_outside_supported_range_reports_action_field(self) -> None:
+		files = {
+			"Catalogs/Classic/Actions.csv": "id,targetPcRating\n"
+			"classic.action.low,0\n"
+			"classic.action.high,121\n",
+		}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("classic.action.low.targetPcRating", messages)
+			self.assertIn("classic.action.high.targetPcRating", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
 
 	def test_duplicate_id_negative_values_and_invalid_ranges_report_id_and_field(self) -> None:
 		files = {

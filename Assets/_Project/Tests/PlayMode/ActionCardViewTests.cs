@@ -23,10 +23,15 @@ namespace CareerXP.Tests
 			return new ContentCatalog<ActionDefinition>(new ActionDefinition[] { action });
 		}
 
-		private static GameState CreateState(long moneyMinor, int satiety, int energy)
+		private static GameState CreateState(
+			long moneyMinor,
+			int satiety,
+			int energy,
+			int pcRating = StartingConfig.DefaultPcRating
+		)
 		{
 			return GameState.StartNew(
-				new StartingConfig(moneyMinor, 0, 0, satiety, energy, 480),
+				new StartingConfig(moneyMinor, 0, 0, satiety, energy, 480, pcRating),
 				new NeedsConfig(3),
 				new GameCalendar(30),
 				17);
@@ -100,6 +105,7 @@ namespace CareerXP.Tests
 				Assert.AreEqual("XP: +10", profilePage.Q<Label>(ActionCardView.XpName).text);
 				Assert.AreEqual("Energy: −8", profilePage.Q<Label>(ActionCardView.EnergyName).text);
 				Assert.AreEqual("Satiety: −3", profilePage.Q<Label>(ActionCardView.SatietyName).text);
+				Assert.AreEqual(DisplayStyle.None, profilePage.Q<VisualElement>(ActionCardView.PcRatingName).style.display.value);
 				Assert.AreEqual("Requires energy at least 85", profilePage.Q<Label>(ActionCardView.MinimumEnergyName).text);
 				Assert.AreEqual("Requires satiety at least 80", profilePage.Q<Label>(ActionCardView.MinimumSatietyName).text);
 				Assert.AreEqual("Requires satiety at most 90", profilePage.Q<Label>(ActionCardView.MaximumSatietyName).text);
@@ -246,38 +252,64 @@ namespace CareerXP.Tests
 
 			SessionLifetimeScope[] scopes = UnityEngine.Object.FindObjectsByType<SessionLifetimeScope>();
 			ILocalizationService localization = scopes[0].Container.Resolve<ILocalizationService>();
-			GameState state = CreateState(15000, 80, 85);
-			ContentId actionId = ContentId.Create("test.action.localized");
+			GameState state = CreateState(25000, 80, 85);
+			ContentId actionId = ContentId.Create("classic.action.pc_upgrade_office");
 			ActionDefinition action = new ActionDefinition(
 				actionId,
-				"test.action.localized.name",
-				60,
-				0,
-				new ActionRequirement(actionId, 85, 0, null),
-				new ActionEffect(actionId, 1, 0, 0),
+				"classic.action.pc_upgrade_office.name",
+				5,
+				25000,
+				new ActionRequirement(actionId, 0, 0, null),
+				new ActionEffect(actionId, 0, 0, 0, 0, 25),
 				0,
 				"always");
-			ActionQueryResult queryResult = new ActionQueryService(state, CreateCatalog(action)).GetActions()[0];
+			ContentCatalog<ActionDefinition> catalog = CreateCatalog(action);
+			ActionQueryResult queryResult = new ActionQueryService(state, catalog).GetActions()[0];
+			ActionCommandHandler handler = new ActionCommandHandler(state, catalog);
+			CommandResult commandResult = default;
 			VisualElement root = UnityEngine.Object.FindObjectsByType<SessionShellScreen>()[0]
 				.GetComponent<UIDocument>()
 				.rootVisualElement;
 			VisualElement profilePage = root.Q<VisualElement>("shell-page-profile");
 
-			using (ActionCardView card = new ActionCardView(profilePage, queryResult, "Study", localization, command => { }))
+			using (ActionCardView card = new ActionCardView(
+				profilePage,
+				queryResult,
+				localization.Get(action.NameKey),
+				localization,
+				command => commandResult = handler.Handle(command)))
 			{
-				yield return localization.SetLocaleAsync("uk");
-				card.Refresh(queryResult, "Навчання");
+				Assert.IsTrue(queryResult.IsAvailable);
+				Assert.AreEqual("Upgrade to office PC", profilePage.Q<Label>(ActionCardView.TitleName).text);
+				Assert.AreEqual("PC rating after action: 25", profilePage.Q<Label>(ActionCardView.PcRatingName).text);
 
-				Assert.AreEqual("Час: 60 хв", profilePage.Q<Label>(ActionCardView.TimeName).text);
-				Assert.AreEqual("Виконати", profilePage.Q<Button>(ActionCardView.PerformButtonName).text);
-				Assert.AreEqual("Потрібна енергія щонайменше 85", profilePage.Q<Label>(ActionCardView.MinimumEnergyName).text);
+				Submit(profilePage.Q<Button>(ActionCardView.PerformButtonName));
+
+				Assert.IsTrue(commandResult.Succeeded, commandResult.ToString());
+				card.SetBusy(false);
+				ActionQueryResult ownedResult = new ActionQueryService(state, catalog).GetActions()[0];
+				card.Refresh(ownedResult, localization.Get(action.NameKey));
+
+				Assert.IsFalse(ownedResult.IsAvailable);
+				Assert.AreEqual(RequirementFailure.PcUpgradeAlreadyOwned, ownedResult.Failure);
+				Assert.IsFalse(profilePage.Q<Button>(ActionCardView.PerformButtonName).enabledSelf);
+				Assert.AreEqual(
+					"Unavailable: this PC level is already owned.",
+					profilePage.Q<Label>(ActionCardView.FailureMessageName).text);
+
+				yield return localization.SetLocaleAsync("uk");
+				card.Refresh(ownedResult, localization.Get(action.NameKey));
+
+				Assert.AreEqual("Оновити до офісного ПК", profilePage.Q<Label>(ActionCardView.TitleName).text);
+				Assert.AreEqual("Рейтинг ПК після дії: 25", profilePage.Q<Label>(ActionCardView.PcRatingName).text);
+				Assert.AreEqual("Недоступно: цей рівень ПК уже придбано.", profilePage.Q<Label>(ActionCardView.FailureMessageName).text);
 
 				yield return localization.SetLocaleAsync("ru");
-				card.Refresh(queryResult, "Учёба");
+				card.Refresh(ownedResult, localization.Get(action.NameKey));
 
-				Assert.AreEqual("Время: 60 мин", profilePage.Q<Label>(ActionCardView.TimeName).text);
-				Assert.AreEqual("Выполнить", profilePage.Q<Button>(ActionCardView.PerformButtonName).text);
-				Assert.AreEqual("Требуется энергия не ниже 85", profilePage.Q<Label>(ActionCardView.MinimumEnergyName).text);
+				Assert.AreEqual("Улучшить ПК до офисного", profilePage.Q<Label>(ActionCardView.TitleName).text);
+				Assert.AreEqual("Рейтинг ПК после действия: 25", profilePage.Q<Label>(ActionCardView.PcRatingName).text);
+				Assert.AreEqual("Недоступно: этот уровень ПК уже приобретён.", profilePage.Q<Label>(ActionCardView.FailureMessageName).text);
 			}
 		}
 	}

@@ -12,6 +12,7 @@ namespace CareerXP
 			RewardXp = action.RewardXp;
 			EnergyDelta = action.EnergyDelta;
 			SatietyDelta = action.SatietyDelta;
+			TargetPcRating = action.Effects.TargetPcRating;
 			MinimumEnergy = action.Requirements.MinimumEnergy;
 			MinimumSatiety = action.Requirements.MinimumSatiety;
 			MaximumSatiety = action.Requirements.MaximumSatiety;
@@ -34,6 +35,8 @@ namespace CareerXP
 		public int EnergyDelta { get; }
 
 		public int SatietyDelta { get; }
+
+		public int? TargetPcRating { get; }
 
 		public int MinimumEnergy { get; }
 

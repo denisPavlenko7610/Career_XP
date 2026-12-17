@@ -31,7 +31,7 @@ namespace CareerXP.Infrastructure.Content
 
 			SessionDefinitions definitions = await LoadDefinitionsAsync(cancellationToken);
 			GameState state = GameState.StartNew(definitions.Starting, definitions.Needs, definitions.Calendar, data.GameSeed);
-			state.Restore(new GameStateSnapshot(data.Character, data.TotalMinutes, data.RandomState));
+			state.Restore(new GameStateSnapshot(data.Character, data.TotalMinutes, data.RandomState, data.PcRating));
 
 			return new GameSessionState(state, data.GameSeed, data.ContentVersion);
 		}

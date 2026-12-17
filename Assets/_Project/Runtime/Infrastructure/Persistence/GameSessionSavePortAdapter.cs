@@ -53,7 +53,8 @@ namespace CareerXP.Infrastructure.Persistence
 				data.gameSeed,
 				character,
 				data.clock.totalMinutes,
-				data.rngState);
+				data.rngState,
+				data.pcRating);
 
 			return SaveResult<GameSessionSaveData>.Success(sessionData);
 		}
@@ -73,6 +74,7 @@ namespace CareerXP.Infrastructure.Persistence
 				contentVersion = data.ContentVersion,
 				gameSeed = data.GameSeed,
 				rngState = data.RandomState,
+				pcRating = data.PcRating,
 				clock = new SaveClockData
 				{
 					totalMinutes = data.TotalMinutes

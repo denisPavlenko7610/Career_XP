@@ -10,6 +10,7 @@ namespace CareerXP.Presentation
 		public const string RankName = "profile-rank";
 		public const string XpName = "profile-xp";
 		public const string KarmaName = "profile-karma";
+		public const string PcRatingName = "profile-pc-rating";
 		public const string MoneyName = "profile-money";
 		public const string SatietyName = "profile-satiety";
 		public const string SatietyBarName = SatietyName + NeedBarView.BarSuffix;
@@ -31,6 +32,7 @@ namespace CareerXP.Presentation
 		private readonly Label _rank;
 		private readonly Label _xp;
 		private readonly Label _karma;
+		private readonly Label _pcRating;
 		private readonly Label _money;
 		private readonly NeedBarView _satiety;
 		private readonly NeedBarView _energy;
@@ -63,9 +65,11 @@ namespace CareerXP.Presentation
 			_rank = CreateLabel(RankName);
 			_xp = CreateLabel(XpName);
 			_karma = CreateLabel(KarmaName);
+			_pcRating = CreateLabel(PcRatingName);
 			careerContent.Add(_rank);
 			careerContent.Add(_xp);
 			careerContent.Add(_karma);
+			careerContent.Add(_pcRating);
 
 			VisualElement moneySection = SharedUiComponents.CreateSection(
 				panel,
@@ -153,6 +157,7 @@ namespace CareerXP.Presentation
 				_rank.text = _localization.Get("profile.rank", unavailable);
 				_xp.text = _localization.Get("profile.xp", unavailable);
 				_karma.text = _localization.Get("profile.karma", unavailable, unavailable);
+				_pcRating.text = _localization.Get("profile.pc-rating", unavailable);
 				_money.text = _localization.Get("profile.money", unavailable);
 				_satiety.Clear();
 				_energy.Clear();
@@ -167,6 +172,7 @@ namespace CareerXP.Presentation
 				"profile.karma",
 				_snapshot.Karma.ToString("N0", culture),
 				_localization.Get(GetKarmaStatusKey(_snapshot.KarmaStatus)));
+			_pcRating.text = _localization.Get("profile.pc-rating", _snapshot.PcRating.ToString("N0", culture));
 			_money.text = _localization.Get("profile.money", FormatMoney(_snapshot.MoneyMinor));
 			_satiety.SetValue(_snapshot.Satiety, StartingConfig.MaximumNeed);
 			_energy.SetValue(_snapshot.Energy, StartingConfig.MaximumNeed);

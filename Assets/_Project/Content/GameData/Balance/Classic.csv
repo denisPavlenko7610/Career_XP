@@ -5,6 +5,7 @@ startKarma,0,point
 startSatiety,80,point
 startEnergy,85,point
 startMinute,480,minute
+startPcRating,10,point
 satietyLossPerHour,3,point
 minWorkSatiety,20,point
 minWorkEnergy,15,point

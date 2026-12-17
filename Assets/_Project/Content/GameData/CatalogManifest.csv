@@ -1,8 +1,8 @@
 path,rowCount,schemaVersion,status
-Balance/Classic.csv,19,1,draft
+Balance/Classic.csv,20,1,draft
 ContentVersion.csv,1,1,draft
 Catalogs/Classic/Achievements.csv,5,1,draft
-Catalogs/Classic/Actions.csv,6,2,draft
+Catalogs/Classic/Actions.csv,7,3,draft
 Catalogs/Classic/Businesses.csv,9,1,draft
 Catalogs/Classic/CareerRanks.csv,10,1,draft
 Catalogs/Classic/Courses.csv,10,1,draft
@@ -206,6 +206,6 @@ Eras/stone_age/WorkOffers.csv,3,1,draft
 Eras/stone_age/WorkProviders.csv,1,1,draft
 Eras/stone_age/WorldEvents.csv,3,1,draft
 Localization/Languages.csv,13,2,draft
-Localization/Strings.csv,1166,2,draft
+Localization/Strings.csv,1167,2,draft
 Settings/GameplayDefaults.csv,1,1,draft
 Settings/Modes.csv,5,1,draft

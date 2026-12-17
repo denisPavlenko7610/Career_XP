@@ -18,6 +18,7 @@ namespace CareerXP.Tests
 				contentVersion = 17,
 				gameSeed = 123456789,
 				rngState = 987654321,
+				pcRating = 25,
 				clock = new SaveClockData { totalMinutes = 2305 },
 				character = new SaveCharacterData
 				{
@@ -38,6 +39,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(expected.contentVersion, actual.contentVersion);
 			Assert.AreEqual(expected.gameSeed, actual.gameSeed);
 			Assert.AreEqual(expected.rngState, actual.rngState);
+			Assert.AreEqual(expected.pcRating, actual.pcRating);
 			Assert.IsNotNull(actual.clock);
 			Assert.AreEqual(expected.clock.totalMinutes, actual.clock.totalMinutes);
 			Assert.IsNotNull(actual.character);
@@ -71,6 +73,7 @@ namespace CareerXP.Tests
 				contentVersion = int.MaxValue,
 				gameSeed = long.MinValue,
 				rngState = ulong.MaxValue,
+				pcRating = StartingConfig.MaximumPcRating,
 				clock = new SaveClockData { totalMinutes = long.MaxValue },
 				character = new SaveCharacterData
 				{

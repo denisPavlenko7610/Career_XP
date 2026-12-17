@@ -72,7 +72,7 @@ namespace CareerXP
 				return Refuse(name, CommandStatus.InvalidDuration, RequirementFailure.None, command.ActionId);
 			}
 
-			RequirementResult requirement = RequirementEvaluator.CheckAction(action, _state.Character);
+			RequirementResult requirement = RequirementEvaluator.CheckAction(action, _state.Character, _state.PcRating);
 
 			if (!requirement.IsMet)
 			{

@@ -44,7 +44,9 @@ namespace CareerXP
 				throw new System.OverflowException("action reward would exceed the maximum money amount");
 			}
 
-			return new GameStateSnapshot(character.Capture(), minuteAfter, before.RandomState);
+			int pcRating = action.Effects.TargetPcRating ?? before.PcRating;
+
+			return new GameStateSnapshot(character.Capture(), minuteAfter, before.RandomState, pcRating);
 		}
 	}
 }

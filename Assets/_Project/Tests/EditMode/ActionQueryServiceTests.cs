@@ -55,9 +55,33 @@ namespace CareerXP.Tests
 			Assert.AreEqual(80, snapshot.Satiety);
 			Assert.AreEqual(30, snapshot.SatietyRemainder);
 			Assert.AreEqual(85, snapshot.Energy);
+			Assert.AreEqual(10, snapshot.PcRating);
 			Assert.AreEqual(480, state.Clock.TotalMinutes);
 			Assert.AreEqual(80, state.Character.Satiety);
 			Assert.AreEqual(30, state.Character.SatietyRemainder);
+		}
+
+		[Test]
+		public void GetActions_OfficePcUpgradeUsesExactBalanceAndOwnedRating()
+		{
+			GameState state = NewGame(money: 24999);
+			ActionQueryService queries = new ActionQueryService(state, Catalog.Actions);
+			ActionQueryResult upgrade = FindAction(queries.GetActions(), "classic.action.pc_upgrade_office");
+
+			Assert.IsFalse(upgrade.IsAvailable);
+			Assert.AreEqual(RequirementFailure.NotEnoughMoney, upgrade.Failure);
+			Assert.AreEqual(25, upgrade.TargetPcRating.Value);
+
+			state = NewGame(money: 25000);
+			queries = new ActionQueryService(state, Catalog.Actions);
+			upgrade = FindAction(queries.GetActions(), "classic.action.pc_upgrade_office");
+
+			Assert.IsTrue(upgrade.IsAvailable);
+			ActionForecast forecast = queries.Preview(upgrade.ActionId);
+
+			Assert.IsTrue(forecast.Succeeded);
+			Assert.AreEqual(25, forecast.After.PcRating);
+			Assert.AreEqual(10, forecast.Before.PcRating);
 		}
 
 		[Test]

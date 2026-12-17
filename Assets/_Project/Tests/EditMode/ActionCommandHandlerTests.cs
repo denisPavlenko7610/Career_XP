@@ -104,6 +104,29 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void PcUpgrade_AtExactPrice_IncreasesRatingAndPreventsRepeatPurchase()
+		{
+			GameState state = NewGame(money: 25000);
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+
+			CommandResult purchase = handler.Handle(Command("classic.action.pc_upgrade_office"));
+
+			Assert.IsTrue(purchase.Succeeded, purchase.ToString());
+			Assert.AreEqual(-25000, purchase.MoneyDeltaMinor);
+			Assert.AreEqual(25, state.PcRating);
+			Assert.AreEqual(0, state.Character.MoneyMinor);
+			Assert.AreEqual(485, state.Clock.TotalMinutes);
+
+			CommandResult repeatedPurchase = handler.Handle(Command("classic.action.pc_upgrade_office"));
+
+			Assert.AreEqual(CommandStatus.RequirementNotMet, repeatedPurchase.Status);
+			Assert.AreEqual(RequirementFailure.PcUpgradeAlreadyOwned, repeatedPurchase.Failure);
+			Assert.AreEqual(25, state.PcRating);
+			Assert.AreEqual(0, state.Character.MoneyMinor);
+			Assert.AreEqual(485, state.Clock.TotalMinutes);
+		}
+
+		[Test]
 		public void Entertainment_InsufficientFunds_IsRefusedWithoutMutation()
 		{
 			GameState state = NewGame(money: 299);

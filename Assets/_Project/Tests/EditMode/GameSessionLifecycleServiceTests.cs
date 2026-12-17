@@ -1,7 +1,11 @@
 using System;
+using System.IO;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using CareerXP.Infrastructure.Content;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace CareerXP.Tests
 {
@@ -33,7 +37,7 @@ namespace CareerXP.Tests
 			public Task<GameSessionState> RestoreAsync(GameSessionSaveData data, CancellationToken cancellationToken = default)
 			{
 				GameState state = GameState.StartNew(_startingConfig, _needs, _calendar, data.GameSeed);
-				state.Restore(new GameStateSnapshot(data.Character, data.TotalMinutes, data.RandomState));
+				state.Restore(new GameStateSnapshot(data.Character, data.TotalMinutes, data.RandomState, data.PcRating));
 
 				return Task.FromResult(new GameSessionState(state, data.GameSeed, data.ContentVersion));
 			}
@@ -51,21 +55,36 @@ namespace CareerXP.Tests
 
 			public SaveResult<GameSessionSaveData> DeleteResult { get; set; }
 
+			public GameSessionSaveData SavedData { get; private set; }
+
+			public int SaveCalls { get; private set; }
+
 			public int DeleteCalls { get; private set; }
 
 			public Task<SaveResult<GameSessionSaveData>> LoadAsync(CancellationToken cancellationToken = default)
 			{
-				return Task.FromResult(LoadResult);
+				return Task.FromResult(
+					SavedData == null
+						? LoadResult
+						: SaveResult<GameSessionSaveData>.Success(SavedData));
 			}
 
 			public Task<SaveResult<GameSessionSaveData>> SaveAsync(GameSessionSaveData data, CancellationToken cancellationToken = default)
 			{
+				SaveCalls++;
+				SavedData = data;
+
 				return Task.FromResult(SaveResult<GameSessionSaveData>.Success(null));
 			}
 
 			public Task<SaveResult<GameSessionSaveData>> DeleteAsync(CancellationToken cancellationToken = default)
 			{
 				DeleteCalls++;
+
+				if (DeleteResult.Succeeded)
+				{
+					SavedData = null;
+				}
 
 				return Task.FromResult(DeleteResult);
 			}
@@ -110,6 +129,120 @@ namespace CareerXP.Tests
 			Assert.AreEqual(23456, result.Session.State.Character.MoneyMinor);
 			Assert.AreEqual(987, result.Session.State.Character.Xp);
 			Assert.AreEqual(7654321UL, result.Session.State.Random.State);
+		}
+
+		[Test]
+		public async Task VerticalSlice_NewGameActionsUpgradeAndContinue_PreservesCommittedState()
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(ReadGameData).Load();
+			IGameSessionFactory factory = new ClassicGameSessionFactory(new GameDataTextSource());
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			GameSession session = new GameSession();
+			GameSessionLifecycleService newGame = new GameSessionLifecycleService(session, factory, savePort);
+			GameSessionLifecycleService continueGame = null;
+
+			try
+			{
+				SessionTransitionResult started = await newGame.StartNewAsync(417);
+
+				Assert.AreEqual(SessionTransitionStatus.Succeeded, started.Status);
+				Assert.AreSame(session, started.Session);
+
+				ActionCommandHandler handler = new ActionCommandHandler(session.State, catalog.Actions);
+				AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
+				GameSessionProjectionQueryService projectionQuery = new GameSessionProjectionQueryService(session, catalog.Actions);
+				ActionDefinition work = catalog.Actions.Get(ContentId.Create("classic.action.simple_order"));
+				ActionDefinition study = catalog.Actions.Get(ContentId.Create("classic.action.study"));
+				ActionDefinition upgrade = catalog.Actions.Get(ContentId.Create("classic.action.pc_upgrade_office"));
+
+				AssertProfileProjection(projectionQuery, 15000, 0, 80, 85, 480, 10);
+				AssertUpgradeAvailability(projectionQuery, false, RequirementFailure.NotEnoughMoney);
+
+				for (int index = 0; index < 8; index++)
+				{
+					AutoSaveCommandResult workResult = await autoSave.HandleAsync(session, handler, Command(work));
+
+					Assert.IsTrue(workResult.CommandResult.Succeeded, workResult.CommandResult.ToString());
+				}
+
+				AssertProfileProjection(projectionQuery, 24600, 80, 56, 21, 960, 10);
+				AssertUpgradeAvailability(projectionQuery, false, RequirementFailure.NotEnoughMoney);
+
+				AutoSaveCommandResult finalWork = await autoSave.HandleAsync(session, handler, Command(work));
+
+				Assert.IsTrue(finalWork.CommandResult.Succeeded, finalWork.CommandResult.ToString());
+				AssertProfileProjection(projectionQuery, 25800, 90, 53, 13, 1020, 10);
+				AssertUpgradeAvailability(projectionQuery, true, RequirementFailure.None);
+
+				AutoSaveCommandResult studyResult = await autoSave.HandleAsync(session, handler, Command(study));
+
+				Assert.IsTrue(studyResult.CommandResult.Succeeded, studyResult.CommandResult.ToString());
+				AssertProfileProjection(projectionQuery, 25800, 102, 50, 8, 1080, 10);
+
+				AutoSaveCommandResult upgradeResult = await autoSave.HandleAsync(session, handler, Command(upgrade));
+
+				Assert.IsTrue(upgradeResult.CommandResult.Succeeded, upgradeResult.CommandResult.ToString());
+				Assert.AreEqual(-25000, upgradeResult.CommandResult.MoneyDeltaMinor);
+				AssertProfileProjection(projectionQuery, 800, 102, 50, 8, 1085, 25);
+				AssertUpgradeAvailability(projectionQuery, false, RequirementFailure.PcUpgradeAlreadyOwned);
+
+				GameSessionSaveData beforeRefusal = session.CaptureSaveData();
+				int saveCallsBeforeRefusal = savePort.SaveCalls;
+				AutoSaveCommandResult repeatedUpgrade = await autoSave.HandleAsync(session, handler, Command(upgrade));
+
+				Assert.AreEqual(CommandStatus.RequirementNotMet, repeatedUpgrade.CommandResult.Status);
+				Assert.AreEqual(RequirementFailure.PcUpgradeAlreadyOwned, repeatedUpgrade.CommandResult.Failure);
+				Assert.IsNull(repeatedUpgrade.SaveStatus);
+				Assert.AreEqual(saveCallsBeforeRefusal, savePort.SaveCalls);
+				AssertSaveDataEqual(beforeRefusal, session.CaptureSaveData());
+
+				ActionDefinition food = catalog.Actions.Get(ContentId.Create("classic.food.1"));
+				ActionDefinition snack = catalog.Actions.Get(ContentId.Create("classic.food.2"));
+				ActionDefinition sleep = catalog.Actions.Get(ContentId.Create("classic.rest.2"));
+				AutoSaveCommandResult foodResult = await autoSave.HandleAsync(session, handler, Command(food));
+				AutoSaveCommandResult snackResult = await autoSave.HandleAsync(session, handler, Command(snack));
+				AutoSaveCommandResult sleepResult = await autoSave.HandleAsync(session, handler, Command(sleep));
+
+				Assert.IsTrue(foodResult.CommandResult.Succeeded, foodResult.CommandResult.ToString());
+				Assert.IsTrue(snackResult.CommandResult.Succeeded, snackResult.CommandResult.ToString());
+				Assert.IsTrue(sleepResult.CommandResult.Succeeded, sleepResult.CommandResult.ToString());
+				AssertProfileProjection(projectionQuery, 100, 102, 76, 93, 1610, 25);
+				Assert.AreEqual(14, savePort.SaveCalls);
+
+				GameSessionSaveData savedData = savePort.SavedData;
+
+				Assert.IsNotNull(savedData);
+				newGame.Dispose();
+
+				GameSession resumedSession = new GameSession();
+				continueGame = new GameSessionLifecycleService(resumedSession, factory, savePort);
+				SessionTransitionResult continued = await continueGame.ContinueAsync();
+
+				Assert.AreEqual(SessionTransitionStatus.Succeeded, continued.Status);
+				Assert.AreSame(resumedSession, continued.Session);
+				AssertSaveDataEqual(savedData, resumedSession.CaptureSaveData());
+				AssertProfileProjection(
+					new GameSessionProjectionQueryService(resumedSession, catalog.Actions),
+					100,
+					102,
+					76,
+					93,
+					1610,
+					25);
+				AssertUpgradeAvailability(
+					new GameSessionProjectionQueryService(resumedSession, catalog.Actions),
+					false,
+					RequirementFailure.PcUpgradeAlreadyOwned);
+			}
+			finally
+			{
+				newGame.Dispose();
+
+				if (continueGame != null)
+				{
+					continueGame.Dispose();
+				}
+			}
 		}
 
 		[Test]
@@ -199,6 +332,83 @@ namespace CareerXP.Tests
 			service.Dispose();
 
 			Assert.ThrowsAsync<ObjectDisposedException>(async () => await service.StartNewAsync(17));
+		}
+
+		private sealed class GameDataTextSource : ICatalogTextSource
+		{
+			public Task<string> ReadTextAsync(string path)
+			{
+				return Task.FromResult(ReadGameData(path));
+			}
+		}
+
+		private static string ReadGameData(string path)
+		{
+			string root = Path.GetFullPath(Path.Combine(Application.dataPath, "_Project", "Content", "GameData"));
+			string normalizedPath = path.Replace('/', Path.DirectorySeparatorChar);
+
+			return File.ReadAllText(Path.Combine(root, normalizedPath), Encoding.UTF8);
+		}
+
+		private static PerformActionCommand Command(ActionDefinition action)
+		{
+			return new PerformActionCommand(action.Id, action.DurationMinutes, Guid.NewGuid());
+		}
+
+		private static void AssertProfileProjection(
+			GameSessionProjectionQueryService query,
+			long moneyMinor,
+			long xp,
+			int satiety,
+			int energy,
+			long totalMinutes,
+			int pcRating
+		)
+		{
+			Assert.IsTrue(query.TryGetProjection(out GameSessionProjection projection));
+			Assert.AreEqual(moneyMinor, projection.Snapshot.MoneyMinor);
+			Assert.AreEqual(xp, projection.Snapshot.Xp);
+			Assert.AreEqual(satiety, projection.Snapshot.Satiety);
+			Assert.AreEqual(energy, projection.Snapshot.Energy);
+			Assert.AreEqual(totalMinutes, projection.Snapshot.TotalMinutes);
+			Assert.AreEqual(pcRating, projection.Snapshot.PcRating);
+		}
+
+		private static void AssertUpgradeAvailability(
+			GameSessionProjectionQueryService query,
+			bool isAvailable,
+			RequirementFailure failure
+		)
+		{
+			Assert.IsTrue(query.TryGetProjection(out GameSessionProjection projection));
+
+			foreach (ActionQueryResult action in projection.Actions)
+			{
+				if (action.ActionId == ContentId.Create("classic.action.pc_upgrade_office"))
+				{
+					Assert.AreEqual(isAvailable, action.IsAvailable);
+					Assert.AreEqual(failure, action.Failure);
+
+					return;
+				}
+			}
+
+			Assert.Fail("The office PC upgrade was not returned by the session projection");
+		}
+
+		private static void AssertSaveDataEqual(GameSessionSaveData expected, GameSessionSaveData actual)
+		{
+			Assert.AreEqual(expected.ContentVersion, actual.ContentVersion);
+			Assert.AreEqual(expected.GameSeed, actual.GameSeed);
+			Assert.AreEqual(expected.TotalMinutes, actual.TotalMinutes);
+			Assert.AreEqual(expected.RandomState, actual.RandomState);
+			Assert.AreEqual(expected.PcRating, actual.PcRating);
+			Assert.AreEqual(expected.Character.Money.Cents, actual.Character.Money.Cents);
+			Assert.AreEqual(expected.Character.Xp, actual.Character.Xp);
+			Assert.AreEqual(expected.Character.Karma, actual.Character.Karma);
+			Assert.AreEqual(expected.Character.Satiety, actual.Character.Satiety);
+			Assert.AreEqual(expected.Character.SatietyRemainder, actual.Character.SatietyRemainder);
+			Assert.AreEqual(expected.Character.Energy, actual.Character.Energy);
 		}
 
 		private static GameSessionLifecycleService CreateService(FakeSessionSavePort savePort)

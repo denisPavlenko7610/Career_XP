@@ -29,6 +29,7 @@ namespace CareerXP
 			Satiety = state.Character.Satiety;
 			SatietyRemainder = state.Character.SatietyRemainder;
 			Energy = state.Character.Energy;
+			PcRating = state.PcRating;
 			KarmaStatus = GetKarmaStatus(Karma);
 		}
 
@@ -49,6 +50,8 @@ namespace CareerXP
 		public int SatietyRemainder { get; }
 
 		public int Energy { get; }
+
+		public int PcRating { get; }
 
 		public KarmaStatus KarmaStatus { get; }
 

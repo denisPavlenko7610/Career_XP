@@ -29,6 +29,7 @@ namespace CareerXP.Infrastructure.Persistence
 					ReadInt32(root, "contentVersion");
 					ReadInt64(root, "gameSeed");
 					ReadUInt64(root, "rngState");
+					ReadInt32(root, "pcRating");
 
 					JsonElement clock = ReadObject(root, "clock");
 					ReadInt64(clock, "totalMinutes");
@@ -65,6 +66,11 @@ namespace CareerXP.Infrastructure.Persistence
 			if (data.contentVersion <= 0)
 			{
 				throw new InvalidSaveDataException("The content version must be positive.");
+			}
+
+			if (data.pcRating < 0 || data.pcRating > StartingConfig.MaximumPcRating)
+			{
+				throw new InvalidSaveDataException("PC rating is outside the supported range.");
 			}
 
 			if (data.clock == null)

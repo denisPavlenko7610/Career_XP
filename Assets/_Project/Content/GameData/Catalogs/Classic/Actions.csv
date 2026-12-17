@@ -1,7 +1,8 @@
-id,nameKey,durationMinutes,costMinor,rewardMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId
-classic.action.study,classic.action.study.name,60,0,0,0,0,,12,-5,0,0,always
-classic.action.simple_order,classic.action.simple_order.name,60,0,1200,15,20,,10,-8,0,0,always
-classic.action.food_aid,classic.action.food_aid.name,60,0,0,0,0,99,0,0,15,0,food_aid_if_needed
-classic.action.work_1,classic.action.work_1.name,60,0,0,15,20,,0,-8,0,0,rank_work
-classic.action.work_2,classic.action.work_2.name,120,0,0,15,20,,0,-16,0,0,rank_work
-classic.action.work_4,classic.action.work_4.name,240,0,0,15,20,,0,-32,0,0,rank_work
+id,nameKey,durationMinutes,costMinor,rewardMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId,targetPcRating
+classic.action.study,classic.action.study.name,60,0,0,0,0,,12,-5,0,0,always,
+classic.action.simple_order,classic.action.simple_order.name,60,0,1200,15,20,,10,-8,0,0,always,
+classic.action.food_aid,classic.action.food_aid.name,60,0,0,0,0,99,0,0,15,0,food_aid_if_needed,
+classic.action.work_1,classic.action.work_1.name,60,0,0,15,20,,0,-8,0,0,rank_work,
+classic.action.work_2,classic.action.work_2.name,120,0,0,15,20,,0,-16,0,0,rank_work,
+classic.action.work_4,classic.action.work_4.name,240,0,0,15,20,,0,-32,0,0,rank_work,
+classic.action.pc_upgrade_office,classic.action.pc_upgrade_office.name,5,25000,0,0,0,,0,0,0,0,always,25

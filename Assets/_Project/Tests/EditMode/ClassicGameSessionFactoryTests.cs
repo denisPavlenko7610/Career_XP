@@ -11,8 +11,8 @@ namespace CareerXP.Tests
 		{
 			private readonly Dictionary<string, string> _texts = new Dictionary<string, string>
 			{
-				{ StartingConfigLoader.BalancePath, "id,value\nstartMoneyMinor,15000\nstartXp,0\nstartKarma,0\nstartSatiety,80\nstartEnergy,85\nstartMinute,480\nsatietyLossPerHour,3\nmonthDays,30\n" },
-				{ ContentVersionLoader.Path, "contentVersion\n2\n" }
+				{ StartingConfigLoader.BalancePath, "id,value\nstartMoneyMinor,15000\nstartXp,0\nstartKarma,0\nstartSatiety,80\nstartEnergy,85\nstartMinute,480\nstartPcRating,10\nsatietyLossPerHour,3\nmonthDays,30\n" },
+				{ ContentVersionLoader.Path, "contentVersion\n3\n" }
 			};
 
 			public Task<string> ReadTextAsync(string path)
@@ -29,7 +29,7 @@ namespace CareerXP.Tests
 			GameSessionState session = await factory.CreateNewAsync(1234);
 
 			Assert.AreEqual(1234, session.GameSeed);
-			Assert.AreEqual(2, session.ContentVersion);
+			Assert.AreEqual(3, session.ContentVersion);
 			Assert.AreEqual(15000, session.State.Character.MoneyMinor);
 			Assert.AreEqual(0, session.State.Character.Xp);
 			Assert.AreEqual(0, session.State.Character.Karma);

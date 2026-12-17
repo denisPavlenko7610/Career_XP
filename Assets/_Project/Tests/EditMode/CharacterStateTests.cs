@@ -23,7 +23,8 @@ namespace CareerXP.Tests
 				+ "startKarma," + karma + ",point\n"
 				+ "startSatiety," + satiety + ",point\n"
 				+ "startEnergy," + energy + ",point\n"
-				+ "startMinute," + minute + ",minute\n";
+				+ "startMinute," + minute + ",minute\n"
+				+ "startPcRating,10,point\n";
 		}
 
 		private static StartingConfig Load(string text)
@@ -44,6 +45,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(80, state.Satiety);
 			Assert.AreEqual(85, state.Energy);
 			Assert.AreEqual(8 * 60, config.StartMinute);
+			Assert.AreEqual(10, config.PcRating);
 		}
 
 		[Test]
@@ -97,6 +99,25 @@ namespace CareerXP.Tests
 			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(() => new StartingConfig(money, xp, karma, satiety, energy, minute));
 
 			Assert.AreEqual(field, exception.ParamName);
+		}
+
+		[TestCase(0)]
+		[TestCase(120)]
+		public void StartingConfig_PcRatingBoundary_IsAccepted(int pcRating)
+		{
+			StartingConfig config = new StartingConfig(0, 0, 0, 0, 0, 0, pcRating);
+
+			Assert.AreEqual(pcRating, config.PcRating);
+		}
+
+		[TestCase(-1)]
+		[TestCase(121)]
+		public void StartingConfig_PcRatingOutsideBoundary_IsRejected(int pcRating)
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => new StartingConfig(0, 0, 0, 0, 0, 0, pcRating));
+
+			Assert.AreEqual("startPcRating", exception.ParamName);
 		}
 
 		[Test]

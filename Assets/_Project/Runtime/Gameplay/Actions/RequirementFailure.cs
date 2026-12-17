@@ -7,6 +7,7 @@ namespace CareerXP
 		SatietyTooLow,
 		SatietyTooHigh,
 		NotEnoughMoney,
+		PcUpgradeAlreadyOwned,
 		XpTooLow,
 		KarmaTooLow,
 		PcRatingTooLow,

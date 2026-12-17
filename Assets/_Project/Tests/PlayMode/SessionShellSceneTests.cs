@@ -83,10 +83,15 @@ namespace CareerXP.Tests
 			return new ContentCatalog<ActionDefinition>(new ActionDefinition[] { action });
 		}
 
-		private static GameState CreateProfileState(int satiety, int energy)
+		private static GameState CreateProfileState(
+			int satiety,
+			int energy,
+			long moneyMinor = 15000,
+			int pcRating = StartingConfig.DefaultPcRating
+		)
 		{
 			return GameState.StartNew(
-				new StartingConfig(15000, 0, 0, satiety, energy, 480),
+				new StartingConfig(moneyMinor, 0, 0, satiety, energy, 480, pcRating),
 				new NeedsConfig(3),
 				new GameCalendar(30),
 				17);
@@ -215,6 +220,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Rank: Novice", root.Q<Label>(ProfilePanelView.RankName).text);
 			Assert.AreEqual("IT XP: 0", root.Q<Label>(ProfilePanelView.XpName).text);
 			Assert.AreEqual("Karma: 0 — Citizen", root.Q<Label>(ProfilePanelView.KarmaName).text);
+			Assert.AreEqual("PC rating: 10", root.Q<Label>(ProfilePanelView.PcRatingName).text);
 			Assert.AreEqual("Balance: $150.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
 			Assert.AreEqual("Time: Day 1, 08:00", root.Q<Label>(SessionShellView.TimeName).text);
 
@@ -234,6 +240,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Money: $155.00", root.Q<Label>(SessionShellView.MoneyName).text);
 			Assert.AreEqual("Time: Day 1, 09:00", root.Q<Label>(SessionShellView.TimeName).text);
 			Assert.AreEqual("IT XP: 25", root.Q<Label>(ProfilePanelView.XpName).text);
+			Assert.AreEqual("PC rating: 10", root.Q<Label>(ProfilePanelView.PcRatingName).text);
 			Assert.AreEqual("Balance: $155.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
 			Assert.AreEqual(77f, root.Q<ProgressBar>(ProfilePanelView.SatietyBarName).value);
 			Assert.AreEqual(75f, root.Q<ProgressBar>(ProfilePanelView.EnergyBarName).value);
@@ -302,7 +309,7 @@ namespace CareerXP.Tests
 				Assert.IsFalse(catalogLoadTask.IsFaulted, catalogLoadTask.Exception?.ToString());
 			}
 
-			GameState state = CreateProfileState(100, 15);
+			GameState state = CreateProfileState(100, 15, 25000);
 			session.ReplaceState(new GameSessionState(state, 17, 1));
 			GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, catalogProvider.Catalog.Actions);
 
@@ -328,7 +335,7 @@ namespace CareerXP.Tests
 
 			foreach (ActionQueryResult action in before.Actions)
 			{
-				if (action.ActionId.Value == "classic.action.simple_order")
+				if (action.ActionId.Value == "classic.action.pc_upgrade_office")
 				{
 					availableAction = action;
 					hasAvailableAction = action.IsAvailable;
@@ -337,7 +344,7 @@ namespace CareerXP.Tests
 				}
 			}
 
-			Assert.IsTrue(hasAvailableAction, "Simple order must be available at the exact energy threshold");
+			Assert.IsTrue(hasAvailableAction, "The office PC upgrade must be available at the exact price");
 
 			ActionCommandHandler handler = new ActionCommandHandler(state, catalogProvider.Catalog.Actions);
 			FakeSessionSavePort savePort = new FakeSessionSavePort();
@@ -359,6 +366,10 @@ namespace CareerXP.Tests
 
 			Assert.IsTrue(commandTask.Result.CommandResult.Succeeded);
 			Assert.AreEqual(1, savePort.SaveCalls);
+			Assert.AreEqual(25, state.PcRating);
+			Assert.AreEqual("PC rating: 25", root.Q<Label>(ProfilePanelView.PcRatingName).text);
+			Assert.AreEqual("Balance: $0.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
+			Assert.AreEqual("Time: Day 1, 08:05", root.Q<Label>(SessionShellView.TimeName).text);
 			Assert.IsTrue(query.TryGetProjection(out GameSessionProjection after));
 			Assert.AreEqual(before.Revision + 1, after.Revision);
 			bool actionIsUnavailable = false;
@@ -374,6 +385,12 @@ namespace CareerXP.Tests
 				if (action.ActionId.Value == availableAction.ActionId.Value)
 				{
 					actionIsUnavailable = !action.IsAvailable;
+					Assert.AreEqual(
+						"PC rating after action: 25",
+						card.Q<Label>(ActionCardView.PcRatingName).text);
+					Assert.AreEqual(
+						"Unavailable: this PC level is already owned.",
+						card.Q<Label>(ActionCardView.FailureMessageName).text);
 				}
 			}
 
@@ -588,6 +605,7 @@ namespace CareerXP.Tests
 			yield return null;
 
 			Assert.AreEqual("Досвід IT: 0", root.Q<Label>(ProfilePanelView.XpName).text);
+			Assert.AreEqual("Рейтинг ПК: 10", root.Q<Label>(ProfilePanelView.PcRatingName).text);
 			Assert.IsTrue(root.Q<Label>(ProfilePanelView.MoneyName).text.StartsWith("Баланс: "));
 			Assert.AreEqual("Ситість", root.Q<ProgressBar>(ProfilePanelView.SatietyBarName).title);
 			Assert.AreEqual("Енергія", root.Q<ProgressBar>(ProfilePanelView.EnergyBarName).title);
@@ -600,6 +618,7 @@ namespace CareerXP.Tests
 			yield return null;
 
 			Assert.AreEqual("Опыт IT: 0", root.Q<Label>(ProfilePanelView.XpName).text);
+			Assert.AreEqual("Рейтинг ПК: 10", root.Q<Label>(ProfilePanelView.PcRatingName).text);
 			Assert.IsTrue(root.Q<Label>(ProfilePanelView.MoneyName).text.StartsWith("Баланс: "));
 			Assert.AreEqual("Сытость", root.Q<ProgressBar>(ProfilePanelView.SatietyBarName).title);
 			Assert.AreEqual("Энергия", root.Q<ProgressBar>(ProfilePanelView.EnergyBarName).title);

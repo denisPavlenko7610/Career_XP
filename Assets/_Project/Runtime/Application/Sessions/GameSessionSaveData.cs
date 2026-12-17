@@ -4,7 +4,14 @@ namespace CareerXP
 {
 	public sealed class GameSessionSaveData
 	{
-		public GameSessionSaveData(int contentVersion, long gameSeed, CharacterSnapshot character, long totalMinutes, ulong randomState)
+		public GameSessionSaveData(
+			int contentVersion,
+			long gameSeed,
+			CharacterSnapshot character,
+			long totalMinutes,
+			ulong randomState,
+			int pcRating = StartingConfig.DefaultPcRating
+		)
 		{
 			if (contentVersion <= 0)
 			{
@@ -16,11 +23,17 @@ namespace CareerXP
 				throw new ArgumentOutOfRangeException(nameof(totalMinutes), totalMinutes, "totalMinutes must not be negative");
 			}
 
+			if (pcRating < 0 || pcRating > StartingConfig.MaximumPcRating)
+			{
+				throw new ArgumentOutOfRangeException(nameof(pcRating), pcRating, "pcRating is outside the supported range");
+			}
+
 			ContentVersion = contentVersion;
 			GameSeed = gameSeed;
 			Character = character;
 			TotalMinutes = totalMinutes;
 			RandomState = randomState;
+			PcRating = pcRating;
 		}
 
 		public int ContentVersion { get; }
@@ -32,5 +45,7 @@ namespace CareerXP
 		public long TotalMinutes { get; }
 
 		public ulong RandomState { get; }
+
+		public int PcRating { get; }
 	}
 }

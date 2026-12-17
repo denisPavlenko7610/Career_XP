@@ -30,7 +30,8 @@ namespace CareerXP.Infrastructure.Content
 					ReadInt(rows, "startKarma"),
 					ReadInt(rows, "startSatiety"),
 					ReadInt(rows, "startEnergy"),
-					ReadInt(rows, "startMinute"));
+					ReadInt(rows, "startMinute"),
+					ReadInt(rows, "startPcRating"));
 			}
 			catch (ArgumentOutOfRangeException exception)
 			{

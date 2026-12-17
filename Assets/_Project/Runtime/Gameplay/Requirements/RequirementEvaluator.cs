@@ -44,6 +44,11 @@ namespace CareerXP
 
 		public static RequirementResult CheckAction(ActionDefinition action, CharacterState state)
 		{
+			return CheckAction(action, state, StartingConfig.DefaultPcRating);
+		}
+
+		public static RequirementResult CheckAction(ActionDefinition action, CharacterState state, int pcRating)
+		{
 			if (action == null)
 			{
 				throw new ArgumentNullException(nameof(action));
@@ -52,6 +57,11 @@ namespace CareerXP
 			if (state == null)
 			{
 				throw new ArgumentNullException(nameof(state));
+			}
+
+			if (action.Effects.TargetPcRating.HasValue && action.Effects.TargetPcRating.Value <= pcRating)
+			{
+				return RequirementResult.Fail(RequirementFailure.PcUpgradeAlreadyOwned, action.Id);
 			}
 
 			RequirementFailure failure = action.Requirements.Check(state);

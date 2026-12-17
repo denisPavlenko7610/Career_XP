@@ -32,7 +32,13 @@ namespace CareerXP.Infrastructure.Content
 					row.GetInt("durationMinutes"),
 					row.GetLong("costMinor"),
 					new ActionRequirement(id, row.GetInt("minimumEnergy"), row.GetInt("minimumSatiety"), row.GetOptionalInt("maximumSatiety")),
-					new ActionEffect(id, row.GetInt("rewardXp"), row.GetInt("energyDelta"), row.GetInt("satietyDelta"), row.GetLong("rewardMinor")),
+					new ActionEffect(
+						id,
+						row.GetInt("rewardXp"),
+						row.GetInt("energyDelta"),
+						row.GetInt("satietyDelta"),
+						row.GetLong("rewardMinor"),
+						row.GetOptionalInt("targetPcRating")),
 					row.GetInt("cooldownMinutes"),
 					row.GetString("handlerId"));
 			});

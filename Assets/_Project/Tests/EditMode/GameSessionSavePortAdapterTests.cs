@@ -11,7 +11,7 @@ namespace CareerXP.Tests
 		{
 			GameSessionSavePortAdapter adapter = new GameSessionSavePortAdapter(new InMemorySavePort());
 			CharacterSnapshot character = new CharacterSnapshot(Money.FromCents(9876), 234, -5, 65, 12, 72);
-			GameSessionSaveData expected = new GameSessionSaveData(2, -123, character, 98765, 456789UL);
+			GameSessionSaveData expected = new GameSessionSaveData(2, -123, character, 98765, 456789UL, 25);
 
 			SaveResult<GameSessionSaveData> saved = await adapter.SaveAsync(expected);
 			SaveResult<GameSessionSaveData> loaded = await adapter.LoadAsync();
@@ -22,6 +22,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(expected.GameSeed, loaded.Data.GameSeed);
 			Assert.AreEqual(expected.TotalMinutes, loaded.Data.TotalMinutes);
 			Assert.AreEqual(expected.RandomState, loaded.Data.RandomState);
+			Assert.AreEqual(expected.PcRating, loaded.Data.PcRating);
 			Assert.AreEqual(expected.Character.Money, loaded.Data.Character.Money);
 			Assert.AreEqual(expected.Character.Xp, loaded.Data.Character.Xp);
 			Assert.AreEqual(expected.Character.SatietyRemainder, loaded.Data.Character.SatietyRemainder);

@@ -14,6 +14,7 @@ namespace CareerXP.Presentation
 		public const string XpName = "action-card-xp";
 		public const string EnergyName = "action-card-energy";
 		public const string SatietyName = "action-card-satiety";
+		public const string PcRatingName = "action-card-pc-rating";
 		public const string RequirementsTitleName = "action-card-requirements-title";
 		public const string MinimumEnergyName = "action-card-requirement-energy";
 		public const string MinimumSatietyName = "action-card-requirement-satiety-min";
@@ -33,6 +34,7 @@ namespace CareerXP.Presentation
 		private readonly Label _xp;
 		private readonly Label _energy;
 		private readonly Label _satiety;
+		private readonly Label _pcRating;
 		private readonly VisualElement _requirements;
 		private readonly VisualElement _failureContainer;
 		private readonly Label _failureIcon;
@@ -74,6 +76,7 @@ namespace CareerXP.Presentation
 			_xp = CreateLabel(XpName, "text-body");
 			_energy = CreateLabel(EnergyName, "text-body");
 			_satiety = CreateLabel(SatietyName, "text-body");
+			_pcRating = CreateLabel(PcRatingName, "text-body");
 			_requirements = new VisualElement();
 			_requirements.name = "action-card-requirements";
 			_requirements.AddToClassList("action-card-requirements");
@@ -103,6 +106,7 @@ namespace CareerXP.Presentation
 			Root.Add(_xp);
 			Root.Add(_energy);
 			Root.Add(_satiety);
+			Root.Add(_pcRating);
 			Root.Add(_requirements);
 			Root.Add(_failureContainer);
 			Root.Add(_performButton);
@@ -140,6 +144,10 @@ namespace CareerXP.Presentation
 			_xp.text = _localization.Get("action.card.xp", FormatSigned(result.RewardXp, culture));
 			_energy.text = _localization.Get("action.card.energy", FormatSigned(result.EnergyDelta, culture));
 			_satiety.text = _localization.Get("action.card.satiety", FormatSigned(result.SatietyDelta, culture));
+			_pcRating.style.display = result.TargetPcRating.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+			_pcRating.text = result.TargetPcRating.HasValue
+				? _localization.Get("action.card.pc-rating", result.TargetPcRating.Value.ToString("N0", culture))
+				: string.Empty;
 			_performButton.text = _localization.Get(_isBusy ? "action.card.busy" : "action.card.perform");
 			_performButton.SetEnabled(!_isBusy && result.IsAvailable);
 			_failureContainer.style.display = result.IsAvailable ? DisplayStyle.None : DisplayStyle.Flex;
@@ -301,6 +309,8 @@ namespace CareerXP.Presentation
 					return "action.card.locked.satiety.maximum";
 				case RequirementFailure.NotEnoughMoney:
 					return "action.card.locked.money";
+				case RequirementFailure.PcUpgradeAlreadyOwned:
+					return "action.card.locked.pc-upgrade-owned";
 				case RequirementFailure.XpTooLow:
 					return "action.card.locked.xp";
 				case RequirementFailure.KarmaTooLow:

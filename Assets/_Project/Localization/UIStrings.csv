@@ -50,12 +50,16 @@ action.card.reward,Reward: {0},Нагорода: {0},Награда: {0}
 action.card.xp,XP: {0},Досвід: {0},Опыт: {0}
 action.card.energy,Energy: {0},Енергія: {0},Энергия: {0}
 action.card.satiety,Satiety: {0},Ситість: {0},Сытость: {0}
+action.card.pc-rating,PC rating after action: {0},Рейтинг ПК після дії: {0},Рейтинг ПК после действия: {0}
+profile.pc-rating,PC rating: {0},Рейтинг ПК: {0},Рейтинг ПК: {0}
 action.card.requirements,Requirements,Вимоги,Требования
 action.card.requirements.none,No additional requirements,Додаткових вимог немає,Дополнительных требований нет
 action.card.requirement.energy,Requires energy at least {0},Потрібна енергія щонайменше {0},Требуется энергия не ниже {0}
 action.card.requirement.satiety.minimum,Requires satiety at least {0},Потрібна ситість щонайменше {0},Требуется сытость не ниже {0}
 action.card.requirement.satiety.maximum,Requires satiety at most {0},Потрібна ситість не вище {0},Требуется сытость не выше {0}
 action.card.perform,Perform,Виконати,Выполнить
+classic.action.pc_upgrade_office.name,Upgrade to office PC,Оновити до офісного ПК,Улучшить ПК до офисного
+action.card.locked.pc-upgrade-owned,Unavailable: this PC level is already owned.,Недоступно: цей рівень ПК уже придбано.,Недоступно: этот уровень ПК уже приобретён.
 action.card.busy,Working...,Виконується...,Выполняется...
 action.result.success,Money: {0}; XP: {1},Гроші: {0}; досвід: {1},Деньги: {0}; опыт: {1}
 action.result.busy,An action is already in progress.,Зараз уже виконується дія.,Действие уже выполняется.

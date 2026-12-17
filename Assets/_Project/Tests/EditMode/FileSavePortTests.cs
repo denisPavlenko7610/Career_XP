@@ -58,6 +58,7 @@ namespace CareerXP.Tests
 				contentVersion = 1,
 				gameSeed = long.MinValue,
 				rngState = 0,
+				pcRating = 0,
 				clock = new SaveClockData { totalMinutes = 0 },
 				character = new SaveCharacterData
 				{
@@ -79,6 +80,7 @@ namespace CareerXP.Tests
 				contentVersion = int.MaxValue,
 				gameSeed = long.MaxValue,
 				rngState = ulong.MaxValue,
+				pcRating = StartingConfig.MaximumPcRating,
 				clock = new SaveClockData { totalMinutes = long.MaxValue },
 				character = new SaveCharacterData
 				{
@@ -252,6 +254,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(SaveStatus.Succeeded, firstLoad.Status);
 			Assert.AreEqual(SaveData.CurrentSchemaVersion, firstLoad.Data.schemaVersion);
 			Assert.AreEqual(0, firstLoad.Data.character.satietyRemainder);
+			Assert.AreEqual(StartingConfig.DefaultPcRating, firstLoad.Data.pcRating);
 			Assert.AreEqual(70, firstLoad.Data.character.satiety);
 			Assert.AreEqual(SaveStatus.Succeeded, secondLoad.Status);
 			Assert.AreEqual(firstLoad.Data.schemaVersion, secondLoad.Data.schemaVersion);
@@ -270,6 +273,22 @@ namespace CareerXP.Tests
 			Assert.AreEqual(SaveStatus.Succeeded, backupLoad.Status);
 			Assert.AreEqual(SaveData.CurrentSchemaVersion, backupLoad.Data.schemaVersion);
 			Assert.AreEqual(0, backupLoad.Data.character.satietyRemainder);
+		}
+
+		[Test]
+		public async Task LoadAsync_WhenSchemaOne_MigratesDefaultPcRatingWithoutRewritingPrimary()
+		{
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			string payload = "{\"schemaVersion\":1,\"contentVersion\":1,\"gameSeed\":42,\"rngState\":42,\"clock\":{\"totalMinutes\":120},\"character\":{\"xp\":5,\"karma\":0,\"satiety\":70,\"satietyRemainder\":0,\"energy\":80},\"wallet\":{\"balanceCents\":1500}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(primaryPath, payload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual(StartingConfig.DefaultPcRating, loaded.Data.pcRating);
+			Assert.AreEqual(payload, File.ReadAllText(primaryPath));
 		}
 
 		[Test]
@@ -299,12 +318,14 @@ namespace CareerXP.Tests
 		[TestCase("energyBelow")]
 		[TestCase("energyAbove")]
 		[TestCase("balance")]
+		[TestCase("pcRatingBelow")]
+		[TestCase("pcRatingAbove")]
 		public async Task LoadAsync_WhenSaveFieldIsOutsideSupportedRange_ReturnsInvalidDataWithoutChangingPrimary(string fieldName)
 		{
 			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
 			SaveData invalidData = CreateSaveData(1000);
 
-				switch (fieldName)
+			switch (fieldName)
 			{
 				case "schemaVersion":
 					invalidData.schemaVersion = -1;
@@ -358,6 +379,14 @@ namespace CareerXP.Tests
 					invalidData.wallet.balanceCents = -1;
 
 					break;
+				case "pcRatingBelow":
+					invalidData.pcRating = -1;
+
+					break;
+				case "pcRatingAbove":
+					invalidData.pcRating = StartingConfig.MaximumPcRating + 1;
+
+					break;
 				default:
 					Assert.Fail("Unexpected field name: " + fieldName);
 
@@ -391,6 +420,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(0, primary.Data.character.satiety);
 			Assert.AreEqual(59, primary.Data.character.satietyRemainder);
 			Assert.AreEqual(100, primary.Data.character.energy);
+			Assert.AreEqual(0, primary.Data.pcRating);
 			Assert.AreEqual(0, primary.Data.wallet.balanceCents);
 		}
 
@@ -411,6 +441,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(100, primary.Data.character.satiety);
 			Assert.AreEqual(0, primary.Data.character.satietyRemainder);
 			Assert.AreEqual(0, primary.Data.character.energy);
+			Assert.AreEqual(StartingConfig.MaximumPcRating, primary.Data.pcRating);
 			Assert.AreEqual(long.MaxValue, primary.Data.wallet.balanceCents);
 		}
 

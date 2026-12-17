@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text;
 using System.Text.Json;
+using CareerXP;
 using RD.Save;
 
 namespace CareerXP.Infrastructure.Persistence
@@ -22,6 +23,10 @@ namespace CareerXP.Infrastructure.Persistence
 				{
 					payload = MigrateZeroToOne(payload);
 				}
+				else if (version == 1)
+				{
+					payload = MigrateOneToTwo(payload);
+				}
 				else
 				{
 					throw new InvalidSaveDataException("The save schema version has no migration path.");
@@ -38,6 +43,55 @@ namespace CareerXP.Infrastructure.Persistence
 			}
 
 			return payload;
+		}
+
+		private static string MigrateOneToTwo(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+					bool hasPcRating = false;
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 2);
+							}
+							else if (property.Name == "pcRating")
+							{
+								property.WriteTo(writer);
+								hasPcRating = true;
+							}
+							else
+							{
+								property.WriteTo(writer);
+							}
+						}
+
+						if (!hasPcRating)
+						{
+							writer.WriteNumber("pcRating", StartingConfig.DefaultPcRating);
+						}
+
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
 		}
 
 		private static int ReadSchemaVersion(string payload)

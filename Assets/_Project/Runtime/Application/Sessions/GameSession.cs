@@ -81,7 +81,13 @@ namespace CareerXP
 
 			GameStateSnapshot snapshot = State.Capture();
 
-			return new GameSessionSaveData(ContentVersion, GameSeed, snapshot.Character, snapshot.Minute, snapshot.RandomState);
+			return new GameSessionSaveData(
+				ContentVersion,
+				GameSeed,
+				snapshot.Character,
+				snapshot.Minute,
+				snapshot.RandomState,
+				snapshot.PcRating);
 		}
 
 		public bool IsDisposed

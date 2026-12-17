@@ -57,6 +57,7 @@ RANGE_FIELDS = {
 	"minimumEnergy": (Decimal("0"), Decimal("100")),
 	"minimumSatiety": (Decimal("0"), Decimal("100")),
 	"maximumSatiety": (Decimal("0"), Decimal("100")),
+	"targetPcRating": (Decimal("1"), Decimal("120")),
 	"minKarma": (Decimal("-100"), Decimal("100")),
 	"maxKarma": (Decimal("-100"), Decimal("100")),
 	"correctIndex": (Decimal("0"), Decimal("2")),

@@ -1,16 +1,18 @@
 using System;
+using CareerXP;
 
 namespace CareerXP.Infrastructure.Persistence
 {
 	[Serializable]
 	public sealed class SaveData
 	{
-		public const int CurrentSchemaVersion = 1;
+		public const int CurrentSchemaVersion = 2;
 
 		public int schemaVersion = CurrentSchemaVersion;
 		public int contentVersion;
 		public long gameSeed;
 		public ulong rngState;
+		public int pcRating = StartingConfig.DefaultPcRating;
 		public SaveClockData clock;
 		public SaveCharacterData character;
 		public SaveWalletData wallet;

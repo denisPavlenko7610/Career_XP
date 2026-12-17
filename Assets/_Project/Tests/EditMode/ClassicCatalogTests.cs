@@ -17,7 +17,7 @@ namespace CareerXP.Tests
 			}
 		}
 
-		private const string ActionsHeader = "id,nameKey,durationMinutes,costMinor,rewardMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId\n";
+		private const string ActionsHeader = "id,nameKey,durationMinutes,costMinor,rewardMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId,targetPcRating\n";
 		private const string FoodHeader = "id,nameKey,priceMinor,durationMinutes,satietyGain\n";
 		private const string RestHeader = "id,nameKey,priceMinor,durationMinutes,energyGain\n";
 		private const string RanksHeader = "id,nameKey,rank,xpRequired,payMinorPerHour,minPcRating,requiredCourseId,minKarma,tournamentWinsRequired\n";
@@ -30,7 +30,7 @@ namespace CareerXP.Tests
 
 		private static ClassicCatalogLoader Loader(string actions = null, string food = null, string rest = null, string ranks = null, string gigs = null)
 		{
-			string a = actions ?? ActionsHeader + "classic.action.study,k,60,0,0,0,0,,12,-5,0,0,always\n";
+			string a = actions ?? ActionsHeader + "classic.action.study,k,60,0,0,0,0,,12,-5,0,0,always,\n";
 			string f = food ?? FoodHeader + "classic.food.1,k,500,30,35\n";
 			string r = rest ?? RestHeader + "classic.rest.1,k,0,120,25\n";
 			string k = ranks ?? RanksHeader + "classic.rank.01,k,1,0,800,10,,-100,0\n";
@@ -58,7 +58,7 @@ namespace CareerXP.Tests
 
 			ClassicCatalog catalog = loader.Load();
 
-			Assert.AreEqual(20, catalog.Actions.Count);
+			Assert.AreEqual(21, catalog.Actions.Count);
 			Assert.AreEqual(8, catalog.Food.Count);
 			Assert.AreEqual(6, catalog.Rest.Count);
 			Assert.AreEqual(10, catalog.Ranks.Count);
@@ -97,9 +97,20 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Load_OfficePcUpgrade_HasExpectedPriceAndTargetRating()
+		{
+			ClassicCatalogLoader loader = new ClassicCatalogLoader(path => File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8));
+			ActionDefinition upgrade = loader.Load().Actions.Get(ContentId.Create("classic.action.pc_upgrade_office"));
+
+			Assert.AreEqual(25000, upgrade.CostMinor);
+			Assert.AreEqual(5, upgrade.DurationMinutes);
+			Assert.AreEqual(25, upgrade.Effects.TargetPcRating.Value);
+		}
+
+		[Test]
 		public void Load_ActionRequirementBoundaryValues_AreAccepted()
 		{
-			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.boundary,k,60,0,0,0,100,100,0,0,0,0,always\n");
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.boundary,k,60,0,0,0,100,100,0,0,0,0,always,\n");
 
 			ActionRequirement requirements = loader.Load().Actions.Get(ContentId.Create("classic.action.boundary")).Requirements;
 
@@ -111,7 +122,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_ActionRequirementAboveBoundary_IsRefusedWithPathLineIdAndField()
 		{
-			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.work_1,k,60,0,0,101,20,,0,-8,0,0,rank_work\n");
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.work_1,k,60,0,0,101,20,,0,-8,0,0,rank_work,\n");
 
 			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
 
@@ -123,7 +134,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_ActionMaximumBelowMinimum_IsRefused()
 		{
-			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.food_aid,k,60,0,0,0,20,19,0,0,15,0,food_aid_if_needed\n");
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.food_aid,k,60,0,0,0,20,19,0,0,15,0,food_aid_if_needed,\n");
 
 			Assert.Throws<CatalogImportException>(() => loader.Load());
 		}
@@ -172,7 +183,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_MalformedId_IsRefused()
 		{
-			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "Bad Id,k,60,0,0,0,,12,-5,0,0,always\n");
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "Bad Id,k,60,0,0,0,0,,0,0,0,0,always,\n");
 
 			Assert.Throws<CatalogImportException>(() => loader.Load());
 		}

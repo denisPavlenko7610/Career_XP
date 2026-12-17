@@ -25,7 +25,7 @@ namespace CareerXP
 
 			foreach (ActionDefinition action in _actions.All)
 			{
-				RequirementResult requirement = RequirementEvaluator.CheckAction(action, _state.Character);
+				RequirementResult requirement = RequirementEvaluator.CheckAction(action, _state.Character, _state.PcRating);
 				results.Add(new ActionQueryResult(action, requirement));
 			}
 
@@ -42,7 +42,7 @@ namespace CareerXP
 				return new ActionForecast(CommandStatus.UnknownAction, RequirementFailure.None, beforeView, beforeView);
 			}
 
-			RequirementResult requirement = RequirementEvaluator.CheckAction(action, _state.Character);
+			RequirementResult requirement = RequirementEvaluator.CheckAction(action, _state.Character, _state.PcRating);
 
 			if (!requirement.IsMet)
 			{
