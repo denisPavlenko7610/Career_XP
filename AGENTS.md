@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Career XP is a 2D, UI-driven career and economy simulator (Programmer Simulator, later Life Simulator) for Android, Web
-and Windows / Microsoft Store. Unity 7000.0.0b1, URP 2D, UI Toolkit, VContainer. No 3D world, no mandatory server.
+and Windows / Microsoft Store. Unity 7000.0.0b1, URP 2D, UI Toolkit, RD.DependencyInjection. No 3D world, no mandatory server.
 Localization: EN, UK, RU.
 
 ## Language
@@ -43,11 +43,11 @@ Localization: EN, UK, RU.
 
 - Layers: Presentation → Application → Gameplay. Infrastructure implements Application ports and may reference Gameplay.
   Bootstrap composes everything. Details and the assembly table are in [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md).
-- Gameplay and Application are pure C# (`noEngineReferences`): no Unity, VContainer, UI, save format, SDK or ad types.
-- VContainer is the only DI container (UPM git package `jp.hadashikick.vcontainer`, version pinned in
-  `Packages/manifest.json`). Register every service in the installers under `Bootstrap/LifetimeScopes`, use
+- Gameplay and Application are pure C# (`noEngineReferences`): no Unity, dependency injection, UI, save format, SDK or ad types.
+- `RD.DependencyInjection` is the only DI container (linked from the sibling `../RD.DependencyInjection` checkout).
+  Register every service in the installers under `Bootstrap/LifetimeScopes`, use
   `Lifetime.Singleton` for application-wide services and `Lifetime.Scoped` for per-session state, and take dependencies
-  through the constructor. `[Inject]` methods only on MonoBehaviours that VContainer creates. Never call `Resolve`, build
+  through the constructor. `[Inject]` methods only on MonoBehaviours composed by a scope. Never call `Resolve`, build
   a container, `new` a service or use a static `Instance` outside Bootstrap and tests. No service locator.
 - No global event bus, no heavy singletons, no ECS, no network server.
 - Few large assemblies per layer, not one asmdef per mechanic. No Domain layer, ECS, global event bus or server without

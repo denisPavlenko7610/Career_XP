@@ -21,9 +21,10 @@ A01.07 stays open until the Android build is checked with touch and scrolling on
 
 - **Server.** The Web build is Brotli compressed: the host must send `Content-Encoding: br` for `.br` files and the
   right MIME types (`application/wasm`, `application/javascript`). A plain static server fails to start the player.
-- **Addressables.** The player requests `StreamingAssets/aa/StandaloneWindows64/gamedata_assets_all_*.bundle` and gets
-  404: the `GameData` group was last built for Windows. Rebuild the Addressables content for each target before a
-  player build (belongs to A01.08 automation and A02 content loading). The probe screen does not use it.
+- **Addressables.** A generic Pipeline `build run` bypasses the project's `BuildCommand`, so it can leave `GameData`
+  bundles built for `StandaloneWindows64` and cause a Web player 404. Run `Tools/Invoke-Check.ps1` with
+  `-Task Build -Target WebGL`; it invokes `BuildCommand`, which validates GameData and builds Addressables for the
+  active target before the player. The probe screen does not load GameData.
 - **Panel size.** The panel reports 1600 x 999 inside a canvas about 750 px wide: the DPI fallback makes the physical
   size scaling differ from the Editor. Same open scaling decision as in the panel scale finding above.
 - **Wheel.** Five wheel ticks move the list by about two rows; tune the scroll step with the list tokens.
@@ -41,8 +42,8 @@ A01.07 stays open until the Android build is checked with touch and scrolling on
   a device with a notch.
 - **Input.** `PointerDownEvent.pointerType` reports `mouse`, `touch` or `pen` and is shown on the screen. Buttons take
   navigation submit events, so keyboard and gamepad activation work with the same handler.
-- **VContainer.** `VContainerSettings.DisableScriptModifier` must stay on: the modifier rewrites `LifetimeScope`
-  subclasses into empty stubs on import.
+- **Dependency injection.** The active composition root uses `RD.DependencyInjection` lifetime scopes; there is no
+  project requirement for the former script-modifier workaround.
 - **Localization.** The language persists across scene loads because the service lives in the application scope. Tests
   reset it to English before each run.
 - **Unity Editor.** An unfocused Editor does not tick Play mode. `unity command editor set_auto_tick` fixes that for

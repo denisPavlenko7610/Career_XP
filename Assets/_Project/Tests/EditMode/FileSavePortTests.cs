@@ -1,0 +1,449 @@
+using System;
+using System.IO;
+using System.Reflection;
+using System.Threading.Tasks;
+using CareerXP.Infrastructure.Persistence;
+using NUnit.Framework;
+using RD.Save;
+
+namespace CareerXP.Tests
+{
+	public sealed class FileSavePortTests
+	{
+		private string _saveDirectory;
+		private FileSavePort _port;
+
+		[SetUp]
+		public void SetUp()
+		{
+			_saveDirectory = Path.Combine(Path.GetTempPath(), "CareerXP.SavePortTests." + Guid.NewGuid().ToString("N"));
+			_port = new FileSavePort(_saveDirectory);
+		}
+
+		[TearDown]
+		public void TearDown()
+		{
+			if (Directory.Exists(_saveDirectory))
+			{
+				Directory.Delete(_saveDirectory, true);
+			}
+		}
+
+		private static SaveData CreateSaveData(long balanceCents)
+		{
+			return new SaveData
+			{
+				schemaVersion = SaveData.CurrentSchemaVersion,
+				contentVersion = 17,
+				gameSeed = 123456789,
+				rngState = 987654321,
+				clock = new SaveClockData { totalMinutes = 2305 },
+				character = new SaveCharacterData
+				{
+					xp = 9876,
+					karma = -27,
+					satiety = 61,
+					satietyRemainder = 37,
+					energy = 84
+				},
+				wallet = new SaveWalletData { balanceCents = balanceCents }
+			};
+		}
+
+		private static SaveData CreateBoundarySaveData()
+		{
+			return new SaveData
+			{
+				schemaVersion = SaveData.CurrentSchemaVersion,
+				contentVersion = 1,
+				gameSeed = long.MinValue,
+				rngState = 0,
+				clock = new SaveClockData { totalMinutes = 0 },
+				character = new SaveCharacterData
+				{
+					xp = 0,
+					karma = -100,
+					satiety = 0,
+					satietyRemainder = 59,
+					energy = 100
+				},
+				wallet = new SaveWalletData { balanceCents = 0 }
+			};
+		}
+
+		private static SaveData CreateUpperBoundarySaveData()
+		{
+			return new SaveData
+			{
+				schemaVersion = SaveData.CurrentSchemaVersion,
+				contentVersion = int.MaxValue,
+				gameSeed = long.MaxValue,
+				rngState = ulong.MaxValue,
+				clock = new SaveClockData { totalMinutes = long.MaxValue },
+				character = new SaveCharacterData
+				{
+					xp = long.MaxValue,
+					karma = 100,
+					satiety = 100,
+					satietyRemainder = 0,
+					energy = 0
+				},
+				wallet = new SaveWalletData { balanceCents = long.MaxValue }
+			};
+		}
+
+		private static FileSaveStorage GetStorage(FileSavePort port)
+		{
+			FieldInfo field = typeof(FileSavePort).GetField("_storage", BindingFlags.Instance | BindingFlags.NonPublic);
+			Assert.IsNotNull(field);
+
+			return (FileSaveStorage)field.GetValue(port);
+		}
+
+		private static void SetAfterTempWritten(FileSavePort port, Action<string> callback)
+		{
+			FileSaveStorage storage = GetStorage(port);
+			PropertyInfo property = typeof(FileSaveStorage).GetProperty(
+				"AfterTempWritten",
+				BindingFlags.Instance | BindingFlags.NonPublic
+			);
+			Assert.IsNotNull(property);
+			property.SetValue(storage, callback);
+		}
+
+		[Test]
+		public async Task SaveAsync_WhenSuccessful_RoundTripsDataAndRotatesBackup()
+		{
+			SaveResult<SaveData> firstSave = await _port.SaveAsync(CreateSaveData(1000));
+			SaveResult<SaveData> backupBeforeSecondSave = await _port.LoadBackupAsync();
+			SaveResult<SaveData> secondSave = await _port.SaveAsync(CreateSaveData(2000));
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, firstSave.Status);
+			Assert.AreEqual(SaveStatus.NotFound, backupBeforeSecondSave.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, secondSave.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, primary.Status);
+			Assert.AreEqual(2000, primary.Data.wallet.balanceCents);
+			Assert.AreEqual(2305, primary.Data.clock.totalMinutes);
+			Assert.AreEqual(37, primary.Data.character.satietyRemainder);
+			Assert.AreEqual(SaveStatus.Succeeded, backup.Status);
+			Assert.AreEqual(1000, backup.Data.wallet.balanceCents);
+		}
+
+		[Test]
+		public async Task SaveAsync_WhenInterruptedBeforeReplace_PreservesPrimaryAndBackup()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+			await _port.SaveAsync(CreateSaveData(2000));
+			SetAfterTempWritten(_port, _ => throw new IOException("Injected interruption."));
+
+			SaveResult<SaveData> interruptedSave = await _port.SaveAsync(CreateSaveData(3000));
+
+			SetAfterTempWritten(_port, null);
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+
+			Assert.AreEqual(SaveStatus.Failed, interruptedSave.Status);
+			Assert.AreEqual(2000, primary.Data.wallet.balanceCents);
+			Assert.AreEqual(1000, backup.Data.wallet.balanceCents);
+		}
+
+		[Test]
+		public async Task SaveAsync_WhenDataIsNull_ReturnsInvalidDataWithoutChangingPrimary()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+
+			SaveResult<SaveData> failed = await _port.SaveAsync(null);
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.InvalidData, failed.Status);
+			Assert.AreEqual(1000, primary.Data.wallet.balanceCents);
+		}
+
+		[Test]
+		public async Task SaveAsync_WhenDataIsOutsideSupportedRanges_ReturnsInvalidDataWithoutChangingCopies()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+			await _port.SaveAsync(CreateSaveData(2000));
+			SaveData invalidData = CreateSaveData(3000);
+			invalidData.character.energy = -1;
+
+			SaveResult<SaveData> failed = await _port.SaveAsync(invalidData);
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+
+			Assert.AreEqual(SaveStatus.InvalidData, failed.Status);
+			Assert.AreEqual(2000, primary.Data.wallet.balanceCents);
+			Assert.AreEqual(1000, backup.Data.wallet.balanceCents);
+		}
+
+		[Test]
+		public async Task LoadAsync_WhenNoSaveExists_ReturnsNotFound()
+		{
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+
+			Assert.AreEqual(SaveStatus.NotFound, primary.Status);
+			Assert.AreEqual(SaveStatus.NotFound, backup.Status);
+		}
+
+		[Test]
+		public async Task LoadAsync_WhenPrimaryIsCorrupt_ReturnsInvalidDataAndKeepsCopiesForExplicitRecovery()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+			await _port.SaveAsync(CreateSaveData(2000));
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			string corruptPayload = "{";
+			File.WriteAllText(primaryPath, corruptPayload);
+
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+
+			Assert.AreEqual(SaveStatus.InvalidData, primary.Status);
+			Assert.IsTrue(File.Exists(primaryPath));
+			Assert.AreEqual(corruptPayload, File.ReadAllText(primaryPath));
+			Assert.AreEqual(SaveStatus.Succeeded, backup.Status);
+			Assert.AreEqual(1000, backup.Data.wallet.balanceCents);
+			Assert.AreEqual(corruptPayload, File.ReadAllText(primaryPath));
+		}
+
+		[Test]
+		public async Task LoadAsync_WhenSchemaVersionIsUnsupported_ReturnsInvalidDataWithoutChangingPrimary()
+		{
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			SaveData unsupportedData = CreateSaveData(1000);
+			unsupportedData.schemaVersion = SaveData.CurrentSchemaVersion + 1;
+			string payload = new UnityJsonSaveSerializer().Serialize(unsupportedData);
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(primaryPath, payload);
+
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.InvalidData, primary.Status);
+			Assert.AreEqual(payload, File.ReadAllText(primaryPath));
+		}
+
+		[Test]
+		public async Task LoadAsync_WhenSchemaVersionIsMissing_ReturnsInvalidDataWithoutChangingPrimary()
+		{
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			string payload = "{\"contentVersion\":1,\"clock\":{\"totalMinutes\":0},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":0,\"satietyRemainder\":0,\"energy\":0},\"wallet\":{\"balanceCents\":0}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(primaryPath, payload);
+
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.InvalidData, primary.Status);
+			Assert.AreEqual(payload, File.ReadAllText(primaryPath));
+		}
+
+		[Test]
+		public async Task LoadAsync_WhenSchemaZero_MigratesMissingSatietyRemainderWithoutRewritingPrimary()
+		{
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			string payload = "{\"schemaVersion\":0,\"contentVersion\":1,\"gameSeed\":42,\"rngState\":42,\"clock\":{\"totalMinutes\":120},\"character\":{\"xp\":5,\"karma\":0,\"satiety\":70,\"energy\":80},\"wallet\":{\"balanceCents\":1500}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(primaryPath, payload);
+
+			SaveResult<SaveData> firstLoad = await _port.LoadAsync();
+			SaveResult<SaveData> secondLoad = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, firstLoad.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, firstLoad.Data.schemaVersion);
+			Assert.AreEqual(0, firstLoad.Data.character.satietyRemainder);
+			Assert.AreEqual(70, firstLoad.Data.character.satiety);
+			Assert.AreEqual(SaveStatus.Succeeded, secondLoad.Status);
+			Assert.AreEqual(firstLoad.Data.schemaVersion, secondLoad.Data.schemaVersion);
+			Assert.AreEqual(firstLoad.Data.character.satietyRemainder, secondLoad.Data.character.satietyRemainder);
+			Assert.AreEqual(payload, File.ReadAllText(primaryPath));
+
+			SaveResult<SaveData> saved = await _port.SaveAsync(firstLoad.Data);
+			string currentPayload = File.ReadAllText(primaryPath);
+			SaveResult<SaveData> currentLoad = await _port.LoadAsync();
+			SaveResult<SaveData> backupLoad = await _port.LoadBackupAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, saved.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, currentLoad.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, currentLoad.Data.schemaVersion);
+			Assert.AreEqual(currentPayload, File.ReadAllText(primaryPath));
+			Assert.AreEqual(SaveStatus.Succeeded, backupLoad.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, backupLoad.Data.schemaVersion);
+			Assert.AreEqual(0, backupLoad.Data.character.satietyRemainder);
+		}
+
+		[Test]
+		public async Task LoadAsync_WhenRequiredSectionsAreMissing_ReturnsInvalidDataWithoutChangingPrimary()
+		{
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			string payload = "{\"schemaVersion\":1,\"contentVersion\":1}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(primaryPath, payload);
+
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.InvalidData, primary.Status);
+			Assert.AreEqual(payload, File.ReadAllText(primaryPath));
+		}
+
+		[TestCase("schemaVersion")]
+		[TestCase("contentVersion")]
+		[TestCase("totalMinutes")]
+		[TestCase("xp")]
+		[TestCase("karmaBelow")]
+		[TestCase("karmaAbove")]
+		[TestCase("satietyBelow")]
+		[TestCase("satietyAbove")]
+		[TestCase("satietyRemainderBelow")]
+		[TestCase("satietyRemainderAbove")]
+		[TestCase("energyBelow")]
+		[TestCase("energyAbove")]
+		[TestCase("balance")]
+		public async Task LoadAsync_WhenSaveFieldIsOutsideSupportedRange_ReturnsInvalidDataWithoutChangingPrimary(string fieldName)
+		{
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			SaveData invalidData = CreateSaveData(1000);
+
+				switch (fieldName)
+			{
+				case "schemaVersion":
+					invalidData.schemaVersion = -1;
+
+					break;
+				case "contentVersion":
+					invalidData.contentVersion = 0;
+
+					break;
+				case "totalMinutes":
+					invalidData.clock.totalMinutes = -1;
+
+					break;
+				case "xp":
+					invalidData.character.xp = -1;
+
+					break;
+				case "karmaBelow":
+					invalidData.character.karma = -101;
+
+					break;
+				case "karmaAbove":
+					invalidData.character.karma = 101;
+
+					break;
+				case "satietyBelow":
+					invalidData.character.satiety = -1;
+
+					break;
+				case "satietyAbove":
+					invalidData.character.satiety = 101;
+
+					break;
+				case "satietyRemainderBelow":
+					invalidData.character.satietyRemainder = -1;
+
+					break;
+				case "satietyRemainderAbove":
+					invalidData.character.satietyRemainder = 60;
+
+					break;
+				case "energyBelow":
+					invalidData.character.energy = -1;
+
+					break;
+				case "energyAbove":
+					invalidData.character.energy = 101;
+
+					break;
+				case "balance":
+					invalidData.wallet.balanceCents = -1;
+
+					break;
+				default:
+					Assert.Fail("Unexpected field name: " + fieldName);
+
+					break;
+			}
+
+			string payload = new UnityJsonSaveSerializer().Serialize(invalidData);
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(primaryPath, payload);
+
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.InvalidData, primary.Status);
+			Assert.AreEqual(payload, File.ReadAllText(primaryPath));
+		}
+
+		[Test]
+		public async Task LoadAsync_WhenDataIsAtSupportedBoundaries_ReturnsData()
+		{
+			SaveData expected = CreateBoundarySaveData();
+			SaveResult<SaveData> saved = await _port.SaveAsync(expected);
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, saved.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, primary.Status);
+			Assert.AreEqual(long.MinValue, primary.Data.gameSeed);
+			Assert.AreEqual(0UL, primary.Data.rngState);
+			Assert.AreEqual(0, primary.Data.clock.totalMinutes);
+			Assert.AreEqual(0, primary.Data.character.xp);
+			Assert.AreEqual(-100, primary.Data.character.karma);
+			Assert.AreEqual(0, primary.Data.character.satiety);
+			Assert.AreEqual(59, primary.Data.character.satietyRemainder);
+			Assert.AreEqual(100, primary.Data.character.energy);
+			Assert.AreEqual(0, primary.Data.wallet.balanceCents);
+		}
+
+		[Test]
+		public async Task LoadAsync_WhenDataIsAtUpperSupportedBoundaries_ReturnsData()
+		{
+			SaveData expected = CreateUpperBoundarySaveData();
+			SaveResult<SaveData> saved = await _port.SaveAsync(expected);
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, saved.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, primary.Status);
+			Assert.AreEqual(long.MaxValue, primary.Data.gameSeed);
+			Assert.AreEqual(ulong.MaxValue, primary.Data.rngState);
+			Assert.AreEqual(long.MaxValue, primary.Data.clock.totalMinutes);
+			Assert.AreEqual(long.MaxValue, primary.Data.character.xp);
+			Assert.AreEqual(100, primary.Data.character.karma);
+			Assert.AreEqual(100, primary.Data.character.satiety);
+			Assert.AreEqual(0, primary.Data.character.satietyRemainder);
+			Assert.AreEqual(0, primary.Data.character.energy);
+			Assert.AreEqual(long.MaxValue, primary.Data.wallet.balanceCents);
+		}
+
+		[Test]
+		public async Task LoadBackupAsync_WhenBackupHasUnsupportedSchema_ReturnsInvalidDataAndPreservesBackup()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+			await _port.SaveAsync(CreateSaveData(2000));
+			string backupPath = Path.Combine(_saveDirectory, "profile.json.bak");
+			SaveData unsupportedData = CreateSaveData(3000);
+			unsupportedData.schemaVersion = SaveData.CurrentSchemaVersion + 1;
+			string payload = new UnityJsonSaveSerializer().Serialize(unsupportedData);
+			File.WriteAllText(backupPath, payload);
+
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+
+			Assert.AreEqual(SaveStatus.InvalidData, backup.Status);
+			Assert.AreEqual(payload, File.ReadAllText(backupPath));
+		}
+
+		[Test]
+		public async Task DeleteAsync_WhenPrimaryAndBackupExist_RemovesBothCopies()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+			await _port.SaveAsync(CreateSaveData(2000));
+
+			SaveResult<SaveData> deleted = await _port.DeleteAsync();
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, deleted.Status);
+			Assert.AreEqual(SaveStatus.NotFound, primary.Status);
+			Assert.AreEqual(SaveStatus.NotFound, backup.Status);
+		}
+	}
+}

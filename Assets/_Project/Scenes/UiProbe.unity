@@ -148,11 +148,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc0df8da726684545929816e70939357, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CareerXP.Bootstrap::CareerXP.Bootstrap.SessionLifetimeScope
-  parentReference:
-    TypeName: 
-  autoRun: 1
-  autoInjectGameObjects:
-  - {fileID: 881370374}
+  _autoBuild: 1
+  _parent: {fileID: 0}
+  _uiProbeScreen: {fileID: 881370375}
 --- !u!4 &637897342
 Transform:
   m_ObjectHideFlags: 0

@@ -19,6 +19,7 @@ namespace CareerXP.Editor.Build
 		public const int ExitWrongTarget = 3;
 		public const int ExitNoScenes = 4;
 		public const int ExitContentFailed = 5;
+		public const int ExitContentInvalid = 10;
 
 		public const string ErrorLogPath = "Logs/BuildErrors.txt";
 
@@ -51,6 +52,13 @@ namespace CareerXP.Editor.Build
 			if (scenes.Length == 0)
 			{
 				return Fail(ExitNoScenes, "No enabled scenes in Build Settings.");
+			}
+
+			IReadOnlyList<ContentIssue> issues = ContentValidationCommand.Run(false);
+
+			if (issues.Count > 0)
+			{
+				return Fail(ExitContentInvalid, ContentValidationCommand.Describe(issues));
 			}
 
 			GameDataAddressables.Sync();

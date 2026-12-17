@@ -217,3 +217,7 @@ CLAUDE.local.md
 
 # Burst WebGL output
 /Data/
+
+/Assets/RD/DependencyInjection/Runtime/
+/Assets/RD/DependencyInjection/Foundation/
+/Assets/RD/DependencyInjection/Editor/

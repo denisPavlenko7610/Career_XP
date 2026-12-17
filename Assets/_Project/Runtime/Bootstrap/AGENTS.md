@@ -6,7 +6,7 @@ Assembly `CareerXP.Bootstrap`. The only composition root; may reference every ot
 
 | Folder | Holds |
 |--------|-------|
-| `LifetimeScopes` | VContainer scopes and the installers that register services (application-wide and per-session) |
+| `LifetimeScopes` | RD.DependencyInjection scopes and the installers that register services (application-wide and per-session) |
 
 ## Rules
 
@@ -16,7 +16,7 @@ Assembly `CareerXP.Bootstrap`. The only composition root; may reference every ot
 - Startup runs as an ordered pipeline (`RD.Startup`): content and localization load, save load, scope build, first
   screen. A failed step shows a recoverable error, never a blank screen.
 - Reach scenes and role-based assets through catalogs under `Settings`, not serialized scene fields.
-- Keep `VContainerSettings.DisableScriptModifier` on: the modifier rewrites scope scripts into empty stubs.
+- Scope scripts must remain authored runtime classes; do not enable script modifiers that rewrite them into empty stubs.
 - Content loads asynchronously (Web has no synchronous Addressables wait): `CatalogLoadingEntryPoint` is an
-  `IAsyncStartable` that calls `ClassicCatalogProvider.LoadAsync`. Consumers read `Catalog` only after it completes.
+  `IStartupStep` that calls `ClassicCatalogProvider.LoadAsync`. Consumers read `Catalog` only after it completes.
 - Keep this layer thin: wiring only, no game rules.

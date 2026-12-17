@@ -24,12 +24,12 @@ taps from Profile. Hide unopened features in stage B instead of showing dead but
 - Every card shows name, price or reward, time, effects, requirements and the reason it is locked.
 - Ask for confirmation only for irreversible actions.
 - All text comes from localization keys. Never concatenate translated sentences.
-- Android is portrait with bottom navigation, a fixed top bar for money and time, safe areas and large touch targets.
+- Android is portrait with a compact horizontal tab strip directly below the fixed top bar for money and time, safe areas and large touch targets.
   Web and Windows use a side panel, central content and a right-hand stats panel when wide, and fall back to the mobile
   layout when narrow.
 - Accessibility: text scale, keyboard and mouse, contrast, never status by color alone, sound and vibration can be off.
 - Visual direction: dark graphite-blue background, teal accent, green for income, amber for warnings. Readability and
   data density beat decoration.
 - Create the `ScreenNavigator` once per UI lifetime and dispose it with its owner.
-- Receive services through VContainer constructor injection (`[Inject]` method on MonoBehaviours only). Never resolve
+- Receive services through `RD.DependencyInjection` constructor injection (`[Inject]` method on MonoBehaviours only). Never resolve
   from a container or build one here; registration lives in Bootstrap.

@@ -22,4 +22,4 @@ Assembly `CareerXP.Application`. Pure C# use cases. References only Gameplay.
 - Ports: save store, content catalog, localization, advertising, purchases, analytics, platform. Declare them here and
   implement them in Infrastructure. A port may report `Unavailable` without breaking the game.
 - Queries never mutate state.
-- No Unity types, no VContainer attributes, no async calls to external systems without a timeout owned by the caller.
+- No Unity types, no `RD.DependencyInjection` attributes, no async calls to external systems without a timeout owned by the caller.

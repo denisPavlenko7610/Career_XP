@@ -1,8 +1,9 @@
 using System;
+using System.IO;
 using CareerXP.Bootstrap;
 using CareerXP.Infrastructure.Content;
 using NUnit.Framework;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace CareerXP.Tests
 {
@@ -18,15 +19,18 @@ namespace CareerXP.Tests
 			}
 		}
 
-		private static IObjectResolver BuildApplication()
+		private static Container BuildApplication()
 		{
 			ContainerBuilder builder = new ContainerBuilder();
 			ApplicationInstaller.Install(builder);
 
+			string uiStringsPath = Path.Combine(UnityEngine.Application.dataPath, "_Project", "Localization", "UIStrings.csv");
+			LocalizationInstaller.Install(builder, File.ReadAllText(uiStringsPath));
+
 			return builder.Build();
 		}
 
-		private static IScopedObjectResolver BuildSession(IObjectResolver application)
+		private static Container BuildSession(Container application)
 		{
 			return application.CreateScope(SessionInstaller.Install);
 		}
@@ -34,7 +38,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void ApplicationScope_Ports_ReportUnavailable()
 		{
-			using (IObjectResolver application = BuildApplication())
+			using (Container application = BuildApplication())
 			{
 				Assert.AreEqual(PortStatus.Unavailable, application.Resolve<IAdvertisingPort>().Status);
 				Assert.AreEqual(PortStatus.Unavailable, application.Resolve<IPurchasePort>().Status);
@@ -45,7 +49,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void ApplicationScope_Ports_AreSingletons()
 		{
-			using (IObjectResolver application = BuildApplication())
+			using (Container application = BuildApplication())
 			{
 				Assert.AreSame(application.Resolve<IAdvertisingPort>(), application.Resolve<IAdvertisingPort>());
 			}
@@ -54,8 +58,8 @@ namespace CareerXP.Tests
 		[Test]
 		public void SessionScope_ResolvedTwice_ReturnsOneSession()
 		{
-			using (IObjectResolver application = BuildApplication())
-			using (IScopedObjectResolver session = BuildSession(application))
+			using (Container application = BuildApplication())
+			using (Container session = BuildSession(application))
 			{
 				Assert.AreSame(session.Resolve<GameSession>(), session.Resolve<GameSession>(), "A scope must hold exactly one session");
 			}
@@ -64,7 +68,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void ApplicationScope_CatalogProvider_IsSingletonAndNotLoadedUntilStarted()
 		{
-			using (IObjectResolver application = BuildApplication())
+			using (Container application = BuildApplication())
 			{
 				ClassicCatalogProvider provider = application.Resolve<ClassicCatalogProvider>();
 
@@ -77,8 +81,8 @@ namespace CareerXP.Tests
 		[Test]
 		public void SessionScope_ResolvesApplicationPorts_FromParent()
 		{
-			using (IObjectResolver application = BuildApplication())
-			using (IScopedObjectResolver session = BuildSession(application))
+			using (Container application = BuildApplication())
+			using (Container session = BuildSession(application))
 			{
 				Assert.AreSame(application.Resolve<IAnalyticsPort>(), session.Resolve<IAnalyticsPort>());
 			}
@@ -87,9 +91,9 @@ namespace CareerXP.Tests
 		[Test]
 		public void SessionScope_Disposed_DisposesSessionAndReleasesSubscriptions()
 		{
-			using (IObjectResolver application = BuildApplication())
+			using (Container application = BuildApplication())
 			{
-				IScopedObjectResolver scope = BuildSession(application);
+				Container scope = BuildSession(application);
 				GameSession session = scope.Resolve<GameSession>();
 				CountingSubscription subscription = new CountingSubscription();
 				session.Track(subscription);
@@ -104,15 +108,15 @@ namespace CareerXP.Tests
 		[Test]
 		public void SessionScope_RecreatedAfterDispose_StartsFreshSessionWithoutOldSubscriptions()
 		{
-			using (IObjectResolver application = BuildApplication())
+			using (Container application = BuildApplication())
 			{
-				IScopedObjectResolver first = BuildSession(application);
+				Container first = BuildSession(application);
 				GameSession firstSession = first.Resolve<GameSession>();
 				CountingSubscription subscription = new CountingSubscription();
 				firstSession.Track(subscription);
 				first.Dispose();
 
-				using (IScopedObjectResolver second = BuildSession(application))
+				using (Container second = BuildSession(application))
 				{
 					GameSession secondSession = second.Resolve<GameSession>();
 
@@ -127,9 +131,9 @@ namespace CareerXP.Tests
 		[Test]
 		public void SessionScope_TwoSimultaneousScopes_HoldIndependentSessions()
 		{
-			using (IObjectResolver application = BuildApplication())
-			using (IScopedObjectResolver first = BuildSession(application))
-			using (IScopedObjectResolver second = BuildSession(application))
+			using (Container application = BuildApplication())
+			using (Container first = BuildSession(application))
+			using (Container second = BuildSession(application))
 			{
 				Assert.AreNotSame(first.Resolve<GameSession>(), second.Resolve<GameSession>());
 			}

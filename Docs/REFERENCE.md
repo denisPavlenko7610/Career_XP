@@ -50,6 +50,11 @@ tab names or mappings. No original per-tab actions are confirmed.
 | 5 | Study / work | Courses, education, career, side jobs, tournaments | Six-tab count only; no mapping to this tab | Original name, icon, position, content and available actions |
 | 6 | Rest / life | Food, rest, entertainment, housing, transport | Six-tab count only; no mapping to this tab | Original name, icon, position, content and available actions |
 
+The four user-supplied screenshots (2026-12-17) additionally confirm a compact icon strip, repeated dark section headers,
+light data rows, and colored need meters as visual patterns. They do not confirm exact colors, measurements, route names,
+icon mappings, or the complete content of each route. Career XP borrows only this information hierarchy and uses original
+icons, copy, colors, and responsive layout.
+
 ## A00.02 Availability check
 
 Result: blocked. No legal working copy of the reference was available on 2026-12-16, and installing a third-party APK

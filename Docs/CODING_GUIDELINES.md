@@ -28,8 +28,8 @@
 
 ## Classes
 
-- Prefer small classes with one reason to change. Constructor injection through VContainer for services; method injection only for
-  MonoBehaviours that Unity creates.
+- Prefer small classes with one reason to change. Constructor injection through RD.DependencyInjection for services;
+	method injection only for MonoBehaviours that Unity creates.
 - Validate constructor arguments with `ArgumentNullException` for services that tests or scopes construct.
 - No interface for a single implementation unless a test double or a platform switch needs it, except Application
   ports.

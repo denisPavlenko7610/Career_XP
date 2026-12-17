@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "presets": [
+    {
+      "id": "classic.preset.1",
+      "nameKey": "classic.preset.1.name",
+      "tier": 1,
+      "expectedPriceMinor": 0,
+      "expectedRating": 10,
+      "equipment": [
+        "classic.pc.cpu.1",
+        "classic.pc.gpu.1",
+        "classic.pc.ram.1",
+        "classic.pc.ssd.1",
+        "classic.pc.monitor.1",
+        "classic.pc.internet.1"
+      ]
+    },
+    {
+      "id": "classic.preset.2",
+      "nameKey": "classic.preset.2.name",
+      "tier": 2,
+      "expectedPriceMinor": 25000,
+      "expectedRating": 25,
+      "equipment": [
+        "classic.pc.cpu.2",
+        "classic.pc.gpu.2",
+        "classic.pc.ram.2",
+        "classic.pc.ssd.2",
+        "classic.pc.monitor.2",
+        "classic.pc.internet.2"
+      ]
+    },
+    {
+      "id": "classic.preset.3",
+      "nameKey": "classic.preset.3.name",
+      "tier": 3,
+      "expectedPriceMinor": 80000,
+      "expectedRating": 50,
+      "equipment": [
+        "classic.pc.cpu.3",
+        "classic.pc.gpu.3",
+        "classic.pc.ram.3",
+        "classic.pc.ssd.3",
+        "classic.pc.monitor.3",
+        "classic.pc.internet.3"
+      ]
+    },
+    {
+      "id": "classic.preset.4",
+      "nameKey": "classic.preset.4.name",
+      "tier": 4,
+      "expectedPriceMinor": 250000,
+      "expectedRating": 85,
+      "equipment": [
+        "classic.pc.cpu.4",
+        "classic.pc.gpu.4",
+        "classic.pc.ram.4",
+        "classic.pc.ssd.4",
+        "classic.pc.monitor.4",
+        "classic.pc.internet.4"
+      ]
+    },
+    {
+      "id": "classic.preset.5",
+      "nameKey": "classic.preset.5.name",
+      "tier": 5,
+      "expectedPriceMinor": 600000,
+      "expectedRating": 120,
+      "equipment": [
+        "classic.pc.cpu.5",
+        "classic.pc.gpu.5",
+        "classic.pc.ram.5",
+        "classic.pc.ssd.5",
+        "classic.pc.monitor.5",
+        "classic.pc.internet.5"
+      ]
+    }
+  ]
+}

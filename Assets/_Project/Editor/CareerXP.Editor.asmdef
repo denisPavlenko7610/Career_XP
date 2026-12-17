@@ -4,6 +4,7 @@
     "references": [
         "CareerXP.Gameplay",
         "CareerXP.Application",
+        "CareerXP.Infrastructure",
         "RD.Csv",
         "Unity.Localization",
         "Unity.Localization.Editor",

@@ -1,16 +1,21 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-	<ui:VisualElement name="probe-root" class="probe-root">
+	<ui:VisualElement name="probe-root" class="layout-page">
 		<ui:Style src="project://database/Assets/_Project/UI/Theme/Tokens.uss" />
+		<ui:Style src="project://database/Assets/_Project/UI/Theme/SharedStyles.uss" />
 		<ui:Style src="project://database/Assets/_Project/UI/Screens/UiProbe.uss" />
-		<ui:VisualElement class="probe-content">
-			<ui:Label name="probe-title" class="probe-title" />
-			<ui:Label name="probe-sample" class="probe-muted" />
-			<ui:Label name="probe-taps" class="probe-muted" />
-			<ui:Label name="probe-input" class="probe-muted" />
-			<ui:Label name="probe-size" class="probe-muted" />
-			<ui:Button name="probe-tap" class="probe-button" />
-			<ui:Button name="probe-language" class="probe-button" />
-			<ui:ListView name="probe-list" class="probe-list" fixed-item-height="48" virtualization-method="FixedHeight" show-border="false" selection-type="None" />
+		<ui:VisualElement class="layout-content padding-4">
+			<ui:Label name="probe-title" class="text-title text-primary margin-bottom-2" />
+			<ui:Label name="probe-sample" class="text-secondary margin-bottom-2" />
+			<ui:VisualElement name="probe-warning" class="probe-warning layout-row surface-warning padding-2 margin-bottom-2">
+				<ui:Label name="probe-warning-icon" class="probe-warning-icon text-warning margin-right-2" />
+				<ui:Label name="probe-warning-message" class="probe-warning-message text-body text-primary" />
+			</ui:VisualElement>
+			<ui:Label name="probe-taps" class="text-secondary margin-bottom-2" />
+			<ui:Label name="probe-input" class="text-secondary margin-bottom-2" />
+			<ui:Label name="probe-size" class="text-secondary margin-bottom-2" />
+			<ui:Button name="probe-tap" class="button button-primary margin-bottom-2" />
+			<ui:Button name="probe-language" class="button button-secondary margin-bottom-2" />
+			<ui:ListView name="probe-list" class="probe-list surface" fixed-item-height="48" virtualization-method="FixedHeight" show-border="false" selection-type="None" />
 		</ui:VisualElement>
 	</ui:VisualElement>
 </ui:UXML>

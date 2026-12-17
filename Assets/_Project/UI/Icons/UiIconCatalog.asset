@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55ee79ee39e52ac4cbae8d6c5817ece9, type: 3}
+  m_Name: UiIconCatalog
+  m_EditorClassIdentifier: CareerXP.Presentation::CareerXP.Presentation.UiIconCatalog
+  _entries:
+  - _id: learning
+    _texture: {fileID: 2800000, guid: d53ef729c1834d742be922b5be29e70a, type: 3}
+    _fallbackGlyph: ▤
+  - _id: housing
+    _texture: {fileID: 2800000, guid: 93ba548797ae78e48b3c9acf5838d28f, type: 3}
+    _fallbackGlyph: ⌂
+  - _id: health
+    _texture: {fileID: 2800000, guid: 61df4830a2d49ef4cb3baac636f70931, type: 3}
+    _fallbackGlyph: ♡
+  - _id: achievement
+    _texture: {fileID: 2800000, guid: ce5a2a297d41ff5489aa2ad6c5d6eda8, type: 3}
+    _fallbackGlyph: ☆

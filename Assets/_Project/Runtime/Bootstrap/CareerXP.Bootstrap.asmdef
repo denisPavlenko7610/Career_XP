@@ -12,12 +12,15 @@
         "RD.Settings",
         "RD.Pause",
         "RD.Audio",
+        "RD.ScreenNavigation",
         "RD.Localization",
         "RD.Localization.Unity",
+        "RD.Notifications",
+        "RD.Timers",
         "Unity.Localization",
         "Unity.Addressables",
         "Unity.ResourceManager",
-        "VContainer"
+        "RD.DependencyInjection"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

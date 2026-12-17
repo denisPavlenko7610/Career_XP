@@ -1,13 +1,13 @@
 using System;
 using CareerXP.Infrastructure.Localization;
+using RD.DependencyInjection;
 using RD.Localization;
-using VContainer;
 
 namespace CareerXP.Bootstrap
 {
 	public static class LocalizationInstaller
 	{
-		public static void Install(IContainerBuilder builder, string uiStringsCsv)
+		public static void Install(ContainerBuilder builder, string uiStringsCsv)
 		{
 			if (string.IsNullOrWhiteSpace(uiStringsCsv))
 			{

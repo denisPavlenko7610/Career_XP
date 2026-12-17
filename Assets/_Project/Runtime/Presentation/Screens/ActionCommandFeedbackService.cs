@@ -1,0 +1,174 @@
+using System;
+using System.Globalization;
+using System.Threading;
+using System.Threading.Tasks;
+using RD.Localization;
+using RD.Notifications;
+
+namespace CareerXP.Presentation
+{
+	public sealed class ActionCommandFeedbackService
+	{
+		private readonly GameSession _session;
+		private readonly IGameSessionActionCommandHandlerProvider _handlerProvider;
+		private readonly AutoSaveCommandService _autoSave;
+		private readonly NotificationCenter _notifications;
+		private readonly ILocalizationService _localization;
+
+		public ActionCommandFeedbackService(
+			GameSession session,
+			IGameSessionActionCommandHandlerProvider handlerProvider,
+			AutoSaveCommandService autoSave,
+			NotificationCenter notifications,
+			ILocalizationService localization
+		)
+		{
+			_session = session ?? throw new ArgumentNullException(nameof(session));
+			_handlerProvider = handlerProvider ?? throw new ArgumentNullException(nameof(handlerProvider));
+			_autoSave = autoSave ?? throw new ArgumentNullException(nameof(autoSave));
+			_notifications = notifications ?? throw new ArgumentNullException(nameof(notifications));
+			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
+		}
+
+		public event Action CommandHandled;
+
+		public Task ExecuteAsync(PerformActionCommand command, CancellationToken cancellationToken = default)
+		{
+			try
+			{
+				cancellationToken.ThrowIfCancellationRequested();
+
+				if (!_handlerProvider.TryGetHandler(out ActionCommandHandler handler))
+				{
+					PostError(_localization.Get("action.result.failed"), NotificationKind.Error);
+
+					return Task.CompletedTask;
+				}
+
+				AutoSaveCommandTicket ticket = _autoSave.Begin(_session, handler, command, cancellationToken);
+
+				if (!ticket.CommandResult.Succeeded)
+				{
+					ShowCommandFailure(ticket.CommandResult);
+
+					return Task.CompletedTask;
+				}
+
+				ShowSuccess(ticket.CommandResult);
+
+				return CompleteSaveAsync(ticket, cancellationToken);
+			}
+			catch (OperationCanceledException)
+			{
+				return Task.CompletedTask;
+			}
+			catch (Exception)
+			{
+				PostError(_localization.Get("action.result.failed"), NotificationKind.Error);
+
+				return Task.CompletedTask;
+			}
+			finally
+			{
+				CommandHandled?.Invoke();
+			}
+		}
+
+		private async Task CompleteSaveAsync(AutoSaveCommandTicket ticket, CancellationToken cancellationToken)
+		{
+			try
+			{
+				SaveStatus? status = await ticket.SaveTask;
+
+				if (!cancellationToken.IsCancellationRequested && status.HasValue && status.Value != CareerXP.SaveStatus.Succeeded)
+				{
+					ShowSaveWarning(status.Value);
+				}
+			}
+			catch (OperationCanceledException)
+			{
+			}
+			catch (Exception)
+			{
+				if (!cancellationToken.IsCancellationRequested)
+				{
+					PostError(_localization.Get("save.error.failed"), NotificationKind.Warning);
+				}
+			}
+		}
+
+		private void ShowSuccess(CommandResult result)
+		{
+			CultureInfo culture = GetCulture(_localization.CurrentLocale);
+			string moneyDelta = FormatMoneyDelta(result.MoneyDeltaMinor, culture);
+			string xpDelta = FormatSigned(result.XpDelta, culture);
+			string message = _localization.Get("action.result.success", moneyDelta, xpDelta);
+			_notifications.Post(new NotificationRequest(message, NotificationKind.Success, key: "action-result"));
+		}
+
+		private void ShowCommandFailure(CommandResult result)
+		{
+			if (result.Status == CommandStatus.Busy)
+			{
+				PostError(_localization.Get("action.result.busy"), NotificationKind.Warning);
+
+				return;
+			}
+
+			string message = result.Failure == RequirementFailure.None
+				? _localization.Get("action.result.failed")
+				: _localization.Get(ActionCardView.GetFailureKey(result.Failure));
+			PostError(message, NotificationKind.Error);
+		}
+
+		private void ShowSaveWarning(SaveStatus status)
+		{
+			string key = status == SaveStatus.QuotaExceeded ? "save.error.quota" : "save.error.failed";
+			PostError(_localization.Get(key), NotificationKind.Warning);
+		}
+
+		private void PostError(string message, NotificationKind kind)
+		{
+			_notifications.Post(new NotificationRequest(message, kind, priority: 10));
+		}
+
+		private static string FormatMoneyDelta(long minorUnits, CultureInfo culture)
+		{
+			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
+			numberFormat.CurrencySymbol = "$";
+			numberFormat.CurrencyDecimalDigits = 2;
+			string sign = minorUnits > 0 ? "+" : minorUnits < 0 ? "−" : string.Empty;
+			decimal amount = Math.Abs((decimal)minorUnits) / 100m;
+
+			return sign + amount.ToString("C2", numberFormat);
+		}
+
+		private static string FormatSigned(long value, CultureInfo culture)
+		{
+			if (value > 0)
+			{
+				return "+" + value.ToString("N0", culture);
+			}
+
+			if (value < 0)
+			{
+				return "−" + Math.Abs((decimal)value).ToString("N0", culture);
+			}
+
+			return "0";
+		}
+
+		private static CultureInfo GetCulture(string locale)
+		{
+			switch (locale)
+			{
+				case "uk":
+					return CultureInfo.GetCultureInfo("uk-UA");
+				case "ru":
+					return CultureInfo.GetCultureInfo("ru-RU");
+				default:
+					return CultureInfo.GetCultureInfo("en-US");
+			}
+		}
+	}
+}

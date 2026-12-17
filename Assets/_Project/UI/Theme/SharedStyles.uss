@@ -1,0 +1,325 @@
+.layout-page {
+	flex-grow: 1;
+	background-color: var(--color-background);
+	color: var(--color-text-primary);
+	font-size: var(--font-size-body);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Regular SDF.asset");
+}
+
+.layout-content {
+	flex-grow: 1;
+	width: 100%;
+	max-width: var(--content-max-width);
+	align-self: center;
+}
+
+.layout-row {
+	flex-direction: row;
+}
+
+.layout-column {
+	flex-direction: column;
+}
+
+.text-primary {
+	color: var(--color-text-primary);
+}
+
+.text-secondary {
+	color: var(--color-text-secondary);
+}
+
+.text-accent {
+	color: var(--color-accent);
+}
+
+.text-positive {
+	color: var(--color-positive);
+}
+
+.text-warning {
+	color: var(--color-warning);
+}
+
+.text-negative {
+	color: var(--color-negative);
+}
+
+.text-body {
+	font-size: var(--font-size-body);
+}
+
+.text-caption {
+	font-size: var(--font-size-caption);
+}
+
+.text-title {
+	font-size: var(--font-size-title);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.text-display {
+	font-size: var(--font-size-display);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.text-financial {
+	font-size: var(--font-size-financial);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.button {
+	min-height: var(--touch-target);
+	padding-left: var(--space-4);
+	padding-right: var(--space-4);
+	border-width: var(--border-width-focus);
+	border-color: transparent;
+	border-radius: var(--radius-small);
+	font-size: var(--font-size-body);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.button-primary {
+	background-color: var(--color-accent);
+	color: var(--color-on-accent);
+}
+
+.button-primary:hover {
+	background-color: var(--color-accent-hover);
+}
+
+.button-primary:active {
+	background-color: var(--color-surface-raised);
+	color: var(--color-text-primary);
+}
+
+.button-secondary {
+	background-color: var(--color-surface-raised);
+	color: var(--color-text-primary);
+	border-color: var(--color-border);
+}
+
+.button-secondary:hover {
+	background-color: var(--color-surface);
+}
+
+.button-secondary:active {
+	background-color: var(--color-background);
+}
+
+.button-destructive {
+	background-color: var(--color-surface);
+	color: var(--color-negative);
+	border-color: var(--color-negative);
+}
+
+.button-destructive:hover {
+	background-color: var(--color-surface-raised);
+}
+
+.button-destructive:active {
+	background-color: var(--color-background);
+}
+
+.button:focus {
+	border-color: var(--color-focus);
+}
+
+.button:disabled {
+	background-color: var(--color-surface);
+	color: var(--color-text-secondary);
+	border-color: var(--color-border);
+}
+
+.button-busy:disabled {
+	border-color: var(--color-accent);
+}
+
+.surface {
+	background-color: var(--color-surface);
+	border-radius: var(--radius-small);
+}
+
+.surface-raised {
+	background-color: var(--color-surface-raised);
+	border-radius: var(--radius-medium);
+}
+
+.surface-warning {
+	background-color: var(--color-surface);
+	border-left-width: var(--border-width-focus);
+	border-left-color: var(--color-warning);
+}
+
+.padding-2 {
+	padding: var(--space-2);
+}
+
+.padding-4 {
+	padding: var(--space-4);
+}
+
+.margin-bottom-2 {
+	margin-bottom: var(--space-2);
+}
+
+.margin-right-2 {
+	margin-right: var(--space-2);
+}
+
+.action-card {
+	margin-bottom: var(--space-3);
+	width: 100%;
+}
+
+.action-card-detail {
+	margin-bottom: var(--space-1);
+}
+
+.action-card-requirements {
+	margin-top: var(--space-2);
+}
+
+.action-card-requirement {
+	margin-bottom: var(--space-1);
+}
+
+.action-card-failure {
+	margin-top: var(--space-2);
+}
+
+.action-card-failure-icon {
+	margin-right: var(--space-2);
+}
+
+.action-card-perform {
+	margin-top: var(--space-2);
+}
+
+.ui-card {
+	min-width: 0;
+	width: 100%;
+}
+
+.ui-stat-tile {
+	flex-grow: 1;
+	min-width: 0;
+}
+
+.ui-section {
+	min-width: 0;
+	width: 100%;
+}
+
+.ui-section-title,
+.ui-stat-tile-label,
+.ui-stat-tile-value {
+	flex-shrink: 1;
+	min-width: 0;
+	white-space: normal;
+}
+
+.ui-separator {
+	background-color: var(--color-border);
+	height: var(--border-width);
+	margin-bottom: var(--space-2);
+	margin-top: var(--space-2);
+	min-height: var(--border-width);
+	width: 100%;
+}
+
+.ui-status-icon {
+	align-items: center;
+	border-radius: 50%;
+	flex-shrink: 0;
+	height: var(--status-icon-size);
+	justify-content: center;
+	min-height: var(--status-icon-size);
+	min-width: var(--status-icon-size);
+	width: var(--status-icon-size);
+}
+
+.ui-status-icon--neutral {
+	background-color: var(--color-surface-raised);
+	color: var(--color-accent);
+}
+
+.ui-status-icon--positive {
+	background-color: var(--color-surface);
+	color: var(--color-positive);
+}
+
+.ui-status-icon--warning {
+	background-color: var(--color-surface);
+	color: var(--color-warning);
+}
+
+.ui-status-icon--negative {
+	background-color: var(--color-surface);
+	color: var(--color-negative);
+}
+
+.ui-status-icon-glyph {
+	font-size: var(--font-size-body);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.ui-status-indicator {
+	align-items: center;
+	min-width: 0;
+	width: 100%;
+}
+
+.ui-status-message {
+	flex-grow: 1;
+	margin-left: var(--space-2);
+	min-width: 0;
+	white-space: normal;
+}
+
+.ui-icon {
+	align-items: center;
+	flex-shrink: 0;
+	height: var(--icon-size);
+	justify-content: center;
+	min-height: var(--icon-size);
+	min-width: var(--icon-size);
+	width: var(--icon-size);
+}
+
+.ui-icon-image {
+	height: 100%;
+	width: 100%;
+}
+
+.ui-icon-fallback {
+	color: var(--color-text-secondary);
+	font-size: var(--font-size-body);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.ui-need-bar {
+	width: 100%;
+}
+
+.ui-need-bar-progress {
+	margin-bottom: var(--space-1);
+	width: 100%;
+}
+
+.ui-need-bar-value {
+	margin-bottom: var(--space-1);
+}
+
+.ui-need-bar-direction {
+	align-items: center;
+	min-width: 0;
+}
+
+.ui-need-bar-direction-glyph {
+	margin-right: var(--space-1);
+}
+
+.ui-need-bar-direction-label {
+	white-space: normal;
+}

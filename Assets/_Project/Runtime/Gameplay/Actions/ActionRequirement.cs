@@ -30,6 +30,31 @@ namespace CareerXP
 
 		public int? MaximumSatiety { get; }
 
+		public RequirementFailure Check(CharacterState state)
+		{
+			if (state == null)
+			{
+				throw new System.ArgumentNullException(nameof(state));
+			}
+
+			if (state.Energy < MinimumEnergy)
+			{
+				return RequirementFailure.EnergyTooLow;
+			}
+
+			if (state.Satiety < MinimumSatiety)
+			{
+				return RequirementFailure.SatietyTooLow;
+			}
+
+			if (MaximumSatiety.HasValue && state.Satiety > MaximumSatiety.Value)
+			{
+				return RequirementFailure.SatietyTooHigh;
+			}
+
+			return RequirementFailure.None;
+		}
+
 		private static void ValidateStatRequirement(ContentId actionId, string field, int value)
 		{
 			if (value < 0 || value > MaximumStatValue)

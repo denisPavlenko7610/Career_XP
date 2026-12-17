@@ -135,13 +135,11 @@ namespace CareerXP.Tests
 		{
 			string[] files = Directory.GetFiles(Path.Combine(GameDataRoot, "Catalogs", "Classic"), "*.csv");
 
-			Assert.GreaterOrEqual(files.Length, 17);
+			Assert.GreaterOrEqual(files.Length, 15);
 
 			foreach (string file in files)
 			{
-				string key = Path.GetFileName(file) == "PcPresetItems.csv" ? "presetId" : "id";
-
-				CatalogTable.Parse(file, File.ReadAllText(file, Encoding.UTF8), key);
+				CatalogTable.Parse(file, File.ReadAllText(file, Encoding.UTF8), "id");
 			}
 		}
 

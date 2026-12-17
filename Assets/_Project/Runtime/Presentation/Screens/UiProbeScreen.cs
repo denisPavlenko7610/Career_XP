@@ -1,7 +1,7 @@
 using RD.Localization;
+using RD.DependencyInjection;
 using UnityEngine;
 using UnityEngine.UIElements;
-using VContainer;
 
 namespace CareerXP.Presentation
 {
@@ -9,20 +9,23 @@ namespace CareerXP.Presentation
 	public sealed class UiProbeScreen : MonoBehaviour
 	{
 		private ILocalizationService _localization;
+		private AutoSaveCommandService _autoSaveCommandService;
 		private UiProbeView _view;
 		private Rect _lastSafeArea;
 		private Vector2Int _lastScreen;
 
 		[Inject]
-		public void Construct(ILocalizationService localization)
+		public void Construct(ILocalizationService localization, AutoSaveCommandService autoSaveCommandService)
 		{
 			_localization = localization;
+			_autoSaveCommandService = autoSaveCommandService;
 		}
 
 		private void Start()
 		{
 			UIDocument document = GetComponent<UIDocument>();
 			_view = new UiProbeView(document.rootVisualElement, _localization);
+			_autoSaveCommandService.SaveStatusChanged += OnSaveStatusChanged;
 			ApplySafeArea();
 		}
 
@@ -41,7 +44,17 @@ namespace CareerXP.Presentation
 
 		private void OnDestroy()
 		{
+			if (_autoSaveCommandService != null)
+			{
+				_autoSaveCommandService.SaveStatusChanged -= OnSaveStatusChanged;
+			}
+
 			_view?.Dispose();
+		}
+
+		private void OnSaveStatusChanged(SaveStatus? status)
+		{
+			_view?.ShowSaveStatus(status);
 		}
 
 		private void ApplySafeArea()

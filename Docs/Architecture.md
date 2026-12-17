@@ -1,6 +1,6 @@
 # Architecture
 
-Career XP is a UI-only simulator on Unity 7 with UI Toolkit and VContainer. The design source of truth is
+Career XP is a UI-only simulator on Unity 7 with UI Toolkit and RD.DependencyInjection. The design source of truth is
 [Career_XP_GDD.md](Career_XP_GDD.md), sections 12 and 23.
 
 ## Layers
@@ -11,10 +11,10 @@ Career XP is a UI-only simulator on Unity 7 with UI Toolkit and VContainer. The 
 | `CareerXP.Application`    | Use cases: sessions, commands, queries, simulation steps and ports             | Gameplay                                |
 | `CareerXP.Infrastructure` | Persistence, content loading, localization, platform, ads, purchases, analytics | Application, Gameplay, `RD.*`           |
 | `CareerXP.Presentation`   | UI Toolkit screens, widgets, view models, navigation, UI audio                  | Application, Gameplay, `RD.*`           |
-| `CareerXP.Bootstrap`      | VContainer lifetime scopes and the startup pipeline                            | everything                              |
+| `CareerXP.Bootstrap`      | RD.DependencyInjection lifetime scopes and the startup pipeline               | everything                              |
 
 - Dependencies point inward: Presentation → Application → Gameplay. There is no separate Domain layer.
-- Gameplay and Application have `noEngineReferences`. They know nothing about Unity, VContainer, UI, save formats, SDKs
+- Gameplay and Application have `noEngineReferences`. They know nothing about Unity, dependency injection, UI, save formats, SDKs
   or ads.
 - Infrastructure implements the ports declared in `Application/Ports`.
 - Bootstrap is the only composition root.
@@ -51,21 +51,22 @@ Infrastructure, Presentation or Bootstrap; Gameplay and Application never refere
 ## Composition
 
 ```
-Root prefab (Settings/ApplicationLifetimeScope.prefab, set in Settings/VContainerSettings.asset)
-  ApplicationLifetimeScope   (singletons for the whole app, parent of every scene scope)
+Before the first scene loads
+  ApplicationLifetimeScopeBootstrap loads Resources/ApplicationLifetimeScope.prefab
+  ApplicationLifetimeScope (DontDestroyOnLoad)
     save store, settings, localization, audio, content catalogs, ad and purchase adapters
     startup pipeline (RD.Startup)
-Main scene
-  SessionLifetimeScope       (one per loaded save)
+Loaded scene
+  SessionLifetimeScope       (one per loaded save; child of ApplicationLifetimeScope.Current)
     clock, character, wallet, command handlers, simulation
     screens, view models and navigation (RD.ScreenNavigation)
 ```
 
 `ApplicationInstaller` and `SessionInstaller` hold the registrations, so EditMode tests build the same containers without
 scenes. `GameSession` is `Lifetime.Scoped`: one per `SessionLifetimeScope`, disposed with it. Subscriptions are handed to
-`GameSession.Track` and released on dispose, so reloading Main never duplicates them. `VContainerSettings` has
-`DisableScriptModifier` on, because the modifier overwrites scope scripts with empty stubs on import. Ports with no
-adapter yet (advertising, purchases, analytics) are bound to `Unavailable*` adapters.
+`GameSession.Track` and released on dispose, so reloading Main never duplicates them. Scope scripts remain authored
+runtime classes and are never rewritten into stubs. Ports with no adapter yet (advertising, purchases, analytics) are
+bound to `Unavailable*` adapters.
 
 ## Persistence
 

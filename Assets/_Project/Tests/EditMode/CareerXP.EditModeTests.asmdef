@@ -12,7 +12,7 @@
         "RD.Csv",
         "RD.Localization",
         "RD.Foundation",
-        "VContainer"
+        "RD.DependencyInjection"
     ],
     "includePlatforms": [
         "Editor"

@@ -255,12 +255,6 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
-  - m_GUID: 342f5cd8393af9e4792a57af8501fcb6
-    m_Address: Catalogs/Classic/PcPresets.csv
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   - m_GUID: 344a4110c7c167243acd13a8d41fa2cf
     m_Address: Eras/digital_dawn/WorkActions.csv
     m_ReadOnly: 0
@@ -329,6 +323,12 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 3a50ada8bc79786418437d47b9821629
     m_Address: Eras/digital_dawn/Resources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3a89d14ef06c4b8aa12cd59e8f73b640
+    m_Address: ContentVersion.csv
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1229,12 +1229,6 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: ef201782d4abec54b9707de29acdc9a0
     m_Address: Eras/near_future/WorldEvents.csv
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: f11ce4546b8155043a5292f26e8fc90b
-    m_Address: Catalogs/Classic/PcPresetItems.csv
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

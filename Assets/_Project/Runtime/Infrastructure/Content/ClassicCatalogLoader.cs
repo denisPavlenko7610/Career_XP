@@ -22,7 +22,7 @@ namespace CareerXP.Infrastructure.Content
 
 		public ClassicCatalog Load()
 		{
-			ContentCatalog<ActionDefinition> actions = Build(ActionsPath, row =>
+			ContentCatalog<ActionDefinition> configuredActions = Build(ActionsPath, row =>
 			{
 				ContentId id = Id(row, "id");
 
@@ -32,7 +32,7 @@ namespace CareerXP.Infrastructure.Content
 					row.GetInt("durationMinutes"),
 					row.GetLong("costMinor"),
 					new ActionRequirement(id, row.GetInt("minimumEnergy"), row.GetInt("minimumSatiety"), row.GetOptionalInt("maximumSatiety")),
-					new ActionEffect(id, row.GetInt("rewardXp"), row.GetInt("energyDelta"), row.GetInt("satietyDelta")),
+					new ActionEffect(id, row.GetInt("rewardXp"), row.GetInt("energyDelta"), row.GetInt("satietyDelta"), row.GetLong("rewardMinor")),
 					row.GetInt("cooldownMinutes"),
 					row.GetString("handlerId"));
 			});
@@ -50,6 +50,36 @@ namespace CareerXP.Infrastructure.Content
 				row.GetLong("priceMinor"),
 				row.GetInt("durationMinutes"),
 				row.GetInt("energyGain")));
+
+			List<ActionDefinition> actionDefinitions = new List<ActionDefinition>(configuredActions.All);
+
+			foreach (FoodDefinition item in food.All)
+			{
+				actionDefinitions.Add(new ActionDefinition(
+					item.Id,
+					item.NameKey,
+					item.DurationMinutes,
+					item.PriceMinor,
+					new ActionRequirement(item.Id, 0, 0, null),
+					new ActionEffect(item.Id, 0, 0, item.SatietyGain),
+					0,
+					"always"));
+			}
+
+			foreach (RestDefinition item in rest.All)
+			{
+				actionDefinitions.Add(new ActionDefinition(
+					item.Id,
+					item.NameKey,
+					item.DurationMinutes,
+					item.PriceMinor,
+					new ActionRequirement(item.Id, 0, 0, null),
+					new ActionEffect(item.Id, 0, item.EnergyGain, 0),
+					0,
+					"always"));
+			}
+
+			ContentCatalog<ActionDefinition> actions = new ContentCatalog<ActionDefinition>(actionDefinitions);
 
 			ContentCatalog<CareerRankDefinition> ranks = Build(RanksPath, row => new CareerRankDefinition(
 				Id(row, "id"),

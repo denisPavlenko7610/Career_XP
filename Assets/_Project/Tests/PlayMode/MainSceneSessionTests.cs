@@ -5,7 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using VContainer;
+using RD.DependencyInjection;
 
 namespace CareerXP.Tests
 {

@@ -9,11 +9,14 @@ namespace CareerXP.Infrastructure.Content
 		{
 			Table = table;
 			Line = line;
+			Detail = message;
 		}
 
 		public string Table { get; }
 
 		public int Line { get; }
+
+		public string Detail { get; }
 
 		private static string Format(string table, int line, string message)
 		{

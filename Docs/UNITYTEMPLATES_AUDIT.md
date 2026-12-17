@@ -35,6 +35,9 @@ Decisions: reuse = use as is, adapt = use behind an own adapter or wrapper, omit
 | Tween | not found | No tween module exists in the library. Use USS transitions and a small own animator. Record the choice in A06. |
 | Analytics | omit for now | Analytics and ads belong to stage B or release (B10). |
 | Menus | omit | Main, pause and settings screens follow the own UI specification; Settings and ScreenNavigation already cover the logic. |
+| Action card widget | omit | No UnityTemplates module provides a data-driven UI Toolkit card for the project's localized action query and command contract; implement the thin widget in Presentation and keep availability rules in Application. |
+| Generic UI components | omit | The catalog has no reusable UI Toolkit card, stat tile, section, separator, status-icon or NeedBar module; use built-in UI Toolkit elements with project-owned semantic USS classes. |
+| UI icon registry | omit | No catalog module maps stable UI icon keys to textures or a fallback; use a small Presentation catalog over the existing CC0 icon assets, with a visible fallback and diagnostics. |
 | Events | omit | AGENTS.md forbids a global event bus. |
 | Attributes, Extensions | omit | Editor and inspector helpers not needed for a UI-only game. |
 | Addressables | omit | Own 30-line `AddressablesTextSource` calls the native API: one startup load per CSV, each handle released right after the text is copied, so the module's leases add nothing. Linking needs Unity closed. Revisit when prefabs or remote content are loaded. |

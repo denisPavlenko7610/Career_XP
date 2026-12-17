@@ -1,0 +1,49 @@
+using System.Threading.Tasks;
+using CareerXP.Infrastructure.Persistence;
+using NUnit.Framework;
+
+namespace CareerXP.Tests
+{
+	public sealed class GameSessionSavePortAdapterTests
+	{
+		[Test]
+		public async Task SaveAndLoadAsync_RoundTripsSessionState()
+		{
+			GameSessionSavePortAdapter adapter = new GameSessionSavePortAdapter(new InMemorySavePort());
+			CharacterSnapshot character = new CharacterSnapshot(Money.FromCents(9876), 234, -5, 65, 12, 72);
+			GameSessionSaveData expected = new GameSessionSaveData(2, -123, character, 98765, 456789UL);
+
+			SaveResult<GameSessionSaveData> saved = await adapter.SaveAsync(expected);
+			SaveResult<GameSessionSaveData> loaded = await adapter.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, saved.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(expected.ContentVersion, loaded.Data.ContentVersion);
+			Assert.AreEqual(expected.GameSeed, loaded.Data.GameSeed);
+			Assert.AreEqual(expected.TotalMinutes, loaded.Data.TotalMinutes);
+			Assert.AreEqual(expected.RandomState, loaded.Data.RandomState);
+			Assert.AreEqual(expected.Character.Money, loaded.Data.Character.Money);
+			Assert.AreEqual(expected.Character.Xp, loaded.Data.Character.Xp);
+			Assert.AreEqual(expected.Character.SatietyRemainder, loaded.Data.Character.SatietyRemainder);
+		}
+
+		[Test]
+		public async Task DeleteAsync_RemovesSavedSession()
+		{
+			GameSessionSavePortAdapter adapter = new GameSessionSavePortAdapter(new InMemorySavePort());
+			GameSessionSaveData data = new GameSessionSaveData(
+				1,
+				1,
+				new CharacterSnapshot(Money.FromCents(15000), 0, 0, 80, 0, 85),
+				480,
+				1);
+			await adapter.SaveAsync(data);
+
+			SaveResult<GameSessionSaveData> deleted = await adapter.DeleteAsync();
+			SaveResult<GameSessionSaveData> loaded = await adapter.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, deleted.Status);
+			Assert.AreEqual(SaveStatus.NotFound, loaded.Status);
+		}
+	}
+}

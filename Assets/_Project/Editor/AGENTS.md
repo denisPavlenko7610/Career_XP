@@ -4,7 +4,7 @@ Assembly `CareerXP.Editor` (Editor platform only).
 
 | Folder | Holds |
 |--------|-------|
-| `Content` | CSV and JSON importers and the content validator |
+| `Content` | Import and validation command (`Career XP/Content/Import and Validate`, also run before every build) |
 | `Build` | Build scripts for Android, Web and Windows |
 | `Localization` | Localization table sync and missing-key checks |
 

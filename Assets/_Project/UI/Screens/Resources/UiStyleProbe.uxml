@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+	<ui:Style src="project://database/Assets/_Project/UI/Theme/Tokens.uss" />
+	<ui:Style src="project://database/Assets/_Project/UI/Theme/SharedStyles.uss" />
+	<ui:VisualElement name="style-probe-page" class="layout-page padding-4">
+		<ui:Label name="style-probe-title" class="text-title text-primary margin-bottom-2" />
+		<ui:VisualElement name="style-probe-card" class="layout-row surface padding-2">
+			<ui:Label name="style-probe-caption" class="text-caption text-secondary" />
+		</ui:VisualElement>
+		<ui:Button name="style-probe-primary" class="button button-primary" />
+		<ui:Button name="style-probe-secondary" class="button button-secondary" />
+		<ui:Button name="style-probe-destructive" class="button button-destructive" />
+		<ui:Button name="style-probe-disabled" class="button button-primary" />
+		<ui:Button name="style-probe-busy" class="button button-primary" />
+	</ui:VisualElement>
+</ui:UXML>

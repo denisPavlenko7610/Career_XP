@@ -74,10 +74,6 @@ REFERENCE_TARGETS = {
 		"requiredRankId": "Catalogs/Classic/CareerRanks.csv",
 		"requiredSoftwareId": "Catalogs/Classic/Software.csv",
 	},
-	"Catalogs/Classic/PcPresetItems.csv": {
-		"presetId": "Catalogs/Classic/PcPresets.csv",
-		"equipmentId": "Catalogs/Classic/Equipment.csv",
-	},
 	"Catalogs/Eras.csv": {"nextEraId": "Catalogs/Eras.csv"},
 	"Catalogs/Programmer/Perks.csv": {"requiredSkillId": "Catalogs/Programmer/Skills.csv"},
 }
@@ -123,7 +119,7 @@ class CsvTable:
 
 
 def _record_id(values: dict[str, str | None]) -> str:
-	for field in ("id", "key", "presetId", "path"):
+	for field in ("id", "key", "path"):
 		value = values.get(field)
 
 		if value:
@@ -277,28 +273,6 @@ def _validate_identifiers(table: CsvTable, issues: list[ValidationIssue]) -> set
 		return set()
 
 	key_field = "key" if table.path == "Localization/Strings.csv" else "id"
-
-	if table.path.endswith("/PcPresetItems.csv"):
-		seen_pairs: dict[tuple[str, str], int] = {}
-		identifiers: set[str] = set()
-
-		for record in table.records:
-			preset_id = record.values.get("presetId", "")
-			equipment_id = record.values.get("equipmentId", "")
-			pair = (preset_id, equipment_id)
-
-			if not preset_id:
-				_add_issue(issues, table.path, record.line, "<missing>", "presetId", "must not be empty")
-
-			if not equipment_id:
-				_add_issue(issues, table.path, record.line, preset_id or "<missing>", "equipmentId", "must not be empty")
-
-			if pair in seen_pairs:
-				_add_issue(issues, table.path, record.line, preset_id or "<missing>", "equipmentId", "duplicate composite key; first seen at line " + str(seen_pairs[pair]))
-			else:
-				seen_pairs[pair] = record.line
-
-		return identifiers
 
 	if key_field not in table.headers:
 		if table.path.startswith("Catalogs/"):
@@ -589,19 +563,31 @@ def _read_content_ids(game_data_root: Path) -> dict[str, set[str]]:
 		if table is None:
 			continue
 
-		if path.endswith("/PcPresetItems.csv"):
-			identifiers = {
-				record.values["presetId"] + "::" + record.values["equipmentId"]
-				for record in table.records
-				if record.values.get("presetId") and record.values.get("equipmentId")
-			}
-		elif path == "Localization/Strings.csv":
+		if path == "Localization/Strings.csv":
 			identifiers = {record.values.get("key", "") for record in table.records if record.values.get("key", "")}
 		else:
 			identifiers = {record.values.get("id", "") for record in table.records if record.values.get("id", "")}
 
 		if identifiers:
 			content_ids[path] = identifiers
+
+	definitions_root = root / "Definitions"
+
+	if definitions_root.is_dir():
+		for file_path in sorted(definitions_root.rglob("*.json")):
+			try:
+				document = json.loads(file_path.read_text(encoding="utf-8"))
+			except json.JSONDecodeError:
+				raise ValueError("Invalid " + file_path.name)
+
+			identifiers = set()
+
+			for value in document.values():
+				if isinstance(value, list):
+					identifiers.update(item["id"] for item in value if isinstance(item, dict) and isinstance(item.get("id"), str))
+
+			if identifiers:
+				content_ids[file_path.relative_to(root).as_posix()] = identifiers
 
 	return content_ids
 
@@ -634,6 +620,92 @@ def compare_content_ids(current_game_data: Path, baseline_game_data: Path) -> di
 		"changes": changes,
 		"migrationRequired": any(bool(change["migrationRequired"]) for change in changes),
 	}
+
+
+def _validate_definitions(root: Path, tables: dict[str, CsvTable], identifiers: dict[str, set[str]], issues: list[ValidationIssue]) -> None:
+	definitions_root = root / "Definitions"
+
+	if not definitions_root.is_dir():
+		return
+
+	localization = tables.get("Localization/Strings.csv")
+	localization_keys = {record.values.get("key", "") for record in localization.records} if localization is not None else set()
+	equipment_ids = identifiers.get("Catalogs/Classic/Equipment.csv", set())
+
+	for file_path in sorted(definitions_root.rglob("*.json")):
+		relative_path = file_path.relative_to(root).as_posix()
+
+		try:
+			document = json.loads(file_path.read_text(encoding="utf-8"))
+		except json.JSONDecodeError as error:
+			_add_issue(issues, relative_path, error.lineno, "<json>", "$", "invalid JSON: " + error.msg)
+
+			continue
+
+		if not isinstance(document, dict) or document.get("schemaVersion") != 1:
+			_add_issue(issues, relative_path, 1, "<schema>", "schemaVersion", "must be 1")
+
+			continue
+
+		if relative_path.endswith("/PcPresets.json"):
+			_validate_pc_presets(relative_path, document.get("presets"), equipment_ids, localization_keys, issues)
+
+
+def _validate_pc_presets(path: str, presets: object, equipment_ids: set[str], localization_keys: set[str], issues: list[ValidationIssue]) -> None:
+	if not isinstance(presets, list):
+		_add_issue(issues, path, 1, "<schema>", "presets", "must be an array")
+
+		return
+
+	seen: set[str] = set()
+
+	for index, preset in enumerate(presets):
+		where = "presets[" + str(index) + "]"
+
+		if not isinstance(preset, dict):
+			_add_issue(issues, path, 1, where, "$", "must be an object")
+
+			continue
+
+		preset_id = preset.get("id")
+		record_id = preset_id if isinstance(preset_id, str) and preset_id else where
+
+		if not isinstance(preset_id, str) or not IDENTIFIER_PATTERN.match(preset_id):
+			_add_issue(issues, path, 1, record_id, "id", "must be a lowercase dotted identifier")
+		elif preset_id in seen:
+			_add_issue(issues, path, 1, record_id, "id", "duplicate id")
+		else:
+			seen.add(preset_id)
+
+		name_key = preset.get("nameKey")
+
+		if not isinstance(name_key, str) or name_key not in localization_keys:
+			_add_issue(issues, path, 1, record_id, "nameKey", "unknown localization key " + str(name_key))
+
+		for field in ("tier", "expectedPriceMinor", "expectedRating"):
+			value = preset.get(field)
+			minimum = 1 if field == "tier" else 0
+
+			if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
+				_add_issue(issues, path, 1, record_id, field, "must be an integer of at least " + str(minimum))
+
+		equipment = preset.get("equipment")
+
+		if not isinstance(equipment, list) or not equipment:
+			_add_issue(issues, path, 1, record_id, "equipment", "must list at least one item")
+
+			continue
+
+		seen_equipment: set[str] = set()
+
+		for item in equipment:
+			if isinstance(item, str) and item in seen_equipment:
+				_add_issue(issues, path, 1, record_id, "equipment", "duplicate " + item)
+			elif not isinstance(item, str) or item not in equipment_ids:
+				_add_issue(issues, path, 1, record_id, "equipment", "unknown equipment " + str(item))
+
+			if isinstance(item, str):
+				seen_equipment.add(item)
 
 
 def validate_game_data(game_data_root: Path) -> list[ValidationIssue]:
@@ -700,6 +772,7 @@ def validate_game_data(game_data_root: Path) -> list[ValidationIssue]:
 	_validate_references(tables, identifiers, issues)
 	_validate_progression_graph(tables, identifiers, issues)
 	_validate_localization_references(tables, issues)
+	_validate_definitions(root, tables, identifiers, issues)
 	_validate_content_version(tables, issues)
 
 	return sorted(issues, key=lambda issue: (issue.path, issue.line, issue.field, issue.record_id))

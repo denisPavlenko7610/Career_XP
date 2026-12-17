@@ -14,6 +14,9 @@ namespace CareerXP.Presentation
 		public const string TapsName = "probe-taps";
 		public const string InputName = "probe-input";
 		public const string SizeName = "probe-size";
+		public const string WarningContainerName = "probe-warning";
+		public const string WarningIconName = "probe-warning-icon";
+		public const string WarningMessageName = "probe-warning-message";
 		public const string ListName = "probe-list";
 		public const int RowCount = 100;
 
@@ -26,9 +29,13 @@ namespace CareerXP.Presentation
 		private readonly Label _taps;
 		private readonly Label _input;
 		private readonly Label _size;
+		private readonly VisualElement _warningContainer;
+		private readonly Label _warningIcon;
+		private readonly Label _warningMessage;
 		private readonly ListView _list;
 		private int _tapCount;
 		private string _lastInput = "-";
+		private SaveStatus? _saveStatus = SaveStatus.Failed;
 
 		public UiProbeView(VisualElement root, ILocalizationService localization)
 		{
@@ -42,6 +49,9 @@ namespace CareerXP.Presentation
 			_taps = Require<Label>(TapsName);
 			_input = Require<Label>(InputName);
 			_size = Require<Label>(SizeName);
+			_warningContainer = Require<VisualElement>(WarningContainerName);
+			_warningIcon = Require<Label>(WarningIconName);
+			_warningMessage = Require<Label>(WarningMessageName);
 			_list = Require<ListView>(ListName);
 
 			string[] rows = new string[RowCount];
@@ -82,8 +92,16 @@ namespace CareerXP.Presentation
 			_languageButton.text = _localization.Get("probe.language", _localization.CurrentLocale);
 			_taps.text = _localization.Get("probe.taps", _tapCount);
 			_input.text = _localization.Get("probe.input", _lastInput);
+			_warningIcon.text = _localization.Get("ui.warning.icon");
+			ApplySaveStatus();
 			_list.RefreshItems();
 			RefreshSize();
+		}
+
+		public void ShowSaveStatus(SaveStatus? status)
+		{
+			_saveStatus = status;
+			ApplySaveStatus();
 		}
 
 		public void Dispose()
@@ -183,6 +201,25 @@ namespace CareerXP.Presentation
 		private void RefreshSize()
 		{
 			_size.text = _localization.Get("probe.size", Mathf.RoundToInt(_root.resolvedStyle.width), Mathf.RoundToInt(_root.resolvedStyle.height));
+		}
+
+		private void ApplySaveStatus()
+		{
+			if (!_saveStatus.HasValue || _saveStatus.Value == SaveStatus.Succeeded)
+			{
+				_warningContainer.style.display = DisplayStyle.None;
+
+				return;
+			}
+
+			string key = _saveStatus.Value == SaveStatus.QuotaExceeded
+				? "save.error.quota"
+				: _saveStatus.Value == SaveStatus.Unavailable
+					? "save.error.unavailable"
+					: "save.error.failed";
+
+			_warningContainer.style.display = DisplayStyle.Flex;
+			_warningMessage.text = _localization.Get(key);
 		}
 	}
 }

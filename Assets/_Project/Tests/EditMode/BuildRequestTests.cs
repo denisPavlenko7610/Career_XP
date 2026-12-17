@@ -116,5 +116,14 @@ namespace CareerXP.Tests
 
 			Assert.AreEqual(BuildCommand.ExitWrongTarget, code);
 		}
+
+		[Test]
+		public void BuildSettings_MainSceneIsFirst_UsesGameEntryPoint()
+		{
+			EditorBuildSettingsScene[] scenes = EditorBuildSettings.scenes;
+
+			Assert.IsNotEmpty(scenes);
+			Assert.AreEqual("Assets/_Project/Scenes/Main.unity", scenes[0].path);
+		}
 	}
 }

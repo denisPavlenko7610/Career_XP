@@ -88,8 +88,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Invoke-Check.ps1 -Task
 ```
 
 Build targets are `StandaloneWindows64`, `Android` and `WebGL`; `-Output` overrides the default under `Builds/`.
-The build runs `CareerXP.Editor.Build.BuildCommand.Build`, which syncs and builds the Addressables content for the
-requested target, builds the enabled Build Settings scenes and exits with a code:
+The build runs `CareerXP.Editor.Build.BuildCommand.Build`, which first validates GameData (the C# catalog and JSON checks
+plus `Tools/validate_gamedata.py` when `python` is on the path; the report goes to `Logs/ContentValidation.txt`), then syncs and builds the Addressables content for the
+requested target, builds the enabled Build Settings scenes and exits with a code (`unity build` reports any failed build as its own non-zero code, `6`; the table is the Editor code in `BuildErrors.txt`):
 
 | Code | Meaning |
 |------|---------|
@@ -99,5 +100,9 @@ requested target, builds the enabled Build Settings scenes and exits with a code
 | 3 | Active build target differs from the requested one (the CLI passes `-buildTarget`, so this means a bad launch) |
 | 4 | No enabled scenes in Build Settings |
 | 5 | Addressables content build failed |
+| 10 | GameData validation failed; every issue is listed with its file and line in `Logs/BuildErrors.txt` and `Logs/ContentValidation.txt` |
+
+If a batchmode run exits with code 1 and `Logs/Editor.log` shows `NU1105` restore errors for `*.gen.csproj`, delete
+`Library/MSBuild` and `Main.EntryPoint.csproj` (both generated) and run again.
 
 On any failure the reason is written to `Logs/BuildErrors.txt`. `Logs/`, `TestResults/` and `Builds/` are ignored by Git.

@@ -1,6 +1,0 @@
-id,nameKey,tier,expectedPriceMinor,expectedRating
-classic.preset.1,classic.preset.1.name,1,0,10
-classic.preset.2,classic.preset.2.name,2,25000,25
-classic.preset.3,classic.preset.3.name,3,80000,50
-classic.preset.4,classic.preset.4.name,4,250000,85
-classic.preset.5,classic.preset.5.name,5,600000,120

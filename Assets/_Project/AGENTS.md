@@ -8,7 +8,7 @@ All project-owned assets live here. Reusable code comes from `Assets/UnityTempla
 | `Runtime/Application` | Pure C# use cases and ports |
 | `Runtime/Infrastructure` | Persistence, content loading, platform, ads, purchases, analytics |
 | `Runtime/Presentation` | UI Toolkit screens, view models, navigation |
-| `Runtime/Bootstrap` | VContainer composition root |
+| `Runtime/Bootstrap` | RD.DependencyInjection composition root |
 | `Content` | Data tables and balance (CSV, JSON, ScriptableObject) |
 | `Localization` | Unity Localization locales and tables, `UIStrings.csv` |
 | `UI` | UXML, USS and PanelSettings assets |

@@ -5,5 +5,96 @@ probe.taps,Presses: {0},Натискань: {0},Нажатий: {0}
 probe.language,Language: {0},Мова: {0},Язык: {0}
 probe.input,Last input: {0},Останнє введення: {0},Последний ввод: {0}
 probe.size,Panel: {0} x {1},Панель: {0} x {1},Панель: {0} x {1}
-probe.sample,"Sample: AaBb 0123 !?","Зразок: ЇїЄєІіҐґ АаБб 0123 !?","Образец: ЁёЪъЫы АаБб 0123 !?"
+probe.sample,Sample: AaBb 0123 !?,Зразок: ЇїЄєІіҐґ АаБб 0123 !?,Образец: ЁёЪъЫы АаБб 0123 !?
 probe.row,Row {0},Рядок {0},Строка {0}
+ui.warning.icon,!,!,!
+save.error.quota,Browser storage is full. Previous save is safe.,У сховищі браузера недостатньо місця. Попереднє збереження в безпеці.,В хранилище браузера недостаточно места. Предыдущее сохранение в безопасности.
+save.error.failed,Could not save progress. Try again.,Не вдалося зберегти прогрес. Спробуйте ще раз.,Не удалось сохранить прогресс. Попробуйте ещё раз.
+save.error.unavailable,Browser storage is unavailable. Progress may not persist.,Сховище браузера недоступне. Прогрес може не зберегтися.,Хранилище браузера недоступно. Прогресс может не сохраниться.
+shell.header.money,Money: —,Гроші: —,Деньги: —
+shell.header.time,Time: —,Час: —,Время: —
+shell.header.money.value,Money: {0},Гроші: {0},Деньги: {0}
+shell.header.time.value,"Time: Day {0}, {1:D2}:{2:D2}","Час: день {0}, {1:D2}:{2:D2}","Время: день {0}, {1:D2}:{2:D2}"
+profile.value.unavailable,—,—,—
+profile.value,{0},{0},{0}
+profile.rank,Rank: {0},Ранг: {0},Ранг: {0}
+profile.rank.novice,Novice,Новачок,Новичок
+profile.xp,IT XP: {0},Досвід IT: {0},Опыт IT: {0}
+profile.karma,Karma: {0} — {1},Карма: {0} — {1},Карма: {0} — {1}
+profile.karma.lawbreaker,Lawbreaker,Порушник,Нарушитель
+profile.karma.unreliable,Unreliable,Ненадійний,Ненадёжный
+profile.karma.citizen,Citizen,Громадянин,Гражданин
+profile.karma.reliable,Reliable,Надійний,Надёжный
+profile.karma.exemplary,Exemplary,Зразковий,Образцовый
+profile.money,Balance: {0},Баланс: {0},Баланс: {0}
+profile.section.career,Career status,Кар'єрний статус,Карьерный статус
+profile.section.money,Money,Гроші,Деньги
+profile.section.needs,Needs,Потреби,Потребности
+profile.satiety,Satiety,Ситість,Сытость
+profile.energy,Energy,Енергія,Энергия
+ui.need.value,{0}/{1},{0}/{1},{0}/{1}
+ui.need.direction.higher,Higher is better,Чим вище — тим краще,Чем выше — тем лучше
+ui.need.direction.lower,Lower is better,Чим нижче — тим краще,Чем ниже — тем лучше
+ui.need.status.valid,Value is within range,Значення в межах діапазону,Значение в допустимом диапазоне
+ui.need.status.invalid,Invalid value,Некоректне значення,Некорректное значение
+ui.need.status.unavailable,Value unavailable,Значення недоступне,Значение недоступно
+shell.tab.profile,Profile,Профіль,Профиль
+shell.tab.finance,Finance,Фінанси,Финансы
+shell.tab.pc,Computer,Комп'ютер,Компьютер
+shell.tab.software,Programs,Програми,Программы
+shell.tab.career,Study / Work,Навчання / робота,Учёба / работа
+shell.tab.life,Rest / Life,Відпочинок / життя,Отдых / жизнь
+action.card.time,Time: {0} min,Час: {0} хв,Время: {0} мин
+action.card.cost,Cost: {0},Вартість: {0},Стоимость: {0}
+action.card.reward,Reward: {0},Нагорода: {0},Награда: {0}
+action.card.xp,XP: {0},Досвід: {0},Опыт: {0}
+action.card.energy,Energy: {0},Енергія: {0},Энергия: {0}
+action.card.satiety,Satiety: {0},Ситість: {0},Сытость: {0}
+action.card.requirements,Requirements,Вимоги,Требования
+action.card.requirements.none,No additional requirements,Додаткових вимог немає,Дополнительных требований нет
+action.card.requirement.energy,Requires energy at least {0},Потрібна енергія щонайменше {0},Требуется энергия не ниже {0}
+action.card.requirement.satiety.minimum,Requires satiety at least {0},Потрібна ситість щонайменше {0},Требуется сытость не ниже {0}
+action.card.requirement.satiety.maximum,Requires satiety at most {0},Потрібна ситість не вище {0},Требуется сытость не выше {0}
+action.card.perform,Perform,Виконати,Выполнить
+action.card.busy,Working...,Виконується...,Выполняется...
+action.result.success,Money: {0}; XP: {1},Гроші: {0}; досвід: {1},Деньги: {0}; опыт: {1}
+action.result.busy,An action is already in progress.,Зараз уже виконується дія.,Действие уже выполняется.
+action.result.failed,Action could not be completed.,Не вдалося виконати дію.,Не удалось выполнить действие.
+action.card.locked.energy,Unavailable: not enough energy.,Недоступно: недостатньо енергії.,Недоступно: недостаточно энергии.
+action.card.locked.satiety.minimum,Unavailable: satiety is too low.,Недоступно: ситість надто низька.,Недоступно: сытость слишком низкая.
+action.card.locked.satiety.maximum,Unavailable: satiety is too high.,Недоступно: ситість надто висока.,Недоступно: сытость слишком высокая.
+action.card.locked.money,Unavailable: not enough money.,Недоступно: недостатньо грошей.,Недоступно: недостаточно денег.
+action.card.locked.xp,Unavailable: not enough XP.,Недоступно: недостатньо досвіду.,Недоступно: недостаточно опыта.
+action.card.locked.karma,Unavailable: karma requirement not met.,Недоступно: вимогу карми не виконано.,Недоступно: требование кармы не выполнено.
+action.card.locked.pc-rating,Unavailable: PC rating requirement not met.,Недоступно: вимогу рейтингу ПК не виконано.,Недоступно: требование рейтинга ПК не выполнено.
+action.card.locked.tournament,Unavailable: tournament wins requirement not met.,Недоступно: вимогу перемог у турнірі не виконано.,Недоступно: требование побед в турнире не выполнено.
+action.card.locked.rank,Unavailable: rank requirement not met.,Недоступно: вимогу рангу не виконано.,Недоступно: требование ранга не выполнено.
+action.card.locked.course,Unavailable: required course not completed.,Недоступно: необхідний курс не завершено.,Недоступно: необходимый курс не пройден.
+action.card.locked.software,Unavailable: required software not installed.,Недоступно: необхідне програмне забезпечення не встановлено.,Недоступно: необходимое программное обеспечение не установлено.
+action.card.locked.alternative,Unavailable: no alternative requirement is met.,Недоступно: не виконано жодної альтернативної вимоги.,Недоступно: не выполнено ни одно альтернативное требование.
+action.card.locked.unknown,Unavailable: requirements are not met.,Недоступно: вимоги не виконано.,Недоступно: требования не выполнены.
+menu.open,Menu,Меню,Меню
+menu.title,Career XP,Career XP,Career XP
+menu.continue,Continue,Продовжити,Продолжить
+menu.new-game,New Game,Нова гра,Новая игра
+menu.settings,Settings,Налаштування,Настройки
+settings.title,Settings,Налаштування,Настройки
+settings.language,Language,Мова,Язык
+settings.language.english,English,English,English
+settings.language.ukrainian,Українська,Українська,Українська
+settings.language.russian,Русский,Русский,Русский
+settings.sound-volume,Sound volume: {0}%,Гучність звуку: {0}%,Громкость звука: {0}%
+settings.vibration,Vibration,Вібрація,Вибрация
+settings.back,Back,Назад,Назад
+settings.reset,Reset saved game,Скинути збереження,Сбросить сохранение
+settings.reset.title,Reset saved game?,Скинути збереження?,Сбросить сохранение?
+settings.reset.confirmation,This deletes saved game data but keeps your settings.,"Буде видалено ігрове збереження, але налаштування залишаться.","Игровое сохранение будет удалено, но настройки останутся."
+settings.reset.confirm,Reset,Скинути,Сбросить
+settings.reset.cancel,Cancel,Скасувати,Отмена
+menu.error.no-save,No saved game was found.,Збереження не знайдено.,Сохранение не найдено.
+menu.error.invalid-save,The saved game is invalid and was left untouched.,Збереження некоректне; його не змінено.,Сохранение повреждено; оно не изменено.
+menu.error.quota,There is not enough storage to continue.,Недостатньо місця для продовження.,Недостаточно места для продолжения.
+menu.error.unavailable,Game storage is unavailable.,Сховище гри недоступне.,Хранилище игры недоступно.
+menu.error.failed,The game could not be opened. Try again.,Не вдалося відкрити гру. Спробуйте ще раз.,Не удалось открыть игру. Попробуйте ещё раз.
+menu.error.busy,Please wait for the current operation to finish.,"Зачекайте, поки завершиться поточна операція.","Дождитесь завершения текущей операции."
+menu.error.cancelled,The operation was cancelled.,Операцію скасовано.,Операция отменена.

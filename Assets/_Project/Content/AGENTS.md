@@ -6,7 +6,7 @@ Data and balance. Code reads it through immutable typed catalogs built in Infras
 
 | Folder | Holds |
 |--------|-------|
-| `Definitions` | Nested structures (JSON or ScriptableObject) such as events and business models |
+| `GameData/Definitions` | Nested structures as JSON (decision A02.04): PC presets, requirement trees; later events and business models |
 | `Catalogs` | Flat CSV tables: actions, careers, jobs, items, equipment, courses, businesses |
 | `Balance` | Prices, XP thresholds, income curves, growth targets |
 | `Editions` | Per-platform or per-edition overrides (for example Windows Premium) |
@@ -20,7 +20,7 @@ a CSV. Addressables settings live in `Settings/Addressables`.
 
 | Catalog | Key fields |
 |---------|------------|
-| Actions | id, durationMinutes, requirements, effects, cooldown |
+| Actions | id, durationMinutes, costMinor, rewardMinor, requirements, effects, cooldown |
 | Careers / Jobs | id, professionId, rank, xpRequired, pay, skillRequirements |
 | Items / Equipment | id, slot, tier, priceMinor, stats, unlockRequirements |
 | Courses | id, costMinor, duration, rewards, prerequisites |

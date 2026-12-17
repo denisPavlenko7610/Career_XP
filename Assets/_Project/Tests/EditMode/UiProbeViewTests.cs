@@ -133,6 +133,29 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void ShowSaveStatus_FailureUsesLocalizedWarningAndSuccessHidesIt()
+		{
+			VisualElement root = CreateRoot();
+			VisualElement warning = root.Q<VisualElement>(UiProbeView.WarningContainerName);
+
+			using (UiProbeView view = new UiProbeView(root, CreateLocalization()))
+			{
+				view.ShowSaveStatus(SaveStatus.QuotaExceeded);
+
+				Assert.AreEqual("Browser storage is full. Previous save is safe.", root.Q<Label>(UiProbeView.WarningMessageName).text);
+				Assert.AreEqual(DisplayStyle.Flex, warning.style.display.value);
+
+				view.ShowSaveStatus(SaveStatus.Unavailable);
+
+				Assert.AreEqual("Browser storage is unavailable. Progress may not persist.", root.Q<Label>(UiProbeView.WarningMessageName).text);
+
+				view.ShowSaveStatus(SaveStatus.Succeeded);
+
+				Assert.AreEqual(DisplayStyle.None, warning.style.display.value);
+			}
+		}
+
+		[Test]
 		public void Constructor_RealUxml_ListHoldsEnoughRowsToScroll()
 		{
 			VisualElement root = CreateRoot();

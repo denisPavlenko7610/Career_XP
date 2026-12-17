@@ -1,0 +1,202 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using NUnit.Framework;
+
+namespace CareerXP.Tests
+{
+	public sealed class GameSessionProjectionQueryTests
+	{
+		private const string ActionId = "test.action.projection";
+		private static readonly Guid OperationId = new Guid("11111111-1111-1111-1111-111111111111");
+
+		private sealed class FakeSavePort : IGameSessionSavePort
+		{
+			public int SaveCalls { get; private set; }
+
+			public Task<SaveResult<GameSessionSaveData>> LoadAsync(CancellationToken cancellationToken = default)
+			{
+				return Task.FromResult(SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound));
+			}
+
+			public Task<SaveResult<GameSessionSaveData>> SaveAsync(GameSessionSaveData data, CancellationToken cancellationToken = default)
+			{
+				SaveCalls++;
+
+				return Task.FromResult(SaveResult<GameSessionSaveData>.Success(data));
+			}
+
+			public Task<SaveResult<GameSessionSaveData>> DeleteAsync(CancellationToken cancellationToken = default)
+			{
+				return Task.FromResult(SaveResult<GameSessionSaveData>.Success(null));
+			}
+		}
+
+		private static ContentCatalog<ActionDefinition> CreateActionCatalog(int minimumEnergy = 15)
+		{
+			ContentId actionId = ContentId.Create(ActionId);
+			ActionDefinition action = new ActionDefinition(
+				actionId,
+				"test.action.projection.name",
+				60,
+				0,
+				new ActionRequirement(actionId, minimumEnergy, 0, null),
+				new ActionEffect(actionId, 25, -10, 0, 500),
+				0,
+				"test.handler");
+
+			return new ContentCatalog<ActionDefinition>(new ActionDefinition[] { action });
+		}
+
+		private static GameState CreateState(int energy = 85)
+		{
+			return GameState.StartNew(
+				new StartingConfig(15000, 0, 0, 80, energy, 480),
+				new NeedsConfig(3),
+				new GameCalendar(30),
+				17);
+		}
+
+		[Test]
+		public void TryGetProjection_WithoutSessionState_ReturnsFalse()
+		{
+			using (GameSession session = new GameSession())
+			{
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, CreateActionCatalog());
+
+				bool hasProjection = query.TryGetProjection(out GameSessionProjection projection);
+
+				Assert.IsFalse(hasProjection);
+				Assert.IsNull(projection);
+			}
+		}
+
+		[Test]
+		public void TryGetProjection_WithSessionState_ReturnsImmutableVersionedUiData()
+		{
+			using (GameSession session = new GameSession())
+			{
+				session.ReplaceState(new GameSessionState(CreateState(15), 17, 1));
+				GameState state = session.State;
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, CreateActionCatalog());
+
+				bool hasProjection = query.TryGetProjection(out GameSessionProjection projection);
+
+				Assert.IsTrue(hasProjection);
+				Assert.AreEqual(session.SessionId, projection.SessionId);
+				Assert.AreEqual(0, projection.Revision);
+				Assert.AreEqual(15000, projection.Snapshot.MoneyMinor);
+				Assert.AreEqual(0, projection.Snapshot.Xp);
+				Assert.AreEqual(480, projection.Snapshot.TotalMinutes);
+				Assert.AreEqual(1, projection.Actions.Count);
+				Assert.IsTrue(projection.Actions[0].IsAvailable, "The action must be available at its exact energy requirement");
+				Assert.AreEqual(25, projection.Actions[0].RewardXp);
+				Assert.AreEqual(15000, state.Character.MoneyMinor);
+				Assert.AreEqual(0, state.Character.Xp);
+				Assert.AreEqual(480, state.Clock.TotalMinutes);
+				Assert.Throws<NotSupportedException>(() => ((IList<ActionQueryResult>)projection.Actions).Add(default(ActionQueryResult)));
+			}
+		}
+
+		[Test]
+		public void TryGetProjection_WhenCatalogBecomesAvailable_SucceedsOnRetry()
+		{
+			using (GameSession session = new GameSession())
+			{
+				session.ReplaceState(new GameSessionState(CreateState(), 17, 1));
+				ContentCatalog<ActionDefinition> catalog = CreateActionCatalog();
+				bool catalogAvailable = false;
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(
+					session,
+					() => catalogAvailable ? catalog : null);
+
+				Assert.IsFalse(query.TryGetProjection(out GameSessionProjection unavailable));
+				Assert.IsNull(unavailable);
+
+				catalogAvailable = true;
+
+				Assert.IsTrue(query.TryGetProjection(out GameSessionProjection available));
+				Assert.AreEqual(1, available.Actions.Count);
+			}
+		}
+
+		[Test]
+		public void SuccessfulCommand_IncrementsRevisionAndRefreshesProjection()
+		{
+			using (GameSession session = new GameSession())
+			{
+				GameState state = CreateState();
+				session.ReplaceState(new GameSessionState(state, 17, 1));
+				ContentCatalog<ActionDefinition> catalog = CreateActionCatalog();
+				ActionDefinition action = catalog.All[0];
+				ActionCommandHandler handler = new ActionCommandHandler(state, catalog);
+				FakeSavePort savePort = new FakeSavePort();
+				AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, catalog);
+				Guid sessionId = session.SessionId;
+
+				AutoSaveCommandResult commandResult = autoSave.HandleAsync(
+					session,
+					handler,
+					new PerformActionCommand(action.Id, action.DurationMinutes, OperationId)).GetAwaiter().GetResult();
+
+				Assert.IsTrue(commandResult.CommandResult.Succeeded);
+				Assert.AreEqual(1, savePort.SaveCalls);
+				Assert.AreEqual(sessionId, session.SessionId);
+				Assert.AreEqual(1, session.Revision);
+				Assert.IsTrue(query.TryGetProjection(out GameSessionProjection projection));
+				Assert.AreEqual(sessionId, projection.SessionId);
+				Assert.AreEqual(1, projection.Revision);
+				Assert.AreEqual(15500, projection.Snapshot.MoneyMinor);
+				Assert.AreEqual(25, projection.Snapshot.Xp);
+				Assert.AreEqual(540, projection.Snapshot.TotalMinutes);
+			}
+		}
+
+		[Test]
+		public void RefusedCommand_DoesNotIncrementRevisionOrChangeProjection()
+		{
+			using (GameSession session = new GameSession())
+			{
+				GameState state = CreateState();
+				session.ReplaceState(new GameSessionState(state, 17, 1));
+				ContentCatalog<ActionDefinition> catalog = CreateActionCatalog();
+				ActionDefinition action = catalog.All[0];
+				ActionCommandHandler handler = new ActionCommandHandler(state, catalog);
+				FakeSavePort savePort = new FakeSavePort();
+				AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, catalog);
+
+				AutoSaveCommandResult commandResult = autoSave.HandleAsync(
+					session,
+					handler,
+					new PerformActionCommand(action.Id, action.DurationMinutes - 1, OperationId)).GetAwaiter().GetResult();
+
+				Assert.AreEqual(CommandStatus.InvalidDuration, commandResult.CommandResult.Status);
+				Assert.AreEqual(0, savePort.SaveCalls);
+				Assert.AreEqual(0, session.Revision);
+				Assert.IsTrue(query.TryGetProjection(out GameSessionProjection projection));
+				Assert.AreEqual(0, projection.Revision);
+				Assert.AreEqual(15000, projection.Snapshot.MoneyMinor);
+				Assert.AreEqual(0, projection.Snapshot.Xp);
+				Assert.AreEqual(480, projection.Snapshot.TotalMinutes);
+			}
+		}
+
+		[Test]
+		public void ReplaceState_CreatesNewSessionIdentityAndResetsRevision()
+		{
+			using (GameSession session = new GameSession())
+			{
+				session.ReplaceState(new GameSessionState(CreateState(), 17, 1));
+				Guid firstSessionId = session.SessionId;
+				session.ReplaceState(new GameSessionState(CreateState(), 18, 1));
+
+				Assert.AreNotEqual(Guid.Empty, session.SessionId);
+				Assert.AreNotEqual(firstSessionId, session.SessionId);
+				Assert.AreEqual(0, session.Revision);
+			}
+		}
+	}
+}

@@ -8,9 +8,12 @@
         "CareerXP.Presentation",
         "CareerXP.Bootstrap",
         "RD.Save",
+        "RD.Foundation",
+        "RD.Settings",
         "RD.Localization",
+        "RD.Notifications",
         "RD.ScreenNavigation",
-        "VContainer"
+        "RD.DependencyInjection"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

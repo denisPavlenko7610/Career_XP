@@ -10,10 +10,11 @@
         "RD.Pause",
         "RD.Timers",
         "RD.Localization",
+        "RD.Notifications",
         "RD.Settings",
         "RD.Haptics",
         "Unity.InputSystem",
-        "VContainer"
+        "RD.DependencyInjection"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

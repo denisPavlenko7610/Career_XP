@@ -15,7 +15,7 @@ Assets/
         Advertising  Analytics  Content  Localization  Persistence  Platform  Purchases
       Presentation/            UI Toolkit code (CareerXP.Presentation)
         Audio  Navigation  Screens  UI  ViewModels  Widgets
-      Bootstrap/               VContainer composition root (CareerXP.Bootstrap)
+      Bootstrap/               RD.DependencyInjection composition root (CareerXP.Bootstrap)
         LifetimeScopes
     Content/                   data tables and balance
       Balance  Catalogs  Definitions  Editions

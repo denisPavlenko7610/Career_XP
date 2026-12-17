@@ -32,10 +32,16 @@ class ValidateGameDataTests(unittest.TestCase):
 
 		(root / "CatalogManifest.csv").write_text(manifest.getvalue(), encoding="utf-8", newline="")
 
-	def _with_temporary_game_data(self, files: dict[str, str], action, add_content_version: bool = True) -> None:
-		with tempfile.TemporaryDirectory(dir=PROJECT_ROOT / "Temp") as temporary_directory:
+	def _with_temporary_game_data(self, files: dict[str, str], action, add_content_version: bool = True, definitions: dict[str, str] | None = None) -> None:
+		with tempfile.TemporaryDirectory() as temporary_directory:
 			root = Path(temporary_directory)
 			self._write_game_data(root, files, add_content_version)
+
+			for relative_path, content in (definitions or {}).items():
+				file_path = root.joinpath(*relative_path.split("/"))
+				file_path.parent.mkdir(parents=True, exist_ok=True)
+				file_path.write_text(content, encoding="utf-8", newline="")
+
 			action(validate_game_data(root))
 
 	def test_project_game_data_passes_validation(self) -> None:
@@ -65,7 +71,7 @@ class ValidateGameDataTests(unittest.TestCase):
 		self._with_temporary_game_data(files, assert_issues)
 
 	def test_price_change_does_not_require_id_migration(self) -> None:
-		with tempfile.TemporaryDirectory(dir=PROJECT_ROOT / "Temp") as temporary_directory:
+		with tempfile.TemporaryDirectory() as temporary_directory:
 			baseline = Path(temporary_directory) / "baseline"
 			current = Path(temporary_directory) / "current"
 			baseline.mkdir()
@@ -90,7 +96,7 @@ class ValidateGameDataTests(unittest.TestCase):
 			self.assertFalse(report["migrationRequired"])
 
 	def test_removed_id_is_reported_as_migration(self) -> None:
-		with tempfile.TemporaryDirectory(dir=PROJECT_ROOT / "Temp") as temporary_directory:
+		with tempfile.TemporaryDirectory() as temporary_directory:
 			baseline = Path(temporary_directory) / "baseline"
 			current = Path(temporary_directory) / "current"
 			baseline.mkdir()
@@ -246,6 +252,40 @@ class ValidateGameDataTests(unittest.TestCase):
 			self.assertIn("unknown reference classic.pc.cpu.missing", messages)
 
 		self._with_temporary_game_data(files, assert_issues)
+
+	PRESET_FILES = {
+		"Catalogs/Classic/Equipment.csv": "id,nameKey,slot,tier,priceMinor,ratingPoints\nclassic.pc.cpu.1,classic.pc.cpu.1.name,cpu,1,0,2.5\nclassic.pc.gpu.1,classic.pc.gpu.1.name,gpu,1,0,2.5\n",
+		"Localization/Strings.csv": "key,en,uk,ru\nclassic.pc.cpu.1.name,a,a,a\nclassic.pc.gpu.1.name,a,a,a\nclassic.preset.1.name,a,a,a\n",
+	}
+
+	def test_pc_preset_json_with_valid_nested_values_passes(self) -> None:
+		definitions = {"Definitions/Classic/PcPresets.json": '{"schemaVersion":1,"presets":[{"id":"classic.preset.1","nameKey":"classic.preset.1.name","tier":1,"expectedPriceMinor":0,"expectedRating":10,"equipment":["classic.pc.cpu.1","classic.pc.gpu.1"]}]}'}
+
+		self._with_temporary_game_data(self.PRESET_FILES, lambda issues: self.assertEqual([], issues), definitions=definitions)
+
+	def test_pc_preset_json_reports_unknown_duplicate_and_empty_equipment(self) -> None:
+		definitions = {"Definitions/Classic/PcPresets.json": '{"schemaVersion":1,"presets":[{"id":"classic.preset.1","nameKey":"classic.preset.1.name","tier":0,"expectedPriceMinor":-1,"expectedRating":10,"equipment":["classic.pc.cpu.1","classic.pc.cpu.1","classic.pc.cpu.9"]},{"id":"classic.preset.1","nameKey":"classic.missing","tier":1,"expectedPriceMinor":0,"expectedRating":0,"equipment":[]}]}'}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("classic.preset.1.tier", messages)
+			self.assertIn("classic.preset.1.expectedPriceMinor", messages)
+			self.assertIn("duplicate classic.pc.cpu.1", messages)
+			self.assertIn("unknown equipment classic.pc.cpu.9", messages)
+			self.assertIn("duplicate id", messages)
+			self.assertIn("unknown localization key classic.missing", messages)
+			self.assertIn("must list at least one item", messages)
+
+		self._with_temporary_game_data(self.PRESET_FILES, assert_issues, definitions=definitions)
+
+	def test_pc_preset_json_syntax_error_reports_line(self) -> None:
+		definitions = {"Definitions/Classic/PcPresets.json": '{"schemaVersion":1,\n"presets": [\n}'}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("invalid JSON", messages)
+
+		self._with_temporary_game_data(self.PRESET_FILES, assert_issues, definitions=definitions)
 
 
 if __name__ == "__main__":

@@ -22,7 +22,7 @@ them before their stage starts.
 
 ## Rules
 
-- Never reference Unity, VContainer, UI, save formats, SDKs or ads. `noEngineReferences` enforces the first.
+- Never reference Unity, `RD.DependencyInjection`, UI, save formats, SDKs or ads. `noEngineReferences` enforces the first.
 - Time and randomness are injected. No static mutable state, no `DateTime.Now`.
 - Income = base pay × equipment modifier (1.0 to 1.5) × skill modifier (1.0 to 1.3) × condition efficiency (0.5 to 1.0),
   with the total multiplier capped at 2.0. Compute it in one place.

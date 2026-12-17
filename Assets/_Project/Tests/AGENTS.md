@@ -10,7 +10,7 @@
 - Write rules in Gameplay and Application so that EditMode tests cover them without Unity scenes.
 - Required EditMode coverage: action effects, day and month boundaries, repeated commands, deposits and interest,
   purchases, saves and migrations, deterministic seed.
-- Add architecture tests: Gameplay and Application reference no Unity, VContainer or SDK types, and runtime code makes no
+- Add architecture tests: Gameplay and Application reference no Unity, `RD.DependencyInjection` or SDK types, and runtime code makes no
   scene-wide object lookups.
 - Balance probe: an accelerated run of several strategies that reports time to each GDD section 07 milestone, income, the
   number of actions and dead ends. Mark long probes `Explicit`.

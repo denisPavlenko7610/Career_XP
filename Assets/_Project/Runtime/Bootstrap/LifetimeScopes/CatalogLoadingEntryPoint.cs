@@ -1,20 +1,21 @@
 using System.Threading;
 using CareerXP.Infrastructure.Content;
+using RD.Startup;
 using UnityEngine;
-using VContainer.Unity;
 
 namespace CareerXP.Bootstrap
 {
-	public sealed class CatalogLoadingEntryPoint : IAsyncStartable
+	public sealed class CatalogLoadingEntryPoint : StartupStep
 	{
 		private readonly ClassicCatalogProvider _provider;
 
 		public CatalogLoadingEntryPoint(ClassicCatalogProvider provider)
+			: base("catalog")
 		{
 			_provider = provider;
 		}
 
-		public async Awaitable StartAsync(CancellationToken cancellation = default)
+		public override async Awaitable StartAsync(CancellationToken cancellationToken = default)
 		{
 			await _provider.LoadAsync();
 		}

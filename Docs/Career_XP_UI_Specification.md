@@ -1,10 +1,12 @@
 # Career XP — UI/UX Specification
 
-**Версия 1.0 · 16.12.2026 · Для Unity / Codex**
+**Version 1.1 · 17.12.2026 · For Unity / Codex**
 
 Основание: [Career_XP_GDD.md](Career_XP_GDD.md) v2.1, особенно §3–14, §17–24; [Tasks.md](Tasks.md) v2.1 (514 задач). Реализация: [Tasks.md](Tasks.md).
 
-Документ уточняет Presentation, не заменяет игровые требования, не изменяет баланс и не добавляет обязательные игровые механики. При конфликте GDD определяет правила игры; данный документ определяет представление. Все размеры, палитры, layout и ID экранов ниже — предлагаемые проектные контракты для реализации, проверяемые прототипом. Фактический репозиторий и UnityTemplates не проверены. Назначения иконок старой игры реконструированы по одному скриншоту и GDD; перед реализацией сверить A00 / REFERENCE.md. Не переносить оригинальные изображения, тексты и оформление буквально.
+This document refines Presentation without replacing gameplay requirements, changing balance, or adding mandatory mechanics. The GDD defines game rules; this document defines presentation. The project UI was inspected on 2026-12-17: runtime UI Toolkit provides a responsive six-route shell, a bound Profile page, and a career action-card area; the remaining Classic route content is not yet complete, while `UiProbe` covers the basic UI Toolkit test surface. The compact navigation and profile styling below adapt only the hierarchy visible in the user's screenshots; do not add fictional gameplay data or copy original images, text, icons, or exact layout. Check current UnityTemplates catalog and module README before reusing a module.
+
+Validation note: The selected `RD.Notifications` module is linked at `Assets/UnityTemplates/Modules/Presentation/Notifications`. Unity compilation and EditMode/PlayMode tests passed on 2026-12-17; Android/Web rendering remains unverified.
 
 ## 01. Принципы и объём по релизам
 
@@ -45,27 +47,27 @@ D: те же семантические route ID (`career.market`, `learning.cat
 | Зона | Compact | Medium | Wide |
 |---|---|---|---|
 | Header | 52–64, деньги/ресурс, дата, меню, новости с B | То же + статус | 56–72, контекст эпохи/работы |
-| Навигация | Снизу 6 вкладок, 56–72 + safe inset | Слева 64–88, иконки с подписями/tooltip | Слева 208–248 |
+| Навигация | Под фиксированным header: 6 иконок с локализованными подписями, 64–76 | Слева 64–88, иконки с подписями/tooltip | Слева 208–248 |
 | Контент | 1 колонка, вертикальный ScrollView | 1–2 колонки по min-width | Центр 1–2 колонки, max-width ~1100 |
 | Контекст справа | В карточках/переходах | Встроенный блок | 260–320 при достаточной ширине; иначе скрыть и дать прямой маршрут |
 | Диалог | Bottom sheet или полноэкранный при длинном тексте | Центр, до 600 | Центр 420–640; длинные детали в отдельной странице |
 
-На 320 ширины шесть вкладок по ~53 дают достаточный target, использовать короткие локализованные подписи с переносом; не уменьшать текст до нечитаемости. При увеличенном тексте допускается двухстрочная панель/компактные иконки с доступным полным названием; проверить конкретное решение на 320. Bottom bar и header фиксированы, содержимое прокручивается между ними. Sticky footer деталей не перекрывает последний элемент списка. Safe area, экранная клавиатура и resize браузера должны менять доступную область. На desktop поддержать колесо, Tab/Shift+Tab, Enter/Space, Esc; не полагаться на hover. Touch target минимум 44×44, цель 48×48.
+На 320 ширины шесть вкладок по ~53 дают достаточный target; использовать оригинальные иконки 20–24 и короткие локализованные подписи с переносом, не уменьшать текст до нечитаемости. При увеличенном тексте допускается двухстрочная панель/компактные иконки с доступным полным названием; проверить конкретное решение на 320. Header и верхняя панель вкладок фиксированы, содержимое прокручивается ниже них. Sticky footer деталей не перекрывает последний элемент списка. Safe area, экранная клавиатура и resize браузера должны менять доступную область. На desktop поддержать колесо, Tab/Shift+Tab, Enter/Space, Esc; не полагаться на hover. Touch target минимум 44×44, цель 48×48.
 
 ```text
-CLASSIC / portrait                         WIDE / B–D (пример)
+CLASSIC / portrait                         WIDE / B–D (example)
 ┌─────────────────────────┐                ┌──────────────────────────────────────────────┐
-│ $150    День 1 08:00  ☰ │                │ CAREER XP   День 24    $1240    ☰             │
+│ $150     Day 1 08:00  ☰ │                │ CAREER XP   Day 24   $1240   ☰               │
 ├─────────────────────────┤                ├──────────┬────────────────────┬──────────────┤
-│ Профиль                 │                │ Профиль  │ Работа и карьера   │ Персонаж     │
-│ IT: Новичок       0 XP  │                │ Работа   │ Текущая работа     │ Сытость  80  │
-│ Карма: Гражданин      0 │                │ Знания   │ Поиск / фильтры    │ Энергия  85  │
-│ Сытость  ███████░  80   │                │ Активы   │ [Вакансия]         │              │
-│ Энергия  ████████  85   │                │ Жизнь    │ [Вакансия]         │ Новости      │
-│ [Работать] [Учиться]    │                │ Ещё      │ [Вакансия]         │ [Весть]      │
-│ [Поесть]   [Отдохнуть]  │                │          │ ...                │              │
-├─────────────────────────┤                └──────────┴────────────────────┴──────────────┘
-│ Я Банк ПК ПО Труд Быт   │
+│ ◉ Me  ▤ Bank  ▣ PC ... │                │ Profile  │ Career             │ Character    │
+├─────────────────────────┤                │ Work     │ Current work       │ Satiety  80  │
+│ PROFILE                 │                │ Learning │ Search / filters   │ Energy   85  │
+│ IT rank          0 XP   │                │ Assets   │ [Offer]            │              │
+│ Karma: Citizen       0  │                │ Life     │ [Offer]            │ News         │
+│ SATIETY   ███████░  80  │                │ More     │ [Offer]            │ [Story]      │
+│ ENERGY    ████████  85  │                │          │ ...                │              │
+│ [Work]      [Study]     │                └──────────┴────────────────────┴──────────────┘
+│ [Eat]       [Rest]      │
 └─────────────────────────┘
 ```
 
@@ -78,16 +80,16 @@ localized and must be shown in full without rounding or truncation.
 
 | Viewport width | Shared shell and navigation |
 |---|---|
-| 320 | Fixed 52–56 header; one scrollable content column with 12-unit page padding; fixed six-item bottom navigation, about 53 units per item plus the safe-area inset. Keep each hit area at least 48×48; use compact labels with a full localized accessible name. |
-| 390 | Fixed 56–64 header; one scrollable content column with 12-unit page padding; fixed six-item bottom navigation with localized labels and safe-area inset. |
+| 320 | Fixed 52–56 header, then a six-item icon-and-label strip about 64–76 units high; one scrollable content column with 12-unit page padding. Keep each hit area at least 48×48 and retain a full localized accessible name. |
+| 390 | Fixed 56–64 header, then a six-item icon-and-label strip; one scrollable content column with 12-unit page padding and safe-area inset. |
 | 1280 | Fixed header and persistent six-route left navigation, 208–248 units wide; centered content column; optional 260–320-unit context rail only when the remaining content width stays usable. |
 
 | Screen | 320 | 390 | 1280 |
 |---|---|---|---|
-| Profile | Header with full balance and game date → XP/rank/karma card → hunger and energy bars → quick actions in a 2×2 grid → six-tab bottom navigation. | Same order with comfortable card spacing; keep the four quick actions together below the status cards. | Left navigation → profile summary and needs in the center → work/study/food/rest actions beside the summary; optional context rail is nonessential. |
-| Work | Header → current-job card → filters in a sheet → stacked offer cards, each showing pay period, requirements and a visible action → bottom navigation. | Header → current-job card → compact filter row → stacked offer cards with full pay and action visible. | Left navigation → filters and offer list in the center → selected-offer details in the right rail when space permits; keep the apply action on the offer card. |
-| PC | Header → compact PC summary → one slot per row → upgrade cards stacked with full price and effect → compare in a sheet → bottom navigation. | Same single-column order; slot values and upgrade prices remain visible without horizontal scrolling. | Left navigation → build summary and slot list in the center → selected part comparison and requirements in the optional right rail. |
-| Finance / bank | Header → full balance card → bank actions/account → property and business cards stacked vertically → bottom navigation. | Same single-column order with the balance prominent and account actions immediately below it. | Left navigation → balance and account/ledger in the center → property and business cards in the adjacent content column or context rail. |
+| Profile | Header → six-item top navigation → XP/rank/karma section → satiety and energy rows → quick actions in a 2×2 grid. | Same order with comfortable row spacing; keep the four quick actions together below the status sections. | Left navigation → profile summary and needs in the center → work/study/food/rest actions beside the summary; optional context rail is nonessential. |
+| Work | Header and top navigation → current-job section → filters in a sheet → stacked offer cards, each showing pay period, requirements and a visible action. | Header and top navigation → current-job card → compact filter row → stacked offer cards with full pay and action visible. | Left navigation → filters and offer list in the center → selected-offer details in the right rail when space permits; keep the apply action on the offer card. |
+| PC | Header and top navigation → compact PC summary → one slot per row → upgrade cards stacked with full price and effect → compare in a sheet. | Same single-column order; slot values and upgrade prices remain visible without horizontal scrolling. | Left navigation → build summary and slot list in the center → selected part comparison and requirements in the optional right rail. |
+| Finance / bank | Header and top navigation → full balance card → bank actions/account → property and business cards stacked vertically. | Same single-column order with the balance prominent and account actions immediately below it. | Left navigation → balance and account/ledger in the center → property and business cards in the adjacent content column or context rail. |
 
 At every width, the six Classic routes remain Profile, Finance, Computer, Programs, Study/Work and Rest/Life; narrow labels
 may be abbreviated visually but retain their full localized accessible names. The Work route is one tap from the persistent
@@ -97,9 +99,9 @@ or a taller card rather than clipping, ellipsizing or shrinking financial text b
 
 ## 04. Visual system
 
-Approved Classic/Modern tokens follow GDD section 11: graphite-blue surfaces, teal actions, green positive states,
-amber warnings and red negative states. Keep labels readable; avoid neon outlines and decorative gradients. These
-opaque sRGB values are the canonical values for `Assets/_Project/UI/Theme/Tokens.uss`.
+Approved Classic/Modern tokens follow GDD section 11: graphite-blue chrome, dark section strips, cool-gray list rows,
+teal actions, green positive states, amber warnings and red negative states. Keep labels readable; avoid neon outlines
+and decorative gradients. These opaque sRGB values are canonical for `Assets/_Project/UI/Theme/Tokens.uss`.
 
 | Token | USS variable | Value | Use |
 |---|---|---|---|
@@ -116,14 +118,24 @@ opaque sRGB values are the canonical values for `Assets/_Project/UI/Theme/Tokens
 | Warning | `--color-warning` | `#FCD34D` | Risk and requirements |
 | Negative | `--color-negative` | `#FCA5A5` | Costs and refusal |
 | Focus | `--color-focus` | `#93C5FD` | Visible keyboard focus indicator |
+| Classic chrome | `--color-classic-chrome` | `#0B1119` | Compact navigation and dark shell chrome |
+| Classic section | `--color-classic-section` | `#334155` | Section title strips |
+| Classic row | `--color-classic-row` | `#E2E8F0` | List and profile data rows |
+| Classic row alternate | `--color-classic-row-alt` | `#CBD5E1` | Secondary information surfaces |
+| Classic primary ink | `--color-classic-ink` | `#1E293B` | Text on light rows |
+| Classic secondary ink | `--color-classic-muted-ink` | `#475569` | Supporting text on light rows |
 
 | Token group | Approved values |
 |---|---|
 | Spacing | 4 / 8 / 12 / 16 / 24 / 32 logical units (`--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-6`, `--space-8`) |
 | Page padding | 12 compact / 20 medium / 24 wide logical units |
+| Shell navigation | `--shell-navigation-height` 72; `--shell-navigation-item-height-medium` 64; `--shell-menu-button-width` 88 logical units |
+| Tab icon layout | `--shell-navigation-icon-size` 20; compact icon/caption offsets 6/26; wide icon/caption insets 12/44 logical units |
 | Card gap | 8–12 logical units |
 | Corner radius | 8 / 12 / 16 logical units |
 | Minimum touch target | 48 × 48 logical units |
+| Status icon size | 24 logical units (`--status-icon-size`) |
+| UI icon size | 24 logical units (`--icon-size`) |
 | Type sizes | Caption 12; body 16; card title 18; screen title 24; display 32; financial value 24 logical units |
 
 Use the bundled static Noto Sans files for all launch locales: Regular for body/caption, Medium for labels, SemiBold for
@@ -146,6 +158,9 @@ important visual boundaries. All listed text and focus combinations exceed their
 | Warning `#FCD34D` | Background `#101722` / surface `#192433` | 12.47 / 10.86:1 |
 | Negative `#FCA5A5` | Background `#101722` / surface `#192433` | 9.48 / 8.25:1 |
 | Focus `#93C5FD` | Background `#101722` / surface `#192433` / raised `#243449` | 9.97 / 8.68 / 7.01:1 |
+| Classic primary ink `#1E293B` | Classic row `#E2E8F0` | 11.87:1 |
+| Classic secondary ink `#475569` | Classic row `#E2E8F0` | 6.15:1 |
+| Primary text `#F1F5F9` | Classic section `#334155` | 9.45:1 |
 
 The border color is only decorative (2.33:1 against the background and 2.02:1 against a surface); never use it as the
 sole indicator of focus, selection, availability or status. Pair status colors with text, icons or signs. These are
@@ -157,10 +172,44 @@ reported 110 DPI differs from a 160 DPI target, so do not treat it as device-sca
 remain under `UI-A01.03`.
 
 Implementation decision: replace the probe's earlier palette with these canonical tokens; use USS variables for colors,
-spacing, radii, focus width and type sizes. The GDD visual direction is unchanged. Icon sizes remain 20/24/32 and
-illustrations 64/96 logical units; a critical action always retains a text label. Support default/hover/focus/pressed/
+spacing, radii, focus width and type sizes. The Classic section-strip and light-row hierarchy extends, rather than replaces,
+the graphite-blue base palette. The standard UI icon box is 24 logical units; documented exceptions may use 20 or 32, while
+illustrations use 64/96. A critical action always retains a text label.
+Support default/hover/focus/pressed/
 selected/disabled/busy/success/error states. Respect reduced-motion settings; keep ordinary animations to 100–200 ms
 and progression feedback at or below 350 ms. Sound and haptics remain optional and disableable.
+
+Shared semantic classes live in `Assets/_Project/UI/Theme/SharedStyles.uss`; screens compose these classes rather than
+copying token values into screen styles:
+
+| Group | Classes | Responsibility |
+|---|---|---|
+| Typography | `.text-body`, `.text-caption`, `.text-title`, `.text-display`, `.text-financial` | Shared type scale and bundled font weights |
+| Foreground | `.text-primary`, `.text-secondary`, `.text-accent`, `.text-positive`, `.text-warning`, `.text-negative` | Semantic text colors from theme tokens |
+| Spacing | `.padding-2`, `.padding-4`, `.margin-bottom-2`, `.margin-right-2` | Reusable padding and separation |
+| Surfaces | `.surface`, `.surface-raised`, `.surface-warning` | Standard card, raised and warning containers |
+| Layout | `.layout-page`, `.layout-content`, `.layout-row`, `.layout-column` | Shared page foundation and flow |
+| Components | `.ui-card`, `.ui-stat-tile`, `.ui-section`, `.ui-separator`, `.ui-status-indicator`, `.ui-status-icon` | Reusable content blocks; long text and values wrap without clipping |
+| Icons | `.ui-icon`, `.ui-icon-image`, `.ui-icon-fallback` | Stable catalog keys, 24-unit default sizing, visible missing-texture fallback and developer diagnostic |
+
+Every screen imports `Tokens.uss` before `SharedStyles.uss`. Screen-specific USS may arrange components but must not
+redefine palette values or duplicate these shared semantic rules.
+
+Buttons use shared classes in `SharedStyles.uss`; every actionable button has the `.button` base class and a semantic
+variant:
+
+| Variant/state | Classes or selector | Appearance and behavior |
+|---|---|---|
+| Primary | `.button-primary` | Accent surface with on-accent text for the main action |
+| Secondary | `.button-secondary` | Raised surface, primary text and a visible border |
+| Destructive | `.button-destructive` | Surface with negative text and border; retain a text label |
+| Focus | `.button:focus` | Two-pixel focus-color border; border width stays reserved in every state |
+| Pressed | `.button-primary:active`, `.button-secondary:active`, `.button-destructive:active` | A visible surface change while the pointer is down |
+| Disabled | `.button:disabled` | Muted semantic colors; native `SetEnabled(false)` prevents activation |
+| Busy | `.button-busy:disabled` | Accent border while disabled; apply the busy class together with `SetEnabled(false)` |
+
+The `.button` minimum height comes from `--touch-target` (48 logical units) and horizontal padding from the spacing
+tokens. A single submit or pointer click invokes the handler once; disabled and busy buttons ignore both input paths.
 
 ## 05. Библиотека компонентов
 
@@ -169,7 +218,7 @@ and progression feedback at or below 350 ms. Sound and haptics remain optional a
 | W01 | AppHeader | Дата, ресурс/валюта, режим, уведомления; полная сумма по нажатию/tooltip |
 | W02 | NavigationItem | Route, labelKey, icon, selected, unread; активный текст/форма |
 | W03 | StatTile | Label, formatted value, icon, delta; не округлять требования |
-| W04 | NeedBar | value/max, label, numeric, good direction; 100 = хорошо для сытости/энергии |
+| W04 | NeedBar | Localized label and value/max, input-validity status, and explicit textual good direction; 100 is good for satiety/energy. Preserve invalid input in the text and clamp only the visual fill |
 | W05 | ActionCard | Название, duration, costs, rewards, effects, requirements, availability, command; один commit |
 | W06 | RequirementList | Выполнено/нет, current/required, причина, допустимый маршрут решения |
 | W07 | ItemCard | Иллюстрация, цена, владение, сравнение, слот; fallback изображения |
@@ -401,7 +450,7 @@ UI отображает только фактически поддержанны
 
 ## 11. Архитектура реализации Unity
 
-Сохраняем согласованное дерево. Использовать UI Toolkit, VContainer только в composition root; проверить реальные API в установленной версии Unity и UnityTemplates до реализации. Предлагаемое внутреннее размещение (без новых верхних слоёв, каталоги создавать по мере надобности):
+Сохраняем согласованное дерево. Использовать UI Toolkit, RD.DependencyInjection только в composition root; проверить реальные API в установленной версии Unity и UnityTemplates до реализации. Предлагаемое внутреннее размещение (без новых верхних слоёв, каталоги создавать по мере надобности):
 
 ```text
 Assets/_Project/
