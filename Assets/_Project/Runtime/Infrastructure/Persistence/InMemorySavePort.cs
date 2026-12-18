@@ -109,6 +109,7 @@ namespace CareerXP.Infrastructure.Persistence
 				contentVersion = data.contentVersion,
 				gameSeed = data.gameSeed,
 				rngState = data.rngState,
+				pcRating = data.pcRating,
 				clock = clock,
 				character = character,
 				wallet = wallet

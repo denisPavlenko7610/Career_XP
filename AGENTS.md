@@ -89,6 +89,9 @@ Localization: EN, UK, RU.
 ## Testing
 
 - Pure C# rules get EditMode tests. See [Assets/_Project/Tests/AGENTS.md](Assets/_Project/Tests/AGENTS.md).
+- During development, check compilation on the active Editor/target. Defer the full Android/Web/Windows compile/build matrix
+  until the end of development; run earlier platform-specific checks only when a change directly affects that platform or
+  an active blocker requires it.
 - Re-run the balance probe after changing any price, threshold or formula and compare against GDD section 07.
 - Definition of done: the project compiles, tests pass, the log has no new errors, UI is localized, saves load or
   migrate, data validates and new dependencies are documented.

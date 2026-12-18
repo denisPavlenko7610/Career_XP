@@ -9,14 +9,18 @@ namespace CareerXP.Tests
 		[Test]
 		public async Task SaveAndLoadAsync_RoundTripsSessionState()
 		{
-			GameSessionSavePortAdapter adapter = new GameSessionSavePortAdapter(new InMemorySavePort());
+			InMemorySavePort savePort = new InMemorySavePort();
+			GameSessionSavePortAdapter adapter = new GameSessionSavePortAdapter(savePort);
 			CharacterSnapshot character = new CharacterSnapshot(Money.FromCents(9876), 234, -5, 65, 12, 72);
 			GameSessionSaveData expected = new GameSessionSaveData(2, -123, character, 98765, 456789UL, 25);
 
 			SaveResult<GameSessionSaveData> saved = await adapter.SaveAsync(expected);
+			SaveResult<SaveData> stored = await savePort.LoadAsync();
 			SaveResult<GameSessionSaveData> loaded = await adapter.LoadAsync();
 
 			Assert.AreEqual(SaveStatus.Succeeded, saved.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, stored.Status);
+			Assert.AreEqual(25, stored.Data.pcRating);
 			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
 			Assert.AreEqual(expected.ContentVersion, loaded.Data.ContentVersion);
 			Assert.AreEqual(expected.GameSeed, loaded.Data.GameSeed);

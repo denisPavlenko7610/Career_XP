@@ -10,12 +10,12 @@ and a 100-row `ListView`.
 
 | Platform | Build | Result |
 |----------|-------|--------|
-| Editor (Play mode) | n/a | Layout, Noto font, Ukrainian and Russian text, button presses and language cycle verified; 6 PlayMode and 89 EditMode tests pass |
+| Editor (Play mode) | n/a | Layout, Noto font, Ukrainian and Russian text, button presses and language cycle verified; 501 EditMode and PlayMode tests pass |
 | Windows standalone | `Builds/UiProbe-Windows` built, 134 MB | Starts and stays running; the player log has no exception. Pointer and scroll were not exercised by hand |
-| Web | `Builds/UiProbe-Web` built, 16.8 MB (Brotli) | Loads in the browser pane over a local server. Mouse click raises the counter and shows `mouse`; wheel scrolls the list; Ukrainian text renders after the language switch. Touch not exercised |
-| Android | not built | Pending: needs an Android build and a real touch device |
+| Web | `Builds/UiProbe-Web` (16.8 MB, Brotli); `Builds/Verification/IssueAudit-20261217/WebGL-Addressables-Verified` | Mouse click and wheel were verified on the earlier build; the new build contains the WebGL GameData bundle. Touch not exercised |
+| Android | `Builds/Verification/IssueAudit-20261217/Android-UiProbe-Restored.apk` (53,689,869 bytes) | Project `BuildCommand` succeeded; touch and scrolling remain untested on a device |
 
-A01.07 stays open until the Android build is checked with touch and scrolling on a real device, and Web with touch.
+A01.07 stays open until Android touch/scroll and Web touch are checked on real test builds.
 
 ## Web findings
 
@@ -50,5 +50,5 @@ A01.07 stays open until the Android build is checked with touch and scrolling on
   automated checks, and the first Windows player build took about 15 minutes.
 - **Player.** The log shows `Curl error 6` for `config.uca.cloud.unity3d.com` and `cdp.cloud.unity3d.com` when offline.
   This is the Unity Analytics and Cloud Diagnostics init, not project code; review it before release.
-- **Editor console.** `AssetDatabase.Refresh` printed one API Updater error for the `GoogleMobileAds` DLLs
-  (`The path is empty`). It is not caused by this task.
+- **Android plugin.** The missing Google Mobile Ads v11.7.0 Android plugin files were restored from the official UPM
+  archive; its SHA-256 matched the published release hash, and the project Android build completed successfully.
