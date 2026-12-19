@@ -197,6 +197,47 @@ namespace CareerXP.Tests
 			Assert.AreEqual(RequirementFailure.KarmaTooLow, RequirementEvaluator.Evaluate(node, Context(State(xp: 10))).Reason);
 		}
 
+		[TestCase("classic.gig.01", "classic.rank.01")]
+		[TestCase("classic.gig.02", "classic.rank.01")]
+		[TestCase("classic.gig.03", "classic.rank.01")]
+		[TestCase("classic.gig.04", "classic.rank.02")]
+		[TestCase("classic.gig.05", "classic.rank.02")]
+		[TestCase("classic.gig.06", "classic.rank.02")]
+		[TestCase("classic.gig.07", "classic.rank.03")]
+		public void EarlyGig_ExactRankAndPcRating_AreAvailable(string gigId, string rankId)
+		{
+			GigDefinition gig = Catalog.Gigs.Get(Id(gigId));
+			RequirementNode requirements = RequirementEvaluator.ForGig(gig);
+			string[] softwareIds = gig.RequiredSoftwareId.HasValue
+				? new string[] { gig.RequiredSoftwareId.Value.Value }
+				: new string[0];
+			CharacterState state = State();
+
+			RequirementResult exactBoundary = RequirementEvaluator.Evaluate(
+				requirements,
+				Context(state, rank: rankId, software: softwareIds, pcRating: 10));
+			RequirementResult belowPcBoundary = RequirementEvaluator.Evaluate(
+				requirements,
+				Context(state, rank: rankId, software: softwareIds, pcRating: 9));
+
+			Assert.IsTrue(exactBoundary.IsMet, gigId);
+			Assert.AreEqual(RequirementFailure.PcRatingTooLow, belowPcBoundary.Reason, gigId);
+		}
+
+		[TestCase("classic.gig.04", "classic.rank.01")]
+		[TestCase("classic.gig.05", "classic.rank.01")]
+		[TestCase("classic.gig.06", "classic.rank.01")]
+		[TestCase("classic.gig.07", "classic.rank.02")]
+		public void EarlyGig_RankBelowRequirement_IsRefused(string gigId, string currentRankId)
+		{
+			GigDefinition gig = Catalog.Gigs.Get(Id(gigId));
+			RequirementResult result = RequirementEvaluator.Evaluate(
+				RequirementEvaluator.ForGig(gig),
+				Context(State(), rank: currentRankId, software: new[] { "classic.software.editor" }, pcRating: 10));
+
+			Assert.AreEqual(RequirementFailure.RankTooLow, result.Reason, gigId);
+		}
+
 		[Test]
 		public void Gig_RealDefinition_NeedsRankRatingAndSoftware()
 		{

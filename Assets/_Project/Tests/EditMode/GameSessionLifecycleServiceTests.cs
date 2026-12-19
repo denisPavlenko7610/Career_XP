@@ -135,7 +135,8 @@ namespace CareerXP.Tests
 		public async Task VerticalSlice_NewGameActionsUpgradeAndContinue_PreservesCommittedState()
 		{
 			ClassicCatalog catalog = new ClassicCatalogLoader(ReadGameData).Load();
-			IGameSessionFactory factory = new ClassicGameSessionFactory(new GameDataTextSource());
+			GameDataTextSource source = new GameDataTextSource();
+			IGameSessionFactory factory = new ClassicGameSessionFactory(source, new ClassicCatalogProvider(source));
 			FakeSessionSavePort savePort = new FakeSessionSavePort();
 			GameSession session = new GameSession();
 			GameSessionLifecycleService newGame = new GameSessionLifecycleService(session, factory, savePort);
@@ -148,7 +149,7 @@ namespace CareerXP.Tests
 				Assert.AreEqual(SessionTransitionStatus.Succeeded, started.Status);
 				Assert.AreSame(session, started.Session);
 
-				ActionCommandHandler handler = new ActionCommandHandler(session.State, catalog.Actions);
+				ActionCommandHandler handler = new ActionCommandHandler(session.State, catalog.Actions, presets: catalog.Presets);
 				AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
 				GameSessionProjectionQueryService projectionQuery = new GameSessionProjectionQueryService(session, catalog.Actions);
 				ActionDefinition work = catalog.Actions.Get(ContentId.Create("classic.action.simple_order"));

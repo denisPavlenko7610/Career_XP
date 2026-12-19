@@ -7,7 +7,16 @@ namespace CareerXP
 	{
 		private readonly IReadOnlyList<ActionQueryResult> _actions;
 
-		internal GameSessionProjection(GameSnapshot snapshot, IReadOnlyList<ActionQueryResult> actions)
+		internal GameSessionProjection(
+			GameSnapshot snapshot,
+			IReadOnlyList<ActionQueryResult> actions,
+			BankProjection bank,
+			CareerWorkProjection careerWork = null,
+			PcEquipmentProjection pcEquipment = null,
+			SoftwareProjection software = null,
+			LearningProjection learning = null,
+			FoodRestProjection foodRest = null,
+			TournamentProjection tournaments = null)
 		{
 			if (snapshot.SessionId == Guid.Empty)
 			{
@@ -20,11 +29,32 @@ namespace CareerXP
 			}
 
 			Snapshot = snapshot;
+			Bank = bank ?? throw new ArgumentNullException(nameof(bank));
+			CareerWork = careerWork;
+			PcEquipment = pcEquipment;
+			Software = software;
+			Learning = learning;
+			FoodRest = foodRest;
+			Tournaments = tournaments;
 			List<ActionQueryResult> copy = new List<ActionQueryResult>(actions);
 			_actions = copy.AsReadOnly();
 		}
 
 		public GameSnapshot Snapshot { get; }
+
+		public BankProjection Bank { get; }
+
+		public CareerWorkProjection CareerWork { get; }
+
+		public PcEquipmentProjection PcEquipment { get; }
+
+		public SoftwareProjection Software { get; }
+
+		public LearningProjection Learning { get; }
+
+		public FoodRestProjection FoodRest { get; }
+
+		public TournamentProjection Tournaments { get; }
 
 		public Guid SessionId
 		{

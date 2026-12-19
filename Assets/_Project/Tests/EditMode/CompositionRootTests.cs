@@ -89,6 +89,62 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void SessionScope_ResolvesGigWorkHandlerProvider()
+		{
+			using (Container application = BuildApplication())
+			using (Container session = BuildSession(application))
+			{
+				IGameSessionGigWorkCommandHandlerProvider provider = session.Resolve<IGameSessionGigWorkCommandHandlerProvider>();
+
+				Assert.IsNotNull(provider);
+				Assert.IsFalse(provider.TryGetHandler(out GigWorkCommandHandler handler));
+				Assert.IsNull(handler);
+			}
+		}
+
+		[Test]
+		public void SessionScope_ResolvesCoursePurchaseHandlerProvider()
+		{
+			using (Container application = BuildApplication())
+			using (Container session = BuildSession(application))
+			{
+				IGameSessionCoursePurchaseCommandHandlerProvider provider = session.Resolve<IGameSessionCoursePurchaseCommandHandlerProvider>();
+
+				Assert.IsNotNull(provider);
+				Assert.IsFalse(provider.TryGetHandler(out CoursePurchaseCommandHandler handler));
+				Assert.IsNull(handler);
+			}
+		}
+
+		[Test]
+		public void SessionScope_ResolvesBankTransferHandlerProvider()
+		{
+			using (Container application = BuildApplication())
+			using (Container session = BuildSession(application))
+			{
+				IGameSessionBankTransferCommandHandlerProvider provider = session.Resolve<IGameSessionBankTransferCommandHandlerProvider>();
+
+				Assert.IsNotNull(provider);
+				Assert.IsFalse(provider.TryGetHandler(out BankTransferCommandHandler handler));
+				Assert.IsNull(handler);
+			}
+		}
+
+		[Test]
+		public void SessionScope_ResolvesTournamentPlayHandlerProvider()
+		{
+			using (Container application = BuildApplication())
+			using (Container session = BuildSession(application))
+			{
+				IGameSessionTournamentPlayCommandHandlerProvider provider = session.Resolve<IGameSessionTournamentPlayCommandHandlerProvider>();
+
+				Assert.IsNotNull(provider);
+				Assert.IsFalse(provider.TryGetHandler(out TournamentPlayCommandHandler handler));
+				Assert.IsNull(handler);
+			}
+		}
+
+		[Test]
 		public void SessionScope_Disposed_DisposesSessionAndReleasesSubscriptions()
 		{
 			using (Container application = BuildApplication())

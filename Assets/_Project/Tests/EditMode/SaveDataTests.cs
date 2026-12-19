@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using CareerXP.Infrastructure.Persistence;
 using NUnit.Framework;
 using RD.Save;
@@ -19,6 +20,22 @@ namespace CareerXP.Tests
 				gameSeed = 123456789,
 				rngState = 987654321,
 				pcRating = 25,
+				currentRankId = "classic.rank.03",
+				completedCourseIds = new[] { "classic.course.basics", "classic.course.csharp" },
+				ownedCourseIds = new[] { "classic.course.csharp" },
+				hasCourseProgress = true,
+				courseProgress = new[]
+				{
+					new SaveCourseProgressData { courseId = "classic.course.csharp", remainingMinutes = 120 }
+				},
+				tournamentWins = 2,
+				hasEquipmentState = true,
+				equipment = new SaveEquipmentData
+				{
+					ownedItemIds = new[] { "classic.pc.cpu.1", "classic.pc.cpu.2" },
+					equippedItemIds = new[] { "classic.pc.cpu.2" }
+				},
+				ownedSoftwareIds = new[] { "classic.software.ide", "classic.software.editor" },
 				clock = new SaveClockData { totalMinutes = 2305 },
 				character = new SaveCharacterData
 				{
@@ -28,7 +45,26 @@ namespace CareerXP.Tests
 					satietyRemainder = 37,
 					energy = 84
 				},
-				wallet = new SaveWalletData { balanceCents = 15432 }
+				wallet = new SaveWalletData { balanceCents = 15432 },
+				bank = new SaveBankData { depositBalanceCents = 4321, minimumBalanceThisMonthCents = 1234, lastInterestMonth = 4 },
+				financialTransactions = new[]
+				{
+					new SaveFinancialTransactionData
+					{
+						operationId = "purchase-1",
+						type = (int)FinancialTransactionType.Expense,
+						sourceKey = "classic.course.csharp.name",
+						minute = 2305,
+						amountCents = 200,
+						walletDeltaCents = -200,
+						depositDeltaCents = 0
+					}
+				},
+				tournamentCooldowns = new[]
+				{
+					new SaveTournamentCooldownData { tournamentId = "classic.tournament.1", lastWinMinute = 2200 }
+				},
+				tournamentRewardOperationIds = new[] { "tournament-operation-1" }
 			};
 		}
 
@@ -40,6 +76,34 @@ namespace CareerXP.Tests
 			Assert.AreEqual(expected.gameSeed, actual.gameSeed);
 			Assert.AreEqual(expected.rngState, actual.rngState);
 			Assert.AreEqual(expected.pcRating, actual.pcRating);
+			Assert.AreEqual(expected.currentRankId, actual.currentRankId);
+			CollectionAssert.AreEqual(expected.completedCourseIds, actual.completedCourseIds);
+			CollectionAssert.AreEqual(expected.ownedCourseIds, actual.ownedCourseIds);
+			Assert.AreEqual(expected.hasCourseProgress, actual.hasCourseProgress);
+			Assert.AreEqual(expected.courseProgress.Length, actual.courseProgress.Length);
+
+			for (int index = 0; index < expected.courseProgress.Length; index++)
+			{
+				Assert.AreEqual(expected.courseProgress[index].courseId, actual.courseProgress[index].courseId);
+				Assert.AreEqual(expected.courseProgress[index].remainingMinutes, actual.courseProgress[index].remainingMinutes);
+			}
+
+			Assert.AreEqual(expected.tournamentWins, actual.tournamentWins);
+			Assert.AreEqual(expected.hasEquipmentState, actual.hasEquipmentState);
+			if (expected.equipment == null)
+			{
+				if (actual.equipment != null)
+				{
+					Assert.IsEmpty(actual.equipment.ownedItemIds);
+					Assert.IsEmpty(actual.equipment.equippedItemIds);
+				}
+			}
+			else
+			{
+				CollectionAssert.AreEqual(expected.equipment.ownedItemIds, actual.equipment.ownedItemIds);
+				CollectionAssert.AreEqual(expected.equipment.equippedItemIds, actual.equipment.equippedItemIds);
+			}
+			CollectionAssert.AreEqual(expected.ownedSoftwareIds, actual.ownedSoftwareIds);
 			Assert.IsNotNull(actual.clock);
 			Assert.AreEqual(expected.clock.totalMinutes, actual.clock.totalMinutes);
 			Assert.IsNotNull(actual.character);
@@ -50,6 +114,32 @@ namespace CareerXP.Tests
 			Assert.AreEqual(expected.character.energy, actual.character.energy);
 			Assert.IsNotNull(actual.wallet);
 			Assert.AreEqual(expected.wallet.balanceCents, actual.wallet.balanceCents);
+			Assert.IsNotNull(actual.bank);
+			Assert.AreEqual(expected.bank.depositBalanceCents, actual.bank.depositBalanceCents);
+			Assert.AreEqual(expected.bank.minimumBalanceThisMonthCents, actual.bank.minimumBalanceThisMonthCents);
+			Assert.AreEqual(expected.bank.lastInterestMonth, actual.bank.lastInterestMonth);
+			Assert.AreEqual(expected.financialTransactions.Length, actual.financialTransactions.Length);
+
+			for (int index = 0; index < expected.financialTransactions.Length; index++)
+			{
+				Assert.AreEqual(expected.financialTransactions[index].operationId, actual.financialTransactions[index].operationId);
+				Assert.AreEqual(expected.financialTransactions[index].type, actual.financialTransactions[index].type);
+				Assert.AreEqual(expected.financialTransactions[index].sourceKey, actual.financialTransactions[index].sourceKey);
+				Assert.AreEqual(expected.financialTransactions[index].minute, actual.financialTransactions[index].minute);
+				Assert.AreEqual(expected.financialTransactions[index].amountCents, actual.financialTransactions[index].amountCents);
+				Assert.AreEqual(expected.financialTransactions[index].walletDeltaCents, actual.financialTransactions[index].walletDeltaCents);
+				Assert.AreEqual(expected.financialTransactions[index].depositDeltaCents, actual.financialTransactions[index].depositDeltaCents);
+			}
+
+			Assert.AreEqual(expected.tournamentCooldowns.Length, actual.tournamentCooldowns.Length);
+
+			for (int index = 0; index < expected.tournamentCooldowns.Length; index++)
+			{
+				Assert.AreEqual(expected.tournamentCooldowns[index].tournamentId, actual.tournamentCooldowns[index].tournamentId);
+				Assert.AreEqual(expected.tournamentCooldowns[index].lastWinMinute, actual.tournamentCooldowns[index].lastWinMinute);
+			}
+
+			CollectionAssert.AreEqual(expected.tournamentRewardOperationIds, actual.tournamentRewardOperationIds);
 		}
 
 		[Test]
@@ -74,6 +164,7 @@ namespace CareerXP.Tests
 				gameSeed = long.MinValue,
 				rngState = ulong.MaxValue,
 				pcRating = StartingConfig.MaximumPcRating,
+				tournamentRewardOperationIds = new[] { new string('x', 128) },
 				clock = new SaveClockData { totalMinutes = long.MaxValue },
 				character = new SaveCharacterData
 				{
@@ -83,13 +174,60 @@ namespace CareerXP.Tests
 					satietyRemainder = 59,
 					energy = 100
 				},
-				wallet = new SaveWalletData { balanceCents = long.MaxValue }
+				wallet = new SaveWalletData { balanceCents = long.MaxValue },
+				bank = new SaveBankData { depositBalanceCents = long.MaxValue, minimumBalanceThisMonthCents = long.MaxValue, lastInterestMonth = long.MaxValue }
 			};
 
 			string payload = _serializer.Serialize(expected);
 			SaveData actual = _serializer.Deserialize<SaveData>(payload);
 
 			AssertEquivalent(expected, actual);
+		}
+
+		[Test]
+		public async Task SaveData_NegativeCourseRemainingMinutes_AreRejected()
+		{
+			SaveData invalid = CreateSaveData();
+			invalid.courseProgress[0].remainingMinutes = -1;
+			InMemorySavePort savePort = new InMemorySavePort();
+
+			SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
+
+			Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+		}
+
+		[Test]
+		public async Task SaveData_FinancialTransactionAmountMismatch_IsRejected()
+		{
+			SaveData invalid = CreateSaveData();
+			invalid.financialTransactions[0].amountCents = 199;
+			InMemorySavePort savePort = new InMemorySavePort();
+
+			SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
+
+			Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+		}
+
+		[Test]
+		public async Task SaveData_InvalidTournamentRewardOperationIds_AreRejected()
+		{
+			string[][] invalidOperationIds =
+			{
+				null,
+				new[] { string.Empty },
+				new[] { new string('x', 129) },
+				new[] { "duplicate", "duplicate" }
+			};
+			InMemorySavePort savePort = new InMemorySavePort();
+
+			foreach (string[] operationIds in invalidOperationIds)
+			{
+				SaveData invalid = CreateSaveData();
+				invalid.tournamentRewardOperationIds = operationIds;
+				SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
+
+				Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+			}
 		}
 
 		[Test]

@@ -6,16 +6,29 @@ namespace CareerXP.Infrastructure.Persistence
 	[Serializable]
 	public sealed class SaveData
 	{
-		public const int CurrentSchemaVersion = 2;
+		public const int CurrentSchemaVersion = 12;
 
 		public int schemaVersion = CurrentSchemaVersion;
 		public int contentVersion;
 		public long gameSeed;
 		public ulong rngState;
 		public int pcRating = StartingConfig.DefaultPcRating;
+		public string currentRankId = "classic.rank.01";
+		public string[] completedCourseIds = new string[0];
+		public int tournamentWins;
+		public bool hasEquipmentState;
+		public bool hasCourseProgress;
+		public string[] ownedSoftwareIds = new string[0];
+		public string[] ownedCourseIds = new string[0];
+		public SaveCourseProgressData[] courseProgress = new SaveCourseProgressData[0];
 		public SaveClockData clock;
 		public SaveCharacterData character;
 		public SaveWalletData wallet;
+		public SaveBankData bank = new SaveBankData();
+		public SaveFinancialTransactionData[] financialTransactions = new SaveFinancialTransactionData[0];
+		public SaveTournamentCooldownData[] tournamentCooldowns = new SaveTournamentCooldownData[0];
+		public string[] tournamentRewardOperationIds = new string[0];
+		public SaveEquipmentData equipment;
 	}
 
 	[Serializable]
@@ -38,5 +51,46 @@ namespace CareerXP.Infrastructure.Persistence
 	public sealed class SaveWalletData
 	{
 		public long balanceCents;
+	}
+
+	[Serializable]
+	public sealed class SaveBankData
+	{
+		public long depositBalanceCents;
+		public long minimumBalanceThisMonthCents;
+		public long lastInterestMonth;
+	}
+
+	[Serializable]
+	public sealed class SaveFinancialTransactionData
+	{
+		public string operationId;
+		public int type;
+		public string sourceKey;
+		public long minute;
+		public long amountCents;
+		public long walletDeltaCents;
+		public long depositDeltaCents;
+	}
+
+	[Serializable]
+	public sealed class SaveTournamentCooldownData
+	{
+		public string tournamentId;
+		public long lastWinMinute;
+	}
+
+	[Serializable]
+	public sealed class SaveEquipmentData
+	{
+		public string[] ownedItemIds = new string[0];
+		public string[] equippedItemIds = new string[0];
+	}
+
+	[Serializable]
+	public sealed class SaveCourseProgressData
+	{
+		public string courseId;
+		public int remainingMinutes;
 	}
 }

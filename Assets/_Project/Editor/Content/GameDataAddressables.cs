@@ -34,20 +34,24 @@ namespace CareerXP.Editor.Content
 			}
 
 			HashSet<string> expected = new HashSet<string>();
+			string[] patterns = { "*.csv", "*.json" };
 
-			foreach (string file in Directory.GetFiles(Root, "*.csv", SearchOption.AllDirectories))
+			foreach (string pattern in patterns)
 			{
-				string assetPath = file.Replace('\\', '/');
-				string guid = AssetDatabase.AssetPathToGUID(assetPath);
-
-				if (string.IsNullOrEmpty(guid))
+				foreach (string file in Directory.GetFiles(Root, pattern, SearchOption.AllDirectories))
 				{
-					continue;
-				}
+					string assetPath = file.Replace('\\', '/');
+					string guid = AssetDatabase.AssetPathToGUID(assetPath);
 
-				AddressableAssetEntry entry = settings.CreateOrMoveEntry(guid, group, false, false);
-				entry.address = assetPath.Substring(Root.Length + 1);
-				expected.Add(guid);
+					if (string.IsNullOrEmpty(guid))
+					{
+						continue;
+					}
+
+					AddressableAssetEntry entry = settings.CreateOrMoveEntry(guid, group, false, false);
+					entry.address = assetPath.Substring(Root.Length + 1);
+					expected.Add(guid);
+				}
 			}
 
 			List<AddressableAssetEntry> stale = new List<AddressableAssetEntry>();

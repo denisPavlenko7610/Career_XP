@@ -15,6 +15,9 @@ namespace CareerXP.Tests
 				contentVersion = 17,
 				gameSeed = 123456789,
 				rngState = 987654321,
+				currentRankId = "classic.rank.03",
+				completedCourseIds = new[] { "classic.course.basics", "classic.course.csharp" },
+				tournamentWins = 2,
 				clock = new SaveClockData { totalMinutes = 2305 },
 				character = new SaveCharacterData
 				{
@@ -56,6 +59,9 @@ namespace CareerXP.Tests
 			Assert.AreEqual(expected.contentVersion, actual.contentVersion);
 			Assert.AreEqual(expected.gameSeed, actual.gameSeed);
 			Assert.AreEqual(expected.rngState, actual.rngState);
+			Assert.AreEqual(expected.currentRankId, actual.currentRankId);
+			CollectionAssert.AreEqual(expected.completedCourseIds, actual.completedCourseIds);
+			Assert.AreEqual(expected.tournamentWins, actual.tournamentWins);
 			Assert.IsNotNull(actual.clock);
 			Assert.AreEqual(expected.clock.totalMinutes, actual.clock.totalMinutes);
 			Assert.IsNotNull(actual.character);
@@ -76,16 +82,22 @@ namespace CareerXP.Tests
 
 			SaveResult<SaveData> save = port.SaveAsync(expected).GetAwaiter().GetResult();
 			expected.wallet.balanceCents = 1;
+			expected.completedCourseIds[0] = "classic.course.changed";
 			SaveResult<SaveData> firstLoad = port.LoadAsync().GetAwaiter().GetResult();
 
 			Assert.IsTrue(save.Succeeded);
 			Assert.AreEqual(SaveStatus.Succeeded, firstLoad.Status);
 			Assert.AreEqual(15432, firstLoad.Data.wallet.balanceCents);
+			Assert.AreEqual("classic.rank.03", firstLoad.Data.currentRankId);
+			Assert.AreEqual("classic.course.basics", firstLoad.Data.completedCourseIds[0]);
+			Assert.AreEqual(2, firstLoad.Data.tournamentWins);
 			firstLoad.Data.character.satiety = 0;
+			firstLoad.Data.completedCourseIds[0] = "classic.course.changed";
 			SaveResult<SaveData> secondLoad = port.LoadAsync().GetAwaiter().GetResult();
 
 			Assert.AreEqual(61, secondLoad.Data.character.satiety);
 			Assert.AreEqual(37, secondLoad.Data.character.satietyRemainder);
+			Assert.AreEqual("classic.course.basics", secondLoad.Data.completedCourseIds[0]);
 		}
 
 		[Test]

@@ -59,6 +59,10 @@ namespace CareerXP.Tests
 			CollectionAssert.AreEquivalent(ClassicCatalogLoader.Paths, source.Requested);
 			Assert.Greater(provider.Catalog.Actions.All.Count, 0);
 			Assert.Greater(provider.Catalog.Gigs.All.Count, 0);
+			Assert.AreEqual(5, provider.Catalog.Presets.Count);
+			Assert.AreEqual(10, provider.Catalog.Courses.Count);
+			Assert.AreEqual(30, provider.Catalog.QuizQuestions.Count);
+			Assert.AreEqual(3, provider.Catalog.Tournaments.Count);
 		}
 
 		[Test]

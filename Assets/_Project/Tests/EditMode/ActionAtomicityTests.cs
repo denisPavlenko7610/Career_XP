@@ -86,6 +86,7 @@ namespace CareerXP.Tests
 
 			Assert.AreEqual(15000, state.Character.MoneyMinor);
 			Assert.AreEqual(480, state.Clock.TotalMinutes);
+			Assert.IsEmpty(state.FinancialJournal.Capture().Entries);
 		}
 
 		[Test]
@@ -103,6 +104,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(0, state.Character.SatietyRemainder);
 			Assert.AreEqual(85, state.Character.Energy);
 			Assert.AreEqual(randomBefore, state.Random.State);
+			Assert.IsEmpty(state.FinancialJournal.Capture().Entries);
 		}
 
 		[Test]
@@ -136,6 +138,91 @@ namespace CareerXP.Tests
 			Assert.AreEqual(14500, state.Character.MoneyMinor);
 			Assert.AreEqual(540, state.Clock.TotalMinutes);
 			Assert.AreEqual(10, state.Character.Xp);
+			FinancialTransactionSnapshot transaction = state.FinancialJournal.Capture().Entries[0];
+			Assert.AreEqual(FinancialTransactionType.Expense, transaction.Type);
+			Assert.AreEqual(-500, transaction.WalletDeltaCents);
+		}
+
+		[Test]
+		public void LongAction_CrossingThreeMonthsAccruesInterestOncePerMonth()
+		{
+			GameState state = NewGame();
+			bool deposited = state.Bank.TryDeposit(Money.FromCents(10000));
+			state.Bank.BeginMonth();
+			ContentId actionId = ContentId.Create("test.action.three_months");
+			int durationMinutes = 3 * 30 * GameCalendar.MinutesPerDay;
+			ActionDefinition action = new ActionDefinition(
+				actionId,
+				"test.name",
+				durationMinutes,
+				0,
+				new ActionRequirement(actionId, 0, 0, null),
+				new ActionEffect(actionId, 0, 0, 0),
+				0,
+				"always");
+			ActionCommandHandler handler = new ActionCommandHandler(
+				state,
+				new ContentCatalog<ActionDefinition>(new[] { action }));
+			PerformActionCommand command = new PerformActionCommand(actionId, durationMinutes, Guid.NewGuid());
+
+			CommandResult result = handler.Handle(command);
+
+			Assert.IsTrue(deposited);
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(480 + durationMinutes, state.Clock.TotalMinutes);
+			Assert.AreEqual(10151, state.Bank.DepositBalance.Cents);
+			Assert.AreEqual(10151, state.Bank.MinimumBalanceThisMonth.Cents);
+			Assert.AreEqual(3, state.Bank.LastInterestMonth);
+			FinancialJournalSnapshot journal = state.FinancialJournal.Capture();
+			FinancialTransactionSnapshot[] interestEntries = new FinancialTransactionSnapshot[journal.Entries.Count];
+			for (int index = 0; index < interestEntries.Length; index++)
+			{
+				interestEntries[index] = journal.Entries[index];
+			}
+
+			Assert.AreEqual(3, interestEntries.Length);
+			Assert.AreEqual("bank.interest.1", interestEntries[0].OperationId);
+			Assert.AreEqual("bank.interest.2", interestEntries[1].OperationId);
+			Assert.AreEqual("bank.interest.3", interestEntries[2].OperationId);
+			Assert.AreEqual(51, interestEntries[2].DepositDeltaCents);
+
+			CommandResult replay = handler.Handle(command);
+
+			Assert.IsTrue(replay.IsReplay);
+			Assert.AreEqual(10151, state.Bank.DepositBalance.Cents);
+			Assert.AreEqual(3, state.Bank.LastInterestMonth);
+			Assert.AreEqual(3, state.FinancialJournal.Capture().Entries.Count);
+		}
+
+		[Test]
+		public void LongAction_InterestOverflow_RestoresBankAndClock()
+		{
+			GameState state = NewGame();
+			state.Bank.Restore(new BankAccountSnapshot(Money.FromCents(long.MaxValue), Money.FromCents(long.MaxValue)));
+			ContentId actionId = ContentId.Create("test.action.month_overflow");
+			int durationMinutes = 30 * GameCalendar.MinutesPerDay;
+			ActionDefinition action = new ActionDefinition(
+				actionId,
+				"test.name",
+				durationMinutes,
+				0,
+				new ActionRequirement(actionId, 0, 0, null),
+				new ActionEffect(actionId, 0, 0, 0),
+				0,
+				"always");
+			ActionCommandHandler handler = new ActionCommandHandler(
+				state,
+				new ContentCatalog<ActionDefinition>(new[] { action }));
+			PerformActionCommand command = new PerformActionCommand(actionId, durationMinutes, Guid.NewGuid());
+
+			Assert.Throws<System.OverflowException>(() => handler.Handle(command));
+
+			Assert.AreEqual(480, state.Clock.TotalMinutes);
+			Assert.AreEqual(long.MaxValue, state.Bank.DepositBalance.Cents);
+			Assert.AreEqual(long.MaxValue, state.Bank.MinimumBalanceThisMonth.Cents);
+			Assert.AreEqual(0, state.Bank.LastInterestMonth);
+			Assert.AreEqual(80, state.Character.Satiety);
+			Assert.IsEmpty(state.FinancialJournal.Capture().Entries);
 		}
 
 		[Test]
@@ -149,6 +236,7 @@ namespace CareerXP.Tests
 
 			Assert.AreEqual(14500, state.Character.MoneyMinor);
 			Assert.AreEqual(1, step.Calls);
+			Assert.AreEqual(1, state.FinancialJournal.Capture().Entries.Count);
 		}
 
 		[Test]
@@ -164,6 +252,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(0, step.Calls);
 			Assert.AreEqual(100, state.Character.MoneyMinor);
 			Assert.AreEqual(480, state.Clock.TotalMinutes);
+			Assert.IsEmpty(state.FinancialJournal.Capture().Entries);
 		}
 
 		[Test]

@@ -9,8 +9,9 @@ Clock, command order and formulas for stage A. Numbers are initial design values
   defined in the GDD when the bank is built (A10).
 - Needs, work, study and business all read this clock. Nothing waits for real time and nothing runs while the game is closed.
 - Durations are never negative. A command that would advance time by less than zero is rejected.
-- The clock advances to the next event or period boundary (hour, day, month), so a long action is applied in slices and
-  each boundary is processed once.
+- Long commands advance through the next hour, day or month boundary in chronological order. Each boundary is processed
+  once; bank interest is credited when each month closes, before the next month starts. The command result is applied at
+  the end of elapsed time.
 
 ## Command order
 
@@ -18,9 +19,9 @@ Every player action is a command handled by Application in this order:
 
 1. Check requirements (rank, items, courses, needs, money). On failure return a refusal and change nothing.
 2. Reserve the cost.
-3. Advance time to the next event or period boundary.
+3. Advance time in slices and process periodic boundary events as they are reached, including interest at month close.
 4. Apply the result (XP, money, needs, items).
-5. Process overdue obligations (rent, periodic income and costs, bank interest).
+5. Process any remaining overdue obligations (rent, periodic income and costs).
 6. Save.
 
 A failure at any step leaves no partial purchase: the reserved cost is released and the state is unchanged. A repeated
@@ -49,7 +50,7 @@ UI never changes Gameplay state. It sends commands and renders query results.
 
 | Rule | Value |
 |------|-------|
-| Pay | base pay x equipment modifier (1.0 to 1.5) x skill modifier (1.0 to 1.3) x state efficiency (0.5 to 1.0) |
+| Pay | base pay x equipment modifier (1.0 at PC rating 10, linear to 1.5 at 120; clamped outside) x skill modifier (1.0 to 1.3) x state efficiency (0.5 to 1.0) |
 | Total multiplier cap | 2.0, applied in one function |
 | Rounding | money to whole cents, XP to whole numbers |
 | Satiety | falls 3 points per game hour, fractional remainder carried |

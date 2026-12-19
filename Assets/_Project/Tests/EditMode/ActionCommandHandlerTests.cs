@@ -23,6 +23,12 @@ namespace CareerXP.Tests
 			}
 		}
 
+		[OneTimeSetUp]
+		public void ResetCatalog()
+		{
+			_catalog = null;
+		}
+
 		private static string Read(string path)
 		{
 			string root = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "_Project", "Content", "GameData"));
@@ -30,9 +36,32 @@ namespace CareerXP.Tests
 			return File.ReadAllText(Path.Combine(root, path), Encoding.UTF8);
 		}
 
-		private static GameState NewGame(int satiety = 80, int energy = 85, long money = 15000)
+		private static GameState NewGame(int satiety = 80, int energy = 85, long money = 15000, PcEquipmentState equipment = null, int karma = 0)
 		{
-			return GameState.StartNew(new StartingConfig(money, 0, 0, satiety, energy, 480), NeedsConfigLoader.Load(Read), GameCalendarLoader.Load(Read), 1);
+			return GameState.StartNew(new StartingConfig(money, 0, karma, satiety, energy, 480), NeedsConfigLoader.Load(Read), GameCalendarLoader.Load(Read), 1, equipment);
+		}
+
+		private static PcEquipmentState EquipmentLoadout(int tier)
+		{
+			PcEquipmentState equipment = new PcEquipmentState();
+			PcEquipmentSlot[] slots =
+			{
+				PcEquipmentSlot.Cpu,
+				PcEquipmentSlot.Gpu,
+				PcEquipmentSlot.Ram,
+				PcEquipmentSlot.Ssd,
+				PcEquipmentSlot.Monitor,
+				PcEquipmentSlot.Internet
+			};
+
+			foreach (PcEquipmentSlot slot in slots)
+			{
+				PcEquipmentDefinition item = Catalog.Equipment.Get(ContentId.Create("classic.pc." + slot.ToString().ToLowerInvariant() + "." + tier));
+				equipment.TryAddOwnedItem(item);
+				equipment.Equip(slot, item.Id);
+			}
+
+			return equipment;
 		}
 
 		private static PerformActionCommand Command(string id)
@@ -40,6 +69,14 @@ namespace CareerXP.Tests
 			ActionDefinition action = Catalog.Actions.Get(ContentId.Create(id));
 
 			return new PerformActionCommand(action.Id, action.DurationMinutes, Guid.NewGuid());
+		}
+
+		private static ActionCommandHandler WorkHandler(GameState state)
+		{
+			return new ActionCommandHandler(
+				state,
+				Catalog.Actions,
+				new IActionStep[] { new RankWorkActionStep(Catalog.Ranks) });
 		}
 
 		[Test]
@@ -101,6 +138,82 @@ namespace CareerXP.Tests
 			Assert.AreEqual(22, state.Character.Xp);
 			Assert.AreEqual(100, state.Character.Energy);
 			Assert.AreEqual(67, state.Character.Satiety);
+		}
+
+		[TestCase("classic.rest.1", 120, 25)]
+		[TestCase("classic.rest.2", 480, 85)]
+		public void FreeRestAndSleep_AtZeroEnergyAndMoney_RemainAvailable(string actionId, int durationMinutes, int energyGain)
+		{
+			GameState state = NewGame(satiety: 0, energy: 0, money: 0);
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+
+			CommandResult result = handler.Handle(Command(actionId));
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(480 + durationMinutes, state.Clock.TotalMinutes);
+			Assert.AreEqual(0, state.Character.MoneyMinor);
+			Assert.AreEqual(energyGain, state.Character.Energy);
+			Assert.AreEqual(0, state.Character.Satiety);
+		}
+
+		[Test]
+		public void Entertainment_Humor_OnlyRestoresEnergy()
+		{
+			GameState state = NewGame(energy: 50);
+			PerformActionCommand command = new PerformActionCommand(ContentId.Create("classic.action.humor"), 15, Guid.NewGuid());
+
+			CommandResult result = new ActionCommandHandler(state, Catalog.Actions).Handle(command);
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(495, state.Clock.TotalMinutes);
+			Assert.AreEqual(55, state.Character.Energy);
+			Assert.AreEqual(0, state.Character.Xp);
+			Assert.AreEqual(15000, state.Character.MoneyMinor);
+			Assert.AreEqual(0, result.MoneyDeltaMinor);
+			Assert.AreEqual(0, result.XpDelta);
+		}
+
+		[Test]
+		public void Entertainment_Humor_InvalidDuration_IsRefusedWithoutMutation()
+		{
+			GameState state = NewGame(energy: 50);
+
+			CommandResult result = new ActionCommandHandler(state, Catalog.Actions).Handle(
+				new PerformActionCommand(ContentId.Create("classic.action.humor"), 14, Guid.NewGuid()));
+
+			Assert.AreEqual(CommandStatus.InvalidDuration, result.Status);
+			Assert.AreEqual(480, state.Clock.TotalMinutes);
+			Assert.AreEqual(50, state.Character.Energy);
+			Assert.AreEqual(15000, state.Character.MoneyMinor);
+			Assert.AreEqual(0, state.Character.Xp);
+		}
+
+		[Test]
+		public void Entertainment_Humor_EnergyGainIsClampedAtMaximum()
+		{
+			GameState state = NewGame(energy: 98);
+			PerformActionCommand command = new PerformActionCommand(ContentId.Create("classic.action.humor"), 15, Guid.NewGuid());
+
+			CommandResult result = new ActionCommandHandler(state, Catalog.Actions).Handle(command);
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(100, state.Character.Energy);
+		}
+
+		[Test]
+		public void SuccessfulAction_PreservesBankAccountState()
+		{
+			GameState state = NewGame();
+			state.Bank.TryDeposit(Money.FromCents(2500));
+			state.Bank.BeginMonth();
+			state.Bank.TryWithdraw(Money.FromCents(500));
+
+			CommandResult result = new ActionCommandHandler(state, Catalog.Actions).Handle(Command("classic.action.study"));
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(13000, state.Character.MoneyMinor);
+			Assert.AreEqual(2000, state.Bank.DepositBalance.Cents);
+			Assert.AreEqual(2000, state.Bank.MinimumBalanceThisMonth.Cents);
 		}
 
 		[Test]
@@ -230,12 +343,75 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void EmergencyAid_FromZeroResources_CanReturnToWorkWithoutAdvertising()
+		{
+			GameState state = NewGame(satiety: 0, energy: 0, money: 0);
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+
+			CommandResult firstAid = handler.Handle(Command("classic.action.food_aid"));
+
+			Assert.IsTrue(firstAid.Succeeded, firstAid.ToString());
+			Assert.AreEqual(15, state.Character.Satiety);
+			Assert.AreEqual(0, state.Character.Energy);
+			Assert.AreEqual(0, state.Character.MoneyMinor);
+
+			CommandResult secondAid = handler.Handle(Command("classic.action.food_aid"));
+
+			Assert.IsTrue(secondAid.Succeeded, secondAid.ToString());
+			Assert.AreEqual(27, state.Character.Satiety);
+
+			CommandResult sleep = handler.Handle(Command("classic.rest.2"));
+
+			Assert.IsTrue(sleep.Succeeded, sleep.ToString());
+			Assert.AreEqual(3, state.Character.Satiety);
+			Assert.AreEqual(85, state.Character.Energy);
+			Assert.AreEqual(0, state.Character.MoneyMinor);
+
+			for (int mealIndex = 0; mealIndex < 2; mealIndex++)
+			{
+				CommandResult aid = handler.Handle(Command("classic.action.food_aid"));
+
+				Assert.IsTrue(aid.Succeeded, aid.ToString());
+			}
+
+			Assert.AreEqual(27, state.Character.Satiety);
+
+			CommandResult work = WorkHandler(state).Handle(Command("classic.action.work_1"));
+
+			Assert.IsTrue(work.Succeeded, work.ToString());
+			Assert.Greater(work.MoneyDeltaMinor, 0L);
+			Assert.AreEqual(1260, state.Clock.TotalMinutes);
+			Assert.AreEqual(24, state.Character.Satiety);
+			Assert.AreEqual(77, state.Character.Energy);
+		}
+
+		[Test]
+		public void EmergencyAid_AtFullSatiety_IsRefusedWithoutMutation()
+		{
+			GameState state = NewGame(satiety: 100, energy: 0, money: 0);
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+
+			CommandResult result = handler.Handle(Command("classic.action.food_aid"));
+
+			Assert.AreEqual(CommandStatus.RequirementNotMet, result.Status);
+			Assert.AreEqual(RequirementFailure.SatietyTooHigh, result.Failure);
+			Assert.AreEqual(480, state.Clock.TotalMinutes);
+			Assert.AreEqual(100, state.Character.Satiety);
+			Assert.AreEqual(0, state.Character.Energy);
+			Assert.AreEqual(0, state.Character.MoneyMinor);
+			Assert.AreEqual(0, state.Character.Xp);
+		}
+
+		[Test]
 		public void Work_SpendsEnergyForItsDuration()
 		{
 			GameState state = NewGame();
 
-			new ActionCommandHandler(state, Catalog.Actions).Handle(Command("classic.action.work_2"));
+			CommandResult result = WorkHandler(state).Handle(Command("classic.action.work_2"));
 
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(1600, result.MoneyDeltaMinor);
+			Assert.AreEqual(20, result.XpDelta);
 			Assert.AreEqual(85 - 16, state.Character.Energy);
 			Assert.AreEqual(480 + 120, state.Clock.TotalMinutes);
 			Assert.AreEqual(80 - 6, state.Character.Satiety);
@@ -360,6 +536,247 @@ namespace CareerXP.Tests
 			Assert.Throws<ArgumentNullException>(() => new ActionCommandHandler(null, Catalog.Actions));
 			Assert.Throws<ArgumentNullException>(() => new ActionCommandHandler(state, null));
 			Assert.Throws<ArgumentNullException>(() => GameState.StartNew(null, new NeedsConfig(3), new GameCalendar(30), 1));
+		}
+
+		[TestCase("classic.action.work_1", 60, 800L, 10L)]
+		[TestCase("classic.action.work_2", 120, 1600L, 20L)]
+		[TestCase("classic.action.work_4", 240, 3200L, 40L)]
+		public void WorkBlock_Duration_UsesCurrentRankPayAndHourlyEffects(string actionId, int durationMinutes, long expectedPayMinor, long expectedXp)
+		{
+			GameState state = NewGame();
+			PerformActionCommand command = new PerformActionCommand(ContentId.Create(actionId), durationMinutes, Guid.NewGuid());
+
+			CommandResult result = WorkHandler(state).Handle(command);
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(expectedPayMinor, result.MoneyDeltaMinor);
+			Assert.AreEqual(expectedXp, result.XpDelta);
+			Assert.AreEqual(480 + durationMinutes, state.Clock.TotalMinutes);
+			Assert.AreEqual(85 - durationMinutes / 60 * 8, state.Character.Energy);
+			Assert.AreEqual(80 - durationMinutes / 60 * 3, state.Character.Satiety);
+		}
+
+		[TestCase(1, 10, 800L)]
+		[TestCase(2, 25, 855L)]
+		[TestCase(3, 50, 945L)]
+		[TestCase(4, 85, 1073L)]
+		[TestCase(5, 120, 1200L)]
+		public void WorkBlock_EquipmentRatingChangesPayWithinMultiplierLimit(int tier, int expectedRating, long expectedPayMinor)
+		{
+			GameState state = NewGame(equipment: EquipmentLoadout(tier));
+
+			CommandResult result = WorkHandler(state).Handle(Command("classic.action.work_1"));
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(expectedRating, state.PcRating);
+			Assert.AreEqual(expectedPayMinor, result.MoneyDeltaMinor);
+		}
+
+		[Test]
+		public void WorkBlock_AfterPromotion_UsesPromotedRankPay()
+		{
+			GameState state = NewGame();
+			state.Character.AddXp(50);
+			state.Career.RecordCourseCompletion(ContentId.Create("classic.course.basics"));
+			PromotionCommandHandler promotionHandler = new PromotionCommandHandler(state, Catalog.Ranks);
+			CommandResult promotion = promotionHandler.Handle(new PromoteCareerCommand(ContentId.Create("classic.rank.02"), Guid.NewGuid()));
+
+			Assert.IsTrue(promotion.Succeeded, promotion.ToString());
+
+			CommandResult result = WorkHandler(state).Handle(Command("classic.action.work_1"));
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(1200, result.MoneyDeltaMinor);
+			Assert.AreEqual(10, result.XpDelta);
+		}
+
+		[Test]
+		public void WorkBlock_InsufficientEnergyForFullDuration_RefusesWithoutChangingState()
+		{
+			GameState state = NewGame(energy: 31);
+			GameStateSnapshot before = state.Capture();
+
+			CommandResult result = WorkHandler(state).Handle(Command("classic.action.work_4"));
+
+			Assert.AreEqual(CommandStatus.RequirementNotMet, result.Status);
+			Assert.AreEqual(RequirementFailure.EnergyTooLow, result.Failure);
+			Assert.AreEqual(before.Minute, state.Clock.TotalMinutes);
+			Assert.AreEqual(before.Character.Money.Cents, state.Character.MoneyMinor);
+			Assert.AreEqual(before.Character.Xp, state.Character.Xp);
+			Assert.AreEqual(before.Character.Energy, state.Character.Energy);
+			Assert.AreEqual(before.Character.Satiety, state.Character.Satiety);
+		}
+
+		[Test]
+		public void WorkBlock_AtMinimumNeeds_ProcessesOneHour()
+		{
+			GameState state = NewGame(satiety: 20, energy: 15);
+
+			CommandResult result = WorkHandler(state).Handle(Command("classic.action.work_1"));
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(800, result.MoneyDeltaMinor);
+			Assert.AreEqual(10, result.XpDelta);
+			Assert.AreEqual(540, state.Clock.TotalMinutes);
+			Assert.AreEqual(7, state.Character.Energy);
+			Assert.AreEqual(17, state.Character.Satiety);
+		}
+
+		[TestCase(0, false, 0)]
+		[TestCase(15, false, 15)]
+		[TestCase(20, true, 17)]
+		[TestCase(100, true, 97)]
+		public void WorkBlock_SatietyBoundaries_EnforceMinimumWithoutMutation(int satiety, bool expectedSuccess, int expectedSatiety)
+		{
+			GameState state = NewGame(satiety: satiety, energy: 15);
+			long startingMoney = state.Character.MoneyMinor;
+			long startingXp = state.Character.Xp;
+
+			CommandResult result = WorkHandler(state).Handle(Command("classic.action.work_1"));
+
+			Assert.AreEqual(expectedSuccess, result.Succeeded, result.ToString());
+			Assert.That(state.Character.Satiety, Is.InRange(0, 100));
+			Assert.That(state.Character.Energy, Is.InRange(0, 100));
+
+			if (expectedSuccess)
+			{
+				Assert.AreEqual(540, state.Clock.TotalMinutes);
+				Assert.AreEqual(7, state.Character.Energy);
+				Assert.AreEqual(15800, state.Character.MoneyMinor);
+				Assert.AreEqual(10, state.Character.Xp);
+			}
+			else
+			{
+				Assert.AreEqual(CommandStatus.RequirementNotMet, result.Status);
+				Assert.AreEqual(RequirementFailure.SatietyTooLow, result.Failure);
+				Assert.AreEqual(480, state.Clock.TotalMinutes);
+				Assert.AreEqual(15, state.Character.Energy);
+				Assert.AreEqual(startingMoney, state.Character.MoneyMinor);
+				Assert.AreEqual(startingXp, state.Character.Xp);
+			}
+
+			Assert.AreEqual(expectedSatiety, state.Character.Satiety);
+		}
+
+		[TestCase(0, 0, 0, 85)]
+		[TestCase(15, 15, 0, 100)]
+		[TestCase(20, 20, 0, 100)]
+		[TestCase(100, 100, 76, 100)]
+		public void LongSleep_AtNeedBoundaries_ClampsValuesWithoutBlockingRecovery(
+			int satiety,
+			int energy,
+			int expectedSatiety,
+			int expectedEnergy)
+		{
+			GameState state = NewGame(satiety: satiety, energy: energy, money: 0);
+
+			CommandResult result = new ActionCommandHandler(state, Catalog.Actions).Handle(Command("classic.rest.2"));
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(960, state.Clock.TotalMinutes);
+			Assert.AreEqual(0, state.Character.MoneyMinor);
+			Assert.AreEqual(expectedSatiety, state.Character.Satiety);
+			Assert.AreEqual(expectedEnergy, state.Character.Energy);
+			Assert.That(state.Character.Satiety, Is.InRange(0, 100));
+			Assert.That(state.Character.Energy, Is.InRange(0, 100));
+		}
+
+		[Test]
+		public void ProjectRiskDecisions_ApplyConfiguredKarmaDeltas()
+		{
+			GameState state = NewGame();
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+
+			CommandResult accurateReport = handler.Handle(Command("classic.action.report_project_risk"));
+
+			Assert.IsTrue(accurateReport.Succeeded, accurateReport.ToString());
+			Assert.AreEqual(5, state.Character.Karma);
+			Assert.AreEqual(0, state.Character.Xp);
+			Assert.AreEqual(15000, state.Character.MoneyMinor);
+
+			CommandResult misleadingReport = handler.Handle(Command("classic.action.mark_project_risk_resolved"));
+
+			Assert.IsTrue(misleadingReport.Succeeded, misleadingReport.ToString());
+			Assert.AreEqual(0, state.Character.Karma);
+			Assert.AreEqual(540, state.Clock.TotalMinutes);
+		}
+
+		[Test]
+		public void ProjectRiskDecision_RefusalDoesNotChangeKarmaOrTime()
+		{
+			GameState state = NewGame(karma: 10);
+			ActionDefinition action = Catalog.Actions.Get(ContentId.Create("classic.action.report_project_risk"));
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+			PerformActionCommand command = new PerformActionCommand(action.Id, action.DurationMinutes - 1, Guid.NewGuid());
+
+			CommandResult result = handler.Handle(command);
+
+			Assert.AreEqual(CommandStatus.InvalidDuration, result.Status);
+			Assert.AreEqual(10, state.Character.Karma);
+			Assert.AreEqual(480, state.Clock.TotalMinutes);
+		}
+
+		[TestCase(98, "classic.action.report_project_risk", 100)]
+		[TestCase(-98, "classic.action.mark_project_risk_resolved", -100)]
+		public void ProjectRiskDecision_KarmaIsClampedAtConfiguredBounds(int initialKarma, string actionId, int expectedKarma)
+		{
+			GameState state = NewGame(karma: initialKarma);
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+
+			CommandResult result = handler.Handle(Command(actionId));
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(expectedKarma, state.Character.Karma);
+		}
+
+		[Test]
+		public void AccurateProjectReport_MeetsSeniorKarmaRequirement()
+		{
+			GameState state = GameState.StartNew(
+				new StartingConfig(15000, 3000, -5, 80, 85, 480, 50),
+				NeedsConfigLoader.Load(Read),
+				GameCalendarLoader.Load(Read),
+				1);
+			state.Career.Restore(new CareerProgressionSnapshot(
+				ContentId.Create("classic.rank.06"),
+				new ContentId[] { ContentId.Create("classic.course.cpp") },
+				0));
+			PromotionCommandHandler promotionHandler = new PromotionCommandHandler(state, Catalog.Ranks);
+
+			CommandResult refusedPromotion = promotionHandler.Handle(new PromoteCareerCommand(
+				ContentId.Create("classic.rank.07"),
+				Guid.NewGuid()));
+
+			Assert.AreEqual(RequirementFailure.KarmaTooLow, refusedPromotion.Failure);
+
+			CommandResult report = new ActionCommandHandler(state, Catalog.Actions).Handle(Command("classic.action.report_project_risk"));
+
+			Assert.IsTrue(report.Succeeded, report.ToString());
+			Assert.AreEqual(0, state.Character.Karma);
+
+			CommandResult promotion = promotionHandler.Handle(new PromoteCareerCommand(
+				ContentId.Create("classic.rank.07"),
+				Guid.NewGuid()));
+
+			Assert.IsTrue(promotion.Succeeded, promotion.ToString());
+			Assert.AreEqual(ContentId.Create("classic.rank.07"), state.Career.CurrentRankId);
+		}
+
+		[Test]
+		public void WorkBlock_ReplayedCommand_PaysAndAwardsXpOnlyOnce()
+		{
+			GameState state = NewGame();
+			ActionCommandHandler handler = WorkHandler(state);
+			PerformActionCommand command = Command("classic.action.work_1");
+
+			CommandResult first = handler.Handle(command);
+			CommandResult replay = handler.Handle(command);
+
+			Assert.IsTrue(first.Succeeded, first.ToString());
+			Assert.IsTrue(replay.IsReplay);
+			Assert.AreEqual(800, state.Character.MoneyMinor - 15000);
+			Assert.AreEqual(10, state.Character.Xp);
+			Assert.AreEqual(540, state.Clock.TotalMinutes);
 		}
 	}
 }

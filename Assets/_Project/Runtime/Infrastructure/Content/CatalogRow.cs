@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using RD.Csv;
 
 namespace CareerXP.Infrastructure.Content
@@ -58,6 +59,14 @@ namespace CareerXP.Infrastructure.Content
 			return Read(column, () => _row.GetInt64(column));
 		}
 
+		public decimal GetDecimal(string column)
+		{
+			return Read(column, () => decimal.Parse(
+				_row[column],
+				NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
+				CultureInfo.InvariantCulture));
+		}
+
 		public bool GetBool(string column)
 		{
 			return Read(column, () => _row.GetBoolean(column));
@@ -69,7 +78,7 @@ namespace CareerXP.Infrastructure.Content
 			{
 				return read();
 			}
-			catch (Exception exception) when (exception is FormatException || exception is System.Collections.Generic.KeyNotFoundException)
+			catch (Exception exception) when (exception is FormatException || exception is OverflowException || exception is System.Collections.Generic.KeyNotFoundException)
 			{
 				throw new CatalogImportException(_table, _row.Line, "column '" + column + "': " + exception.Message, exception);
 			}

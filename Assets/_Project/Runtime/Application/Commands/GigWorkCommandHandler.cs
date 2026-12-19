@@ -1,0 +1,150 @@
+using System;
+
+namespace CareerXP
+{
+	public sealed class GigWorkCommandHandler
+	{
+		private const int MinimumEnergy = 15;
+		private const int MinimumSatiety = 20;
+
+		private readonly GameState _state;
+		private readonly ContentCatalog<GigDefinition> _gigs;
+		private readonly ContentCatalog<CareerRankDefinition> _ranks;
+		private readonly OperationLedger _ledger;
+
+		public GigWorkCommandHandler(
+			GameState state,
+			ContentCatalog<GigDefinition> gigs,
+			ContentCatalog<CareerRankDefinition> ranks,
+			OperationLedger ledger = null)
+		{
+			_state = state ?? throw new ArgumentNullException(nameof(state));
+			_gigs = gigs ?? throw new ArgumentNullException(nameof(gigs));
+			_ranks = ranks ?? throw new ArgumentNullException(nameof(ranks));
+			_ledger = ledger ?? new OperationLedger();
+		}
+
+		public bool IsBusy { get; private set; }
+
+		internal GameState State
+		{
+			get { return _state; }
+		}
+
+		public CommandResult Handle(PerformGigCommand command)
+		{
+			if (IsBusy)
+			{
+				return Refuse(CommandStatus.Busy, RequirementFailure.None, command.GigId);
+			}
+
+			if (command.OperationId == Guid.Empty)
+			{
+				return Refuse(CommandStatus.InvalidOperation, RequirementFailure.None, command.GigId);
+			}
+
+			if (_ledger.TryGet(command.OperationId, out CommandResult previous))
+			{
+				return previous.AsReplay();
+			}
+
+			if (_state.FinancialJournal.ContainsOperationId(command.OperationId))
+			{
+				return CommandResult.Success(_state.Clock.TotalMinutes).AsReplay();
+			}
+
+			IsBusy = true;
+
+			try
+			{
+				CommandResult result = Process(command);
+				_ledger.Record(command.OperationId, result);
+
+				return result;
+			}
+			finally
+			{
+				IsBusy = false;
+			}
+		}
+
+		private CommandResult Process(PerformGigCommand command)
+		{
+			if (!_gigs.TryGet(command.GigId, out GigDefinition gig))
+			{
+				return Refuse(CommandStatus.UnknownGig, RequirementFailure.None, command.GigId);
+			}
+
+			RequirementContext context = new RequirementContext(
+				_state.Character,
+				_ranks,
+				_state.Career.CurrentRankId,
+				_state.Career.CompletedCourseIds,
+				_state.Software != null ? _state.Software.OwnedSoftwareIds : new ContentId[0],
+				_state.PcRating,
+				_state.Career.TournamentWins);
+			RequirementResult gigRequirement = RequirementEvaluator.Evaluate(RequirementEvaluator.ForGig(gig), context);
+
+			if (!gigRequirement.IsMet)
+			{
+				return Refuse(CommandStatus.RequirementNotMet, gigRequirement.Reason, gig.Id);
+			}
+
+			ActionDefinition action = new ActionDefinition(
+				gig.Id,
+				gig.NameKey,
+				gig.DurationMinutes,
+				0,
+				new ActionRequirement(gig.Id, MinimumEnergy, MinimumSatiety, null),
+				new ActionEffect(gig.Id, gig.RewardXp, -gig.EnergyCost, 0, gig.RewardMinor),
+				0,
+				"gig_work");
+			RequirementResult actionRequirement = RequirementEvaluator.CheckAction(action, _state.Character, _state.PcRating);
+
+			if (!actionRequirement.IsMet)
+			{
+				return Refuse(CommandStatus.RequirementNotMet, actionRequirement.Reason, gig.Id);
+			}
+
+			GameStateSnapshot before = _state.Capture();
+
+			try
+			{
+				GameStateSnapshot outcome = ActionOutcomeCalculator.Calculate(before, action, _state.Needs, _state.Clock.Calendar);
+				_state.Restore(outcome);
+			}
+			catch
+			{
+				_state.Restore(before);
+				_state.Log.Record(before.Minute, gig.Id.Value, CommandOutcome.Failed);
+
+				throw;
+			}
+
+			long moneyDeltaMinor = _state.Character.MoneyMinor - before.Character.Money.Cents;
+
+			if (moneyDeltaMinor != 0)
+			{
+				_state.FinancialJournal.Record(new FinancialTransactionSnapshot(
+					command.OperationId.ToString("N"),
+					moneyDeltaMinor > 0 ? FinancialTransactionType.Income : FinancialTransactionType.Expense,
+					gig.NameKey,
+					_state.Clock.TotalMinutes,
+					Math.Abs(moneyDeltaMinor),
+					moneyDeltaMinor,
+					0));
+			}
+
+			_state.Log.Record(_state.Clock.TotalMinutes, gig.Id.Value, CommandOutcome.Success);
+
+			long xpDelta = _state.Character.Xp - before.Character.Xp;
+
+			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, xpDelta);
+		}
+
+		private CommandResult Refuse(CommandStatus status, RequirementFailure failure, ContentId reference)
+		{
+			return CommandResult.Refused(status, failure, reference, _state.Clock.TotalMinutes);
+		}
+	}
+}

@@ -5,8 +5,68 @@
 .shell-body { flex-direction: column; flex-grow: 1; min-height: 0; width: 100%; }
 .shell-pages { flex-grow: 1; min-height: 0; width: 100%; }
 .shell-page { display: none; flex-grow: 1; padding: var(--space-3); width: 100%; }
+.shell-career-scroll { flex-grow: 1; min-height: 0; width: 100%; }
 .shell-action-cards { flex-direction: column; }
 .shell-action-cards .action-card { margin-bottom: var(--space-3); }
+.shell-pc-scroll { flex-grow: 1; min-height: 0; width: 100%; }
+.pc-equipment-panel { align-self: center; flex-direction: column; max-width: var(--content-max-width); width: 100%; }
+.pc-equipment-section { background-color: var(--color-surface); border-radius: var(--radius-small); margin-bottom: var(--space-3); padding: var(--space-3); width: 100%; }
+.pc-equipment-detail { margin-bottom: var(--space-1); white-space: normal; }
+.pc-equipment-item { background-color: var(--color-classic-row); border-radius: var(--radius-small); margin-top: var(--space-2); padding: var(--space-2); width: 100%; }
+.pc-equipment-purchase { margin-top: var(--space-1); width: 100%; }
+.shell-software-scroll { flex-grow: 1; min-height: 0; width: 100%; }
+.shell-finance-scroll { flex-grow: 1; min-height: 0; width: 100%; }
+.bank-summary-panel { align-self: center; background-color: var(--color-surface); border-radius: var(--radius-small); flex-direction: column; margin-bottom: var(--space-3); max-width: var(--content-max-width); padding: var(--space-3); width: 100%; }
+.bank-summary-title { margin-bottom: var(--space-2); }
+.bank-summary-interest-rule { color: var(--color-text-secondary); margin-bottom: var(--space-2); white-space: normal; }
+.bank-summary-value { margin-bottom: var(--space-1); white-space: normal; }
+.financial-journal-panel { align-self: center; flex-direction: column; max-width: var(--content-max-width); width: 100%; }
+.financial-journal-title { margin-bottom: var(--space-2); }
+.financial-journal-empty { color: var(--color-text-secondary); white-space: normal; }
+.financial-journal-entries { flex-direction: column; width: 100%; }
+.financial-journal-entry { background-color: var(--color-classic-row); border-radius: var(--radius-small); margin-bottom: var(--space-2); padding: var(--space-2); width: 100%; }
+.financial-journal-entry-detail { white-space: normal; }
+.software-panel { align-self: center; flex-direction: column; max-width: var(--content-max-width); width: 100%; }
+.software-license { background-color: var(--color-surface); border-radius: var(--radius-small); margin-bottom: var(--space-3); padding: var(--space-3); width: 100%; }
+.software-detail { margin-bottom: var(--space-1); white-space: normal; }
+.software-purchase { margin-top: var(--space-1); width: 100%; }
+.software-orders { margin-top: var(--space-2); }
+.software-order { background-color: var(--color-classic-row); margin-top: var(--space-1); padding: var(--space-2); width: 100%; }
+.software-order-status { margin-top: var(--space-1); }
+.career-work-panel { align-self: center; flex-direction: column; max-width: var(--content-max-width); width: 100%; }
+.career-work-section { background-color: var(--color-surface); border-radius: var(--radius-small); margin-bottom: var(--space-3); padding: var(--space-3); width: 100%; }
+.career-work-title { margin-bottom: var(--space-2); }
+.career-work-detail { margin-bottom: var(--space-1); white-space: normal; }
+.career-work-filter { margin-bottom: var(--space-2); width: 100%; }
+.career-work-gig-list { flex-direction: column; width: 100%; }
+.career-work-gig-card { margin-bottom: var(--space-2); width: 100%; }
+.career-work-gig-title { margin-bottom: var(--space-1); white-space: normal; }
+.career-work-status { margin-top: var(--space-2); white-space: normal; }
+.tournament-panel { align-self: center; flex-direction: column; max-width: var(--content-max-width); width: 100%; }
+.tournament-section { background-color: var(--color-surface); border-radius: var(--radius-small); margin-bottom: var(--space-3); padding: var(--space-3); width: 100%; }
+.tournament-list { flex-direction: column; width: 100%; }
+.tournament-card { background-color: var(--color-classic-row); border-radius: var(--radius-small); margin-top: var(--space-2); padding: var(--space-2); width: 100%; }
+.tournament-detail { margin-bottom: var(--space-1); white-space: normal; }
+.tournament-availability { color: var(--color-warning); margin-bottom: var(--space-1); white-space: normal; }
+.tournament-question { margin-bottom: var(--space-3); white-space: normal; }
+.tournament-action, .tournament-answer, .tournament-next, .tournament-cancel, .tournament-result-back { margin-top: var(--space-2); min-height: var(--touch-target); width: 100%; }
+.tournament-answer--selected { border-color: var(--color-accent); border-width: var(--border-width-focus); color: var(--color-accent); }
+.learning-panel { align-self: center; flex-direction: column; max-width: var(--content-max-width); width: 100%; }
+.learning-section { background-color: var(--color-surface); border-radius: var(--radius-small); margin-bottom: var(--space-3); padding: var(--space-3); width: 100%; }
+.learning-education-list, .learning-course-list { flex-direction: column; width: 100%; }
+.learning-education-card, .learning-course-card { background-color: var(--color-classic-row); border-radius: var(--radius-small); margin-top: var(--space-2); padding: var(--space-2); width: 100%; }
+.learning-filter-row { flex-direction: row; margin-bottom: var(--space-2); width: 100%; }
+.learning-filter { flex-grow: 1; margin-right: var(--space-2); min-height: var(--touch-target); }
+.learning-filter--selected { border-bottom-color: var(--color-accent); border-bottom-width: var(--border-width-focus); color: var(--color-accent); }
+.learning-course-progress { margin-bottom: var(--space-2); width: 100%; }
+.learning-course-action { margin-top: var(--space-2); width: 100%; }
+.shell-life-scroll { flex-grow: 1; min-height: 0; width: 100%; }
+.life-recovery-panel { align-self: center; flex-direction: column; max-width: var(--content-max-width); width: 100%; }
+.life-recovery-section { background-color: var(--color-surface); border-radius: var(--radius-small); margin-bottom: var(--space-3); padding: var(--space-3); width: 100%; }
+.life-recovery-list { flex-direction: column; width: 100%; }
+.life-recovery-card { background-color: var(--color-classic-row); border-radius: var(--radius-small); margin-top: var(--space-2); width: 100%; }
+.life-recovery-detail { margin-bottom: var(--space-1); white-space: normal; }
+.life-recovery-action { margin-top: var(--space-2); min-height: var(--touch-target); width: 100%; }
 .shell-navigation { background-color: var(--color-classic-chrome); border-bottom-color: var(--color-border); border-bottom-width: var(--border-width); flex-direction: row; flex-shrink: 0; min-height: var(--shell-navigation-height); padding-left: var(--space-1); padding-right: var(--space-1); width: 100%; }
 .shell-tab { -unity-background-image-tint-color: var(--color-text-secondary); -unity-text-align: lower-center; background-position: center var(--shell-navigation-icon-offset); background-repeat: no-repeat; background-size: var(--shell-navigation-icon-size) var(--shell-navigation-icon-size); color: var(--color-text-secondary); flex-grow: 1; font-size: var(--font-size-caption); min-height: var(--shell-navigation-height); min-width: var(--touch-target); padding-left: var(--space-1); padding-right: var(--space-1); padding-top: var(--shell-navigation-caption-offset); white-space: normal; }
 .shell-tab--selected { -unity-background-image-tint-color: var(--color-accent); background-color: var(--color-surface-raised); border-bottom-color: var(--color-accent); border-bottom-width: var(--border-width-focus); color: var(--color-accent); }
@@ -44,6 +104,8 @@
 .profile-meter .unity-progress-bar__title { color: var(--color-classic-ink); font-size: var(--font-size-body); white-space: normal; }
 .profile-meter .ui-need-bar-value, .profile-meter .ui-need-bar-direction-label, .profile-meter .ui-status-message { color: var(--color-classic-muted-ink); }
 .profile-meter .ui-need-bar-progress { width: 100%; }
+.profile-quick-action { margin-top: var(--space-2); min-height: var(--touch-target); width: 100%; }
+.profile-quick-failure { margin-bottom: var(--space-1); white-space: normal; }
 .session-menu-button { flex-grow: 0; flex-shrink: 0; margin-left: var(--space-2); max-width: var(--shell-menu-button-width); min-width: var(--shell-menu-button-width); width: var(--shell-menu-button-width); }
 .session-menu-overlay { align-items: center; background-color: var(--color-background); bottom: 0; justify-content: center; left: 0; padding: var(--space-4); position: absolute; right: 0; top: 0; }
 .session-menu-panel { align-self: center; max-width: var(--content-max-width); width: 100%; }

@@ -87,7 +87,13 @@ namespace CareerXP
 				snapshot.Character,
 				snapshot.Minute,
 				snapshot.RandomState,
-				snapshot.PcRating);
+				snapshot.PcRating,
+				snapshot.Career,
+				snapshot.Equipment,
+				snapshot.Software,
+				snapshot.Courses,
+				snapshot.Bank,
+				snapshot.FinancialJournal);
 		}
 
 		public bool IsDisposed

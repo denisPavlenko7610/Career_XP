@@ -7,5 +7,5 @@ classic.rank.05,classic.rank.05.name,5,750,3500,25,classic.course.csharp,-100,0
 classic.rank.06,classic.rank.06.name,6,1500,5000,50,classic.course.sql,-100,0
 classic.rank.07,classic.rank.07.name,7,3000,7500,50,classic.course.cpp,0,0
 classic.rank.08,classic.rank.08.name,8,5000,10000,50,classic.course.management,0,0
-classic.rank.09,classic.rank.09.name,9,8000,14000,85,classic.course.algorithms,0,0
+classic.rank.09,classic.rank.09.name,9,8000,14000,50,classic.course.algorithms,0,0
 classic.rank.10,classic.rank.10.name,10,12000,20000,85,,0,1

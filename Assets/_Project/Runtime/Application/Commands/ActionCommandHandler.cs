@@ -7,15 +7,22 @@ namespace CareerXP
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<ActionDefinition> _actions;
+		private readonly ContentCatalog<PcPresetDefinition> _presets;
 		private readonly IActionStep[] _steps;
 		private readonly OperationLedger _ledger;
 
-		public ActionCommandHandler(GameState state, ContentCatalog<ActionDefinition> actions, IEnumerable<IActionStep> steps = null, OperationLedger ledger = null)
+		public ActionCommandHandler(
+			GameState state,
+			ContentCatalog<ActionDefinition> actions,
+			IEnumerable<IActionStep> steps = null,
+			OperationLedger ledger = null,
+			ContentCatalog<PcPresetDefinition> presets = null)
 		{
 			_ledger = ledger ?? new OperationLedger();
 			_steps = new List<IActionStep>(steps ?? new IActionStep[0]).ToArray();
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_actions = actions ?? throw new ArgumentNullException(nameof(actions));
+			_presets = presets;
 		}
 
 		public bool IsBusy { get; private set; }
@@ -40,6 +47,11 @@ namespace CareerXP
 			if (_ledger.TryGet(command.OperationId, out CommandResult previous))
 			{
 				return previous.AsReplay();
+			}
+
+			if (_state.FinancialJournal.ContainsOperationId(command.OperationId))
+			{
+				return CommandResult.Success(_state.Clock.TotalMinutes).AsReplay();
 			}
 
 			IsBusy = true;
@@ -80,10 +92,32 @@ namespace CareerXP
 			}
 
 			GameStateSnapshot before = _state.Capture();
+			PcEquipmentSnapshot equipmentAfter = null;
+			long additionalRefundMinor = 0;
+
+			if (_state.Equipment != null && action.Effects.TargetPcRating.HasValue)
+			{
+				if (!TryGetPreset(action.Effects.TargetPcRating.Value, out PcPresetDefinition preset)
+					|| action.CostMinor != preset.ExpectedPriceMinor)
+				{
+					return Refuse(name, CommandStatus.UnknownEquipment, RequirementFailure.None, command.ActionId);
+				}
+
+				PcEquipmentTradeResult tradeResult = _state.Equipment.PurchasePreset(preset, _state.Character.Wallet, out long presetMoneyDeltaMinor);
+
+				if (tradeResult != PcEquipmentTradeResult.Purchased)
+				{
+					return Refuse(name, ToCommandStatus(tradeResult), RequirementFailure.None, command.ActionId);
+				}
+
+				equipmentAfter = _state.Equipment.Capture();
+				additionalRefundMinor = presetMoneyDeltaMinor + action.CostMinor;
+				_state.Restore(before);
+			}
 
 			try
 			{
-				Apply(action);
+				Apply(action, equipmentAfter, additionalRefundMinor);
 			}
 			catch
 			{
@@ -93,22 +127,89 @@ namespace CareerXP
 				throw;
 			}
 
+			long moneyDeltaMinor = _state.Character.MoneyMinor - before.Character.Money.Cents;
+
+			if (moneyDeltaMinor != 0)
+			{
+				FinancialTransactionType transactionType = moneyDeltaMinor > 0
+					? FinancialTransactionType.Income
+					: FinancialTransactionType.Expense;
+				long amountCents = Math.Abs(moneyDeltaMinor);
+				_state.FinancialJournal.Record(new FinancialTransactionSnapshot(
+					command.OperationId.ToString("N"),
+					transactionType,
+					action.NameKey,
+					_state.Clock.TotalMinutes,
+					amountCents,
+					moneyDeltaMinor,
+					0));
+			}
+
 			_state.Log.Record(_state.Clock.TotalMinutes, name, CommandOutcome.Success);
 
-			long moneyDeltaMinor = _state.Character.MoneyMinor - before.Character.Money.Cents;
 			long xpDelta = _state.Character.Xp - before.Character.Xp;
 
 			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, xpDelta);
 		}
 
-		private void Apply(ActionDefinition action)
+		private void Apply(ActionDefinition action, PcEquipmentSnapshot equipment = null, long additionalRefundMinor = 0)
 		{
-			GameStateSnapshot outcome = ActionOutcomeCalculator.Calculate(_state.Capture(), action, _state.Needs);
+			GameStateSnapshot outcome = ActionOutcomeCalculator.Calculate(
+				_state.Capture(),
+				action,
+				_state.Needs,
+				_state.Clock.Calendar,
+				equipment,
+				additionalRefundMinor);
 			_state.Restore(outcome);
 
 			foreach (IActionStep step in _steps)
 			{
 				step.Apply(_state, action);
+			}
+		}
+
+		private bool TryGetPreset(int targetRating, out PcPresetDefinition preset)
+		{
+			preset = null;
+
+			if (_presets == null)
+			{
+				return false;
+			}
+
+			foreach (PcPresetDefinition candidate in _presets.All)
+			{
+				if (candidate.ExpectedRating != targetRating)
+				{
+					continue;
+				}
+
+				if (preset != null)
+				{
+					preset = null;
+
+					return false;
+				}
+
+				preset = candidate;
+			}
+
+			return preset != null;
+		}
+
+		private static CommandStatus ToCommandStatus(PcEquipmentTradeResult result)
+		{
+			switch (result)
+			{
+				case PcEquipmentTradeResult.AlreadyOwned:
+					return CommandStatus.EquipmentAlreadyOwned;
+				case PcEquipmentTradeResult.InsufficientFunds:
+					return CommandStatus.InsufficientFunds;
+				case PcEquipmentTradeResult.WalletLimitExceeded:
+					return CommandStatus.WalletLimitExceeded;
+				default:
+					return CommandStatus.UnknownEquipment;
 			}
 		}
 

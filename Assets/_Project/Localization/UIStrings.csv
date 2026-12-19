@@ -30,6 +30,9 @@ profile.money,Balance: {0},Баланс: {0},Баланс: {0}
 profile.section.career,Career status,Кар'єрний статус,Карьерный статус
 profile.section.money,Money,Гроші,Деньги
 profile.section.needs,Needs,Потреби,Потребности
+profile.quick.title,Quick recovery,Швидке відновлення,Быстрое восстановление
+profile.quick.food,Ask for food,Попросити їжу,Попросить еду
+profile.quick.sleep,Sleep,Сон,Сон
 profile.satiety,Satiety,Ситість,Сытость
 profile.energy,Energy,Енергія,Энергия
 ui.need.value,{0}/{1},{0}/{1},{0}/{1}
@@ -40,18 +43,203 @@ ui.need.status.invalid,Invalid value,Некоректне значення,Не�
 ui.need.status.unavailable,Value unavailable,Значення недоступне,Значение недоступно
 shell.tab.profile,Profile,Профіль,Профиль
 shell.tab.finance,Finance,Фінанси,Финансы
+finance.journal.title,Financial activity,Фінансові операції,Финансовые операции
+finance.journal.empty,No financial activity yet,Поки немає фінансових операцій,Пока нет финансовых операций
+finance.bank.title,Bank overview,Огляд банку,Обзор банка
+finance.bank.interest_rule,Monthly interest: 0.5%; maximum $1000.00,Щомісячні відсотки: 0.5%; максимум $1000.00,Ежемесячный процент: 0.5%; максимум $1000.00
+finance.bank.wallet,Wallet: {0},Гаманець: {0},Кошелёк: {0}
+finance.bank.deposit,Deposit: {0},Депозит: {0},Депозит: {0}
+finance.bank.minimum,Current month minimum: {0},Мінімум за поточний місяць: {0},Минимум за текущий месяц: {0}
+finance.bank.interest_forecast,Projected interest: {0},Прогноз відсотків: {0},Прогноз процентов: {0}
+finance.bank.next_interest,Next payout: Month {0} Day {1} at {2}:{3},Наступна виплата: місяць {0} день {1} о {2}:{3},Следующая выплата: месяц {0} день {1} в {2}:{3}
+finance.journal.type.income,Income,Надходження,Доход
+finance.journal.type.expense,Expense,Витрата,Расход
+finance.journal.type.bank_deposit,Deposit,Внесення,Вклад
+finance.journal.type.bank_withdrawal,Withdrawal,Зняття,Снятие
+finance.journal.type.interest,Interest,Відсотки,Проценты
+finance.journal.source.bank_deposit,Bank deposit,Банківський депозит,Банковский вклад
+finance.journal.source.bank_withdrawal,Bank withdrawal,Зняття з банку,Снятие со счета
+finance.journal.source.interest,Monthly interest,Місячні відсотки,Месячные проценты
+finance.journal.entry,{0}: {1} — {2} | Wallet: {3} | Deposit: {4} | Day {5} {6}:{7},{0}: {1} — {2} | Гаманець: {3} | Депозит: {4} | День {5} {6}:{7},{0}: {1} — {2} | Кошелёк: {3} | Депозит: {4} | День {5} {6}:{7}
 shell.tab.pc,Computer,Комп'ютер,Компьютер
 shell.tab.software,Programs,Програми,Программы
 shell.tab.career,Study / Work,Навчання / робота,Учёба / работа
+career.work.title,Career and work,Кар'єра і робота,Карьера и работа
+career.work.current-rank,Current rank: {0},Поточний ранг: {0},Текущий ранг: {0}
+career.work.current-xp,Current XP: {0},Поточний XP: {0},Текущий XP: {0}
+career.work.current-pay,Current hourly pay: {0},Поточна погодинна оплата: {0},Текущая почасовая оплата: {0}
+career.work.next-rank,Next rank: {0},Наступний ранг: {0},Следующий ранг: {0}
+career.work.highest-rank,Highest rank reached,Досягнуто найвищого рангу,Достигнут наивысший ранг
+career.work.status.available,Available,Доступно,Доступно
+career.work.status.promotion-ready,Promotion requirements met,Вимоги для підвищення виконано,Требования для повышения выполнены
+career.work.requirement.xp,XP required: {0},Потрібно XP: {0},Требуется XP: {0}
+career.work.requirement.pc,PC rating required: {0},Потрібен рейтинг ПК: {0},Требуется рейтинг ПК: {0}
+career.work.requirement.course,Course required: {0},Потрібен курс: {0},Требуется курс: {0}
+career.work.requirement.karma,Minimum karma: {0},Мінімальна карма: {0},Минимальная карма: {0}
+career.work.requirement.tournament,Tournament wins required: {0},Потрібно перемог у турнірах: {0},Требуется побед в турнирах: {0}
+career.work.requirement.rank,Required rank: {0},Потрібен ранг: {0},Требуется ранг: {0}
+career.work.requirement.software,Software required: {0},Потрібне ПЗ: {0},Требуется ПО: {0}
+tournament.title,Tournaments,Турніри,Турниры
+tournament.details,Required XP: {0}; Reward: {1} and {2} XP,Потрібно досвіду: {0}; нагорода: {1} і {2} XP,Требуется опыта: {0}; награда: {1} и {2} XP
+tournament.lock.ready,Ready for a rewarded attempt,Можна спробувати за нагороду,Можно начать попытку с наградой
+tournament.lock.xp,Requires at least {0} XP,Потрібно щонайменше {0} XP,Требуется не менее {0} XP
+tournament.lock.xp-required,Required XP not met,Необхідний досвід не набрано,Недостаточно опыта
+tournament.lock.cooldown,Next reward in {0},Наступна нагорода через {0},Следующая награда через {0}
+tournament.lock.cooldown-active,The reward cooldown is active,Триває перерва між нагородами,Действует перерыв между наградами
+tournament.lock.win-limit,Reward limit reached,Досягнуто межу нагород,Достигнут предел наград
+tournament.lock.busy,This attempt is already being processed,Спробу вже обробляють,Эта попытка уже обрабатывается
+tournament.play.reward,Play for rewards,Грати за нагороду,Играть за награду
+tournament.play.practice,Practice without rewards,Тренуватися без нагороди,Тренироваться без награды
+tournament.time.remaining,{0}d {1}h {2}m,{0} дн {1} год {2} хв,{0} дн {1} ч {2} мин
+tournament.question.progress,Question {0} of {1},Питання {0} з {1},Вопрос {0} из {1}
+tournament.next,Next,Далі,Далее
+tournament.submit,Submit answers,Завершити спробу,Завершить попытку
+tournament.cancel,Cancel attempt,Скасувати спробу,Отменить попытку
+tournament.submitting,Submitting...,Надсилання...,Отправка...
+tournament.result.back,Back to tournaments,До турнірів,К турнирам
+tournament.result.score,Score: {0}/{1},Результат: {0}/{1},Результат: {0}/{1}
+tournament.result.won,Tournament won! {0},Турнір виграно! {0},Турнир выигран! {0}
+tournament.result.lost,Not enough correct answers. {0},Недостатньо правильних відповідей. {0},Недостаточно правильных ответов. {0}
+tournament.result.practice,Practice complete. {0},Тренування завершено. {0},Тренировка завершена. {0}
+tournament.result.reward,Received: {0} and +{1} XP,Отримано: {0} і +{1} XP,Получено: {0} и +{1} XP
+tournament.result.no-reward,No rewards for this attempt,За цю спробу нагород немає,За эту попытку награды не предусмотрены
+tournament.result.processed,This attempt was already processed,Цю спробу вже оброблено,Эта попытка уже обработана
+tournament.result.failed,The attempt could not be completed,Не вдалося завершити спробу,Не удалось завершить попытку
+career.work.orders.title,Side jobs,Підробітки,Подработки
+career.work.orders.filter-available,Show available only,Показати лише доступні,Показать только доступные
+career.work.orders.filter-all,Show all orders,Показати всі замовлення,Показать все заказы
+career.work.orders.empty,No orders match this filter,Немає замовлень за цим фільтром,Нет заказов по этому фильтру
+career.work.order.reward,Reward: {0},Нагорода: {0},Награда: {0}
+career.work.order.xp,XP: {0},XP: {0},XP: {0}
+career.work.order.duration,Time: {0} min,Час: {0} хв,Время: {0} мин
+career.work.order.energy,Energy: {0},Енергія: {0},Энергия: {0}
+career.work.order.required-rank,Required rank: {0},Потрібен ранг: {0},Требуется ранг: {0}
+career.work.order.required-pc,Minimum PC rating: {0},Мінімальний рейтинг ПК: {0},Минимальный рейтинг ПК: {0}
+career.work.order.required-software,Required software: {0},Потрібне ПЗ: {0},Требуется ПО: {0}
+classic.gig.01.name,Data entry,Введення даних,Ввод данных
+classic.gig.02.name,PC setup,Налаштування ПК,Настройка ПК
+classic.gig.03.name,Install software,Встановлення ПЗ,Установка ПО
+classic.gig.04.name,Clean files,Очищення файлів,Очистка файлов
+classic.gig.05.name,System update,Оновлення системи,Обновление системы
+classic.gig.06.name,Spreadsheet,Електронна таблиця,Электронная таблица
+classic.gig.07.name,Simple script,Простий скрипт,Простой скрипт
+classic.gig.08.name,Bug fix,Виправлення помилки,Исправление ошибки
+classic.gig.09.name,Landing page,Сайт-візитка,Сайт-визитка
+classic.gig.10.name,Chat bot,Чат-бот,Чат-бот
+classic.gig.11.name,Testing,Тестування,Тестирование
+classic.gig.12.name,Database,База даних,База данных
+classic.gig.13.name,Software module,Програмний модуль,Программный модуль
+classic.gig.14.name,Server setup,Налаштування сервера,Настройка сервера
+classic.gig.15.name,API development,Розробка API,Разработка API
+classic.gig.16.name,Optimization,Оптимізація,Оптимизация
+classic.gig.17.name,Integration,Інтеграція,Интеграция
+classic.gig.18.name,Security audit,Аудит безпеки,Аудит безопасности
+classic.gig.19.name,Data migration,Міграція даних,Миграция данных
+classic.gig.20.name,Game prototype,Ігровий прототип,Игровой прототип
+classic.gig.21.name,Architecture consulting,Консультація з архітектури,Консультация по архитектуре
+classic.rank.01.name,Beginner,Новачок,Новичок
+classic.rank.02.name,Self-taught,Самоук,Самоучка
+classic.rank.03.name,Scripter,Скриптер,Скриптер
+classic.rank.04.name,Intern,Стажер,Стажёр
+classic.rank.05.name,Junior,Молодший розробник,Младший разработчик
+classic.rank.06.name,Middle,Розробник,Разработчик
+classic.rank.07.name,Senior,Старший розробник,Старший разработчик
+classic.rank.08.name,Lead,Керівник команди,Руководитель команды
+classic.rank.09.name,Architect,Архітектор,Архитектор
+classic.rank.10.name,IT Expert,ІТ-експерт,IT-эксперт
+classic.course.algorithms.name,Algorithms,Алгоритми,Алгоритмы
+classic.course.basics.name,Programming basics,Основи програмування,Основы программирования
+classic.course.cpp.name,C++ course,Курс C++,Курс C++
+classic.course.csharp.name,C# course,Курс C#,Курс C#
+classic.course.management.name,Team management,Керування командою,Управление командой
+classic.course.sql.name,SQL course,Курс SQL,Курс SQL
+classic.software.editor.name,Code editor,Редактор коду,Редактор кода
+classic.software.graphics.name,Graphics tools,Графічні засоби,Графические инструменты
+classic.software.ide.name,IDE,IDE,IDE
+classic.software.server.name,Server tools,Серверні засоби,Серверные инструменты
+classic.software.testing.name,Testing tools,Засоби тестування,Инструменты тестирования
+software.panel.title,Programs,Програми,Программы
+software.panel.balance,Wallet balance: {0},Баланс гаманця: {0},Баланс кошелька: {0}
+software.panel.unavailable,Start or load a game to manage software,Почніть гру або завантажте збереження щоб керувати програмами,Начните или загрузите игру чтобы управлять программами
+software.panel.license-owned,Purchased,Придбано,Приобретено
+software.panel.license-unowned,Not purchased,Не придбано,Не приобретено
+software.panel.price,Price: {0},Ціна: {0},Цена: {0}
+software.panel.purchase,Purchase,Придбати,Купить
+software.panel.unaffordable,Not enough money,Недостатньо коштів,Недостаточно денег
+software.panel.busy,Purchase in progress...,Триває покупка...,Покупка выполняется...
+software.panel.orders,Related orders,Пов’язані замовлення,Связанные заказы
+software.panel.no-orders,No related orders,Немає пов’язаних замовлень,Нет связанных заказов
+software.panel.order-available,Available,Доступне,Доступен
+software.panel.order-locked,Locked,Заблоковане,Заблокирован
 shell.tab.life,Rest / Life,Відпочинок / життя,Отдых / жизнь
+life.recovery.title,Food and rest,Їжа та відпочинок,Еда и отдых
+life.recovery.food.title,Food,Їжа,Еда
+life.recovery.rest.title,Rest and sleep,Відпочинок і сон,Отдых и сон
+life.recovery.cost,Cost: {0},Вартість: {0},Стоимость: {0}
+life.recovery.time,Time: {0} min,Час: {0} хв,Время: {0} мин
+life.recovery.satiety,Satiety after action: {0} → {1},Ситість після дії: {0} → {1},Сытость после действия: {0} → {1}
+life.recovery.energy,Energy after action: {0} → {1},Енергія після дії: {0} → {1},Энергия после действия: {0} → {1}
+life.recovery.action.food,Eat,З'їсти,Съесть
+life.recovery.action.rest,Rest,Відпочити,Отдохнуть
+life.recovery.action.busy,Processing…,Обробка…,Обработка…
 action.card.time,Time: {0} min,Час: {0} хв,Время: {0} мин
 action.card.cost,Cost: {0},Вартість: {0},Стоимость: {0}
+learning.panel.education.title,Education path,Освітній шлях,Путь образования
+learning.panel.courses.title,Courses,Курси,Курсы
+learning.panel.filter.purchased,Purchased,Придбані,Купленные
+learning.panel.filter.available,Available,Доступні,Доступные
+learning.panel.empty.purchased,No purchased courses yet,Ще немає придбаних курсів,Пока нет купленных курсов
+learning.panel.empty.available,No available courses,Немає доступних курсів,Нет доступных курсов
+learning.education.level,Level {0},Рівень {0},Уровень {0}
+learning.education.starting,Starting level,Стартовий рівень,Стартовый уровень
+learning.education.cost,Price: {0},Ціна: {0},Цена: {0}
+learning.education.duration,Study time: {0} min,Тривалість навчання: {0} хв,Длительность обучения: {0} мин
+learning.education.reward,Completion reward: {0} XP,Нагорода за завершення: {0} XP,Награда за завершение: {0} XP
+learning.education.prerequisite,Previous level: {0},Попередній рівень: {0},Предыдущий уровень: {0}
+learning.course.price,Price: {0},Ціна: {0},Цена: {0}
+learning.course.duration,Duration: {0} min,Тривалість: {0} хв,Длительность: {0} мин
+learning.course.reward,Completion reward: {0} XP,Нагорода за завершення: {0} XP,Награда за завершение: {0} XP
+learning.course.prerequisite,Prerequisite course: {0},Попередній курс: {0},Предыдущий курс: {0}
+learning.course.required-rank,Required for rank: {0},Потрібен для рангу: {0},Нужен для ранга: {0}
+learning.course.no-required-ranks,No current rank requires this course,Жоден поточний ранг не вимагає цей курс,Ни один текущий ранг не требует этот курс
+learning.course.progress,Progress: {0} / {1} min,Прогрес: {0} / {1} хв,Прогресс: {0} / {1} мин
+learning.course.status.available,Available to buy,Доступний для придбання,Доступен для покупки
+learning.course.status.in-progress,In progress,У процесі,В процессе
+learning.course.status.completed,Completed,Завершено,Завершено
+learning.course.status.insufficient-funds,Not enough money,Недостатньо коштів,Недостаточно денег
+learning.course.status.already-purchased,Already purchased,Уже придбано,Уже куплено
+learning.course.status.not-purchased,Course not purchased,Курс не придбано,Курс не куплен
+learning.course.action.purchase,Purchase,Придбати,Купить
+learning.course.action.unaffordable,Need more money,Потрібно більше коштів,Нужно больше денег
+learning.course.action.continue,Study next block,Навчатися далі,Учиться дальше
+learning.course.action.completed,Completed,Завершено,Завершено
+learning.course.action.busy,Processing…,Обробка…,Обработка…
 action.card.reward,Reward: {0},Нагорода: {0},Награда: {0}
 action.card.xp,XP: {0},Досвід: {0},Опыт: {0}
 action.card.energy,Energy: {0},Енергія: {0},Энергия: {0}
 action.card.satiety,Satiety: {0},Ситість: {0},Сытость: {0}
 action.card.pc-rating,PC rating after action: {0},Рейтинг ПК після дії: {0},Рейтинг ПК после действия: {0}
 profile.pc-rating,PC rating: {0},Рейтинг ПК: {0},Рейтинг ПК: {0}
+pc.equipment.title,Computer,Комп'ютер,Компьютер
+pc.equipment.rating,PC rating: {0},Рейтинг ПК: {0},Рейтинг ПК: {0}
+pc.equipment.balance,Wallet balance: {0},Баланс кошелька: {0},Баланс кошелька: {0}
+pc.equipment.unavailable,Start or load a game to manage computer parts,"Почніть або завантажте гру, щоб керувати деталями комп'ютера","Начните или загрузите игру, чтобы управлять деталями компьютера"
+pc.equipment.empty-slot,No component installed,Компонент не встановлено,Компонент не установлен
+pc.equipment.current,Installed: {0} (rating {1}),Встановлено: {0} (рейтинг {1}),Установлено: {0} (рейтинг {1})
+pc.equipment.slot.cpu,Processor,Процесор,Процессор
+pc.equipment.slot.gpu,Graphics card,Відеокарта,Видеокарта
+pc.equipment.slot.ram,Memory,Пам'ять,Память
+pc.equipment.slot.ssd,Storage,Накопичувач,Накопитель
+pc.equipment.slot.monitor,Monitor,Монітор,Монитор
+pc.equipment.slot.internet,Internet,Інтернет,Интернет
+pc.equipment.comparison,Part rating: {0} → {1}; total PC rating: {2} → {3},Рейтинг деталі: {0} → {1}; загальний рейтинг ПК: {2} → {3},Рейтинг детали: {0} → {1}; общий рейтинг ПК: {2} → {3}
+pc.equipment.price,Price: {0},Ціна: {0},Цена: {0}
+pc.equipment.refund,Trade-in: {0},Повернення за стару деталь: {0},Возврат за старую деталь: {0}
+pc.equipment.net,Net cost: {0},Чиста вартість: {0},Чистая стоимость: {0}
+pc.equipment.purchase,Purchase,Придбати,Купить
+pc.equipment.owned,Already owned,Вже придбано,Уже куплено
+pc.equipment.unaffordable,Insufficient funds,Недостатньо коштів,Недостаточно средств
+pc.equipment.busy,Processing,Обробка,Обработка
 action.card.requirements,Requirements,Вимоги,Требования
 action.card.requirements.none,No additional requirements,Додаткових вимог немає,Дополнительных требований нет
 action.card.requirement.energy,Requires energy at least {0},Потрібна енергія щонайменше {0},Требуется энергия не ниже {0}

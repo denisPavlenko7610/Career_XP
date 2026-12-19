@@ -8,13 +8,15 @@ namespace CareerXP
 			int energyDelta,
 			int satietyDelta,
 			long rewardMinor = 0,
-			int? targetPcRating = null
+			int? targetPcRating = null,
+			int karmaDelta = 0
 		)
 		{
 			RewardXp = DefinitionGuard.NotNegative(actionId, "rewardXp", rewardXp);
 			EnergyDelta = energyDelta;
 			SatietyDelta = satietyDelta;
 			RewardMinor = DefinitionGuard.NotNegative(actionId, "rewardMinor", rewardMinor);
+			KarmaDelta = karmaDelta;
 
 			if (targetPcRating.HasValue && (targetPcRating.Value <= 0 || targetPcRating.Value > StartingConfig.MaximumPcRating))
 			{
@@ -31,6 +33,8 @@ namespace CareerXP
 		public int SatietyDelta { get; }
 
 		public long RewardMinor { get; }
+
+		public int KarmaDelta { get; }
 
 		public int? TargetPcRating { get; }
 	}

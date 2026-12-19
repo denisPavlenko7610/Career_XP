@@ -29,7 +29,11 @@ namespace CareerXP.Bootstrap
 			if (!ReferenceEquals(_state, state))
 			{
 				_state = state;
-				_handler = new ActionCommandHandler(state, _catalogProvider.Catalog.Actions);
+				_handler = new ActionCommandHandler(
+					state,
+					_catalogProvider.Catalog.Actions,
+					new IActionStep[] { new RankWorkActionStep(_catalogProvider.Catalog.Ranks) },
+					presets: _catalogProvider.Catalog.Presets);
 			}
 
 			handler = _handler;

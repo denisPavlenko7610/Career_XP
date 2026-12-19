@@ -21,6 +21,12 @@ namespace CareerXP.Presentation
 		private IGameSessionSavePort _savePort;
 		private ISettingsService _settings;
 		private ActionCommandFeedbackService _actionFeedback;
+		private IGameSessionPcEquipmentTradeCommandHandlerProvider _equipmentTradeHandlerProvider;
+		private IGameSessionSoftwarePurchaseCommandHandlerProvider _softwarePurchaseHandlerProvider;
+		private IGameSessionCoursePurchaseCommandHandlerProvider _coursePurchaseHandlerProvider;
+		private IGameSessionCourseStudyCommandHandlerProvider _courseStudyHandlerProvider;
+		private IGameSessionTournamentPlayCommandHandlerProvider _tournamentPlayHandlerProvider;
+		private AutoSaveCommandService _autoSaveCommands;
 		private NotificationCenter _notificationCenter;
 		[SerializeField]
 		private NotificationAssets _notificationAssets;
@@ -31,6 +37,10 @@ namespace CareerXP.Presentation
 		private SessionScreenLifecycle _screenLifecycle;
 		private CancellationTokenSource _lifetimeCancellation;
 		private int _transitionVersion;
+		private bool _equipmentPurchaseBusy;
+		private bool _softwarePurchaseBusy;
+		private bool _courseCommandBusy;
+		private bool _tournamentCommandBusy;
 
 		public SessionShellView View
 		{
@@ -52,7 +62,13 @@ namespace CareerXP.Presentation
 			IGameSessionSavePort savePort,
 			ISettingsService settings,
 			ActionCommandFeedbackService actionFeedback,
-			NotificationCenter notificationCenter
+			NotificationCenter notificationCenter,
+			IGameSessionPcEquipmentTradeCommandHandlerProvider equipmentTradeHandlerProvider,
+			IGameSessionSoftwarePurchaseCommandHandlerProvider softwarePurchaseHandlerProvider,
+			IGameSessionCoursePurchaseCommandHandlerProvider coursePurchaseHandlerProvider,
+			IGameSessionCourseStudyCommandHandlerProvider courseStudyHandlerProvider,
+			IGameSessionTournamentPlayCommandHandlerProvider tournamentPlayHandlerProvider,
+			AutoSaveCommandService autoSaveCommands
 		)
 		{
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
@@ -64,6 +80,12 @@ namespace CareerXP.Presentation
 			_settings = settings ?? throw new ArgumentNullException(nameof(settings));
 			_actionFeedback = actionFeedback ?? throw new ArgumentNullException(nameof(actionFeedback));
 			_notificationCenter = notificationCenter ?? throw new ArgumentNullException(nameof(notificationCenter));
+			_equipmentTradeHandlerProvider = equipmentTradeHandlerProvider ?? throw new ArgumentNullException(nameof(equipmentTradeHandlerProvider));
+			_softwarePurchaseHandlerProvider = softwarePurchaseHandlerProvider ?? throw new ArgumentNullException(nameof(softwarePurchaseHandlerProvider));
+			_coursePurchaseHandlerProvider = coursePurchaseHandlerProvider ?? throw new ArgumentNullException(nameof(coursePurchaseHandlerProvider));
+			_courseStudyHandlerProvider = courseStudyHandlerProvider ?? throw new ArgumentNullException(nameof(courseStudyHandlerProvider));
+			_tournamentPlayHandlerProvider = tournamentPlayHandlerProvider ?? throw new ArgumentNullException(nameof(tournamentPlayHandlerProvider));
+			_autoSaveCommands = autoSaveCommands ?? throw new ArgumentNullException(nameof(autoSaveCommands));
 		}
 
 		private void Start()
@@ -80,6 +102,11 @@ namespace CareerXP.Presentation
 				_notificationAssets,
 				_notificationStack);
 			_view.ActionSubmitted += OnActionSubmitted;
+			_view.EquipmentPurchaseSubmitted += OnEquipmentPurchaseSubmitted;
+			_view.SoftwarePurchaseSubmitted += OnSoftwarePurchaseSubmitted;
+			_view.CoursePurchaseSubmitted += OnCoursePurchaseSubmitted;
+			_view.CourseStudySubmitted += OnCourseStudySubmitted;
+			_view.TournamentPlaySubmitted += OnTournamentPlaySubmitted;
 			_actionFeedback.CommandHandled += OnActionCommandHandled;
 			_screenLifecycle = new SessionScreenLifecycle(_session);
 			_screenLifecycle.StateChanged += OnSessionStateChanged;
@@ -110,6 +137,199 @@ namespace CareerXP.Presentation
 			_view?.SetActionsBusy(false);
 		}
 
+		private void OnEquipmentPurchaseSubmitted(ContentId equipmentId)
+		{
+			if (_equipmentPurchaseBusy
+				|| !_session.HasState
+				|| !_equipmentTradeHandlerProvider.TryGetHandler(out PcEquipmentTradeCommandHandler handler))
+			{
+				return;
+			}
+
+			_equipmentPurchaseBusy = true;
+			_view?.SetEquipmentPurchasesBusy(true);
+			_ = ExecuteEquipmentPurchaseAsync(handler, equipmentId);
+		}
+
+		private void OnSoftwarePurchaseSubmitted(ContentId softwareId)
+		{
+			if (_softwarePurchaseBusy
+				|| !_session.HasState
+				|| !_softwarePurchaseHandlerProvider.TryGetHandler(out SoftwarePurchaseCommandHandler handler))
+			{
+				return;
+			}
+
+			_softwarePurchaseBusy = true;
+			_view?.SetSoftwarePurchasesBusy(true);
+			_ = ExecuteSoftwarePurchaseAsync(handler, softwareId);
+		}
+
+		private async Task ExecuteEquipmentPurchaseAsync(PcEquipmentTradeCommandHandler handler, ContentId equipmentId)
+		{
+			try
+			{
+				PcEquipmentTradeCommand command = new PcEquipmentTradeCommand(
+					PcEquipmentTradeKind.Purchase,
+					equipmentId,
+					Guid.NewGuid());
+				_ = await _autoSaveCommands.HandleAsync(_session, handler, command, CancellationToken.None);
+			}
+			catch (OperationCanceledException)
+			{
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+			}
+			finally
+			{
+				_equipmentPurchaseBusy = false;
+				_view?.SetEquipmentPurchasesBusy(false);
+			}
+		}
+
+		private async Task ExecuteSoftwarePurchaseAsync(SoftwarePurchaseCommandHandler handler, ContentId softwareId)
+		{
+			try
+			{
+				SoftwarePurchaseCommand command = new SoftwarePurchaseCommand(softwareId, Guid.NewGuid());
+				_ = await _autoSaveCommands.HandleAsync(_session, handler, command, CancellationToken.None);
+			}
+			catch (OperationCanceledException)
+			{
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+			}
+			finally
+			{
+				_softwarePurchaseBusy = false;
+				_view?.SetSoftwarePurchasesBusy(false);
+			}
+		}
+
+		private void OnCoursePurchaseSubmitted(ContentId courseId)
+		{
+			if (_courseCommandBusy
+				|| !_session.HasState
+				|| !_coursePurchaseHandlerProvider.TryGetHandler(out CoursePurchaseCommandHandler handler))
+			{
+				return;
+			}
+
+			_courseCommandBusy = true;
+			_view?.SetLearningCommandsBusy(true);
+			_ = ExecuteCoursePurchaseAsync(handler, courseId);
+		}
+
+		private void OnCourseStudySubmitted(ContentId courseId)
+		{
+			if (_courseCommandBusy
+				|| !_session.HasState
+				|| !_courseStudyHandlerProvider.TryGetHandler(out CourseStudyCommandHandler handler))
+			{
+				return;
+			}
+
+			_courseCommandBusy = true;
+			_view?.SetLearningCommandsBusy(true);
+			_ = ExecuteCourseStudyAsync(handler, courseId);
+		}
+
+		private async Task ExecuteCoursePurchaseAsync(CoursePurchaseCommandHandler handler, ContentId courseId)
+		{
+			try
+			{
+				CoursePurchaseCommand command = new CoursePurchaseCommand(courseId, Guid.NewGuid());
+				AutoSaveCommandResult result = await _autoSaveCommands.HandleAsync(_session, handler, command, CancellationToken.None);
+				_view?.ShowLearningCommandResult(courseId, result.CommandResult);
+			}
+			catch (OperationCanceledException)
+			{
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+				_view?.ShowLearningCommandError(courseId);
+			}
+			finally
+			{
+				_courseCommandBusy = false;
+				_view?.SetLearningCommandsBusy(false);
+			}
+		}
+
+		private async Task ExecuteCourseStudyAsync(CourseStudyCommandHandler handler, ContentId courseId)
+		{
+			try
+			{
+				CourseStudyCommand command = new CourseStudyCommand(courseId, Guid.NewGuid());
+				AutoSaveCommandResult result = await _autoSaveCommands.HandleAsync(_session, handler, command, CancellationToken.None);
+				_view?.ShowLearningCommandResult(courseId, result.CommandResult);
+			}
+			catch (OperationCanceledException)
+			{
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+				_view?.ShowLearningCommandError(courseId);
+			}
+			finally
+			{
+				_courseCommandBusy = false;
+				_view?.SetLearningCommandsBusy(false);
+			}
+		}
+
+		private void OnTournamentPlaySubmitted(TournamentPlayCommand command)
+		{
+			if (_tournamentCommandBusy)
+			{
+				return;
+			}
+
+			if (!_session.HasState
+				|| !_tournamentPlayHandlerProvider.TryGetHandler(out TournamentPlayCommandHandler handler))
+			{
+				_view?.ShowTournamentCommandError();
+
+				return;
+			}
+
+			_tournamentCommandBusy = true;
+			_view?.SetTournamentCommandBusy(true);
+			_ = ExecuteTournamentPlayAsync(handler, command);
+		}
+
+		private async Task ExecuteTournamentPlayAsync(TournamentPlayCommandHandler handler, TournamentPlayCommand command)
+		{
+			try
+			{
+				AutoSaveTournamentCommandResult result = await _autoSaveCommands.HandleAsync(
+					_session,
+					handler,
+					command,
+					CancellationToken.None);
+				_view?.ShowTournamentCommandResult(result.PlayResult, command.IsPractice);
+			}
+			catch (OperationCanceledException)
+			{
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+				_view?.ShowTournamentCommandError();
+			}
+			finally
+			{
+				_tournamentCommandBusy = false;
+				_view?.SetTournamentCommandBusy(false);
+			}
+		}
+
 		private void OnDestroy()
 		{
 			_transitionVersion = checked(_transitionVersion + 1);
@@ -117,11 +337,18 @@ namespace CareerXP.Presentation
 			if (_lifetimeCancellation != null)
 			{
 				_lifetimeCancellation.Cancel();
+				_lifetimeCancellation.Dispose();
+				_lifetimeCancellation = null;
 			}
 
 			if (_view != null)
 			{
 				_view.ActionSubmitted -= OnActionSubmitted;
+				_view.EquipmentPurchaseSubmitted -= OnEquipmentPurchaseSubmitted;
+				_view.SoftwarePurchaseSubmitted -= OnSoftwarePurchaseSubmitted;
+				_view.CoursePurchaseSubmitted -= OnCoursePurchaseSubmitted;
+				_view.CourseStudySubmitted -= OnCourseStudySubmitted;
+				_view.TournamentPlaySubmitted -= OnTournamentPlaySubmitted;
 			}
 
 			if (_actionFeedback != null)
@@ -186,12 +413,6 @@ namespace CareerXP.Presentation
 				{
 					_menuView?.SetContinueStatus(SaveStatus.Failed);
 				}
-			}
-			finally
-			{
-				CancellationTokenSource cancellation = _lifetimeCancellation;
-				_lifetimeCancellation = null;
-				cancellation?.Dispose();
 			}
 		}
 

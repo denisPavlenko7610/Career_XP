@@ -15,7 +15,11 @@ and a 100-row `ListView`.
 | Web | `Builds/UiProbe-Web` (16.8 MB, Brotli); `Builds/Verification/IssueAudit-20261217/WebGL-Addressables-Verified` | Mouse click and wheel were verified on the earlier build; the new build contains the WebGL GameData bundle. Touch not exercised |
 | Android | `Builds/Verification/IssueAudit-20261217/Android-UiProbe-Restored.apk` (53,689,869 bytes) | Project `BuildCommand` succeeded; touch and scrolling remain untested on a device |
 
-A01.07 stays open until Android touch/scroll and Web touch are checked on real test builds.
+A01.07 stays open until Windows pointer/scroll, Android touch/scroll and Web touch are checked on real test builds.
+
+Workspace check on 2026-12-18: Unity CLI 1.4.0 is current, `unity status` returned `STATUS_NO_INSTANCES`, and
+PowerShell could not resolve `adb` on `PATH`. No new build or interactive input check was performed; the existing build
+results above remain the latest recorded evidence, and A01.07 remains open.
 
 ## Web findings
 

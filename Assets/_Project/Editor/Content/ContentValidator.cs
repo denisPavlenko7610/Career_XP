@@ -143,6 +143,11 @@ namespace CareerXP.Editor.Content
 			{
 				string relative = RelativePath(root, file);
 
+				if (issues.Exists(issue => issue.Path == relative))
+				{
+					continue;
+				}
+
 				if (relative != DefinitionJson.PcPresetsPath)
 				{
 					issues.Add(new ContentIssue(relative, 0, "no reader is registered for this definition file"));

@@ -63,6 +63,252 @@ namespace CareerXP
 			return new AutoSaveCommandTicket(commandResult, saveTask);
 		}
 
+		public AutoSaveCommandTicket Begin(
+			GameSession session,
+			PromotionCommandHandler handler,
+			PromoteCareerCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			if (session == null)
+			{
+				throw new ArgumentNullException(nameof(session));
+			}
+
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			if (!session.HasState || !ReferenceEquals(session.State, handler.State))
+			{
+				throw new InvalidOperationException("The command handler must use the active session state");
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			CommandResult commandResult = handler.Handle(command);
+
+			if (!commandResult.Succeeded)
+			{
+				return new AutoSaveCommandTicket(commandResult, Task.FromResult<SaveStatus?>(null));
+			}
+
+			if (!commandResult.IsReplay)
+			{
+				session.NotifyStateChanged();
+			}
+
+			GameSessionSaveData data = session.CaptureSaveData();
+			Task<SaveStatus?> saveTask = QueueSaveAsync(data, cancellationToken);
+
+			return new AutoSaveCommandTicket(commandResult, saveTask);
+		}
+
+		public AutoSaveCommandTicket Begin(
+			GameSession session,
+			GigWorkCommandHandler handler,
+			PerformGigCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			if (session == null)
+			{
+				throw new ArgumentNullException(nameof(session));
+			}
+
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			if (!session.HasState || !ReferenceEquals(session.State, handler.State))
+			{
+				throw new InvalidOperationException("The command handler must use the active session state");
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			CommandResult commandResult = handler.Handle(command);
+
+			if (!commandResult.Succeeded)
+			{
+				return new AutoSaveCommandTicket(commandResult, Task.FromResult<SaveStatus?>(null));
+			}
+
+			if (!commandResult.IsReplay)
+			{
+				session.NotifyStateChanged();
+			}
+
+			GameSessionSaveData data = session.CaptureSaveData();
+			Task<SaveStatus?> saveTask = QueueSaveAsync(data, cancellationToken);
+
+			return new AutoSaveCommandTicket(commandResult, saveTask);
+		}
+
+		public AutoSaveCommandTicket Begin(
+			GameSession session,
+			PcEquipmentTradeCommandHandler handler,
+			PcEquipmentTradeCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			if (session == null)
+			{
+				throw new ArgumentNullException(nameof(session));
+			}
+
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			if (!session.HasState || !ReferenceEquals(session.State, handler.State))
+			{
+				throw new InvalidOperationException("The command handler must use the active session state");
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			CommandResult commandResult = handler.Handle(command);
+
+			if (!commandResult.Succeeded)
+			{
+				return new AutoSaveCommandTicket(commandResult, Task.FromResult<SaveStatus?>(null));
+			}
+
+			if (!commandResult.IsReplay)
+			{
+				session.NotifyStateChanged();
+			}
+
+			GameSessionSaveData data = session.CaptureSaveData();
+			Task<SaveStatus?> saveTask = QueueSaveAsync(data, cancellationToken);
+
+			return new AutoSaveCommandTicket(commandResult, saveTask);
+		}
+
+		public AutoSaveCommandTicket Begin(
+			GameSession session,
+			SoftwarePurchaseCommandHandler handler,
+			SoftwarePurchaseCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			if (session == null)
+			{
+				throw new ArgumentNullException(nameof(session));
+			}
+
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			if (!session.HasState || !ReferenceEquals(session.State, handler.State))
+			{
+				throw new InvalidOperationException("The command handler must use the active session state");
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			CommandResult commandResult = handler.Handle(command);
+
+			if (!commandResult.Succeeded)
+			{
+				return new AutoSaveCommandTicket(commandResult, Task.FromResult<SaveStatus?>(null));
+			}
+
+			if (!commandResult.IsReplay)
+			{
+				session.NotifyStateChanged();
+			}
+
+			GameSessionSaveData data = session.CaptureSaveData();
+			Task<SaveStatus?> saveTask = QueueSaveAsync(data, cancellationToken);
+
+			return new AutoSaveCommandTicket(commandResult, saveTask);
+		}
+
+		public AutoSaveCommandTicket Begin(
+			GameSession session,
+			CoursePurchaseCommandHandler handler,
+			CoursePurchaseCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			if (session == null)
+			{
+				throw new ArgumentNullException(nameof(session));
+			}
+
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			if (!session.HasState || !ReferenceEquals(session.State, handler.State))
+			{
+				throw new InvalidOperationException("The command handler must use the active session state");
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			CommandResult commandResult = handler.Handle(command);
+
+			if (!commandResult.Succeeded)
+			{
+				return new AutoSaveCommandTicket(commandResult, Task.FromResult<SaveStatus?>(null));
+			}
+
+			if (!commandResult.IsReplay)
+			{
+				session.NotifyStateChanged();
+			}
+
+			GameSessionSaveData data = session.CaptureSaveData();
+			Task<SaveStatus?> saveTask = QueueSaveAsync(data, cancellationToken);
+
+			return new AutoSaveCommandTicket(commandResult, saveTask);
+		}
+
+		public AutoSaveCommandTicket Begin(
+			GameSession session,
+			CourseStudyCommandHandler handler,
+			CourseStudyCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			if (session == null)
+			{
+				throw new ArgumentNullException(nameof(session));
+			}
+
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			if (!session.HasState || !ReferenceEquals(session.State, handler.State))
+			{
+				throw new InvalidOperationException("The command handler must use the active session state");
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			CommandResult commandResult = handler.Handle(command);
+
+			if (!commandResult.Succeeded)
+			{
+				return new AutoSaveCommandTicket(commandResult, Task.FromResult<SaveStatus?>(null));
+			}
+
+			if (!commandResult.IsReplay)
+			{
+				session.NotifyStateChanged();
+			}
+
+			GameSessionSaveData data = session.CaptureSaveData();
+			Task<SaveStatus?> saveTask = QueueSaveAsync(data, cancellationToken);
+
+			return new AutoSaveCommandTicket(commandResult, saveTask);
+		}
+
 		public async Task<AutoSaveCommandResult> HandleAsync(
 			GameSession session,
 			ActionCommandHandler handler,
@@ -74,6 +320,192 @@ namespace CareerXP
 			SaveStatus? saveStatus = await ticket.SaveTask;
 
 			return new AutoSaveCommandResult(ticket.CommandResult, saveStatus);
+		}
+
+		public async Task<AutoSaveCommandResult> HandleAsync(
+			GameSession session,
+			GigWorkCommandHandler handler,
+			PerformGigCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			AutoSaveCommandTicket ticket = Begin(session, handler, command, cancellationToken);
+			SaveStatus? saveStatus = await ticket.SaveTask;
+
+			return new AutoSaveCommandResult(ticket.CommandResult, saveStatus);
+		}
+
+		public async Task<AutoSaveCommandResult> HandleAsync(
+			GameSession session,
+			PromotionCommandHandler handler,
+			PromoteCareerCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			AutoSaveCommandTicket ticket = Begin(session, handler, command, cancellationToken);
+			SaveStatus? saveStatus = await ticket.SaveTask;
+
+			return new AutoSaveCommandResult(ticket.CommandResult, saveStatus);
+		}
+
+		public async Task<AutoSaveCommandResult> HandleAsync(
+			GameSession session,
+			PcEquipmentTradeCommandHandler handler,
+			PcEquipmentTradeCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			AutoSaveCommandTicket ticket = Begin(session, handler, command, cancellationToken);
+			SaveStatus? saveStatus = await ticket.SaveTask;
+
+			return new AutoSaveCommandResult(ticket.CommandResult, saveStatus);
+		}
+
+		public async Task<AutoSaveCommandResult> HandleAsync(
+			GameSession session,
+			SoftwarePurchaseCommandHandler handler,
+			SoftwarePurchaseCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			AutoSaveCommandTicket ticket = Begin(session, handler, command, cancellationToken);
+			SaveStatus? saveStatus = await ticket.SaveTask;
+
+			return new AutoSaveCommandResult(ticket.CommandResult, saveStatus);
+		}
+
+		public async Task<AutoSaveCommandResult> HandleAsync(
+			GameSession session,
+			CoursePurchaseCommandHandler handler,
+			CoursePurchaseCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			AutoSaveCommandTicket ticket = Begin(session, handler, command, cancellationToken);
+			SaveStatus? saveStatus = await ticket.SaveTask;
+
+			return new AutoSaveCommandResult(ticket.CommandResult, saveStatus);
+		}
+
+		public async Task<AutoSaveCommandResult> HandleAsync(
+			GameSession session,
+			CourseStudyCommandHandler handler,
+			CourseStudyCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			AutoSaveCommandTicket ticket = Begin(session, handler, command, cancellationToken);
+			SaveStatus? saveStatus = await ticket.SaveTask;
+
+			return new AutoSaveCommandResult(ticket.CommandResult, saveStatus);
+		}
+
+		public AutoSaveCommandTicket Begin(
+			GameSession session,
+			BankTransferCommandHandler handler,
+			BankTransferCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			if (session == null)
+			{
+				throw new ArgumentNullException(nameof(session));
+			}
+
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			if (!session.HasState || !ReferenceEquals(session.State, handler.State))
+			{
+				throw new InvalidOperationException("The command handler must use the active session state");
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			CommandResult commandResult = handler.Handle(command);
+
+			if (!commandResult.Succeeded)
+			{
+				return new AutoSaveCommandTicket(commandResult, Task.FromResult<SaveStatus?>(null));
+			}
+
+			if (!commandResult.IsReplay)
+			{
+				session.NotifyStateChanged();
+			}
+
+			GameSessionSaveData data = session.CaptureSaveData();
+			Task<SaveStatus?> saveTask = QueueSaveAsync(data, cancellationToken);
+
+			return new AutoSaveCommandTicket(commandResult, saveTask);
+		}
+
+		public async Task<AutoSaveCommandResult> HandleAsync(
+			GameSession session,
+			BankTransferCommandHandler handler,
+			BankTransferCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			AutoSaveCommandTicket ticket = Begin(session, handler, command, cancellationToken);
+			SaveStatus? saveStatus = await ticket.SaveTask;
+
+			return new AutoSaveCommandResult(ticket.CommandResult, saveStatus);
+		}
+
+		public AutoSaveTournamentCommandTicket Begin(
+			GameSession session,
+			TournamentPlayCommandHandler handler,
+			TournamentPlayCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			if (session == null)
+			{
+				throw new ArgumentNullException(nameof(session));
+			}
+
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			if (!session.HasState || !ReferenceEquals(session.State, handler.State))
+			{
+				throw new InvalidOperationException("The command handler must use the active session state");
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			TournamentPlayResult playResult = handler.Handle(command);
+
+			if (!playResult.CommandResult.Succeeded)
+			{
+				return new AutoSaveTournamentCommandTicket(playResult, Task.FromResult<SaveStatus?>(null));
+			}
+
+			if (!playResult.CommandResult.IsReplay)
+			{
+				session.NotifyStateChanged();
+			}
+
+			GameSessionSaveData data = session.CaptureSaveData();
+			Task<SaveStatus?> saveTask = QueueSaveAsync(data, cancellationToken);
+
+			return new AutoSaveTournamentCommandTicket(playResult, saveTask);
+		}
+
+		public async Task<AutoSaveTournamentCommandResult> HandleAsync(
+			GameSession session,
+			TournamentPlayCommandHandler handler,
+			TournamentPlayCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			AutoSaveTournamentCommandTicket ticket = Begin(session, handler, command, cancellationToken);
+			SaveStatus? saveStatus = await ticket.SaveTask;
+
+			return new AutoSaveTournamentCommandResult(ticket.PlayResult, saveStatus);
 		}
 
 		private Task<SaveStatus?> QueueSaveAsync(GameSessionSaveData data, CancellationToken cancellationToken)

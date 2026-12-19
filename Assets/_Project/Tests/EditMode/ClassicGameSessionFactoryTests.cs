@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 using CareerXP.Infrastructure.Content;
 using NUnit.Framework;
@@ -17,14 +18,23 @@ namespace CareerXP.Tests
 
 			public Task<string> ReadTextAsync(string path)
 			{
-				return Task.FromResult(_texts[path]);
+				if (_texts.TryGetValue(path, out string text))
+				{
+					return Task.FromResult(text);
+				}
+
+				string gameDataRoot = Path.Combine(UnityEngine.Application.dataPath, "_Project", "Content", "GameData");
+				string relativePath = path.Replace('/', Path.DirectorySeparatorChar);
+
+				return Task.FromResult(File.ReadAllText(Path.Combine(gameDataRoot, relativePath)));
 			}
 		}
 
 		[Test]
 		public async Task CreateNewAsync_UsesConfiguredBalanceAndContentVersion()
 		{
-			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(new FakeTextSource());
+			FakeTextSource source = new FakeTextSource();
+			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(source, new ClassicCatalogProvider(source));
 
 			GameSessionState session = await factory.CreateNewAsync(1234);
 
@@ -36,6 +46,8 @@ namespace CareerXP.Tests
 			Assert.AreEqual(80, session.State.Character.Satiety);
 			Assert.AreEqual(85, session.State.Character.Energy);
 			Assert.AreEqual(480, session.State.Clock.TotalMinutes);
+			Assert.AreEqual(6, session.State.Equipment.EquippedItemCount);
+			Assert.AreEqual(10, session.State.PcRating);
 		}
 
 		[Test]
@@ -43,8 +55,14 @@ namespace CareerXP.Tests
 		{
 			long minutesBeforeMonthBoundary = new GameCalendar(30).MinutesPerMonth - 1;
 			CharacterSnapshot character = new CharacterSnapshot(Money.FromCents(34567), 123, 8, 63, 41, 52);
-			GameSessionSaveData data = new GameSessionSaveData(2, 71, character, minutesBeforeMonthBoundary, 8080UL);
-			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(new FakeTextSource());
+			CareerProgressionSnapshot career = new CareerProgressionSnapshot(
+				ContentId.Create("classic.rank.03"),
+				new[] { ContentId.Create("classic.course.basics") },
+				2);
+			BankAccountSnapshot bank = new BankAccountSnapshot(Money.FromCents(5678), Money.FromCents(3456));
+			GameSessionSaveData data = new GameSessionSaveData(2, 71, character, minutesBeforeMonthBoundary, 8080UL, career: career, bank: bank);
+			FakeTextSource source = new FakeTextSource();
+			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(source, new ClassicCatalogProvider(source));
 
 			GameSessionState restored = await factory.RestoreAsync(data);
 
@@ -52,7 +70,63 @@ namespace CareerXP.Tests
 			Assert.AreEqual(34567, restored.State.Character.MoneyMinor);
 			Assert.AreEqual(123, restored.State.Character.Xp);
 			Assert.AreEqual(8080UL, restored.State.Random.State);
+			Assert.AreEqual(career.CurrentRankId, restored.State.Career.CurrentRankId);
+			CollectionAssert.AreEqual(career.CompletedCourseIds, restored.State.Career.CompletedCourseIds);
+			Assert.AreEqual(career.TournamentWins, restored.State.Career.TournamentWins);
+			Assert.AreEqual(bank.DepositBalance, restored.State.Bank.DepositBalance);
+			Assert.AreEqual(bank.MinimumBalanceThisMonth, restored.State.Bank.MinimumBalanceThisMonth);
 			Assert.AreEqual(71, restored.GameSeed);
+			Assert.AreEqual(6, restored.State.Equipment.EquippedItemCount);
+			Assert.AreEqual(10, restored.State.PcRating);
+		}
+
+		[Test]
+		public async Task RestoreAsync_RestoresSavedEquipmentLoadout()
+		{
+			FakeTextSource source = new FakeTextSource();
+			ClassicCatalogProvider catalogProvider = new ClassicCatalogProvider(source);
+			await catalogProvider.LoadAsync();
+			PcEquipmentDefinition cpu = catalogProvider.Catalog.Equipment.Get(ContentId.Create("classic.pc.cpu.2"));
+			PcEquipmentState equipmentState = new PcEquipmentState(catalogProvider.Catalog.Equipment.All);
+			equipmentState.TryAddOwnedItem(cpu);
+			equipmentState.Equip(cpu.Slot, cpu.Id);
+			PcEquipmentSnapshot equipment = equipmentState.Capture();
+			GameSessionSaveData data = new GameSessionSaveData(
+				3,
+				42,
+				new CharacterSnapshot(Money.FromCents(15000), 0, 0, 80, 0, 85),
+				480,
+				19,
+				6,
+				equipment: equipment);
+			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(source, catalogProvider);
+
+			GameSessionState restored = await factory.RestoreAsync(data);
+
+			CollectionAssert.AreEqual(equipment.OwnedItemIds, restored.State.Equipment.Capture().OwnedItemIds);
+			CollectionAssert.AreEqual(equipment.EquippedItemIds, restored.State.Equipment.Capture().EquippedItemIds);
+			Assert.AreEqual(6, restored.State.PcRating);
+		}
+
+		[Test]
+		public async Task RestoreAsync_LegacyPcRatingMapsToPresetWithoutChargingAgain()
+		{
+			FakeTextSource source = new FakeTextSource();
+			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(source, new ClassicCatalogProvider(source));
+			GameSessionSaveData data = new GameSessionSaveData(
+				3,
+				71,
+				new CharacterSnapshot(Money.Zero, 0, 0, 80, 0, 85),
+				480,
+				19,
+				25);
+
+			GameSessionState restored = await factory.RestoreAsync(data);
+
+			Assert.AreEqual(0, restored.State.Character.MoneyMinor);
+			Assert.AreEqual(25, restored.State.PcRating);
+			Assert.AreEqual(6, restored.State.Equipment.OwnedItemCount);
+			Assert.AreEqual(6, restored.State.Equipment.EquippedItemCount);
 		}
 
 		[TestCase("contentVersion\n0\n")]

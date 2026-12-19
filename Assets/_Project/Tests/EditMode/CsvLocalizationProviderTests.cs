@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using CareerXP.Infrastructure.Content;
 using CareerXP.Infrastructure.Localization;
@@ -110,6 +111,94 @@ namespace CareerXP.Tests
 
 				Assert.AreEqual(english, System.Text.RegularExpressions.Regex.Matches(row.GetString("uk"), @"\{\d+\}").Count, "uk placeholders differ for " + row.GetString("key"));
 				Assert.AreEqual(english, System.Text.RegularExpressions.Regex.Matches(row.GetString("ru"), @"\{\d+\}").Count, "ru placeholders differ for " + row.GetString("key"));
+			}
+		}
+
+		[Test]
+		public void RealStrings_CareerWorkScreenKeysHaveTextInAllLocales()
+		{
+			CsvLocalizationProvider provider = new CsvLocalizationProvider(RealCsv());
+			List<string> keys = new List<string>
+			{
+				"career.work.title",
+				"career.work.current-rank",
+				"career.work.current-xp",
+				"career.work.current-pay",
+				"career.work.next-rank",
+				"career.work.highest-rank",
+				"career.work.status.available",
+				"career.work.status.promotion-ready",
+				"career.work.requirement.xp",
+				"career.work.requirement.pc",
+				"career.work.requirement.course",
+				"career.work.requirement.karma",
+				"career.work.requirement.tournament",
+				"career.work.requirement.rank",
+				"career.work.requirement.software",
+				"career.work.orders.title",
+				"career.work.orders.filter-available",
+				"career.work.orders.filter-all",
+				"career.work.orders.empty",
+				"career.work.order.reward",
+				"career.work.order.xp",
+				"career.work.order.duration",
+				"career.work.order.energy",
+				"career.work.order.required-rank",
+				"career.work.order.required-pc",
+				"career.work.order.required-software"
+			};
+
+			for (int index = 1; index <= 21; index++)
+			{
+				keys.Add("classic.gig." + index.ToString("D2") + ".name");
+			}
+
+			for (int index = 1; index <= 10; index++)
+			{
+				keys.Add("classic.rank." + index.ToString("D2") + ".name");
+			}
+
+			keys.AddRange(new[]
+			{
+				"classic.course.algorithms.name",
+				"classic.course.basics.name",
+				"classic.course.cpp.name",
+				"classic.course.csharp.name",
+				"classic.course.management.name",
+				"classic.course.sql.name",
+				"classic.software.editor.name",
+				"classic.software.graphics.name",
+				"classic.software.ide.name",
+				"classic.software.server.name",
+				"classic.software.testing.name"
+			});
+
+			keys.AddRange(new[]
+			{
+				"software.panel.title",
+				"software.panel.balance",
+				"software.panel.unavailable",
+				"software.panel.license-owned",
+				"software.panel.license-unowned",
+				"software.panel.price",
+				"software.panel.purchase",
+				"software.panel.unaffordable",
+				"software.panel.busy",
+				"software.panel.orders",
+				"software.panel.no-orders",
+				"software.panel.order-available",
+				"software.panel.order-locked"
+			});
+
+			foreach (string locale in new[] { "en", "uk", "ru" })
+			{
+				provider.SetLocaleAsync(locale);
+
+				foreach (string key in keys)
+				{
+					Assert.IsTrue(provider.TryGet(key, null, out string text), key + " missing " + locale);
+					Assert.IsFalse(string.IsNullOrWhiteSpace(text), key + " empty in " + locale);
+				}
 			}
 		}
 	}

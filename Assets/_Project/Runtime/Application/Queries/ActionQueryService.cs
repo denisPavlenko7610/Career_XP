@@ -49,7 +49,7 @@ namespace CareerXP
 				return new ActionForecast(CommandStatus.RequirementNotMet, requirement.Reason, beforeView, beforeView);
 			}
 
-			GameStateSnapshot after = ActionOutcomeCalculator.Calculate(before, action, _state.Needs);
+			GameStateSnapshot after = ActionOutcomeCalculator.Calculate(before, action, _state.Needs, _state.Clock.Calendar);
 
 			return new ActionForecast(CommandStatus.Succeeded, RequirementFailure.None, beforeView, new GameSnapshot(after));
 		}

@@ -50,6 +50,163 @@ class ValidateGameDataTests(unittest.TestCase):
 
 		self.assertEqual([], [str(issue) for issue in issues])
 
+	def test_project_quiz_answers_map_to_one_correct_option(self) -> None:
+		game_data = PROJECT_ROOT / "Assets" / "_Project" / "Content" / "GameData"
+		quiz_path = game_data / "Catalogs" / "Classic" / "QuizQuestions.csv"
+
+		with quiz_path.open("r", encoding="utf-8", newline="") as source:
+			questions = list(csv.DictReader(source))
+
+		difficulty_counts = {1: 0, 2: 0, 3: 0}
+		correct_indices = set()
+
+		for question in questions:
+			difficulty_counts[int(question["difficulty"])] += 1
+			correct_index = int(question["correctIndex"])
+			correct_indices.add(correct_index)
+			option_keys = [question["optionAKey"], question["optionBKey"], question["optionCKey"]]
+
+			self.assertEqual(question["id"] + ".a", option_keys[correct_index])
+
+		self.assertEqual(30, len(questions))
+		self.assertEqual({1: 10, 2: 10, 3: 10}, difficulty_counts)
+		self.assertEqual({0, 1, 2}, correct_indices)
+
+	def _quiz_test_files(
+		self,
+		question_count: int = 30,
+		correct_index_override: int | None = None,
+		missing_translation: tuple[str, str] | None = None,
+		duplicate_options: bool = False,
+		include_explanation_key: bool = True,
+	) -> dict[str, str]:
+		questions = io.StringIO(newline="")
+		question_writer = csv.writer(questions, lineterminator="\n")
+		question_headers = (
+			"id",
+			"difficulty",
+			"questionKey",
+			"optionAKey",
+			"optionBKey",
+			"optionCKey",
+			"correctIndex",
+			"explanationKey",
+		)
+
+		if not include_explanation_key:
+			question_headers = question_headers[:-1]
+
+		question_writer.writerow(question_headers)
+		localization = io.StringIO(newline="")
+		localization_writer = csv.writer(localization, lineterminator="\n")
+		localization_writer.writerow(("key", "en", "uk", "ru"))
+
+		for number in range(1, question_count + 1):
+			question_id = f"classic.quiz.{number:02d}"
+			difficulty = (number - 1) // 10 + 1
+			correct_index = (number - 1) % 3
+
+			if number == 1 and correct_index_override is not None:
+				correct_index = correct_index_override
+
+			option_keys = ["a", "b", "c"]
+
+			if correct_index == 1:
+				option_keys = ["b", "a", "c"]
+			elif correct_index == 2:
+				option_keys = ["b", "c", "a"]
+
+			question_row = [
+				question_id,
+				str(difficulty),
+				question_id + ".question",
+				question_id + "." + option_keys[0],
+				question_id + "." + option_keys[1],
+				question_id + "." + option_keys[2],
+				str(correct_index),
+			]
+
+			if include_explanation_key:
+				question_row.append(question_id + ".explanation")
+
+			question_writer.writerow(question_row)
+			localized_values = {
+				"question": (f"Question {number:02d}?", f"Питання {number:02d}?", f"Вопрос {number:02d}?"),
+				"a": (f"Answer A {number:02d}", f"Відповідь A {number:02d}", f"Ответ A {number:02d}"),
+				"b": (f"Answer B {number:02d}", f"Відповідь B {number:02d}", f"Ответ B {number:02d}"),
+				"c": (f"Answer C {number:02d}", f"Відповідь C {number:02d}", f"Ответ C {number:02d}"),
+				"explanation": (
+					"The marked option is correct in this sample question.",
+					"Позначений варіант правильний у цьому тестовому запитанні.",
+					"Отмеченный вариант верен в этом тестовом вопросе.",
+				),
+			}
+
+			for suffix, values in localized_values.items():
+				if suffix == "explanation" and not include_explanation_key:
+					continue
+
+				if duplicate_options and number == 1 and suffix == "b":
+					values = localized_values["a"]
+
+				localized_key = question_id + "." + suffix
+				localized_row = [localized_key, *values]
+
+				if missing_translation is not None and missing_translation[0] == localized_key:
+					locale_index = ("en", "uk", "ru").index(missing_translation[1]) + 1
+					localized_row[locale_index] = ""
+
+				localization_writer.writerow(localized_row)
+
+		return {
+			"Catalogs/Classic/QuizQuestions.csv": questions.getvalue(),
+			"Localization/Strings.csv": localization.getvalue(),
+		}
+
+	def test_quiz_bank_accepts_minimum_coverage_and_answer_index_boundaries(self) -> None:
+		self._with_temporary_game_data(self._quiz_test_files(), lambda issues: self.assertEqual([], issues))
+
+	def test_quiz_bank_rejects_out_of_range_correct_index_and_missing_translation(self) -> None:
+		files = self._quiz_test_files(
+			correct_index_override=3,
+			missing_translation=("classic.quiz.01.explanation", "uk"),
+		)
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("classic.quiz.01.correctIndex", messages)
+			self.assertIn("classic.quiz.01.explanationKey", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
+	def test_quiz_bank_requires_thirty_questions_and_ten_per_difficulty(self) -> None:
+		files = self._quiz_test_files(question_count=29)
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("at least 30 question(s)", messages)
+			self.assertIn("difficulty 3 must have at least 10 question(s)", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
+	def test_quiz_bank_rejects_duplicate_answer_options(self) -> None:
+		files = self._quiz_test_files(duplicate_options=True)
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("duplicate answer option text", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
+	def test_quiz_bank_requires_explanation_key(self) -> None:
+		files = self._quiz_test_files(include_explanation_key=False)
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("required column is missing", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
 	def test_content_version_is_required(self) -> None:
 		files = {
 			"Catalogs/Classic/Actions.csv": "id\nclassic.action.start\n",

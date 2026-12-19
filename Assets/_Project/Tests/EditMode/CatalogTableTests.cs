@@ -51,6 +51,35 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void GetDecimal_CommaDecimalCulture_ReadsInvariant()
+		{
+			CultureInfo previous = CultureInfo.CurrentCulture;
+			CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+
+			try
+			{
+				CatalogTable table = CatalogTable.Parse("t", "id,ratingPoints\na,12.5\n", "ratingPoints");
+
+				Assert.AreEqual(12.5m, table.Rows[0].GetDecimal("ratingPoints"));
+			}
+			finally
+			{
+				CultureInfo.CurrentCulture = previous;
+			}
+		}
+
+		[Test]
+		public void GetDecimal_Overflow_ReportsLineAndColumn()
+		{
+			CatalogTable table = CatalogTable.Parse("Equipment.csv", "id,ratingPoints\na,79228162514264337593543950336\n", "ratingPoints");
+
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => table.Rows[0].GetDecimal("ratingPoints"));
+
+			Assert.AreEqual(2, exception.Line);
+			StringAssert.Contains("ratingPoints", exception.Message);
+		}
+
+		[Test]
 		public void Parse_MissingRequiredColumn_ReportsTableAndColumn()
 		{
 			CatalogImportException exception = Assert.Throws<CatalogImportException>(

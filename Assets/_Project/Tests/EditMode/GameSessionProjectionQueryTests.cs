@@ -100,6 +100,53 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void TryGetProjection_WithBankState_ReportsBalancesForecastAndNextInterestMonth()
+		{
+			GameState state = CreateState();
+			Assert.IsTrue(state.Bank.TryDeposit(Money.FromCents(10000)));
+			state.Bank.BeginMonth();
+			Assert.IsTrue(state.Bank.TryWithdraw(Money.FromCents(2000)));
+
+			using (GameSession session = new GameSession())
+			{
+				session.ReplaceState(new GameSessionState(state, 17, 1));
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, CreateActionCatalog());
+
+				bool hasProjection = query.TryGetProjection(out GameSessionProjection projection);
+
+				Assert.IsTrue(hasProjection);
+				Assert.AreEqual(7000, projection.Bank.WalletBalance.Cents);
+				Assert.AreEqual(8000, projection.Bank.DepositBalance.Cents);
+				Assert.AreEqual(8000, projection.Bank.MinimumBalanceThisMonth.Cents);
+				Assert.AreEqual(40, projection.Bank.ProjectedInterest.Cents);
+				Assert.AreEqual(2, projection.Bank.NextInterestMonth);
+			}
+		}
+
+		[Test]
+		public void TryGetProjection_WhenMonthlyInterestExceedsCap_ReportsMaximumForecast()
+		{
+			GameState state = GameState.StartNew(
+				new StartingConfig(30000000, 0, 0, 80, 85, 480),
+				new NeedsConfig(3),
+				new GameCalendar(30),
+				17);
+			Assert.IsTrue(state.Bank.TryDeposit(Money.FromCents(30000000)));
+			state.Bank.BeginMonth();
+
+			using (GameSession session = new GameSession())
+			{
+				session.ReplaceState(new GameSessionState(state, 17, 1));
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, CreateActionCatalog());
+
+				bool hasProjection = query.TryGetProjection(out GameSessionProjection projection);
+
+				Assert.IsTrue(hasProjection);
+				Assert.AreEqual(100000, projection.Bank.ProjectedInterest.Cents);
+			}
+		}
+
+		[Test]
 		public void TryGetProjection_WhenCatalogBecomesAvailable_SucceedsOnRetry()
 		{
 			using (GameSession session = new GameSession())

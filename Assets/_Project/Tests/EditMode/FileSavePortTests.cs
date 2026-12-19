@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Reflection;
+using System.Text.Json;
 using System.Threading.Tasks;
 using CareerXP.Infrastructure.Persistence;
 using NUnit.Framework;
@@ -37,6 +38,9 @@ namespace CareerXP.Tests
 				contentVersion = 17,
 				gameSeed = 123456789,
 				rngState = 987654321,
+				currentRankId = "classic.rank.03",
+				completedCourseIds = new[] { "classic.course.basics", "classic.course.csharp" },
+				tournamentWins = 2,
 				clock = new SaveClockData { totalMinutes = 2305 },
 				character = new SaveCharacterData
 				{
@@ -46,7 +50,8 @@ namespace CareerXP.Tests
 					satietyRemainder = 37,
 					energy = 84
 				},
-				wallet = new SaveWalletData { balanceCents = balanceCents }
+				wallet = new SaveWalletData { balanceCents = balanceCents },
+				bank = new SaveBankData { depositBalanceCents = 5432, minimumBalanceThisMonthCents = 3210 }
 			};
 		}
 
@@ -90,7 +95,8 @@ namespace CareerXP.Tests
 					satietyRemainder = 0,
 					energy = 0
 				},
-				wallet = new SaveWalletData { balanceCents = long.MaxValue }
+				wallet = new SaveWalletData { balanceCents = long.MaxValue },
+				bank = new SaveBankData { depositBalanceCents = long.MaxValue, minimumBalanceThisMonthCents = long.MaxValue }
 			};
 		}
 
@@ -188,6 +194,185 @@ namespace CareerXP.Tests
 
 			Assert.AreEqual(SaveStatus.NotFound, primary.Status);
 			Assert.AreEqual(SaveStatus.NotFound, backup.Status);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaThreeMigratesWithNoInventedEquipment()
+		{
+			string legacyPayload = "{\"schemaVersion\":3,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":0,\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":0}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.IsFalse(loaded.Data.hasEquipmentState);
+			Assert.IsEmpty(loaded.Data.ownedSoftwareIds);
+
+			if (loaded.Data.equipment != null)
+			{
+				Assert.IsEmpty(loaded.Data.equipment.ownedItemIds);
+				Assert.IsEmpty(loaded.Data.equipment.equippedItemIds);
+			}
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaFourAddsEmptySoftwareOwnership()
+		{
+			string legacyPayload = "{\"schemaVersion\":4,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":0,\"equipment\":null,\"hasEquipmentState\":false,\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":0}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.IsEmpty(loaded.Data.ownedSoftwareIds);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaFiveCopiesCompletedCourseIdsIntoOwnership()
+		{
+			string legacyPayload = "{\"schemaVersion\":5,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[\"classic.course.basics\"],\"tournamentWins\":0,\"equipment\":null,\"hasEquipmentState\":false,\"ownedSoftwareIds\":[],\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":0}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			CollectionAssert.AreEqual(new[] { "classic.course.basics" }, loaded.Data.completedCourseIds);
+			CollectionAssert.AreEqual(new[] { "classic.course.basics" }, loaded.Data.ownedCourseIds);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaSixAddsUninitializedCourseProgress()
+		{
+			string legacyPayload = "{\"schemaVersion\":6,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":0,\"hasEquipmentState\":false,\"equipment\":null,\"ownedSoftwareIds\":[],\"ownedCourseIds\":[\"classic.course.csharp\"],\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":0}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.IsFalse(loaded.Data.hasCourseProgress);
+			Assert.IsEmpty(loaded.Data.courseProgress);
+			CollectionAssert.AreEqual(new[] { "classic.course.csharp" }, loaded.Data.ownedCourseIds);
+
+			GameSessionSavePortAdapter adapter = new GameSessionSavePortAdapter(_port);
+			SaveResult<GameSessionSaveData> restored = await adapter.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, restored.Status);
+			Assert.IsFalse(restored.Data.Courses.HasStudyProgress);
+			CollectionAssert.AreEqual(new[] { ContentId.Create("classic.course.csharp") }, restored.Data.Courses.OwnedCourseIds);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaSevenAddsEmptyBankStateWithoutChangingWallet()
+		{
+			string legacyPayload = "{\"schemaVersion\":7,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":0,\"hasEquipmentState\":false,\"hasCourseProgress\":false,\"courseProgress\":[],\"equipment\":null,\"ownedSoftwareIds\":[],\"ownedCourseIds\":[],\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":1200}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual(1200, loaded.Data.wallet.balanceCents);
+			Assert.AreEqual(0, loaded.Data.bank.depositBalanceCents);
+			Assert.AreEqual(0, loaded.Data.bank.minimumBalanceThisMonthCents);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaEightAddsUnpaidInterestMarker()
+		{
+			string legacyPayload = "{\"schemaVersion\":8,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":0,\"hasEquipmentState\":false,\"hasCourseProgress\":false,\"courseProgress\":[],\"equipment\":null,\"ownedSoftwareIds\":[],\"ownedCourseIds\":[],\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":1200},\"bank\":{\"depositBalanceCents\":5000,\"minimumBalanceThisMonthCents\":3000}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual(5000, loaded.Data.bank.depositBalanceCents);
+			Assert.AreEqual(3000, loaded.Data.bank.minimumBalanceThisMonthCents);
+			Assert.AreEqual(0, loaded.Data.bank.lastInterestMonth);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaNineAddsEmptyFinancialJournal()
+		{
+			SaveData legacyData = CreateSaveData(1500);
+			string currentPayload = new UnityJsonSaveSerializer().Serialize(legacyData);
+			string legacyPayload;
+
+			using (JsonDocument document = JsonDocument.Parse(currentPayload))
+			using (MemoryStream stream = new MemoryStream())
+			{
+				Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+				using (writer)
+				{
+					writer.WriteStartObject();
+
+					foreach (JsonProperty property in document.RootElement.EnumerateObject())
+					{
+						if (property.Name == "schemaVersion")
+						{
+							writer.WriteNumber("schemaVersion", 9);
+						}
+						else if (property.Name != "financialTransactions")
+						{
+							property.WriteTo(writer);
+						}
+					}
+
+					writer.WriteEndObject();
+					writer.Flush();
+				}
+
+				legacyPayload = System.Text.Encoding.UTF8.GetString(stream.ToArray());
+			}
+
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual(1500, loaded.Data.wallet.balanceCents);
+			Assert.IsEmpty(loaded.Data.financialTransactions);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaTenAddsEmptyTournamentCooldowns()
+		{
+			string legacyPayload = "{\"schemaVersion\":10,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":0,\"hasEquipmentState\":false,\"hasCourseProgress\":false,\"courseProgress\":[],\"equipment\":null,\"ownedSoftwareIds\":[],\"ownedCourseIds\":[],\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":0},\"bank\":{\"depositBalanceCents\":0,\"minimumBalanceThisMonthCents\":0,\"lastInterestMonth\":0},\"financialTransactions\":[]}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.IsEmpty(loaded.Data.tournamentCooldowns);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaElevenMigratesFinancialOperationIdsToTournamentLedger()
+		{
+			string legacyPayload = "{\"schemaVersion\":11,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":1,\"hasEquipmentState\":false,\"hasCourseProgress\":false,\"courseProgress\":[],\"equipment\":null,\"ownedSoftwareIds\":[],\"ownedCourseIds\":[],\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":40,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":4000},\"bank\":{\"depositBalanceCents\":0,\"minimumBalanceThisMonthCents\":0,\"lastInterestMonth\":0},\"financialTransactions\":[{\"operationId\":\"legacy-tournament-id\",\"type\":0,\"sourceKey\":\"classic.tournament.1.name\",\"minute\":480,\"amountCents\":4000,\"walletDeltaCents\":4000,\"depositDeltaCents\":0}],\"tournamentCooldowns\":[{\"tournamentId\":\"classic.tournament.1\",\"lastWinMinute\":480}]}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(12, loaded.Data.schemaVersion);
+			CollectionAssert.AreEqual(new[] { "legacy-tournament-id" }, loaded.Data.tournamentRewardOperationIds);
 		}
 
 		[Test]
@@ -292,6 +477,24 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public async Task LoadAsync_WhenSchemaTwo_MigratesDefaultCareerProgressionWithoutRewritingPrimary()
+		{
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			string payload = "{\"schemaVersion\":2,\"contentVersion\":1,\"gameSeed\":42,\"rngState\":42,\"pcRating\":25,\"clock\":{\"totalMinutes\":120},\"character\":{\"xp\":5,\"karma\":0,\"satiety\":70,\"satietyRemainder\":0,\"energy\":80},\"wallet\":{\"balanceCents\":1500}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(primaryPath, payload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual("classic.rank.01", loaded.Data.currentRankId);
+			CollectionAssert.IsEmpty(loaded.Data.completedCourseIds);
+			Assert.AreEqual(0, loaded.Data.tournamentWins);
+			Assert.AreEqual(payload, File.ReadAllText(primaryPath));
+		}
+
+		[Test]
 		public async Task LoadAsync_WhenRequiredSectionsAreMissing_ReturnsInvalidDataWithoutChangingPrimary()
 		{
 			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
@@ -318,8 +521,19 @@ namespace CareerXP.Tests
 		[TestCase("energyBelow")]
 		[TestCase("energyAbove")]
 		[TestCase("balance")]
+		[TestCase("bankDepositBelow")]
+		[TestCase("bankMinimumBelow")]
+		[TestCase("bankMinimumAboveDeposit")]
+		[TestCase("bankLastInterestMonthBelow")]
 		[TestCase("pcRatingBelow")]
 		[TestCase("pcRatingAbove")]
+		[TestCase("currentRankId")]
+		[TestCase("duplicateCourseId")]
+		[TestCase("tournamentWinsBelow")]
+		[TestCase("tournamentCooldownInvalidId")]
+		[TestCase("tournamentCooldownNegativeMinute")]
+		[TestCase("tournamentCooldownAfterClock")]
+		[TestCase("duplicateTournamentCooldown")]
 		public async Task LoadAsync_WhenSaveFieldIsOutsideSupportedRange_ReturnsInvalidDataWithoutChangingPrimary(string fieldName)
 		{
 			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
@@ -379,12 +593,61 @@ namespace CareerXP.Tests
 					invalidData.wallet.balanceCents = -1;
 
 					break;
+				case "bankDepositBelow":
+					invalidData.bank.depositBalanceCents = -1;
+
+					break;
+				case "bankMinimumBelow":
+					invalidData.bank.minimumBalanceThisMonthCents = -1;
+
+					break;
+				case "bankMinimumAboveDeposit":
+					invalidData.bank.depositBalanceCents = 100;
+					invalidData.bank.minimumBalanceThisMonthCents = 101;
+
+					break;
+				case "bankLastInterestMonthBelow":
+					invalidData.bank.lastInterestMonth = -1;
+
+					break;
 				case "pcRatingBelow":
 					invalidData.pcRating = -1;
 
 					break;
 				case "pcRatingAbove":
 					invalidData.pcRating = StartingConfig.MaximumPcRating + 1;
+
+					break;
+				case "currentRankId":
+					invalidData.currentRankId = "Invalid.Rank";
+
+					break;
+				case "duplicateCourseId":
+					invalidData.completedCourseIds = new[] { "classic.course.basics", "classic.course.basics" };
+
+					break;
+				case "tournamentWinsBelow":
+					invalidData.tournamentWins = -1;
+
+					break;
+				case "tournamentCooldownInvalidId":
+					invalidData.tournamentCooldowns = new[] { new SaveTournamentCooldownData { tournamentId = "Bad.ID", lastWinMinute = 10 } };
+
+					break;
+				case "tournamentCooldownNegativeMinute":
+					invalidData.tournamentCooldowns = new[] { new SaveTournamentCooldownData { tournamentId = "classic.tournament.1", lastWinMinute = -1 } };
+
+					break;
+				case "tournamentCooldownAfterClock":
+					invalidData.tournamentCooldowns = new[] { new SaveTournamentCooldownData { tournamentId = "classic.tournament.1", lastWinMinute = invalidData.clock.totalMinutes + 1 } };
+
+					break;
+				case "duplicateTournamentCooldown":
+					invalidData.tournamentCooldowns = new[]
+					{
+						new SaveTournamentCooldownData { tournamentId = "classic.tournament.1", lastWinMinute = 10 },
+						new SaveTournamentCooldownData { tournamentId = "classic.tournament.1", lastWinMinute = 20 }
+					};
 
 					break;
 				default:

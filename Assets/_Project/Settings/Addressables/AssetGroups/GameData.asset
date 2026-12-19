@@ -1275,6 +1275,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: faa216896c94bee48a7985f8bba49030
+    m_Address: Definitions/Classic/PcPresets.json
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid:
   - m_GUID: fc01c322e5e410446add2310046b5bf2
     m_Address: Eras/classical/WorkProviders.csv
     m_ReadOnly: 0

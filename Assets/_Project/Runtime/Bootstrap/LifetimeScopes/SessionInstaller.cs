@@ -19,9 +19,17 @@ namespace CareerXP.Bootstrap
 
 				return new GameSessionProjectionQueryService(
 					session,
-					() => catalogProvider.IsLoaded ? catalogProvider.Catalog.Actions : null);
+					() => catalogProvider.IsLoaded ? catalogProvider.Catalog : null);
 			}, Lifetime.Scoped);
 			builder.Register<SessionActionCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionActionCommandHandlerProvider>();
+			builder.Register<SessionGigWorkCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionGigWorkCommandHandlerProvider>();
+			builder.Register<SessionPromotionCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionPromotionCommandHandlerProvider>();
+			builder.Register<SessionPcEquipmentTradeCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionPcEquipmentTradeCommandHandlerProvider>();
+			builder.Register<SessionSoftwarePurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionSoftwarePurchaseCommandHandlerProvider>();
+			builder.Register<SessionCoursePurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionCoursePurchaseCommandHandlerProvider>();
+			builder.Register<SessionCourseStudyCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionCourseStudyCommandHandlerProvider>();
+			builder.Register<SessionTournamentPlayCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionTournamentPlayCommandHandlerProvider>();
+			builder.Register<SessionBankTransferCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionBankTransferCommandHandlerProvider>();
 			builder.Register<GameSessionSavePortAdapter>(Lifetime.Scoped).As<IGameSessionSavePort>();
 			builder.Register<AutoSaveCommandService>(Lifetime.Scoped);
 			builder.RegisterFactory<NotificationCenter>(resolver => new NotificationCenter(), Lifetime.Scoped);

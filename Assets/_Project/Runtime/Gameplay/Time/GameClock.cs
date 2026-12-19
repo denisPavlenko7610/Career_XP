@@ -20,6 +20,11 @@ namespace CareerXP
 
 		public long TotalMinutes { get; private set; }
 
+		public GameCalendar Calendar
+		{
+			get { return _calendar; }
+		}
+
 		public GameTime Now
 		{
 			get { return _calendar.At(TotalMinutes); }

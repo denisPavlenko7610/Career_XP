@@ -102,6 +102,80 @@ namespace CareerXP.Infrastructure.Persistence
 			SaveWalletData wallet = data.wallet == null
 				? null
 				: new SaveWalletData { balanceCents = data.wallet.balanceCents };
+			SaveBankData bank = data.bank == null
+				? null
+				: new SaveBankData
+				{
+					depositBalanceCents = data.bank.depositBalanceCents,
+					minimumBalanceThisMonthCents = data.bank.minimumBalanceThisMonthCents,
+					lastInterestMonth = data.bank.lastInterestMonth
+				};
+			SaveEquipmentData equipment = data.equipment == null
+				? null
+				: new SaveEquipmentData
+				{
+					ownedItemIds = data.equipment.ownedItemIds == null ? null : (string[])data.equipment.ownedItemIds.Clone(),
+					equippedItemIds = data.equipment.equippedItemIds == null ? null : (string[])data.equipment.equippedItemIds.Clone()
+				};
+			SaveCourseProgressData[] courseProgress = null;
+
+			if (data.courseProgress != null)
+			{
+				courseProgress = new SaveCourseProgressData[data.courseProgress.Length];
+
+				for (int index = 0; index < data.courseProgress.Length; index++)
+				{
+					SaveCourseProgressData progress = data.courseProgress[index];
+					courseProgress[index] = progress == null
+						? null
+						: new SaveCourseProgressData
+						{
+							courseId = progress.courseId,
+							remainingMinutes = progress.remainingMinutes
+						};
+				}
+			}
+			SaveFinancialTransactionData[] financialTransactions = null;
+
+			if (data.financialTransactions != null)
+			{
+				financialTransactions = new SaveFinancialTransactionData[data.financialTransactions.Length];
+
+				for (int index = 0; index < data.financialTransactions.Length; index++)
+				{
+					SaveFinancialTransactionData transaction = data.financialTransactions[index];
+					financialTransactions[index] = transaction == null
+						? null
+						: new SaveFinancialTransactionData
+						{
+							operationId = transaction.operationId,
+							type = transaction.type,
+							sourceKey = transaction.sourceKey,
+							minute = transaction.minute,
+							amountCents = transaction.amountCents,
+							walletDeltaCents = transaction.walletDeltaCents,
+							depositDeltaCents = transaction.depositDeltaCents
+						};
+				}
+			}
+			SaveTournamentCooldownData[] tournamentCooldowns = null;
+
+			if (data.tournamentCooldowns != null)
+			{
+				tournamentCooldowns = new SaveTournamentCooldownData[data.tournamentCooldowns.Length];
+
+				for (int index = 0; index < data.tournamentCooldowns.Length; index++)
+				{
+					SaveTournamentCooldownData cooldown = data.tournamentCooldowns[index];
+					tournamentCooldowns[index] = cooldown == null
+						? null
+						: new SaveTournamentCooldownData
+						{
+							tournamentId = cooldown.tournamentId,
+							lastWinMinute = cooldown.lastWinMinute
+						};
+				}
+			}
 
 			return new SaveData
 			{
@@ -110,9 +184,24 @@ namespace CareerXP.Infrastructure.Persistence
 				gameSeed = data.gameSeed,
 				rngState = data.rngState,
 				pcRating = data.pcRating,
+				currentRankId = data.currentRankId,
+				completedCourseIds = data.completedCourseIds == null ? null : (string[])data.completedCourseIds.Clone(),
+				tournamentWins = data.tournamentWins,
+				hasEquipmentState = data.hasEquipmentState,
+				hasCourseProgress = data.hasCourseProgress,
+				ownedSoftwareIds = data.ownedSoftwareIds == null ? null : (string[])data.ownedSoftwareIds.Clone(),
+				ownedCourseIds = data.ownedCourseIds == null ? null : (string[])data.ownedCourseIds.Clone(),
+				courseProgress = courseProgress,
 				clock = clock,
 				character = character,
-				wallet = wallet
+				wallet = wallet,
+				bank = bank,
+				financialTransactions = financialTransactions,
+				tournamentCooldowns = tournamentCooldowns,
+				tournamentRewardOperationIds = data.tournamentRewardOperationIds == null
+					? null
+					: (string[])data.tournamentRewardOperationIds.Clone(),
+				equipment = equipment
 			};
 		}
 	}

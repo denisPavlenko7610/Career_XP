@@ -52,6 +52,46 @@ namespace CareerXP
 			return true;
 		}
 
+		public static bool TryParsePositiveCents(string value, out Money money)
+		{
+			money = default;
+
+			if (string.IsNullOrEmpty(value))
+			{
+				return false;
+			}
+
+			long cents = 0;
+
+			for (int i = 0; i < value.Length; i++)
+			{
+				char character = value[i];
+
+				if (character < '0' || character > '9')
+				{
+					return false;
+				}
+
+				int digit = character - '0';
+
+				if (cents > (long.MaxValue - digit) / 10)
+				{
+					return false;
+				}
+
+				cents = cents * 10 + digit;
+			}
+
+			if (cents == 0)
+			{
+				return false;
+			}
+
+			money = new Money(cents);
+
+			return true;
+		}
+
 		public Money Add(Money other)
 		{
 			if (!TryAdd(other, out Money result))

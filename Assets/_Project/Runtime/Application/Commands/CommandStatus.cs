@@ -4,9 +4,28 @@ namespace CareerXP
 	{
 		Succeeded,
 		UnknownAction,
+		UnknownGig,
+		UnknownRank,
+		UnknownEquipment,
+		UnknownSoftware,
 		InvalidDuration,
 		RequirementNotMet,
+		EquipmentAlreadyOwned,
+		EquipmentNotOwned,
+		InsufficientFunds,
+		WalletLimitExceeded,
+		SoftwareAlreadyOwned,
+		UnknownCourse,
+		CourseAlreadyOwned,
+		CourseNotOwned,
+		CourseAlreadyComplete,
 		Busy,
-		InvalidOperation
+		InvalidOperation,
+		InvalidAmount,
+		BankLimitExceeded,
+		UnknownTournament,
+		InvalidTournamentAnswers,
+		TournamentWinLimitExceeded,
+		TournamentCooldownActive
 	}
 }

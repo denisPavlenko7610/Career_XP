@@ -40,6 +40,14 @@ namespace CareerXP.Presentation
 		private readonly Label _time;
 		private readonly GameSessionProjectionQueryService _projectionQuery;
 		private readonly ProfilePanelView _profilePanel;
+		private readonly PcEquipmentPanelView _pcEquipmentPanel;
+		private readonly SoftwarePanelView _softwarePanel;
+		private readonly CareerWorkPanelView _careerWorkPanel;
+		private readonly LearningPanelView _learningPanel;
+		private readonly TournamentPanelView _tournamentPanel;
+		private readonly LifeRecoveryPanelView _lifeRecoveryPanel;
+		private readonly BankSummaryPanelView _bankSummaryPanel;
+		private readonly FinancialJournalPanelView _financialJournalPanel;
 		private readonly VisualElement _actionCardsRoot;
 		private readonly Dictionary<string, ActionCardView> _actionCards = new Dictionary<string, ActionCardView>();
 		private readonly VisualElement _layoutRoot;
@@ -94,10 +102,50 @@ namespace CareerXP.Presentation
 			}
 
 			_profilePanel = new ProfilePanelView(Require<VisualElement>(root, TabPagePrefix + "profile"), localization);
+			_profilePanel.ActionSubmitted += OnActionSubmitted;
+			VisualElement financePage = Require<VisualElement>(root, TabPagePrefix + "finance");
+			ScrollView financeScroll = new ScrollView(ScrollViewMode.Vertical);
+			financeScroll.name = "shell-finance-scroll";
+			financeScroll.AddToClassList("shell-finance-scroll");
+			financePage.Add(financeScroll);
+			_bankSummaryPanel = new BankSummaryPanelView(financeScroll, localization);
+			_financialJournalPanel = new FinancialJournalPanelView(financeScroll, localization);
+			VisualElement pcPage = Require<VisualElement>(root, TabPagePrefix + "pc");
+			ScrollView pcScroll = new ScrollView(ScrollViewMode.Vertical);
+			pcScroll.name = "shell-pc-scroll";
+			pcScroll.AddToClassList("shell-pc-scroll");
+			pcPage.Add(pcScroll);
+			_pcEquipmentPanel = new PcEquipmentPanelView(pcScroll, localization);
+			_pcEquipmentPanel.PurchaseSubmitted += OnEquipmentPurchaseSubmitted;
+			VisualElement softwarePage = Require<VisualElement>(root, TabPagePrefix + "software");
+			ScrollView softwareScroll = new ScrollView(ScrollViewMode.Vertical);
+			softwareScroll.name = "shell-software-scroll";
+			softwareScroll.AddToClassList("shell-software-scroll");
+			softwarePage.Add(softwareScroll);
+			_softwarePanel = new SoftwarePanelView(softwareScroll, localization);
+			_softwarePanel.PurchaseSubmitted += OnSoftwarePurchaseSubmitted;
+			VisualElement careerPage = Require<VisualElement>(root, TabPagePrefix + "career");
+			ScrollView careerScroll = new ScrollView(ScrollViewMode.Vertical);
+			careerScroll.name = "shell-career-scroll";
+			careerScroll.AddToClassList("shell-career-scroll");
+			careerPage.Add(careerScroll);
+			_learningPanel = new LearningPanelView(careerScroll, localization);
+			_learningPanel.PurchaseSubmitted += OnCoursePurchaseSubmitted;
+			_learningPanel.StudySubmitted += OnCourseStudySubmitted;
+			_careerWorkPanel = new CareerWorkPanelView(careerScroll, localization);
+			_tournamentPanel = new TournamentPanelView(careerScroll, localization);
+			_tournamentPanel.PlaySubmitted += OnTournamentPlaySubmitted;
 			_actionCardsRoot = new VisualElement();
 			_actionCardsRoot.name = ActionCardsName;
 			_actionCardsRoot.AddToClassList("shell-action-cards");
-			Require<VisualElement>(root, TabPagePrefix + "career").Add(_actionCardsRoot);
+			careerScroll.Add(_actionCardsRoot);
+			VisualElement lifePage = Require<VisualElement>(root, TabPagePrefix + "life");
+			ScrollView lifeScroll = new ScrollView(ScrollViewMode.Vertical);
+			lifeScroll.name = "shell-life-scroll";
+			lifeScroll.AddToClassList("shell-life-scroll");
+			lifePage.Add(lifeScroll);
+			_lifeRecoveryPanel = new LifeRecoveryPanelView(lifeScroll, localization);
+			_lifeRecoveryPanel.ActionSubmitted += OnActionSubmitted;
 			_layoutRoot = RequireClass(root, "shell-root");
 			_body = RequireClass(root, "shell-body");
 			_navigation = RequireClass(root, "shell-navigation");
@@ -169,6 +217,16 @@ namespace CareerXP.Presentation
 
 		public event Action<PerformActionCommand> ActionSubmitted;
 
+		public event Action<ContentId> EquipmentPurchaseSubmitted;
+
+		public event Action<ContentId> SoftwarePurchaseSubmitted;
+
+		public event Action<ContentId> CoursePurchaseSubmitted;
+
+		public event Action<ContentId> CourseStudySubmitted;
+
+		public event Action<TournamentPlayCommand> TournamentPlaySubmitted;
+
 		public void RefreshProjection()
 		{
 			if (_disposed)
@@ -194,11 +252,93 @@ namespace CareerXP.Presentation
 			}
 
 			_actionsBusy = busy;
+			_profilePanel.SetBusy(busy);
+			_lifeRecoveryPanel.SetBusy(busy);
 
 			foreach (ActionCardView card in _actionCards.Values)
 			{
 				card.SetBusy(busy);
 			}
+		}
+
+		public void SetEquipmentPurchasesBusy(bool busy)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_pcEquipmentPanel.SetPurchaseBusy(busy);
+		}
+
+		public void SetSoftwarePurchasesBusy(bool busy)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_softwarePanel.SetPurchaseBusy(busy);
+		}
+
+		public void SetLearningCommandsBusy(bool busy)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_learningPanel.SetCommandsBusy(busy);
+		}
+
+		public void ShowLearningCommandResult(ContentId courseId, CommandResult result)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_learningPanel.ShowCommandResult(courseId, result);
+		}
+
+		public void ShowLearningCommandError(ContentId courseId)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_learningPanel.ShowCommandError(courseId);
+		}
+
+		public void SetTournamentCommandBusy(bool busy)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_tournamentPanel.SetCommandBusy(busy);
+		}
+
+		public void ShowTournamentCommandResult(TournamentPlayResult result, bool isPractice)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_tournamentPanel.ShowCommandResult(result, isPractice);
+		}
+
+		public void ShowTournamentCommandError()
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_tournamentPanel.ShowCommandError();
 		}
 
 		public void Dispose()
@@ -210,9 +350,29 @@ namespace CareerXP.Presentation
 
 			_disposed = true;
 			ClearActionCards();
+			_profilePanel.ActionSubmitted -= OnActionSubmitted;
+			_pcEquipmentPanel.PurchaseSubmitted -= OnEquipmentPurchaseSubmitted;
+			_pcEquipmentPanel.Dispose();
+			_softwarePanel.PurchaseSubmitted -= OnSoftwarePurchaseSubmitted;
+			_softwarePanel.Dispose();
+			_learningPanel.PurchaseSubmitted -= OnCoursePurchaseSubmitted;
+			_learningPanel.StudySubmitted -= OnCourseStudySubmitted;
+			_learningPanel.Dispose();
+			_tournamentPanel.PlaySubmitted -= OnTournamentPlaySubmitted;
+			_tournamentPanel.Dispose();
+			_lifeRecoveryPanel.ActionSubmitted -= OnActionSubmitted;
+			_lifeRecoveryPanel.Dispose();
+			_bankSummaryPanel.Clear();
+			_financialJournalPanel.Clear();
+			_careerWorkPanel.Dispose();
 			_notificationView?.Dispose();
 			_notificationContainer?.RemoveFromHierarchy();
 			ActionSubmitted = null;
+			EquipmentPurchaseSubmitted = null;
+			SoftwarePurchaseSubmitted = null;
+			CoursePurchaseSubmitted = null;
+			CourseStudySubmitted = null;
+			TournamentPlaySubmitted = null;
 			_localization.LocaleChanged -= OnLocaleChanged;
 			_navigator.Changed -= OnNavigationChanged;
 			_layoutRoot.UnregisterCallback<GeometryChangedEvent>(OnLayoutRootGeometryChanged);
@@ -316,6 +476,14 @@ namespace CareerXP.Presentation
 		{
 			RefreshLocalizedText();
 			_profilePanel.SetLocale(change.CurrentLocale);
+			_pcEquipmentPanel.SetLocale(change.CurrentLocale);
+			_softwarePanel.SetLocale(change.CurrentLocale);
+			_careerWorkPanel.SetLocale(change.CurrentLocale);
+			_learningPanel.SetLocale(change.CurrentLocale);
+			_tournamentPanel.RefreshLocalizedText();
+			_lifeRecoveryPanel.SetLocale(change.CurrentLocale);
+			_bankSummaryPanel.SetLocale(change.CurrentLocale);
+			_financialJournalPanel.SetLocale(change.CurrentLocale);
 
 			if (_hasProjection)
 			{
@@ -332,6 +500,14 @@ namespace CareerXP.Presentation
 			_money.text = _localization.Get("shell.header.money");
 			_time.text = _localization.Get("shell.header.time");
 			_profilePanel.RefreshLocalizedText();
+			_pcEquipmentPanel.RefreshLocalizedText();
+			_softwarePanel.RefreshLocalizedText();
+			_careerWorkPanel.RefreshLocalizedText();
+			_learningPanel.RefreshLocalizedText();
+			_tournamentPanel.RefreshLocalizedText();
+			_lifeRecoveryPanel.RefreshLocalizedText();
+			_bankSummaryPanel.RefreshLocalizedText();
+			_financialJournalPanel.RefreshLocalizedText();
 
 			for (int index = 0; index < TabDefinitions.Length; index++)
 			{
@@ -345,13 +521,65 @@ namespace CareerXP.Presentation
 		{
 			_projection = projection;
 			_hasProjection = true;
-			DisplayProfile(projection.Snapshot);
+			DisplayProfile(projection.Snapshot, projection.CareerWork, projection.Actions);
+			if (projection.PcEquipment == null)
+			{
+				_pcEquipmentPanel.Clear();
+			}
+			else
+			{
+				_pcEquipmentPanel.Display(projection.PcEquipment);
+			}
+
+			if (projection.Software == null)
+			{
+				_softwarePanel.Clear();
+			}
+			else
+			{
+				_softwarePanel.Display(projection.Software);
+			}
+
+			if (projection.Learning == null)
+			{
+				_learningPanel.Clear();
+			}
+			else
+			{
+				_learningPanel.Display(projection.Learning);
+			}
+
+			if (projection.FoodRest == null)
+			{
+				_lifeRecoveryPanel.Clear();
+			}
+			else
+			{
+				_lifeRecoveryPanel.Display(projection.FoodRest);
+			}
+
+			_careerWorkPanel.Display(projection.CareerWork);
+			if (projection.Tournaments == null)
+			{
+				_tournamentPanel.Clear();
+			}
+			else
+			{
+				_tournamentPanel.Display(projection.Tournaments, projection.SessionId);
+			}
+
+			_bankSummaryPanel.Display(projection.Bank);
+			_financialJournalPanel.Display(projection.Snapshot.FinancialJournal);
 			RefreshActionCards(projection);
 		}
 
-		private void DisplayProfile(GameSnapshot snapshot)
+		private void DisplayProfile(
+			GameSnapshot snapshot,
+			CareerWorkProjection careerWork,
+			IReadOnlyList<ActionQueryResult> actions)
 		{
-			_profilePanel.Display(snapshot);
+			string rankNameKey = careerWork == null ? null : careerWork.CurrentRank.NameKey;
+			_profilePanel.Display(snapshot, rankNameKey, actions);
 			_money.text = _localization.Get("shell.header.money.value", _profilePanel.FormatMoney(snapshot.MoneyMinor));
 
 			long day = snapshot.TotalMinutes / GameCalendar.MinutesPerDay + 1;
@@ -366,6 +594,14 @@ namespace CareerXP.Presentation
 			_projection = null;
 			_hasProjection = false;
 			_profilePanel.Clear();
+			_pcEquipmentPanel.Clear();
+			_softwarePanel.Clear();
+			_careerWorkPanel.Clear();
+			_learningPanel.Clear();
+			_tournamentPanel.Clear();
+			_lifeRecoveryPanel.Clear();
+			_bankSummaryPanel.Clear();
+			_financialJournalPanel.Clear();
 			_money.text = _localization.Get("shell.header.money");
 			_time.text = _localization.Get("shell.header.time");
 			ClearActionCards();
@@ -432,8 +668,38 @@ namespace CareerXP.Presentation
 			ActionSubmitted?.Invoke(command);
 		}
 
+		private void OnEquipmentPurchaseSubmitted(ContentId equipmentId)
+		{
+			EquipmentPurchaseSubmitted?.Invoke(equipmentId);
+		}
+
+		private void OnSoftwarePurchaseSubmitted(ContentId softwareId)
+		{
+			SoftwarePurchaseSubmitted?.Invoke(softwareId);
+		}
+
+		private void OnCoursePurchaseSubmitted(ContentId courseId)
+		{
+			CoursePurchaseSubmitted?.Invoke(courseId);
+		}
+
+		private void OnCourseStudySubmitted(ContentId courseId)
+		{
+			CourseStudySubmitted?.Invoke(courseId);
+		}
+
+		private void OnTournamentPlaySubmitted(TournamentPlayCommand command)
+		{
+			TournamentPlaySubmitted?.Invoke(command);
+		}
+
 		private void OnNavigationChanged(ScreenNavigationChanged change)
 		{
+			if (change.CurrentScreenId != "classic.career")
+			{
+				_tournamentPanel.CancelUnsubmittedAttempt();
+			}
+
 			for (int index = 0; index < TabDefinitions.Length; index++)
 			{
 				_tabButtons[index].EnableInClassList(SelectedTabClass, TabDefinitions[index].RouteId == change.CurrentScreenId);

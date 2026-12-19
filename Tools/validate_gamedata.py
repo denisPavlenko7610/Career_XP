@@ -92,6 +92,19 @@ OPTIONAL_PROGRESSION_REFERENCE_TARGETS = {
 	"Catalogs/Classic/CareerRanks.csv": {"prerequisiteRankId": "Catalogs/Classic/CareerRanks.csv"},
 	"Catalogs/Classic/Equipment.csv": {"prerequisiteEquipmentId": "Catalogs/Classic/Equipment.csv"},
 }
+QUIZ_QUESTIONS_PATH = "Catalogs/Classic/QuizQuestions.csv"
+QUIZ_REQUIRED_FIELDS = (
+	"id",
+	"difficulty",
+	"questionKey",
+	"optionAKey",
+	"optionBKey",
+	"optionCKey",
+	"correctIndex",
+	"explanationKey",
+)
+QUIZ_OPTION_FIELDS = ("optionAKey", "optionBKey", "optionCKey")
+QUIZ_LOCALIZATION_FIELDS = ("en", "uk", "ru")
 
 
 @dataclass(frozen=True)
@@ -491,6 +504,96 @@ def _validate_localization_references(tables: dict[str, CsvTable], issues: list[
 					_add_issue(issues, table.path, record.line, _record_id(record.values), field, "unknown localization key " + value)
 
 
+def _validate_quiz_questions(tables: dict[str, CsvTable], issues: list[ValidationIssue]) -> None:
+	table = tables.get(QUIZ_QUESTIONS_PATH)
+
+	if table is None:
+		return
+
+	missing_fields = set(QUIZ_REQUIRED_FIELDS).difference(table.headers)
+
+	for field in sorted(missing_fields):
+		_add_issue(issues, table.path, 1, "<schema>", field, "required column is missing")
+
+	if missing_fields:
+		return
+
+	if len(table.records) < 30:
+		_add_issue(issues, table.path, 1, "<catalog>", "id", "must contain at least 30 question(s)")
+
+	localization = tables.get("Localization/Strings.csv")
+	localizations: dict[str, CsvRecord] = {}
+
+	if localization is not None:
+		for locale in QUIZ_LOCALIZATION_FIELDS:
+			if locale not in localization.headers:
+				_add_issue(issues, localization.path, 1, "<schema>", locale, "required column is missing for quiz localization")
+
+		for record in localization.records:
+			key = record.values.get("key", "")
+
+			if key:
+				localizations.setdefault(key, record)
+
+	difficulty_counts = {1: 0, 2: 0, 3: 0}
+
+	for record in table.records:
+		record_id = _record_id(record.values)
+		difficulty_value = record.values["difficulty"]
+
+		if not re.fullmatch(r"[1-3]", difficulty_value):
+			_add_issue(issues, table.path, record.line, record_id, "difficulty", "must be 1, 2, or 3")
+		else:
+			difficulty_counts[int(difficulty_value)] += 1
+
+		correct_index = record.values["correctIndex"]
+
+		if not re.fullmatch(r"[0-2]", correct_index):
+			_add_issue(issues, table.path, record.line, record_id, "correctIndex", "must be between 0 and 2")
+
+		localization_fields = ("questionKey", *QUIZ_OPTION_FIELDS, "explanationKey")
+
+		for field in localization_fields:
+			key = record.values[field]
+
+			if not key:
+				_add_issue(issues, table.path, record.line, record_id, field, "must not be empty")
+
+				continue
+
+			localized_record = localizations.get(key)
+
+			if localized_record is None:
+				continue
+
+			for locale in QUIZ_LOCALIZATION_FIELDS:
+				localized_text = localized_record.values.get(locale, "").strip()
+
+				if not localized_text:
+					_add_issue(issues, table.path, record.line, record_id, field, "must have a non-empty " + locale + " translation")
+
+		for locale in QUIZ_LOCALIZATION_FIELDS:
+			seen_options: set[str] = set()
+
+			for field in QUIZ_OPTION_FIELDS:
+				key = record.values[field]
+				localized_record = localizations.get(key)
+
+				if localized_record is None:
+					continue
+
+				localized_text = localized_record.values.get(locale, "").strip().casefold()
+
+				if localized_text and localized_text in seen_options:
+					_add_issue(issues, table.path, record.line, record_id, field, "duplicate answer option text in " + locale)
+				else:
+					seen_options.add(localized_text)
+
+	for difficulty, count in difficulty_counts.items():
+		if count < 10:
+			_add_issue(issues, table.path, 1, "<catalog>", "difficulty", "difficulty " + str(difficulty) + " must have at least 10 question(s)")
+
+
 def _manifest_path(value: str) -> str | None:
 	if not value or "\\" in value or ":" in value or value.startswith("/"):
 		return None
@@ -773,6 +876,7 @@ def validate_game_data(game_data_root: Path) -> list[ValidationIssue]:
 	_validate_references(tables, identifiers, issues)
 	_validate_progression_graph(tables, identifiers, issues)
 	_validate_localization_references(tables, issues)
+	_validate_quiz_questions(tables, issues)
 	_validate_definitions(root, tables, identifiers, issues)
 	_validate_content_version(tables, issues)
 
