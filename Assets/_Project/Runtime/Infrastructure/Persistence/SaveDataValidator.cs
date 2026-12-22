@@ -56,9 +56,22 @@ namespace CareerXP.Infrastructure.Persistence
 					ReadInt64(bank, "depositBalanceCents");
 					ReadInt64(bank, "minimumBalanceThisMonthCents");
 					ReadInt64(bank, "lastInterestMonth");
+					JsonElement housingElement = ReadObject(root, "housing");
+					ValidateHousing(new SaveHousingData
+					{
+						activeHousingId = ReadString(housingElement, "activeHousingId"),
+						monthlyRentMinor = ReadInt64(housingElement, "monthlyRentMinor"),
+						nextRentPaymentMinute = ReadInt64(housingElement, "nextRentPaymentMinute"),
+						ownedHousingIds = ReadHousingIds(housingElement)
+					}, totalMinutes);
+					ValidateTransport(ReadOptionalString(ReadObject(root, "transport"), "activeTransportId"));
+					ReadOwnedBusinesses(root, totalMinutes);
+					ValidateCorporation(ReadBoolean(root, "corporationCreated"), ReadInt64(root, "corporationCreatedAtMinute"), totalMinutes);
 					ReadFinancialTransactions(root, totalMinutes);
 					ReadTournamentCooldowns(root, totalMinutes);
 					ReadTournamentRewardOperationIds(root);
+					ReadProcessedOperationIds(root);
+					ReadAdRewards(root);
 				}
 			}
 			catch (JsonException exception)
@@ -194,6 +207,203 @@ namespace CareerXP.Infrastructure.Persistence
 			ValidateFinancialTransactions(data.financialTransactions, data.clock.totalMinutes);
 			ValidateTournamentCooldowns(data.tournamentCooldowns, data.clock.totalMinutes);
 			ValidateTournamentRewardOperationIds(data.tournamentRewardOperationIds);
+			ValidateProcessedOperationIds(data.processedOperationIds);
+			ValidateHousing(data.housing, data.clock.totalMinutes);
+			if (data.transport == null)
+			{
+				throw new InvalidSaveDataException("The transport data is missing.");
+			}
+
+			ValidateTransport(data.transport.activeTransportId);
+			ValidateOwnedBusinesses(data.ownedBusinesses, data.clock.totalMinutes);
+			ValidateCorporation(data.corporationCreated, data.corporationCreatedAtMinute, data.clock.totalMinutes);
+			ValidateAdRewards(data.adRewards);
+		}
+
+		private static void ReadAdRewards(JsonElement root)
+		{
+			JsonElement adRewards = ReadObject(root, "adRewards");
+
+			if (!adRewards.TryGetProperty("claimIds", out JsonElement ids) || ids.ValueKind != JsonValueKind.Array)
+			{
+				throw new InvalidSaveDataException("Save JSON ad claim ids are missing or invalid.");
+			}
+
+			string[] claimIds = new string[ids.GetArrayLength()];
+			int index = 0;
+
+			foreach (JsonElement id in ids.EnumerateArray())
+			{
+				claimIds[index] = id.ValueKind == JsonValueKind.String ? id.GetString() : null;
+				index++;
+			}
+
+			ValidateAdRewards(new SaveAdRewardData
+			{
+				utcDay = ReadInt64(adRewards, "utcDay"),
+				count = ReadInt32(adRewards, "count"),
+				claimIds = claimIds
+			});
+		}
+
+		private static void ValidateAdRewards(SaveAdRewardData adRewards)
+		{
+			if (adRewards == null || adRewards.utcDay < 0 || adRewards.count < 0 || adRewards.claimIds == null
+				|| adRewards.claimIds.Length > AdRewardState.MaximumClaimIds)
+			{
+				throw new InvalidSaveDataException("Ad reward fields are outside the supported range.");
+			}
+
+			ValidateProcessedOperationIds(adRewards.claimIds);
+		}
+
+		private static void ValidateCorporation(bool isCreated, long createdAtMinute, long totalMinutes)
+		{
+			if (isCreated && (createdAtMinute < 0 || createdAtMinute > totalMinutes))
+			{
+				throw new InvalidSaveDataException("The corporation creation minute is outside game time.");
+			}
+
+			if (!isCreated && createdAtMinute != -1)
+			{
+				throw new InvalidSaveDataException("A corporation creation minute requires a created corporation.");
+			}
+		}
+
+		private static void ValidateTransport(string activeTransportId)
+		{
+			if (!string.IsNullOrEmpty(activeTransportId) && !ContentId.IsValidValue(activeTransportId))
+			{
+				throw new InvalidSaveDataException("The active transport id is invalid.");
+			}
+		}
+
+		private static void ReadOwnedBusinesses(JsonElement root, long totalMinutes)
+		{
+			if (!root.TryGetProperty("ownedBusinesses", out JsonElement businessesElement)
+				|| businessesElement.ValueKind != JsonValueKind.Array)
+			{
+				throw new InvalidSaveDataException("Save JSON owned businesses are missing or invalid.");
+			}
+
+			SaveBusinessData[] businesses = new SaveBusinessData[businessesElement.GetArrayLength()];
+			int index = 0;
+
+			foreach (JsonElement entry in businessesElement.EnumerateArray())
+			{
+				if (entry.ValueKind != JsonValueKind.Object)
+				{
+					throw new InvalidSaveDataException("Save JSON owned business entry is invalid.");
+				}
+
+				businesses[index] = new SaveBusinessData
+				{
+					businessId = ReadString(entry, "businessId"),
+					level = ReadInt32(entry, "level"),
+					ownerId = ReadString(entry, "ownerId"),
+					acquiredAtMinute = ReadInt64(entry, "acquiredAtMinute")
+				};
+				index++;
+			}
+
+			ValidateOwnedBusinesses(businesses, totalMinutes);
+		}
+
+		private static void ValidateOwnedBusinesses(SaveBusinessData[] businesses, long totalMinutes)
+		{
+			if (businesses == null)
+			{
+				throw new InvalidSaveDataException("Owned businesses are missing.");
+			}
+
+			HashSet<string> uniqueIds = new HashSet<string>(StringComparer.Ordinal);
+
+			foreach (SaveBusinessData business in businesses)
+			{
+				if (business == null
+					|| !ContentId.IsValidValue(business.businessId)
+					|| !ContentId.IsValidValue(business.ownerId)
+					|| business.level < 1
+					|| business.acquiredAtMinute < 0
+					|| business.acquiredAtMinute > totalMinutes
+					|| !uniqueIds.Add(business.businessId))
+				{
+					throw new InvalidSaveDataException("Owned businesses must have unique valid ids, positive levels, valid owners and acquisition minutes within game time.");
+				}
+			}
+		}
+
+		private static void ValidateHousing(SaveHousingData housing, long totalMinutes)
+		{
+			if (housing == null)
+			{
+				throw new InvalidSaveDataException("The housing data is missing.");
+			}
+
+			if (!ContentId.IsValidValue(housing.activeHousingId)
+				|| housing.monthlyRentMinor < 0
+				|| housing.nextRentPaymentMinute < 0)
+			{
+				throw new InvalidSaveDataException("Housing fields are outside the supported range.");
+			}
+
+			if (housing.monthlyRentMinor == 0 && housing.nextRentPaymentMinute != 0)
+			{
+				throw new InvalidSaveDataException("Housing without rent cannot have a next payment date.");
+			}
+
+			if (housing.monthlyRentMinor > 0
+				&& (housing.nextRentPaymentMinute <= totalMinutes
+					|| housing.activeHousingId == HousingSnapshot.BasicHousingIdValue))
+			{
+				throw new InvalidSaveDataException("The active rent payment is overdue or belongs to basic housing.");
+			}
+
+			ValidateHousingIds(housing.ownedHousingIds);
+		}
+
+		private static string[] ReadHousingIds(JsonElement housing)
+		{
+			if (!housing.TryGetProperty("ownedHousingIds", out JsonElement ids) || ids.ValueKind != JsonValueKind.Array)
+			{
+				throw new InvalidSaveDataException("Save JSON owned housing ids are missing or invalid.");
+			}
+
+			string[] values = new string[ids.GetArrayLength()];
+			int index = 0;
+
+			foreach (JsonElement idElement in ids.EnumerateArray())
+			{
+				if (idElement.ValueKind != JsonValueKind.String)
+				{
+					throw new InvalidSaveDataException("Save JSON owned housing id is invalid.");
+				}
+
+				values[index] = idElement.GetString();
+				index++;
+			}
+
+			ValidateHousingIds(values);
+
+			return values;
+		}
+
+		private static void ValidateHousingIds(string[] housingIds)
+		{
+			if (housingIds == null)
+			{
+				throw new InvalidSaveDataException("Owned housing ids are missing.");
+			}
+
+			HashSet<string> uniqueIds = new HashSet<string>(StringComparer.Ordinal);
+
+			foreach (string housingId in housingIds)
+			{
+				if (!ContentId.IsValidValue(housingId) || !uniqueIds.Add(housingId))
+				{
+					throw new InvalidSaveDataException("Owned housing ids must be unique valid ids.");
+				}
+			}
 		}
 
 		private static void ReadTournamentCooldowns(JsonElement root, long totalMinutes)
@@ -270,6 +480,26 @@ namespace CareerXP.Infrastructure.Persistence
 			return value.GetString();
 		}
 
+		private static string ReadOptionalString(JsonElement parent, string name)
+		{
+			if (!parent.TryGetProperty(name, out JsonElement value))
+			{
+				throw new InvalidSaveDataException("Save JSON string '" + name + "' is missing.");
+			}
+
+			if (value.ValueKind == JsonValueKind.Null)
+			{
+				return null;
+			}
+
+			if (value.ValueKind != JsonValueKind.String)
+			{
+				throw new InvalidSaveDataException("Save JSON string '" + name + "' is invalid.");
+			}
+
+			return value.GetString();
+		}
+
 		private static void ValidateFinancialTransactions(SaveFinancialTransactionData[] transactions, long totalMinutes)
 		{
 			if (transactions == null || transactions.Length > FinancialJournal.MaximumEntries)
@@ -335,6 +565,30 @@ namespace CareerXP.Infrastructure.Persistence
 			}
 		}
 
+		private static void ReadProcessedOperationIds(JsonElement root)
+		{
+			if (!root.TryGetProperty("processedOperationIds", out JsonElement operationIds)
+				|| operationIds.ValueKind != JsonValueKind.Array)
+			{
+				throw new InvalidSaveDataException("Save JSON processed operation ids are missing or invalid.");
+			}
+
+			HashSet<Guid> uniqueIds = new HashSet<Guid>();
+
+			foreach (JsonElement operationIdElement in operationIds.EnumerateArray())
+			{
+				Guid operationId;
+
+				if (operationIdElement.ValueKind != JsonValueKind.String
+					|| !Guid.TryParseExact(operationIdElement.GetString(), "N", out operationId)
+					|| operationId == Guid.Empty
+					|| !uniqueIds.Add(operationId))
+				{
+					throw new InvalidSaveDataException("Save JSON processed operation ids must be unique non-empty GUIDs in N format.");
+				}
+			}
+		}
+
 		private static void ValidateTournamentRewardOperationIds(string[] operationIds)
 		{
 			if (operationIds == null)
@@ -349,6 +603,28 @@ namespace CareerXP.Infrastructure.Persistence
 				if (string.IsNullOrWhiteSpace(operationId) || operationId.Length > 128 || !uniqueIds.Add(operationId))
 				{
 					throw new InvalidSaveDataException("Tournament reward operation ids must be unique non-empty ids no longer than 128 characters.");
+				}
+			}
+		}
+
+		private static void ValidateProcessedOperationIds(string[] operationIds)
+		{
+			if (operationIds == null)
+			{
+				throw new InvalidSaveDataException("Processed operation ids are missing.");
+			}
+
+			HashSet<Guid> uniqueIds = new HashSet<Guid>();
+
+			foreach (string value in operationIds)
+			{
+				Guid operationId;
+
+				if (!Guid.TryParseExact(value, "N", out operationId)
+					|| operationId == Guid.Empty
+					|| !uniqueIds.Add(operationId))
+				{
+					throw new InvalidSaveDataException("Processed operation ids must be unique non-empty GUIDs in N format.");
 				}
 			}
 		}

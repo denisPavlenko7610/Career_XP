@@ -9,15 +9,27 @@ namespace CareerXP
 
 		private readonly Dictionary<Guid, CommandResult> _results = new Dictionary<Guid, CommandResult>();
 		private readonly Queue<Guid> _order = new Queue<Guid>();
+		private readonly GameState _state;
 		private readonly int _capacity;
 
 		public OperationLedger(int capacity = DefaultCapacity)
+			: this(null, capacity)
+		{
+		}
+
+		public OperationLedger(GameState state)
+			: this(state, DefaultCapacity)
+		{
+		}
+
+		private OperationLedger(GameState state, int capacity)
 		{
 			if (capacity < 1)
 			{
 				throw new ArgumentOutOfRangeException(nameof(capacity), capacity, "capacity must be at least 1");
 			}
 
+			_state = state;
 			_capacity = capacity;
 		}
 
@@ -28,7 +40,21 @@ namespace CareerXP
 
 		public bool TryGet(Guid operationId, out CommandResult result)
 		{
-			return _results.TryGetValue(operationId, out result);
+			if (_results.TryGetValue(operationId, out result))
+			{
+				return true;
+			}
+
+			if (_state != null && _state.HasProcessedOperation(operationId))
+			{
+				result = CommandResult.Success(_state.Clock.TotalMinutes).AsReplay();
+
+				return true;
+			}
+
+			result = default(CommandResult);
+
+			return false;
 		}
 
 		public void Record(Guid operationId, CommandResult result)
@@ -41,6 +67,11 @@ namespace CareerXP
 			if (_results.ContainsKey(operationId))
 			{
 				return;
+			}
+
+			if (result.Succeeded && _state != null)
+			{
+				_state.RecordProcessedOperation(operationId);
 			}
 
 			_results.Add(operationId, result);

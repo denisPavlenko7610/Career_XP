@@ -47,6 +47,26 @@ namespace CareerXP.Tests
 				},
 				wallet = new SaveWalletData { balanceCents = 15432 },
 				bank = new SaveBankData { depositBalanceCents = 4321, minimumBalanceThisMonthCents = 1234, lastInterestMonth = 4 },
+				housing = new SaveHousingData
+				{
+					activeHousingId = "classic.housing.02",
+					monthlyRentMinor = 10000,
+					nextRentPaymentMinute = 50000,
+					ownedHousingIds = new[] { "classic.housing.06" }
+				},
+				transport = new SaveTransportData { activeTransportId = "classic.transport.03" },
+				ownedBusinesses = new[]
+				{
+					new SaveBusinessData
+					{
+						businessId = "classic.business.01",
+						level = 2,
+						ownerId = BusinessSnapshot.PlayerOwnerIdValue,
+						acquiredAtMinute = 2000
+					}
+				},
+				corporationCreated = true,
+				corporationCreatedAtMinute = 2200,
 				financialTransactions = new[]
 				{
 					new SaveFinancialTransactionData
@@ -64,7 +84,8 @@ namespace CareerXP.Tests
 				{
 					new SaveTournamentCooldownData { tournamentId = "classic.tournament.1", lastWinMinute = 2200 }
 				},
-				tournamentRewardOperationIds = new[] { "tournament-operation-1" }
+				tournamentRewardOperationIds = new[] { "tournament-operation-1" },
+				processedOperationIds = new[] { "0123456789abcdef0123456789abcdef" }
 			};
 		}
 
@@ -118,6 +139,23 @@ namespace CareerXP.Tests
 			Assert.AreEqual(expected.bank.depositBalanceCents, actual.bank.depositBalanceCents);
 			Assert.AreEqual(expected.bank.minimumBalanceThisMonthCents, actual.bank.minimumBalanceThisMonthCents);
 			Assert.AreEqual(expected.bank.lastInterestMonth, actual.bank.lastInterestMonth);
+			Assert.AreEqual(expected.housing.activeHousingId, actual.housing.activeHousingId);
+			Assert.AreEqual(expected.housing.monthlyRentMinor, actual.housing.monthlyRentMinor);
+			Assert.AreEqual(expected.housing.nextRentPaymentMinute, actual.housing.nextRentPaymentMinute);
+			CollectionAssert.AreEqual(expected.housing.ownedHousingIds, actual.housing.ownedHousingIds);
+			Assert.AreEqual(expected.transport.activeTransportId, actual.transport.activeTransportId);
+			Assert.AreEqual(expected.ownedBusinesses.Length, actual.ownedBusinesses.Length);
+			Assert.AreEqual(expected.corporationCreated, actual.corporationCreated);
+			Assert.AreEqual(expected.corporationCreatedAtMinute, actual.corporationCreatedAtMinute);
+
+			for (int index = 0; index < expected.ownedBusinesses.Length; index++)
+			{
+				Assert.AreEqual(expected.ownedBusinesses[index].businessId, actual.ownedBusinesses[index].businessId);
+				Assert.AreEqual(expected.ownedBusinesses[index].level, actual.ownedBusinesses[index].level);
+				Assert.AreEqual(expected.ownedBusinesses[index].ownerId, actual.ownedBusinesses[index].ownerId);
+				Assert.AreEqual(expected.ownedBusinesses[index].acquiredAtMinute, actual.ownedBusinesses[index].acquiredAtMinute);
+			}
+
 			Assert.AreEqual(expected.financialTransactions.Length, actual.financialTransactions.Length);
 
 			for (int index = 0; index < expected.financialTransactions.Length; index++)
@@ -140,6 +178,7 @@ namespace CareerXP.Tests
 			}
 
 			CollectionAssert.AreEqual(expected.tournamentRewardOperationIds, actual.tournamentRewardOperationIds);
+			CollectionAssert.AreEqual(expected.processedOperationIds, actual.processedOperationIds);
 		}
 
 		[Test]
@@ -196,12 +235,66 @@ namespace CareerXP.Tests
 			Assert.AreEqual(SaveStatus.InvalidData, result.Status);
 		}
 
+		[TestCase("duplicate")]
+		[TestCase("futureMinute")]
+		[TestCase("zeroLevel")]
+		public async Task SaveData_InvalidOwnedBusiness_IsRejected(string invalidCase)
+		{
+			SaveData invalid = CreateSaveData();
+
+			if (invalidCase == "duplicate")
+			{
+				invalid.ownedBusinesses = new[] { invalid.ownedBusinesses[0], invalid.ownedBusinesses[0] };
+			}
+			else if (invalidCase == "futureMinute")
+			{
+				invalid.ownedBusinesses[0].acquiredAtMinute = invalid.clock.totalMinutes + 1;
+			}
+			else
+			{
+				invalid.ownedBusinesses[0].level = 0;
+			}
+
+			InMemorySavePort savePort = new InMemorySavePort();
+			SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
+
+			Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+		}
+
+		[TestCase(true, -1)]
+		[TestCase(false, 0)]
+		[TestCase(true, 2306)]
+		[TestCase(false, -2)]
+		public async Task SaveData_InvalidCorporationState_IsRejected(bool corporationCreated, long createdAtMinute)
+		{
+			SaveData invalid = CreateSaveData();
+			invalid.corporationCreated = corporationCreated;
+			invalid.corporationCreatedAtMinute = createdAtMinute;
+			InMemorySavePort savePort = new InMemorySavePort();
+
+			SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
+
+			Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+		}
+
 		[Test]
 		public async Task SaveData_FinancialTransactionAmountMismatch_IsRejected()
 		{
 			SaveData invalid = CreateSaveData();
 			invalid.financialTransactions[0].amountCents = 199;
 			InMemorySavePort savePort = new InMemorySavePort();
+
+			SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
+
+			Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+		}
+
+		[Test]
+		public async Task SaveData_InvalidActiveTransportId_IsRejected()
+		{
+			InMemorySavePort savePort = new InMemorySavePort();
+			SaveData invalid = CreateSaveData();
+			invalid.transport.activeTransportId = "Bad.ID";
 
 			SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
 
@@ -231,6 +324,31 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public async Task SaveData_InvalidProcessedOperationIds_AreRejected()
+		{
+			string validId = "0123456789abcdef0123456789abcdef";
+			string[][] invalidOperationIds =
+			{
+				null,
+				new[] { string.Empty },
+				new[] { "not-a-guid" },
+				new[] { Guid.Empty.ToString("N") },
+				new[] { validId, validId },
+				new[] { validId, validId.ToUpperInvariant() }
+			};
+			InMemorySavePort savePort = new InMemorySavePort();
+
+			foreach (string[] operationIds in invalidOperationIds)
+			{
+				SaveData invalid = CreateSaveData();
+				invalid.processedOperationIds = operationIds;
+				SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
+
+				Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+			}
+		}
+
+		[Test]
 		public void SaveData_EmptyPayload_IsRejected()
 		{
 			Assert.Throws<InvalidSaveDataException>(() => _serializer.Deserialize<SaveData>(string.Empty));
@@ -241,6 +359,39 @@ namespace CareerXP.Tests
 		{
 			Assert.IsTrue(Attribute.IsDefined(typeof(SaveData), typeof(SerializableAttribute)));
 			Assert.IsFalse(typeof(MonoBehaviour).IsAssignableFrom(typeof(SaveData)));
+		}
+
+		[Test]
+		public async Task SaveData_OverdueRentPayment_IsRejected()
+		{
+			SaveData invalid = CreateSaveData();
+			invalid.housing.nextRentPaymentMinute = invalid.clock.totalMinutes;
+			InMemorySavePort savePort = new InMemorySavePort();
+
+			SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
+
+			Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+		}
+
+		[Test]
+		public async Task SaveData_InvalidOwnedHousingIds_AreRejected()
+		{
+			string[][] invalidHousingIds =
+			{
+				null,
+				new[] { string.Empty },
+				new[] { "duplicate", "duplicate" }
+			};
+			InMemorySavePort savePort = new InMemorySavePort();
+
+			foreach (string[] housingIds in invalidHousingIds)
+			{
+				SaveData invalid = CreateSaveData();
+				invalid.housing.ownedHousingIds = housingIds;
+				SaveResult<SaveData> result = await savePort.SaveAsync(invalid);
+
+				Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+			}
 		}
 	}
 }

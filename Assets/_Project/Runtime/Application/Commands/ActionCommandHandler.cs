@@ -10,19 +10,31 @@ namespace CareerXP
 		private readonly ContentCatalog<PcPresetDefinition> _presets;
 		private readonly IActionStep[] _steps;
 		private readonly OperationLedger _ledger;
+		private readonly ContentCatalog<RestDefinition> _rest;
+		private readonly ContentCatalog<HousingDefinition> _housing;
+		private readonly ContentCatalog<TransportDefinition> _transports;
+		private readonly ContentCatalog<BusinessDefinition> _businesses;
 
 		public ActionCommandHandler(
 			GameState state,
 			ContentCatalog<ActionDefinition> actions,
 			IEnumerable<IActionStep> steps = null,
 			OperationLedger ledger = null,
-			ContentCatalog<PcPresetDefinition> presets = null)
+			ContentCatalog<PcPresetDefinition> presets = null,
+			ContentCatalog<RestDefinition> rest = null,
+			ContentCatalog<HousingDefinition> housing = null,
+			ContentCatalog<TransportDefinition> transports = null,
+			ContentCatalog<BusinessDefinition> businesses = null)
 		{
-			_ledger = ledger ?? new OperationLedger();
-			_steps = new List<IActionStep>(steps ?? new IActionStep[0]).ToArray();
 			_state = state ?? throw new ArgumentNullException(nameof(state));
+			_ledger = ledger ?? new OperationLedger(_state);
+			_steps = new List<IActionStep>(steps ?? new IActionStep[0]).ToArray();
 			_actions = actions ?? throw new ArgumentNullException(nameof(actions));
 			_presets = presets;
+			_rest = rest;
+			_housing = housing;
+			_transports = transports;
+			_businesses = businesses;
 		}
 
 		public bool IsBusy { get; private set; }
@@ -79,6 +91,9 @@ namespace CareerXP
 				return Refuse(name, CommandStatus.UnknownAction, RequirementFailure.None, command.ActionId);
 			}
 
+			action = ActionHousingEffectResolver.Resolve(_state, action, _rest, _housing);
+			action = ActionTransportEffectResolver.Resolve(_state, action, _transports);
+
 			if (command.DurationMinutes <= 0 || command.DurationMinutes != action.DurationMinutes)
 			{
 				return Refuse(name, CommandStatus.InvalidDuration, RequirementFailure.None, command.ActionId);
@@ -115,9 +130,11 @@ namespace CareerXP
 				_state.Restore(before);
 			}
 
+			long scheduledWalletDeltaMinor;
+
 			try
 			{
-				Apply(action, equipmentAfter, additionalRefundMinor);
+				scheduledWalletDeltaMinor = Apply(action, equipmentAfter, additionalRefundMinor);
 			}
 			catch
 			{
@@ -128,20 +145,21 @@ namespace CareerXP
 			}
 
 			long moneyDeltaMinor = _state.Character.MoneyMinor - before.Character.Money.Cents;
+			long actionMoneyDeltaMinor = moneyDeltaMinor - scheduledWalletDeltaMinor;
 
-			if (moneyDeltaMinor != 0)
+			if (actionMoneyDeltaMinor != 0)
 			{
-				FinancialTransactionType transactionType = moneyDeltaMinor > 0
+				FinancialTransactionType transactionType = actionMoneyDeltaMinor > 0
 					? FinancialTransactionType.Income
 					: FinancialTransactionType.Expense;
-				long amountCents = Math.Abs(moneyDeltaMinor);
+				long amountCents = Math.Abs(actionMoneyDeltaMinor);
 				_state.FinancialJournal.Record(new FinancialTransactionSnapshot(
 					command.OperationId.ToString("N"),
 					transactionType,
 					action.NameKey,
 					_state.Clock.TotalMinutes,
 					amountCents,
-					moneyDeltaMinor,
+					actionMoneyDeltaMinor,
 					0));
 			}
 
@@ -152,21 +170,27 @@ namespace CareerXP
 			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, xpDelta);
 		}
 
-		private void Apply(ActionDefinition action, PcEquipmentSnapshot equipment = null, long additionalRefundMinor = 0)
+		private long Apply(ActionDefinition action, PcEquipmentSnapshot equipment = null, long additionalRefundMinor = 0)
 		{
 			GameStateSnapshot outcome = ActionOutcomeCalculator.Calculate(
 				_state.Capture(),
 				action,
 				_state.Needs,
 				_state.Clock.Calendar,
+				out long scheduledWalletDeltaMinor,
 				equipment,
-				additionalRefundMinor);
+				additionalRefundMinor,
+				housingCatalog: _housing,
+				transportCatalog: _transports,
+				businessCatalog: _businesses);
 			_state.Restore(outcome);
 
 			foreach (IActionStep step in _steps)
 			{
 				step.Apply(_state, action);
 			}
+
+			return scheduledWalletDeltaMinor;
 		}
 
 		private bool TryGetPreset(int targetRating, out PcPresetDefinition preset)

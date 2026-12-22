@@ -1,0 +1,35 @@
+.software-panel-status,
+.career-work-status {
+	margin-top: var(--space-2);
+	white-space: normal;
+}
+
+.software-orders {
+	margin-top: var(--space-2);
+}
+
+.software-order-status {
+	color: var(--color-text-secondary);
+	margin-top: var(--space-1);
+}
+
+.software-license {
+	border-left-width: var(--border-width-accent);
+	-unity-background-image-tint-color: var(--color-text-secondary);
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-software.svg");
+	background-position-x: right 16px;
+	background-position-y: top 16px;
+	background-size: 24px 24px;
+	border-left-color: var(--color-accent);
+}
+
+.software-license .text-title {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-caption);
+	letter-spacing: 1px;
+	margin-top: var(--space-3);
+}
+
+.software-order {
+	background-color: var(--color-surface-sunken);
+}

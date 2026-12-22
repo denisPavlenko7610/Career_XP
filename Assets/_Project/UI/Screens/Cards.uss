@@ -1,0 +1,363 @@
+.ui-card--bannered:hover {
+	translate: 0 -2px;
+}
+
+.ui-card-banner {
+	background-size: cover;
+	flex-shrink: 0;
+	height: var(--card-banner-height);
+	justify-content: flex-end;
+	margin: 0 -16px 12px -16px;
+	padding: 0 14px 10px 14px;
+}
+
+.ui-card-banner-emblem {
+	align-items: center;
+	background-color: rgba(14, 20, 42, 0.55);
+	border-color: rgba(255, 255, 255, 0.35);
+	border-radius: 50%;
+	border-width: 2px;
+	height: 48px;
+	justify-content: center;
+	width: 48px;
+}
+
+.ui-card-banner-icon {
+	-unity-background-image-tint-color: rgb(255, 255, 255);
+	background-size: 100% 100%;
+	height: 26px;
+	width: 26px;
+}
+
+.ui-card--bannered > .text-title,
+.ui-card--bannered > .text-primary {
+	font-size: 19px;
+	color: rgb(241, 245, 249);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+	margin-bottom: var(--space-2);
+}
+
+.ui-card--bannered .text-secondary,
+.ui-card--bannered .text-body {
+	font-size: var(--font-size-small);
+}
+
+.ui-card--bannered .button {
+	min-height: 46px;
+	margin-top: var(--space-3);
+	border-width: 1px;
+}
+
+.shell-root--medium .ui-card--bannered {
+	margin-right: 1.5%;
+	width: 48.5%;
+}
+
+.shell-root--wide .ui-card--bannered {
+	margin-right: 1%;
+	width: 32.3%;
+}
+
+.ui-card--bannered {
+	background-color: var(--color-card-shell);
+	background-image: none;
+	border-color: rgba(148, 163, 184, 0.16);
+	border-radius: var(--radius-medium);
+	border-width: 1px;
+	border-left-width: 1px;
+	overflow: hidden;
+	padding: 0 16px 16px 16px;
+	transition-property: translate, border-color;
+	transition-duration: 0.18s, 0.18s;
+	margin-top: 0;
+	margin-bottom: var(--space-3);
+}
+
+.ui-card-banner--pc {
+	background-image: none;
+}
+
+.ui-card-banner--pc .ui-card-banner-icon {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-chip.svg");
+	-unity-background-image-tint-color: var(--color-accent);
+}
+
+.ui-card--pc .ui-card-banner-emblem {
+	border-color: var(--color-accent);
+}
+
+.ui-card--pc:hover {
+	border-color: var(--color-accent);
+}
+
+.ui-card-banner--software {
+	background-image: none;
+}
+
+.ui-card-banner--software .ui-card-banner-icon {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-software.svg");
+	-unity-background-image-tint-color: var(--color-accent);
+}
+
+.ui-card--software .ui-card-banner-emblem {
+	border-color: var(--color-accent);
+}
+
+.ui-card--software:hover {
+	border-color: var(--color-accent);
+}
+
+.ui-card-banner--food {
+	background-image: none;
+}
+
+.ui-card-banner--food .ui-card-banner-icon {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-food.svg");
+	-unity-background-image-tint-color: var(--color-accent);
+}
+
+.ui-card--food .ui-card-banner-emblem {
+	border-color: var(--color-accent);
+}
+
+.ui-card--food:hover {
+	border-color: var(--color-accent);
+}
+
+.ui-card-banner--rest {
+	background-image: none;
+}
+
+.ui-card-banner--rest .ui-card-banner-icon {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-sleep.svg");
+	-unity-background-image-tint-color: var(--color-accent);
+}
+
+.ui-card--rest .ui-card-banner-emblem {
+	border-color: var(--color-accent);
+}
+
+.ui-card--rest:hover {
+	border-color: var(--color-accent);
+}
+
+.ui-card-banner--tournament {
+	background-image: none;
+}
+
+.ui-card-banner--tournament .ui-card-banner-icon {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-trophy.svg");
+	-unity-background-image-tint-color: var(--color-accent);
+}
+
+.ui-card--tournament .ui-card-banner-emblem {
+	border-color: var(--color-accent);
+}
+
+.ui-card--tournament:hover {
+	border-color: var(--color-accent);
+}
+
+.ui-card-banner--business {
+	background-image: none;
+}
+
+.ui-card-banner--business .ui-card-banner-icon {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-business.svg");
+	-unity-background-image-tint-color: var(--color-accent);
+}
+
+.ui-card--business .ui-card-banner-emblem {
+	border-color: var(--color-accent);
+}
+
+.ui-card--business:hover {
+	border-color: var(--color-accent);
+}
+
+.ui-card-banner--property {
+	background-image: none;
+}
+
+.ui-card-banner--property .ui-card-banner-icon {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-home.svg");
+	-unity-background-image-tint-color: var(--color-accent);
+}
+
+.ui-card--property .ui-card-banner-emblem {
+	border-color: var(--color-accent);
+}
+
+.ui-card--property:hover {
+	border-color: var(--color-accent);
+}
+
+.ui-card--bannered > .text-secondary,
+.ui-card--bannered > .text-body,
+.ui-card--bannered > .text-positive {
+	border-bottom-color: rgba(255, 255, 255, 0.06);
+	border-bottom-width: 1px;
+	margin: 0;
+	padding-bottom: 7px;
+	padding-top: 7px;
+}
+
+.shell-root--compact .ui-card-banner {
+	height: var(--card-banner-height-compact);
+}
+
+.shell-root--compact .ui-card-banner-emblem {
+	height: 42px;
+	width: 42px;
+}
+
+.shell-root .ui-card--bannered {
+	background-position-x: center;
+	background-position-y: center;
+	-unity-background-image-tint-color: var(--shell-clear-tint);
+	background-image: none;
+	background-size: 100% 100%;
+	border-color: var(--shell-section-line);
+}
+
+.shell-root .ui-card--bannered {
+	background-color: var(--color-card-shell);
+	background-image: none;
+	border-color: var(--shell-section-line);
+	border-width: var(--border-width);
+	border-radius: var(--radius-medium);
+}
+
+.shell-root .ui-card--bannered:hover {
+	border-color: var(--shell-accent-line);
+}
+
+.shell-root .ui-card-banner-emblem {
+	display: none;
+}
+
+.shell-root .ui-card--bannered > .text-title {
+	background-position-x: left;
+	background-position-y: center;
+	background-size: var(--shell-detail-icon) var(--shell-detail-icon);
+	min-height: var(--shell-detail-icon);
+	padding-left: var(--shell-hero-icon);
+	-unity-text-align: middle-left;
+	white-space: normal;
+}
+
+.shell-root .ui-card--food > .text-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-food.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--rest > .text-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-sleep.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--pc > .text-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-pc.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--software > .text-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-software.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--tournament > .text-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-trophy.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--business > .text-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-business.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--property > .text-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-home.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--bannered .text-secondary,
+.shell-root .ui-card--bannered .text-body {
+	background-color: rgba(0, 0, 0, 0);
+	color: var(--shell-label);
+}
+
+.shell-root .ui-card--bannered .button {
+	background-size: 100% 100%;
+	border-width: var(--border-width);
+	border-radius: var(--radius-small);
+	font-size: var(--font-size-body);
+	min-height: var(--touch-target);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.shell-root .ui-card--bannered {
+	background-image: none;
+	background-color: var(--color-surface);
+	border-color: var(--color-border);
+	border-width: 1px;
+	border-radius: var(--radius-medium);
+	padding-top: var(--space-3);
+}
+
+.shell-root .ui-card--bannered:hover {
+	background-color: var(--color-surface-raised);
+	border-color: var(--color-accent-line);
+	translate: 0 0;
+}
+
+.shell-root .ui-card--bannered > .ui-card-banner {
+	display: none;
+}
+
+.shell-root .ui-card--bannered > .text-title,
+.shell-root .ui-card--bannered > .text-primary {
+	background-position-x: left;
+	background-position-y: center;
+	background-size: 32px 32px;
+	min-height: 36px;
+	padding-left: 44px;
+	-unity-text-align: middle-left;
+	white-space: normal;
+	-unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.shell-root .ui-card--food > .text-primary {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-food.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--rest > .text-primary {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-sleep.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--pc > .text-primary {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-pc.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--software > .text-primary {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-software.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--tournament > .text-primary {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-trophy.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--business > .text-primary {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-business.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-root .ui-card--property > .text-primary {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-home.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}

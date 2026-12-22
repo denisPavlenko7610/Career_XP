@@ -47,6 +47,19 @@ namespace CareerXP.Tests
 			}
 		}
 
+		private static bool IsVisibleInScrollView(ScrollView scrollView, VisualElement target)
+		{
+			if (!scrollView.visible)
+			{
+				return false;
+			}
+
+			Rect viewport = scrollView.contentViewport.worldBound;
+			Rect targetBounds = target.worldBound;
+
+			return targetBounds.yMin <= viewport.yMax && targetBounds.yMax >= viewport.yMin;
+		}
+
 		private static GameState CreateState(long moneyMinor, int satiety = 80, int energy = 85)
 		{
 			return GameState.StartNew(
@@ -96,6 +109,7 @@ namespace CareerXP.Tests
 				Assert.AreEqual(localization.Get("action.card.locked.money"), host.Q<Label>(LifeRecoveryPanelView.FailureName(sandwichId)).text);
 				Assert.AreEqual("Cost: $2.00", host.Q<Label>(LifeRecoveryPanelView.CostName(sandwichId)).text);
 				Assert.AreEqual("Time: 15 min", host.Q<Label>(LifeRecoveryPanelView.TimeName(sandwichId)).text);
+				Assert.AreEqual("Time: 471 min", host.Q<Label>(LifeRecoveryPanelView.TimeName(ContentId.Create("classic.rest.2"))).text);
 				Assert.AreEqual("Satiety after action: 80 → 80", host.Q<Label>(LifeRecoveryPanelView.SatietyName(sandwichId)).text);
 
 				yield return localization.SetLocaleAsync("uk");
@@ -132,7 +146,86 @@ namespace CareerXP.Tests
 				Assert.AreEqual(0, state.Character.MoneyMinor);
 				Assert.AreEqual(98, state.Character.Satiety);
 				Assert.AreEqual(85, state.Character.Energy);
+				Assert.IsFalse(sandwichButton.enabledSelf, "The submitted option must stay busy until its result arrives");
+				Assert.IsTrue(
+					host.Q<Button>(LifeRecoveryPanelView.ButtonName(ContentId.Create("classic.rest.2"))).enabledSelf,
+					"An independent recovery option must remain available");
 			}
+		}
+
+		[UnityTest]
+		public IEnumerator Profile_QuickWorkAndStudy_NavigateToSectionsWithoutAdvancingTime()
+		{
+			yield return OpenMain();
+
+			SessionLifetimeScope scope = Object.FindObjectsByType<SessionLifetimeScope>()[0];
+			ClassicCatalogProvider catalogProvider = scope.Container.Resolve<ClassicCatalogProvider>();
+			yield return WaitForCatalog(catalogProvider);
+
+			GameSession session = scope.Container.Resolve<GameSession>();
+			GameState state = CreateState(15_000);
+			session.ReplaceState(new GameSessionState(state, 17, 1));
+			SessionShellScreen shell = Object.FindObjectsByType<SessionShellScreen>()[0];
+			ILocalizationService localization = scope.Container.Resolve<ILocalizationService>();
+			VisualElement root = shell.GetComponent<UIDocument>().rootVisualElement;
+			Button workButton = root.Q<Button>(ProfilePanelView.QuickWorkButtonName);
+			Button studyButton = root.Q<Button>(ProfilePanelView.QuickStudyButtonName);
+
+			Assert.IsNotNull(workButton);
+			Assert.IsNotNull(studyButton);
+			Assert.AreEqual("Work", workButton.text);
+			Assert.AreEqual("Study", studyButton.text);
+
+			yield return localization.SetLocaleAsync("uk");
+			yield return null;
+			Assert.AreEqual("Робота", workButton.text);
+			Assert.AreEqual("Навчання", studyButton.text);
+
+			yield return localization.SetLocaleAsync("ru");
+			yield return null;
+			Assert.AreEqual("Работа", workButton.text);
+			Assert.AreEqual("Обучение", studyButton.text);
+
+			yield return localization.SetLocaleAsync("en");
+			yield return null;
+			long startingMinutes = state.Clock.TotalMinutes;
+			ScrollView careerScroll = root.Q<ScrollView>("shell-career-scroll");
+			Submit(workButton);
+
+			for (int frame = 0; frame < 120 && shell.View.CurrentTabId != "classic.career"; frame++)
+			{
+				yield return null;
+			}
+
+			VisualElement requirements = root.Q<VisualElement>(CareerWorkPanelView.NextRequirementsName);
+
+			for (int frame = 0; frame < 120 && !IsVisibleInScrollView(careerScroll, requirements); frame++)
+			{
+				yield return null;
+			}
+
+			Assert.AreEqual("classic.career", shell.View.CurrentTabId);
+			Assert.IsTrue(IsVisibleInScrollView(careerScroll, requirements), "Work must open at the rank requirements");
+
+			Submit(root.Q<Button>(SessionShellView.TabButtonPrefix + "profile"));
+
+			for (int frame = 0; frame < 120 && shell.View.CurrentTabId != "classic.profile"; frame++)
+			{
+				yield return null;
+			}
+
+			Submit(studyButton);
+
+			for (int frame = 0; frame < 120 && !IsVisibleInScrollView(careerScroll, root.Q<VisualElement>(LearningPanelView.CourseListName)); frame++)
+			{
+				yield return null;
+			}
+
+			Assert.AreEqual("classic.career", shell.View.CurrentTabId);
+			Assert.IsTrue(
+				IsVisibleInScrollView(careerScroll, root.Q<VisualElement>(LearningPanelView.CourseListName)),
+				"Study must open at the course list");
+			Assert.AreEqual(startingMinutes, state.Clock.TotalMinutes, "Profile shortcuts must not advance game time");
 		}
 
 		[UnityTest]
@@ -175,12 +268,14 @@ namespace CareerXP.Tests
 			Assert.IsTrue(sleepButton.enabledSelf);
 			Submit(sleepButton);
 
-			for (int attempt = 0; attempt < 120 && state.Clock.TotalMinutes < 1020; attempt++)
+			for (int attempt = 0; attempt < 120 && state.Clock.TotalMinutes < 1011; attempt++)
 			{
 				yield return null;
 			}
 
-			Assert.AreEqual(1020, state.Clock.TotalMinutes);
+			Assert.AreEqual(ContentId.Create("classic.rest.2"), submitted.ActionId);
+			Assert.AreEqual(471, submitted.DurationMinutes);
+			Assert.AreEqual(1011, state.Clock.TotalMinutes);
 			Assert.AreEqual(85, state.Character.Energy);
 			Assert.AreEqual(profileTabId, view.CurrentTabId);
 		}
@@ -193,6 +288,7 @@ namespace CareerXP.Tests
 			SessionLifetimeScope scope = Object.FindObjectsByType<SessionLifetimeScope>()[0];
 			ClassicCatalogProvider catalogProvider = scope.Container.Resolve<ClassicCatalogProvider>();
 			yield return WaitForCatalog(catalogProvider);
+			ILocalizationService localization = scope.Container.Resolve<ILocalizationService>();
 
 			GameSession session = scope.Container.Resolve<GameSession>();
 			GameState state = CreateState(0, 100, 0);
@@ -207,11 +303,13 @@ namespace CareerXP.Tests
 			Assert.IsNotNull(failure);
 			Assert.IsFalse(foodButton.enabledSelf);
 			Assert.IsTrue(failure.resolvedStyle.display != DisplayStyle.None);
-			Assert.IsFalse(string.IsNullOrEmpty(failure.text));
+			Assert.AreEqual(localization.Get("action.card.locked.satiety.maximum"), failure.text);
 			Submit(foodButton);
 			yield return null;
 
 			Assert.AreEqual(100, state.Character.Satiety);
+			Assert.AreEqual(0, state.Character.MoneyMinor);
+			Assert.AreEqual(0, state.Character.Energy);
 			Assert.AreEqual(startingMinutes, state.Clock.TotalMinutes);
 		}
 	}

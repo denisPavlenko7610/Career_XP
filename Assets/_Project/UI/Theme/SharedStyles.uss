@@ -70,17 +70,29 @@
 
 .button {
 	min-height: var(--touch-target);
+	margin-left: 0;
+	margin-right: 0;
 	padding-left: var(--space-4);
 	padding-right: var(--space-4);
-	border-width: var(--border-width-focus);
+	border-width: var(--border-width);
 	border-color: transparent;
 	border-radius: var(--radius-small);
 	font-size: var(--font-size-body);
+	white-space: normal;
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+	transition-property: color, scale;
+	transition-duration: 0.12s, 0.08s;
+	transition-timing-function: ease-out;
+}
+
+.button:active {
+	scale: 0.98 0.98;
 }
 
 .button-primary {
 	background-color: var(--color-accent);
+	border-color: var(--color-accent-strong);
+	border-bottom-color: var(--color-accent-pressed);
 	color: var(--color-on-accent);
 }
 
@@ -100,44 +112,51 @@
 }
 
 .button-secondary:hover {
-	background-color: var(--color-surface);
+	background-color: var(--color-surface-hover);
+	border-color: var(--color-border-strong);
 }
 
 .button-secondary:active {
-	background-color: var(--color-background);
+	background-color: var(--color-surface);
 }
 
 .button-destructive {
-	background-color: var(--color-surface);
+	background-color: var(--color-negative-soft);
 	color: var(--color-negative);
 	border-color: var(--color-negative);
 }
 
 .button-destructive:hover {
-	background-color: var(--color-surface-raised);
+	background-color: var(--color-surface-hover);
 }
 
 .button-destructive:active {
-	background-color: var(--color-background);
+	background-color: var(--color-surface);
 }
 
 .button:focus {
 	border-color: var(--color-focus);
+	border-width: var(--border-width-focus);
 }
 
 .button:disabled {
-	background-color: var(--color-surface);
-	color: var(--color-text-secondary);
-	border-color: var(--color-border);
+	background-color: var(--color-surface-sunken);
+	color: var(--color-text-muted);
+	border-color: var(--color-border-subtle);
+	opacity: 1;
+	scale: 1 1;
 }
 
 .button-busy:disabled {
 	border-color: var(--color-accent);
+	color: var(--color-accent);
 }
 
 .surface {
 	background-color: var(--color-surface);
-	border-radius: var(--radius-small);
+	border-radius: var(--radius-medium);
+	border-width: var(--border-width);
+	border-color: var(--color-border-subtle);
 }
 
 .surface-raised {
@@ -146,8 +165,9 @@
 }
 
 .surface-warning {
-	background-color: var(--color-surface);
-	border-left-width: var(--border-width-focus);
+	background-color: var(--color-warning-soft);
+	border-radius: var(--radius-small);
+	border-left-width: var(--border-width-accent);
 	border-left-color: var(--color-warning);
 }
 
@@ -168,16 +188,28 @@
 }
 
 .action-card {
+	flex-shrink: 0;
 	margin-bottom: var(--space-3);
 	width: 100%;
+	border-left-width: var(--border-width-accent);
+	border-left-color: var(--color-accent-line);
+}
+
+.action-card > .text-title {
+	font-size: var(--font-size-card-title);
+	margin-bottom: var(--space-2);
 }
 
 .action-card-detail {
 	margin-bottom: var(--space-1);
+	color: var(--color-text-secondary);
 }
 
 .action-card-requirements {
 	margin-top: var(--space-2);
+	padding: var(--space-2);
+	background-color: var(--color-surface-sunken);
+	border-radius: var(--radius-small);
 }
 
 .action-card-requirement {
@@ -186,6 +218,9 @@
 
 .action-card-failure {
 	margin-top: var(--space-2);
+	padding: var(--space-2);
+	background-color: var(--color-warning-soft);
+	border-radius: var(--radius-small);
 }
 
 .action-card-failure-icon {
@@ -193,7 +228,7 @@
 }
 
 .action-card-perform {
-	margin-top: var(--space-2);
+	margin-top: var(--space-3);
 }
 
 .ui-card {
@@ -204,6 +239,8 @@
 .ui-stat-tile {
 	flex-grow: 1;
 	min-width: 0;
+	border-width: var(--border-width);
+	border-color: var(--color-border-subtle);
 }
 
 .ui-section {
@@ -220,10 +257,10 @@
 }
 
 .ui-separator {
-	background-color: var(--color-border);
+	background-color: var(--color-border-subtle);
 	height: var(--border-width);
-	margin-bottom: var(--space-2);
-	margin-top: var(--space-2);
+	margin-bottom: var(--space-3);
+	margin-top: var(--space-3);
 	min-height: var(--border-width);
 	width: 100%;
 }
@@ -240,27 +277,30 @@
 }
 
 .ui-status-icon--neutral {
-	background-color: var(--color-surface-raised);
-	color: var(--color-accent);
+	background-color: var(--color-info-soft);
+	color: var(--color-info);
 }
 
 .ui-status-icon--positive {
-	background-color: var(--color-surface);
+	background-color: var(--color-positive-soft);
 	color: var(--color-positive);
 }
 
 .ui-status-icon--warning {
-	background-color: var(--color-surface);
+	background-color: var(--color-warning-soft);
 	color: var(--color-warning);
 }
 
 .ui-status-icon--negative {
-	background-color: var(--color-surface);
+	background-color: var(--color-negative-soft);
 	color: var(--color-negative);
 }
 
 .ui-status-icon-glyph {
-	font-size: var(--font-size-body);
+	font-size: var(--font-size-small);
+	padding: 0;
+	margin: 0;
+	-unity-text-align: middle-center;
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
@@ -275,6 +315,7 @@
 	margin-left: var(--space-2);
 	min-width: 0;
 	white-space: normal;
+	font-size: var(--font-size-small);
 }
 
 .ui-icon {
@@ -303,23 +344,125 @@
 }
 
 .ui-need-bar-progress {
-	margin-bottom: var(--space-1);
+	margin-bottom: var(--space-2);
+	margin-left: 0;
+	margin-right: 0;
 	width: 100%;
 }
 
 .ui-need-bar-value {
 	margin-bottom: var(--space-1);
+	font-size: var(--font-size-small);
 }
 
 .ui-need-bar-direction {
 	align-items: center;
 	min-width: 0;
+	margin-bottom: var(--space-1);
 }
 
 .ui-need-bar-direction-glyph {
 	margin-right: var(--space-1);
+	color: var(--color-text-muted);
 }
 
 .ui-need-bar-direction-label {
 	white-space: normal;
+	font-size: var(--font-size-small);
+}
+
+.unity-progress-bar__background {
+	background-color: var(--color-track);
+	border-width: 0;
+	border-radius: var(--radius-pill);
+	min-height: var(--meter-height);
+	overflow: hidden;
+}
+
+.unity-progress-bar__progress {
+	background-color: var(--color-accent);
+	border-radius: var(--radius-pill);
+}
+
+.unity-progress-bar__title-container {
+	padding-left: var(--space-3);
+	padding-right: var(--space-3);
+	justify-content: center;
+}
+
+.unity-progress-bar__title {
+	-unity-text-align: middle-left;
+	color: var(--color-text-primary);
+	font-size: var(--font-size-small);
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.ui-need-bar-progress .unity-progress-bar__background {
+	min-height: 26px;
+}
+
+.unity-scroller--vertical {
+	width: 8px;
+	min-width: 8px;
+}
+
+.unity-scroller--vertical .unity-base-slider__tracker {
+	background-color: transparent;
+	border-width: 0;
+}
+
+.unity-scroller--vertical .unity-base-slider__dragger {
+	background-color: var(--color-border);
+	border-width: 0;
+	border-radius: var(--radius-pill);
+	width: 6px;
+	left: 1px;
+}
+
+.unity-scroller--vertical .unity-repeat-button {
+	display: none;
+}
+
+.unity-text-field__input,
+.unity-base-text-field__input {
+	background-color: var(--color-surface-sunken);
+	border-color: var(--color-border);
+	border-radius: var(--radius-small);
+	color: var(--color-text-primary);
+	padding-left: var(--space-3);
+	padding-right: var(--space-3);
+	min-height: 40px;
+}
+
+.unity-base-field__label {
+	color: var(--color-text-secondary);
+}
+
+.unity-base-popup-field__input,
+.unity-popup-field__input,
+.unity-enum-field__input {
+	background-color: var(--color-surface-raised);
+	border-color: var(--color-border);
+	border-radius: var(--radius-small);
+	color: var(--color-text-primary);
+	min-height: 40px;
+	padding-left: var(--space-3);
+}
+
+.unity-toggle__checkmark {
+	background-color: var(--color-surface-sunken);
+	border-color: var(--color-border-strong);
+	border-radius: 6px;
+	width: 22px;
+	height: 22px;
+}
+
+.unity-toggle__input:checked > .unity-toggle__checkmark {
+	background-color: var(--color-accent);
+	border-color: var(--color-accent);
+}
+
+.ui-status--empty {
+	display: none;
 }

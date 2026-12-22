@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-opacity="0.9" stop-color="#EAB308"/>
+      <stop offset="1" stop-color="#713F12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.2" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.45" stop-color="#182131" stop-opacity="0"/>
+      <stop offset="1" stop-color="#182131" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="120" fill="#0B1220"/>
+  <rect width="400" height="120" fill="url(#sky)"/>
+  <rect width="400" height="120" fill="url(#glow)"/>
+  <path d="M200 140 L-204 71 L-184 71Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L-170 -35 L-150 -35Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L-107 -128 L-87 -128Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L-22 -199 L-2 -199Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L80 -245 L100 -245Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L190 -260 L210 -260Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L300 -245 L320 -245Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L402 -199 L422 -199Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L487 -128 L507 -128Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L550 -35 L570 -35Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <path d="M200 140 L584 71 L604 71Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="243" cy="52" r="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="50" cy="63" r="1.5" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="280" cy="72" r="1" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="211" cy="66" r="1" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="110" cy="70" r="1" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="87" cy="54" r="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="390" cy="12" r="1" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="87" cy="5" r="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="74" cy="88" r="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="263" cy="10" r="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="112" cy="14" r="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="116" cy="39" r="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="90" cy="64" r="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <circle cx="208" cy="19" r="2" fill="#FEF08A" fill-opacity="0.7"/>
+  <rect width="400" height="120" fill="url(#fade)"/>
+</svg>

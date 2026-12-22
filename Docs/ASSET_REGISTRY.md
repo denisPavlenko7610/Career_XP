@@ -24,6 +24,41 @@ listed too. Backlog task: A00.05.
 | Kenney Music Jingles (OGG) | `Assets/ThirdParty/Audio/Music/kenney_music-jingles` | [kenney.nl/assets/music-jingles](https://kenney.nl/assets/music-jingles) | CC0 1.0, [legal code](https://creativecommons.org/publicdomain/zero/1.0/), text in `License.txt` | 2026-12-16 | Not required. Keep `License.txt`. |
 | Exploration Theme by Cleyton Kauffman (OGG) | `Assets/ThirdParty/Audio/Music/Exploration Theme` | [opengameart.org/content/exploration-theme](https://opengameart.org/content/exploration-theme), published 2026-02-22 | CC0 1.0, [legal code](http://creativecommons.org/publicdomain/zero/1.0/), as shown on the source page; `readme.txt` kept next to the file | 2026-12-16 | Not required; credit is appreciated by the author. Keep `readme.txt`. |
 | Google Mobile Ads Unity plugin 11.7.0 (AdMob, UMP consent) | `Assets/GoogleMobileAds` | [github.com/googleads/googleads-mobile-unity](https://github.com/googleads/googleads-mobile-unity), copied from the author's Planet_IO project | Apache License 2.0, text in `Assets/GoogleMobileAds/LICENSE` | 2026-12-16 | Not required. Keep `LICENSE`. Android only; the Windows and Web builds must not include it (backlog B10.06, B10.09). |
+| Flaticon icons, style Juicy Fish Flat by juicy_fish (27 PNG, 256 px) | `Assets/ThirdParty/UI/flaticon_juicy-fish-flat` | [flaticon.com/authors/juicy-fish/flat](https://www.flaticon.com/authors/juicy-fish/flat?author_id=313&type=standard); one source page per icon in [Flaticon icons](#flaticon-icons) | Flaticon License (free): "Free for personal and commercial purpose with attribution", checked on each icon page; [terms](https://www.flaticon.com/legal), License Agreement: free use requires crediting Flaticon and the author, and the icons must not be the main element of a resold item | 2026-12-21 | Required. In game: Settings, key `settings.credits.icons`. In store listings: "Icons by juicy_fish from flaticon.com". |
+
+## Flaticon icons
+
+Author: juicy_fish ([profile](https://www.flaticon.com/authors/juicy-fish)), style Juicy Fish Flat. License: Flaticon free license with attribution. Retrieved 2026-12-21 as 256 px PNG from `cdn-icons-png.flaticon.com`.
+
+| File | Source page |
+|------|-------------|
+| `fi-profile.png` | [self-employed_7820234](https://www.flaticon.com/free-icon/self-employed_7820234) |
+| `fi-wallet.png` | [wallet_12748406](https://www.flaticon.com/free-icon/wallet_12748406) |
+| `fi-pc.png` | [computer_3193546](https://www.flaticon.com/free-icon/computer_3193546) |
+| `fi-software.png` | [programming_10817310](https://www.flaticon.com/free-icon/programming_10817310) |
+| `fi-career.png` | [briefcase_18236593](https://www.flaticon.com/free-icon/briefcase_18236593) |
+| `fi-life.png` | [house_10725683](https://www.flaticon.com/free-icon/house_10725683) |
+| `fi-learning.png` | [graduation-cap_11149769](https://www.flaticon.com/free-icon/graduation-cap_11149769) |
+| `fi-settings.png` | [settings_4683465](https://www.flaticon.com/free-icon/settings_4683465) |
+| `fi-food.png` | [burger_8932645](https://www.flaticon.com/free-icon/burger_8932645) |
+| `fi-sleep.png` | [sleep-mode_14172266](https://www.flaticon.com/free-icon/sleep-mode_14172266) |
+| `fi-energy.png` | [energy-drink_5835639](https://www.flaticon.com/free-icon/energy-drink_5835639) |
+| `fi-xp.png` | [star_17069471](https://www.flaticon.com/free-icon/star_17069471) |
+| `fi-time.png` | [clock_9413638](https://www.flaticon.com/free-icon/clock_9413638) |
+| `fi-coin.png` | [coin_12748426](https://www.flaticon.com/free-icon/coin_12748426) |
+| `fi-bank.png` | [internet-banking_5950210](https://www.flaticon.com/free-icon/internet-banking_5950210) |
+| `fi-business.png` | [rocket_9733064](https://www.flaticon.com/free-icon/rocket_9733064) |
+| `fi-gig.png` | [paycheck_7376574](https://www.flaticon.com/free-icon/paycheck_7376574) |
+| `fi-tournament.png` | [trophy_9490019](https://www.flaticon.com/free-icon/trophy_9490019) |
+| `fi-course.png` | [open-book_12461423](https://www.flaticon.com/free-icon/open-book_12461423) |
+| `fi-rank.png` | [first-place_5551287](https://www.flaticon.com/free-icon/first-place_5551287) |
+| `fi-health.png` | [heart_17069463](https://www.flaticon.com/free-icon/heart_17069463) |
+| `fi-journal.png` | [notes_6988438](https://www.flaticon.com/free-icon/notes_6988438) |
+| `fi-lock.png` | [padlock_1990594](https://www.flaticon.com/free-icon/padlock_1990594) |
+| `fi-check.png` | [yes_9426997](https://www.flaticon.com/free-icon/yes_9426997) |
+| `fi-research.png` | [idea_4903318](https://www.flaticon.com/free-icon/idea_4903318) |
+| `fi-chip.png` | [chip_6404100](https://www.flaticon.com/free-icon/chip_6404100) |
+| `fi-property.png` | [house_11232176](https://www.flaticon.com/free-icon/house_11232176) |
 
 ## Fonts
 
@@ -36,9 +71,15 @@ listed too. Backlog task: A00.05.
   a modified copy must not use a Reserved Font Name.
 - Font license and contrast are re-checked in UI task `Tasks.md` (tokens, font license, contrast).
 
+## Room art
+
+`Assets/_Project/Art/Room/*.png` is original vector artwork drawn for this project with Claude (scene layers, day phases,
+option pictures and the `scene-*` pictures of the tabs, menu and dialogs), exported at three times the design size. No third-party material is used and no attribution is
+required.
+
 ## Candidate sources, not yet used
 
 | Source | Intended use | License status |
 |--------|--------------|----------------|
 | [DiceBear Lorelei](https://www.dicebear.com/styles/lorelei/) by Lisa Wischofsky | Character avatars | CC0 1.0 per the style page on 2026-12-16. Register each generated set, its seed and the library version when first used. |
-| [Flaticon packs](https://www.flaticon.com/packs) | Icons | Free license requires attribution and varies per pack. Check the pack page, record each icon here and add the attribution before use. Prefer a pack that allows commercial use without attribution or draw own icons. |
+| [Flaticon](https://www.flaticon.com) | More icons | Use only the Juicy Fish Flat style by juicy_fish so the set stays uniform. Check the icon page, add the icon to [Flaticon icons](#flaticon-icons) and keep the in-game credit. |

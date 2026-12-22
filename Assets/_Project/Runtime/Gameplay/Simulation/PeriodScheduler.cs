@@ -20,6 +20,110 @@ namespace CareerXP
 			BankAccountSnapshot bank,
 			Action<long, long, Money> interestAccrued)
 		{
+			return Process(
+				calendar,
+				fromMinute,
+				toMinute,
+				bank,
+				HousingSnapshot.Starting,
+				Money.Zero,
+				interestAccrued,
+				null,
+				out HousingSnapshot housingAfter,
+				out Money walletAfter);
+		}
+
+		public static BankAccountSnapshot Process(
+			GameCalendar calendar,
+			long fromMinute,
+			long toMinute,
+			BankAccountSnapshot bank,
+			HousingSnapshot housing,
+			Money wallet,
+			Action<long, long, Money> interestAccrued,
+			Action<long, Money> rentPaid,
+			out HousingSnapshot housingAfter,
+			out Money walletAfter)
+		{
+			return Process(
+				calendar,
+				fromMinute,
+				toMinute,
+				bank,
+				housing,
+				wallet,
+				TransportSnapshot.Empty,
+				null,
+				null,
+				interestAccrued,
+				rentPaid,
+				null,
+				null,
+				BusinessSnapshot.Empty,
+				null,
+				null,
+				out housingAfter,
+				out walletAfter);
+		}
+
+		public static BankAccountSnapshot Process(
+			GameCalendar calendar,
+			long fromMinute,
+			long toMinute,
+			BankAccountSnapshot bank,
+			HousingSnapshot housing,
+			Money wallet,
+			TransportSnapshot transport,
+			ContentCatalog<HousingDefinition> housingCatalog,
+			ContentCatalog<TransportDefinition> transportCatalog,
+			Action<long, long, Money> interestAccrued,
+			Action<long, Money> rentPaid,
+			Action<long, ContentId, Money> housingMaintenancePaid,
+			Action<long, ContentId, Money> transportMaintenancePaid,
+			out HousingSnapshot housingAfter,
+			out Money walletAfter)
+		{
+			return Process(
+				calendar,
+				fromMinute,
+				toMinute,
+				bank,
+				housing,
+				wallet,
+				transport,
+				housingCatalog,
+				transportCatalog,
+				interestAccrued,
+				rentPaid,
+				housingMaintenancePaid,
+				transportMaintenancePaid,
+				BusinessSnapshot.Empty,
+				null,
+				null,
+				out housingAfter,
+				out walletAfter);
+		}
+
+		public static BankAccountSnapshot Process(
+			GameCalendar calendar,
+			long fromMinute,
+			long toMinute,
+			BankAccountSnapshot bank,
+			HousingSnapshot housing,
+			Money wallet,
+			TransportSnapshot transport,
+			ContentCatalog<HousingDefinition> housingCatalog,
+			ContentCatalog<TransportDefinition> transportCatalog,
+			Action<long, long, Money> interestAccrued,
+			Action<long, Money> rentPaid,
+			Action<long, ContentId, Money> housingMaintenancePaid,
+			Action<long, ContentId, Money> transportMaintenancePaid,
+			BusinessSnapshot businesses,
+			ContentCatalog<BusinessDefinition> businessCatalog,
+			Action<long, BusinessMonthlyReport> businessMonthClosed,
+			out HousingSnapshot housingAfter,
+			out Money walletAfter)
+		{
 			if (calendar == null)
 			{
 				throw new ArgumentNullException(nameof(calendar));
@@ -35,13 +139,17 @@ namespace CareerXP
 				throw new ArgumentOutOfRangeException(nameof(toMinute), toMinute, "toMinute must not be before fromMinute");
 			}
 
-			if (bank == null)
+			BankAccount account = null;
+
+			if (bank != null)
 			{
-				return null;
+				account = new BankAccount(new Wallet(Money.Zero));
+				account.Restore(bank);
 			}
 
-			BankAccount account = new BankAccount(new Wallet(Money.Zero));
-			account.Restore(bank);
+			HousingSnapshot currentHousing = housing ?? HousingSnapshot.Starting;
+			TransportSnapshot currentTransport = transport ?? TransportSnapshot.Empty;
+			Money currentWallet = wallet;
 			long currentMinute = fromMinute;
 
 			while (currentMinute < toMinute)
@@ -50,16 +158,31 @@ namespace CareerXP
 				long minutesToHour = calendar.MinutesUntilNext(ClockPeriod.Hour, currentMinute);
 				long minutesToDay = calendar.MinutesUntilNext(ClockPeriod.Day, currentMinute);
 				long minutesToMonth = calendar.MinutesUntilNext(ClockPeriod.Month, currentMinute);
-				long step = Math.Min(remainingMinutes, Math.Min(minutesToHour, Math.Min(minutesToDay, minutesToMonth)));
+				long minutesToRent = long.MaxValue;
+
+				if (currentHousing.HasRental)
+				{
+					if (currentHousing.NextRentPaymentMinute <= currentMinute)
+					{
+						throw new InvalidOperationException("The rent payment date must be after the current time");
+					}
+
+					minutesToRent = currentHousing.NextRentPaymentMinute - currentMinute;
+				}
+
+				long step = Math.Min(remainingMinutes, Math.Min(minutesToHour, Math.Min(minutesToDay, Math.Min(minutesToMonth, minutesToRent))));
 
 				currentMinute += step;
+				bool processMonthClose = step == minutesToMonth;
+				bool processMonthlyMaintenance = false;
+				long closedMonth = processMonthClose ? currentMinute / calendar.MinutesPerMonth : 0;
 
-				if (step == minutesToMonth)
+				if (processMonthClose && account != null)
 				{
-					long closedMonth = currentMinute / calendar.MinutesPerMonth;
-
 					if (closedMonth > account.LastInterestMonth)
 					{
+						processMonthlyMaintenance = true;
+
 						if (!account.TryAccrueMonthlyInterest(closedMonth, out Money interest))
 						{
 							throw new OverflowException("monthly interest would exceed the maximum deposit balance");
@@ -71,9 +194,129 @@ namespace CareerXP
 						}
 					}
 				}
+
+				if (step == minutesToRent)
+				{
+					Money rent = Money.FromCents(currentHousing.MonthlyRentMinor);
+
+					if (currentWallet.TrySubtract(rent, out Money balanceAfterRent))
+					{
+						currentWallet = balanceAfterRent;
+						rentPaid?.Invoke(currentMinute, rent);
+
+						if (currentMinute > long.MaxValue - calendar.MinutesPerMonth)
+						{
+							currentHousing = new HousingSnapshot(
+								HousingSnapshot.Starting.ActiveHousingId,
+								0,
+								0,
+								currentHousing.OwnedHousingIds);
+						}
+						else
+						{
+							currentHousing = new HousingSnapshot(
+								currentHousing.ActiveHousingId,
+								currentHousing.MonthlyRentMinor,
+								currentMinute + calendar.MinutesPerMonth,
+								currentHousing.OwnedHousingIds);
+						}
+					}
+					else
+					{
+						currentHousing = new HousingSnapshot(
+							HousingSnapshot.Starting.ActiveHousingId,
+							0,
+							0,
+							currentHousing.OwnedHousingIds);
+					}
+				}
+
+				if (processMonthClose && businessCatalog != null)
+				{
+					Wallet businessWallet = new Wallet(currentWallet);
+					bool businessProcessed = BusinessMonthlyPeriodProcessor.TryProcess(
+						calendar,
+						currentMinute,
+						businesses ?? BusinessSnapshot.Empty,
+						businessCatalog,
+						businessWallet,
+						out BusinessMonthlyReport report);
+
+					if (!businessProcessed)
+					{
+						throw new InvalidOperationException("monthly business settlement could not be applied to the wallet");
+					}
+
+					currentWallet = businessWallet.Balance;
+					businessMonthClosed?.Invoke(closedMonth, report);
+				}
+
+				if (processMonthlyMaintenance)
+				{
+					currentWallet = ChargeMonthlyMaintenance(
+						currentWallet,
+						closedMonth,
+						currentHousing,
+						currentTransport,
+						housingCatalog,
+						transportCatalog,
+						housingMaintenancePaid,
+						transportMaintenancePaid);
+				}
 			}
 
-			return account.Capture();
+			housingAfter = currentHousing;
+			walletAfter = currentWallet;
+
+			return account != null ? account.Capture() : null;
+		}
+
+		private static Money ChargeMonthlyMaintenance(
+			Money wallet,
+			long closedMonth,
+			HousingSnapshot housing,
+			TransportSnapshot transport,
+			ContentCatalog<HousingDefinition> housingCatalog,
+			ContentCatalog<TransportDefinition> transportCatalog,
+			Action<long, ContentId, Money> housingMaintenancePaid,
+			Action<long, ContentId, Money> transportMaintenancePaid)
+		{
+			Money currentWallet = wallet;
+
+			if (housingCatalog != null)
+			{
+				foreach (ContentId housingId in housing.OwnedHousingIds)
+				{
+					if (!housingCatalog.TryGet(housingId, out HousingDefinition definition) || definition.MaintenanceMinorMonthly <= 0)
+					{
+						continue;
+					}
+
+					Money maintenance = Money.FromCents(definition.MaintenanceMinorMonthly);
+
+					if (currentWallet.TrySubtract(maintenance, out Money balanceAfterMaintenance))
+					{
+						currentWallet = balanceAfterMaintenance;
+						housingMaintenancePaid?.Invoke(closedMonth, housingId, maintenance);
+					}
+				}
+			}
+
+			if (transportCatalog != null
+				&& transport.ActiveTransportId.HasValue
+				&& transportCatalog.TryGet(transport.ActiveTransportId.Value, out TransportDefinition transportDefinition)
+				&& transportDefinition.MaintenanceMinorMonthly > 0)
+			{
+				Money maintenance = Money.FromCents(transportDefinition.MaintenanceMinorMonthly);
+
+				if (currentWallet.TrySubtract(maintenance, out Money balanceAfterMaintenance))
+				{
+					currentWallet = balanceAfterMaintenance;
+					transportMaintenancePaid?.Invoke(closedMonth, transport.ActiveTransportId.Value, maintenance);
+				}
+			}
+
+			return currentWallet;
 		}
 	}
 }

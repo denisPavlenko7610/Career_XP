@@ -1,0 +1,155 @@
+.split-panel {
+	flex-direction: row;
+	align-items: flex-start;
+	width: 100%;
+	flex-shrink: 0;
+}
+
+.split-picture {
+	width: 42%;
+	height: 540px;
+	flex-shrink: 0;
+	margin-right: var(--space-6);
+	border-radius: var(--radius-large);
+	justify-content: flex-end;
+	-unity-background-scale-mode: scale-and-crop;
+}
+
+.split-picture--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-food.png");
+}
+
+.split-picture--rest {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-rest.png");
+}
+
+.split-picture--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-pc.png");
+}
+
+.split-picture > Label {
+	margin: var(--space-4);
+	padding: var(--space-2) var(--space-4);
+	align-self: flex-start;
+	border-radius: var(--radius-small);
+	background-color: var(--color-overlay);
+	color: var(--color-text-primary);
+	font-size: var(--font-size-title);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.split-content {
+	flex-grow: 1;
+	flex-shrink: 1;
+	flex-basis: 0;
+	min-width: 0;
+}
+
+.shell-root--compact .split-panel {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.shell-root--compact .split-picture {
+	width: 100%;
+	height: 180px;
+	margin: 0 0 var(--space-3) 0;
+}
+
+.shell-root--compact .split-content {
+	flex-basis: auto;
+}
+
+.sub-tabs {
+	flex-direction: row;
+	flex-shrink: 0;
+	margin-bottom: var(--space-2);
+}
+
+.sub-tab {
+	min-height: var(--touch-target);
+	margin: 0 var(--space-6) 0 0;
+	padding: 0;
+	background-color: transparent;
+	border-width: 0;
+	border-bottom-width: var(--border-width-accent);
+	border-color: transparent;
+	border-radius: 0;
+	color: var(--color-text-secondary);
+	font-size: var(--font-size-body);
+}
+
+.sub-tab:hover,
+.sub-tab:focus {
+	color: var(--color-text-primary);
+	border-bottom-color: var(--color-focus);
+}
+
+.sub-tab--selected {
+	color: var(--color-accent);
+	border-bottom-color: var(--color-accent);
+}
+
+#life-recovery-title,
+#life-recovery-food-title,
+#life-recovery-rest-title,
+#pc-equipment-title,
+#pc-equipment-presets-title,
+#pc-equipment-balance {
+	display: none;
+}
+
+.life-recovery-section,
+.life-recovery-list,
+.pc-equipment-presets,
+.pc-equipment-slots {
+	flex-direction: column;
+	flex-shrink: 0;
+	margin: 0;
+	padding: 0;
+	border-width: 0;
+	background-color: transparent;
+}
+
+.pc-equipment-slot {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	padding: var(--space-2) 0;
+	border-bottom-width: var(--border-width);
+	border-color: var(--color-border);
+	flex-shrink: 0;
+}
+
+.pc-equipment-slot > Label {
+	margin: 0 var(--space-3) 0 0;
+	white-space: normal;
+	font-size: var(--font-size-small);
+	color: var(--color-text-secondary);
+}
+
+.pc-equipment-slot > .text-title {
+	font-size: var(--font-size-card-title);
+	color: var(--color-text-primary);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.pc-equipment-toggle {
+	margin: 0 0 0 auto;
+	min-height: 32px;
+	padding: 0 var(--space-2);
+	background-color: transparent;
+	border-width: 0;
+	color: var(--color-text-secondary);
+	font-size: var(--font-size-small);
+}
+
+.pc-equipment-toggle:hover,
+.pc-equipment-toggle:focus {
+	color: var(--color-accent);
+}
+
+.shell-root .pc-equipment-slot > .ui-card--bannered.ui-row {
+	padding: var(--space-1) 0;
+	border-bottom-width: 0;
+}

@@ -12,14 +12,23 @@ and a 100-row `ListView`.
 |----------|-------|--------|
 | Editor (Play mode) | n/a | Layout, Noto font, Ukrainian and Russian text, button presses and language cycle verified; 501 EditMode and PlayMode tests pass |
 | Windows standalone | `Builds/UiProbe-Windows` built, 134 MB | Starts and stays running; the player log has no exception. Pointer and scroll were not exercised by hand |
-| Web | `Builds/UiProbe-Web` (16.8 MB, Brotli); `Builds/Verification/IssueAudit-20261217/WebGL-Addressables-Verified` | Mouse click and wheel were verified on the earlier build; the new build contains the WebGL GameData bundle. Touch not exercised |
-| Android | `Builds/Verification/IssueAudit-20261217/Android-UiProbe-Restored.apk` (53,689,869 bytes) | Project `BuildCommand` succeeded; touch and scrolling remain untested on a device |
+| Web | `Builds/Web` (Brotli; provenance: 2026-12-16, Unity 7000.0.0b1, Pipeline 1.1.0); `Builds/Verification/IssueAudit-20261217/WebGL-Addressables-Verified` | Mouse click and wheel were verified on the earlier build; the new build contains the WebGL GameData bundle. Touch not exercised |
+| Android | `Builds/Verification/IssueAudit-20261217/Android-UiProbe-Restored.apk` (53,689,869 bytes) | Project `BuildCommand` succeeded; Unity’s bundled ADB 37.0.1 runs, but no device is attached and no emulator executable is installed; touch and scrolling remain untested |
 
 A01.07 stays open until Windows pointer/scroll, Android touch/scroll and Web touch are checked on real test builds.
 
 Workspace check on 2026-12-18: Unity CLI 1.4.0 is current, `unity status` returned `STATUS_NO_INSTANCES`, and
 PowerShell could not resolve `adb` on `PATH`. No new build or interactive input check was performed; the existing build
 results above remain the latest recorded evidence, and A01.07 remains open.
+
+Workspace check on 2026-12-22: the Career_XP Editor (Unity 7000.0.0b2, Pipeline 1.2.0) is running in Edit mode and
+reachable through Unity Pipeline. The Windows executable and Web index currently on disk are dated 2026-12-16; Web
+provenance records Unity 7000.0.0b1 and Pipeline 1.1.0. `adb` is not on `PATH`, and neither `ANDROID_HOME` nor
+`ANDROID_SDK_ROOT` is set; however, Unity’s bundled Android SDK contains ADB 37.0.1. Its `devices -l` query returned
+no attached devices, and that SDK has no emulator executable. The focused Editor PlayMode run of `UiProbeSceneTests`
+passed 10/10 tests; Console ground truth reported zero errors and no compilation failure. No fresh test build or
+real-build interaction check was performed in this workspace session; Windows pointer/scroll, Web touch, and Android
+touch/scroll remain pending, and A01.07 stays open.
 
 ## Web findings
 

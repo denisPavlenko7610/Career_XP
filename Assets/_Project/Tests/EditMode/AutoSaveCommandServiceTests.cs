@@ -25,6 +25,11 @@ namespace CareerXP.Tests
 				return Task.FromResult(SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound));
 			}
 
+			public Task<SaveResult<GameSessionSaveData>> LoadBackupAsync(System.Threading.CancellationToken cancellationToken = default)
+			{
+				return Task.FromResult(SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound));
+			}
+
 			public Task<SaveResult<GameSessionSaveData>> SaveAsync(GameSessionSaveData data, System.Threading.CancellationToken cancellationToken = default)
 			{
 				SaveCalls++;
@@ -189,6 +194,85 @@ namespace CareerXP.Tests
 			Assert.AreEqual(8750, savePort.LastData.Character.Money.Cents);
 			CollectionAssert.Contains(savePort.LastData.Equipment.OwnedItemIds, cpuUpgrade.Id);
 			CollectionAssert.Contains(savePort.LastData.Equipment.EquippedItemIds, cpuUpgrade.Id);
+			Assert.AreEqual(1, savePort.SaveCalls);
+		}
+
+		[Test]
+		public async Task SuccessfulBusinessPurchase_SavesOwnershipAndPurchaseExpense()
+		{
+			BusinessDefinition business = Catalog.Businesses.Get(ContentId.Create("classic.business.01"));
+			GameState state = NewGame(business.SetupCostMinor);
+			state.Career.Restore(new CareerProgressionSnapshot(business.RequiredRankId, new ContentId[0], 0));
+			GameSession session = CreateSession(state);
+			BusinessPurchaseCommandHandler handler = new BusinessPurchaseCommandHandler(state, Catalog.Businesses, Catalog.Ranks);
+			FakeSavePort savePort = new FakeSavePort();
+			AutoSaveCommandService service = new AutoSaveCommandService(savePort);
+
+			AutoSaveCommandResult result = await service.HandleAsync(
+				session,
+				handler,
+				new PurchaseBusinessCommand(business.Id, Guid.NewGuid()));
+
+			Assert.IsTrue(result.CommandResult.Succeeded);
+			Assert.AreEqual(SaveStatus.Succeeded, result.SaveStatus);
+			Assert.AreEqual(0, savePort.LastData.Character.Money.Cents);
+			Assert.AreEqual(1, savePort.LastData.Businesses.OwnedBusinesses.Count);
+			Assert.AreEqual(business.Id, savePort.LastData.Businesses.OwnedBusinesses[0].BusinessId);
+			Assert.AreEqual(BusinessSnapshot.PlayerOwnerId, savePort.LastData.Businesses.OwnedBusinesses[0].OwnerId);
+			Assert.AreEqual(1, savePort.LastData.FinancialJournal.Entries.Count);
+			Assert.AreEqual("finance.journal.source.business_purchase", savePort.LastData.FinancialJournal.Entries[0].SourceKey);
+			Assert.AreEqual(1, savePort.SaveCalls);
+		}
+
+		[Test]
+		public async Task SuccessfulBusinessUpgrade_SavesNewLevelAndUpgradeExpense()
+		{
+			BusinessDefinition business = Catalog.Businesses.Get(ContentId.Create("classic.business.01"));
+			long upgradeCostMinor = business.GetUpgradeCostMinor(2);
+			GameState state = NewGame(upgradeCostMinor);
+			state.Businesses.TryPurchase(business.Id, BusinessSnapshot.PlayerOwnerId, 0);
+			GameSession session = CreateSession(state);
+			BusinessUpgradeCommandHandler handler = new BusinessUpgradeCommandHandler(state, Catalog.Businesses);
+			FakeSavePort savePort = new FakeSavePort();
+			AutoSaveCommandService service = new AutoSaveCommandService(savePort);
+
+			AutoSaveCommandResult result = await service.HandleAsync(
+				session,
+				handler,
+				new UpgradeBusinessCommand(business.Id, Guid.NewGuid()));
+
+			Assert.IsTrue(result.CommandResult.Succeeded, result.CommandResult.ToString());
+			Assert.AreEqual(SaveStatus.Succeeded, result.SaveStatus);
+			Assert.AreEqual(0, savePort.LastData.Character.Money.Cents);
+			Assert.AreEqual(2, savePort.LastData.Businesses.OwnedBusinesses[0].Level);
+			Assert.AreEqual(1, savePort.LastData.FinancialJournal.Entries.Count);
+			Assert.AreEqual("finance.journal.source.business_upgrade", savePort.LastData.FinancialJournal.Entries[0].SourceKey);
+			Assert.AreEqual(upgradeCostMinor, savePort.LastData.FinancialJournal.Entries[0].AmountCents);
+			Assert.AreEqual(1, savePort.SaveCalls);
+		}
+
+		[Test]
+		public async Task SuccessfulCorporationOpening_SavesCreatedMilestone()
+		{
+			GameState state = NewGame(Catalog.CorporationRequirements.MinimumCapitalMinor);
+			state.Businesses.TryPurchase(ContentId.Create("classic.business.01"), BusinessSnapshot.PlayerOwnerId, state.Clock.TotalMinutes);
+			state.Businesses.TryPurchase(ContentId.Create("classic.business.02"), BusinessSnapshot.PlayerOwnerId, state.Clock.TotalMinutes);
+			state.Businesses.TryPurchase(ContentId.Create("classic.business.03"), BusinessSnapshot.PlayerOwnerId, state.Clock.TotalMinutes);
+			GameSession session = CreateSession(state);
+			OpenCorporationCommandHandler handler = new OpenCorporationCommandHandler(state, Catalog.CorporationRequirements);
+			FakeSavePort savePort = new FakeSavePort();
+			AutoSaveCommandService service = new AutoSaveCommandService(savePort);
+
+			AutoSaveCommandResult result = await service.HandleAsync(
+				session,
+				handler,
+				new OpenCorporationCommand(Guid.NewGuid()));
+
+			Assert.IsTrue(result.CommandResult.Succeeded, result.CommandResult.ToString());
+			Assert.AreEqual(SaveStatus.Succeeded, result.SaveStatus);
+			Assert.IsTrue(savePort.LastData.Corporation.IsCreated);
+			Assert.AreEqual(state.Clock.TotalMinutes, savePort.LastData.Corporation.CreatedAtMinute);
+			Assert.AreEqual(Catalog.CorporationRequirements.MinimumCapitalMinor, savePort.LastData.Character.Money.Cents);
 			Assert.AreEqual(1, savePort.SaveCalls);
 		}
 

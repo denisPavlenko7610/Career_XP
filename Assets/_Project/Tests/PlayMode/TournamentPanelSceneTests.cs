@@ -28,6 +28,11 @@ namespace CareerXP.Tests
 				return Task.FromResult(SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound));
 			}
 
+			public Task<SaveResult<GameSessionSaveData>> LoadBackupAsync(CancellationToken cancellationToken = default)
+			{
+				return Task.FromResult(SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound));
+			}
+
 			public Task<SaveResult<GameSessionSaveData>> SaveAsync(
 				GameSessionSaveData data,
 				CancellationToken cancellationToken = default)

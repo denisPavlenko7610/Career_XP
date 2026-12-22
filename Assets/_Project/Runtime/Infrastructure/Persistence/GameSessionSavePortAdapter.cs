@@ -16,9 +16,21 @@ namespace CareerXP.Infrastructure.Persistence
 			_savePort = savePort ?? throw new ArgumentNullException(nameof(savePort));
 		}
 
-		public async Task<SaveResult<GameSessionSaveData>> LoadAsync(CancellationToken cancellationToken = default)
+		public Task<SaveResult<GameSessionSaveData>> LoadAsync(CancellationToken cancellationToken = default)
 		{
-			SaveResult<SaveData> result = await _savePort.LoadAsync(cancellationToken);
+			return LoadCoreAsync(false, cancellationToken);
+		}
+
+		public Task<SaveResult<GameSessionSaveData>> LoadBackupAsync(CancellationToken cancellationToken = default)
+		{
+			return LoadCoreAsync(true, cancellationToken);
+		}
+
+		private async Task<SaveResult<GameSessionSaveData>> LoadCoreAsync(bool loadBackup, CancellationToken cancellationToken)
+		{
+			SaveResult<SaveData> result = loadBackup
+				? await _savePort.LoadBackupAsync(cancellationToken)
+				: await _savePort.LoadAsync(cancellationToken);
 
 			if (!result.Succeeded)
 			{
@@ -27,7 +39,7 @@ namespace CareerXP.Infrastructure.Persistence
 
 			SaveData data = result.Data;
 
-			if (data == null || data.clock == null || data.character == null || data.wallet == null || data.bank == null)
+			if (data == null || data.clock == null || data.character == null || data.wallet == null || data.bank == null || data.housing == null || data.transport == null || data.adRewards == null)
 			{
 				return SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
 			}
@@ -74,6 +86,15 @@ namespace CareerXP.Infrastructure.Persistence
 				Money.FromCents(data.bank.minimumBalanceThisMonthCents),
 				data.bank.lastInterestMonth);
 			FinancialJournalSnapshot financialJournal = ToFinancialJournalSnapshot(data.financialTransactions);
+			HousingSnapshot housing = new HousingSnapshot(
+				ContentId.Create(data.housing.activeHousingId),
+				data.housing.monthlyRentMinor,
+				data.housing.nextRentPaymentMinute,
+				ToContentIds(data.housing.ownedHousingIds));
+			TransportSnapshot transport = new TransportSnapshot(
+				string.IsNullOrEmpty(data.transport.activeTransportId) ? (ContentId?)null : ContentId.Create(data.transport.activeTransportId));
+			BusinessSnapshot businesses = new BusinessSnapshot(ToBusinessOwnershipSnapshots(data.ownedBusinesses));
+			CorporationSnapshot corporation = new CorporationSnapshot(data.corporationCreated, data.corporationCreatedAtMinute);
 
 			GameSessionSaveData sessionData = new GameSessionSaveData(
 				data.contentVersion,
@@ -87,7 +108,13 @@ namespace CareerXP.Infrastructure.Persistence
 				software,
 				courses,
 				bank,
-				financialJournal);
+				financialJournal,
+				housing,
+				transport,
+				businesses,
+				corporation,
+				ToProcessedOperationIds(data.processedOperationIds),
+				new AdRewardSnapshot(data.adRewards.utcDay, data.adRewards.count, ToProcessedOperationIds(data.adRewards.claimIds)));
 
 			return SaveResult<GameSessionSaveData>.Success(sessionData);
 		}
@@ -147,7 +174,30 @@ namespace CareerXP.Infrastructure.Persistence
 				},
 				financialTransactions = ToFinancialTransactionData(data.FinancialJournal),
 				tournamentCooldowns = ToTournamentCooldownData(data.Career),
-				tournamentRewardOperationIds = ToTournamentRewardOperationIds(data.Career)
+				tournamentRewardOperationIds = ToTournamentRewardOperationIds(data.Career),
+				processedOperationIds = ToProcessedOperationIdStrings(data.ProcessedOperationIds),
+				housing = new SaveHousingData
+				{
+					activeHousingId = data.Housing.ActiveHousingId.Value,
+					monthlyRentMinor = data.Housing.MonthlyRentMinor,
+					nextRentPaymentMinute = data.Housing.NextRentPaymentMinute,
+					ownedHousingIds = ToHousingIdStrings(data.Housing)
+				},
+				transport = new SaveTransportData
+				{
+					activeTransportId = data.Transport.ActiveTransportId.HasValue
+						? data.Transport.ActiveTransportId.Value.Value
+						: string.Empty
+				},
+				ownedBusinesses = ToBusinessData(data.Businesses),
+				corporationCreated = data.Corporation.IsCreated,
+				corporationCreatedAtMinute = data.Corporation.CreatedAtMinute,
+				adRewards = new SaveAdRewardData
+				{
+					utcDay = data.AdRewards.UtcDay,
+					count = data.AdRewards.Count,
+					claimIds = ToProcessedOperationIdStrings(data.AdRewards.ClaimIds)
+				}
 			};
 
 			try
@@ -190,6 +240,30 @@ namespace CareerXP.Infrastructure.Persistence
 			return operationIds;
 		}
 
+		private static Guid[] ToProcessedOperationIds(string[] operationIds)
+		{
+			Guid[] result = new Guid[operationIds.Length];
+
+			for (int index = 0; index < operationIds.Length; index++)
+			{
+				result[index] = Guid.ParseExact(operationIds[index], "N");
+			}
+
+			return result;
+		}
+
+		private static string[] ToProcessedOperationIdStrings(IReadOnlyList<Guid> operationIds)
+		{
+			string[] result = new string[operationIds.Count];
+
+			for (int index = 0; index < operationIds.Count; index++)
+			{
+				result[index] = operationIds[index].ToString("N");
+			}
+
+			return result;
+		}
+
 		private static ContentId[] ToContentIds(string[] itemIds)
 		{
 			ContentId[] ids = new ContentId[itemIds.Length];
@@ -200,6 +274,54 @@ namespace CareerXP.Infrastructure.Persistence
 			}
 
 			return ids;
+		}
+
+		private static string[] ToHousingIdStrings(HousingSnapshot housing)
+		{
+			string[] ids = new string[housing.OwnedHousingIds.Count];
+
+			for (int index = 0; index < housing.OwnedHousingIds.Count; index++)
+			{
+				ids[index] = housing.OwnedHousingIds[index].Value;
+			}
+
+			return ids;
+		}
+
+		private static BusinessOwnershipSnapshot[] ToBusinessOwnershipSnapshots(SaveBusinessData[] businesses)
+		{
+			BusinessOwnershipSnapshot[] snapshots = new BusinessOwnershipSnapshot[businesses.Length];
+
+			for (int index = 0; index < businesses.Length; index++)
+			{
+				SaveBusinessData business = businesses[index];
+				snapshots[index] = new BusinessOwnershipSnapshot(
+					ContentId.Create(business.businessId),
+					business.level,
+					ContentId.Create(business.ownerId),
+					business.acquiredAtMinute);
+			}
+
+			return snapshots;
+		}
+
+		private static SaveBusinessData[] ToBusinessData(BusinessSnapshot businesses)
+		{
+			SaveBusinessData[] saveData = new SaveBusinessData[businesses.OwnedBusinesses.Count];
+
+			for (int index = 0; index < businesses.OwnedBusinesses.Count; index++)
+			{
+				BusinessOwnershipSnapshot business = businesses.OwnedBusinesses[index];
+				saveData[index] = new SaveBusinessData
+				{
+					businessId = business.BusinessId.Value,
+					level = business.Level,
+					ownerId = business.OwnerId.Value,
+					acquiredAtMinute = business.AcquiredAtMinute
+				};
+			}
+
+			return saveData;
 		}
 
 		private static string[] ToEquipmentIdStrings(IReadOnlyList<ContentId> itemIds)

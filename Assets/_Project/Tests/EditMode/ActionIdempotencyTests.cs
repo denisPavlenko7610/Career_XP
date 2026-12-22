@@ -98,6 +98,42 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Ledger_ReplaysSuccessfulOperationAfterCapacityEvictionAndSnapshotRestore()
+		{
+			GameState state = NewGame();
+			OperationLedger ledger = new OperationLedger(state);
+			Guid successfulOperationId = Guid.NewGuid();
+			Guid refusedOperationId = Guid.NewGuid();
+			ledger.Record(successfulOperationId, CommandResult.Success(state.Clock.TotalMinutes, 100, 5));
+			ledger.Record(
+				refusedOperationId,
+				CommandResult.Refused(
+					CommandStatus.CourseNotOwned,
+					RequirementFailure.None,
+					ContentId.Create("test.course.refused"),
+					state.Clock.TotalMinutes));
+
+			for (int index = 0; index < OperationLedger.DefaultCapacity; index++)
+			{
+				ledger.Record(Guid.NewGuid(), CommandResult.Success(state.Clock.TotalMinutes));
+			}
+
+			Assert.AreEqual(OperationLedger.DefaultCapacity, ledger.Count);
+			Assert.AreEqual(OperationLedger.DefaultCapacity + 1, state.Capture().ProcessedOperationIds.Count);
+			Assert.Throws<ArgumentException>(() => ledger.Record(Guid.Empty, CommandResult.Success(state.Clock.TotalMinutes)));
+
+			GameState restoredState = NewGame();
+			restoredState.Restore(state.Capture());
+			OperationLedger restoredLedger = new OperationLedger(restoredState);
+
+			Assert.IsTrue(restoredLedger.TryGet(successfulOperationId, out CommandResult replay));
+			Assert.IsTrue(replay.IsReplay);
+			Assert.AreEqual(0, replay.MoneyDeltaMinor);
+			Assert.AreEqual(0, replay.XpDelta);
+			Assert.IsFalse(restoredLedger.TryGet(refusedOperationId, out CommandResult refused));
+		}
+
+		[Test]
 		public void DifferentOperationIds_AreSeparateCommands()
 		{
 			GameState state = NewGame();

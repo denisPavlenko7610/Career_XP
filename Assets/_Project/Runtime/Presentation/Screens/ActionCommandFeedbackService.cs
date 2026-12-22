@@ -30,9 +30,9 @@ namespace CareerXP.Presentation
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
 		}
 
-		public event Action CommandHandled;
+		public event Action<PerformActionCommand> CommandHandled;
 
-		public Task ExecuteAsync(PerformActionCommand command, CancellationToken cancellationToken = default)
+		public async Task ExecuteAsync(PerformActionCommand command, CancellationToken cancellationToken = default)
 		{
 			try
 			{
@@ -42,7 +42,7 @@ namespace CareerXP.Presentation
 				{
 					PostError(_localization.Get("action.result.failed"), NotificationKind.Error);
 
-					return Task.CompletedTask;
+					return;
 				}
 
 				AutoSaveCommandTicket ticket = _autoSave.Begin(_session, handler, command, cancellationToken);
@@ -51,26 +51,72 @@ namespace CareerXP.Presentation
 				{
 					ShowCommandFailure(ticket.CommandResult);
 
-					return Task.CompletedTask;
+					return;
 				}
 
 				ShowSuccess(ticket.CommandResult);
-
-				return CompleteSaveAsync(ticket, cancellationToken);
+				await CompleteSaveAsync(ticket, cancellationToken);
 			}
 			catch (OperationCanceledException)
 			{
-				return Task.CompletedTask;
 			}
 			catch (Exception)
 			{
 				PostError(_localization.Get("action.result.failed"), NotificationKind.Error);
-
-				return Task.CompletedTask;
 			}
 			finally
 			{
-				CommandHandled?.Invoke();
+				CommandHandled?.Invoke(command);
+			}
+		}
+
+		public async Task ExecuteGigAsync(
+			GigWorkCommandHandler handler,
+			PerformGigCommand command,
+			CancellationToken cancellationToken = default)
+		{
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			try
+			{
+				AutoSaveCommandTicket ticket = _autoSave.Begin(_session, handler, command, cancellationToken);
+
+				if (!ticket.CommandResult.Succeeded)
+				{
+					ShowCommandFailure(ticket.CommandResult);
+
+					return;
+				}
+
+				ShowSuccess(ticket.CommandResult);
+				await CompleteSaveAsync(ticket, cancellationToken);
+			}
+			catch (OperationCanceledException)
+			{
+			}
+			catch (Exception)
+			{
+				PostError(_localization.Get("action.result.failed"), NotificationKind.Error);
+			}
+		}
+
+		public void ShowResult(AutoSaveCommandResult result)
+		{
+			if (!result.CommandResult.Succeeded)
+			{
+				ShowCommandFailure(result.CommandResult);
+
+				return;
+			}
+
+			ShowSuccess(result.CommandResult);
+
+			if (result.SaveStatus.HasValue && result.SaveStatus.Value != CareerXP.SaveStatus.Succeeded)
+			{
+				ShowSaveWarning(result.SaveStatus.Value);
 			}
 		}
 

@@ -1,0 +1,65 @@
+.property-section-title,
+.business-section-title {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-caption);
+	letter-spacing: 1px;
+	margin-bottom: var(--space-1);
+	margin-top: var(--space-3);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.property-list,
+.business-list,
+.financial-journal-entries,
+.career-work-rank-ladder,
+.tournament-list {
+	flex-direction: column;
+	width: 100%;
+}
+
+.property-item-title,
+.business-item-title,
+.career-work-rank-title {
+	color: var(--color-classic-ink);
+	font-size: var(--font-size-card-title);
+	margin-bottom: var(--space-1);
+	white-space: normal;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.property-detail,
+.business-detail {
+	color: var(--color-classic-muted-ink);
+	margin-bottom: var(--space-1);
+	white-space: normal;
+}
+
+.property-action,
+.business-action,
+.career-work-promotion-button,
+.software-panel-retry,
+.tournament-action,
+.tournament-answer,
+.tournament-next,
+.tournament-cancel,
+.tournament-result-back {
+	margin-top: var(--space-2);
+	min-height: var(--touch-target);
+	width: 100%;
+}
+
+.property-status,
+.business-status,
+.tournament-availability {
+	background-color: var(--color-warning-soft);
+	border-radius: var(--radius-small);
+	color: var(--color-warning);
+	margin-top: var(--space-2);
+	padding: var(--space-2);
+	white-space: normal;
+}
+
+.property-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-home.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}

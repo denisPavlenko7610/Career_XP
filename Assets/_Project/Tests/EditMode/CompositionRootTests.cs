@@ -103,6 +103,36 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void SessionScope_ResolvesHousingSaleTransportTradeAndBusinessHandlerProviders()
+		{
+			using (Container application = BuildApplication())
+			using (Container session = BuildSession(application))
+			{
+				IGameSessionHousingSaleCommandHandlerProvider housingProvider = session.Resolve<IGameSessionHousingSaleCommandHandlerProvider>();
+				IGameSessionTransportTradeCommandHandlerProvider transportProvider = session.Resolve<IGameSessionTransportTradeCommandHandlerProvider>();
+				IGameSessionBusinessPurchaseCommandHandlerProvider businessProvider = session.Resolve<IGameSessionBusinessPurchaseCommandHandlerProvider>();
+				IGameSessionBusinessUpgradeCommandHandlerProvider businessUpgradeProvider = session.Resolve<IGameSessionBusinessUpgradeCommandHandlerProvider>();
+				IGameSessionCorporationCommandHandlerProvider corporationProvider = session.Resolve<IGameSessionCorporationCommandHandlerProvider>();
+
+				Assert.IsNotNull(housingProvider);
+				Assert.IsNotNull(transportProvider);
+				Assert.IsNotNull(businessProvider);
+				Assert.IsNotNull(businessUpgradeProvider);
+				Assert.IsNotNull(corporationProvider);
+				Assert.IsFalse(housingProvider.TryGetHandler(out HousingSaleCommandHandler housingHandler));
+				Assert.IsFalse(transportProvider.TryGetHandler(out TransportTradeCommandHandler transportHandler));
+				Assert.IsFalse(businessProvider.TryGetHandler(out BusinessPurchaseCommandHandler businessHandler));
+				Assert.IsFalse(businessUpgradeProvider.TryGetHandler(out BusinessUpgradeCommandHandler businessUpgradeHandler));
+				Assert.IsFalse(corporationProvider.TryGetHandler(out OpenCorporationCommandHandler corporationHandler));
+				Assert.IsNull(housingHandler);
+				Assert.IsNull(transportHandler);
+				Assert.IsNull(businessHandler);
+				Assert.IsNull(businessUpgradeHandler);
+				Assert.IsNull(corporationHandler);
+			}
+		}
+
+		[Test]
 		public void SessionScope_ResolvesCoursePurchaseHandlerProvider()
 		{
 			using (Container application = BuildApplication())
@@ -112,6 +142,20 @@ namespace CareerXP.Tests
 
 				Assert.IsNotNull(provider);
 				Assert.IsFalse(provider.TryGetHandler(out CoursePurchaseCommandHandler handler));
+				Assert.IsNull(handler);
+			}
+		}
+
+		[Test]
+		public void SessionScope_ResolvesHousingPurchaseHandlerProvider()
+		{
+			using (Container application = BuildApplication())
+			using (Container session = BuildSession(application))
+			{
+				IGameSessionHousingPurchaseCommandHandlerProvider provider = session.Resolve<IGameSessionHousingPurchaseCommandHandlerProvider>();
+
+				Assert.IsNotNull(provider);
+				Assert.IsFalse(provider.TryGetHandler(out HousingPurchaseCommandHandler handler));
 				Assert.IsNull(handler);
 			}
 		}

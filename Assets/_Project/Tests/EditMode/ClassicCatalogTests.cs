@@ -18,14 +18,26 @@ namespace CareerXP.Tests
 			}
 		}
 
-		private const string ActionsHeader = "id,nameKey,durationMinutes,costMinor,rewardMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId,targetPcRating,karmaDelta\n";
+		private const string ActionsHeader = "id,nameKey,durationMinutes,costMinor,rewardMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId,targetPcRating,karmaDelta,requiresTravel\n";
 		private const string FoodHeader = "id,nameKey,priceMinor,durationMinutes,satietyGain\n";
 		private const string RestHeader = "id,nameKey,priceMinor,durationMinutes,energyGain\n";
 		private const string RanksHeader = "id,nameKey,rank,xpRequired,payMinorPerHour,minPcRating,requiredCourseId,minKarma,tournamentWinsRequired\n";
-		private const string GigsHeader = "id,nameKey,durationMinutes,rewardMinor,rewardXp,energyCost,requiredRankId,minPcRating,requiredSoftwareId\n";
+		private const string GigsHeader = "id,nameKey,durationMinutes,rewardMinor,rewardXp,energyCost,requiredRankId,minPcRating,requiredSoftwareId,requiresTravel\n";
 		private const string EquipmentHeader = "id,nameKey,slot,tier,priceMinor,ratingPoints\n";
 		private const string SoftwareHeader = "id,nameKey,category,priceMinor\n";
 		private const string EducationHeader = "id,nameKey,level,costMinor,durationMinutes,rewardXp,prerequisiteId,isStarting\n";
+		private const string TransportHeader = "id,nameKey,priceMinor,travelTimeReductionBps,resaleBps,maintenanceMinorMonthly\n";
+		private const string BusinessHeader = "id,nameKey,setupCostMinor,grossMonthlyMinor,upkeepMonthlyMinor,requiredRankId,maxLevel,upgradeBaseCostMinor,incomeGrowthBpsPerLevel,maxNetReturnBps\n";
+		private const string BusinessData = BusinessHeader
+			+ "classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.01,5,10000,1000,700\n"
+			+ "classic.business.02,classic.business.02.name,300000,24000,9000,classic.rank.01,5,30000,1000,700\n"
+			+ "classic.business.03,classic.business.03.name,800000,64000,24000,classic.rank.01,5,80000,1000,700\n"
+			+ "classic.business.04,classic.business.04.name,1500000,120000,45000,classic.rank.01,5,150000,1000,700\n"
+			+ "classic.business.05,classic.business.05.name,3000000,240000,90000,classic.rank.01,5,300000,1000,700\n"
+			+ "classic.business.06,classic.business.06.name,6000000,480000,180000,classic.rank.01,5,600000,1000,700\n"
+			+ "classic.business.07,classic.business.07.name,12000000,960000,360000,classic.rank.01,5,1200000,1000,700\n"
+			+ "classic.business.08,classic.business.08.name,25000000,2000000,750000,classic.rank.01,5,2500000,1000,700\n"
+			+ "classic.business.09,classic.business.09.name,50000000,4000000,1500000,classic.rank.01,5,5000000,1000,700\n";
 		private const string EducationData = EducationHeader
 			+ "classic.education.1,classic.education.1.name,1,0,0,0,,true\n"
 			+ "classic.education.2,classic.education.2.name,2,30000,2400,500,classic.education.1,false\n"
@@ -41,6 +53,7 @@ namespace CareerXP.Tests
 			string actions = null,
 			string food = null,
 			string rest = null,
+			string housing = null,
 			string ranks = null,
 			string gigs = null,
 			string equipment = null,
@@ -49,13 +62,17 @@ namespace CareerXP.Tests
 			string education = null,
 			string courses = null,
 			string quizQuestions = null,
-			string tournaments = null)
+			string tournaments = null,
+			string transports = null,
+			string businesses = null,
+			string balance = null)
 		{
-			string a = actions ?? ActionsHeader + "classic.action.study,k,60,0,0,0,0,,12,-5,0,0,always,,0\n";
+			string a = actions ?? ActionsHeader + "classic.action.study,k,60,0,0,0,0,,12,-5,0,0,always,,0,false\n";
 			string f = food ?? FoodHeader + "classic.food.1,k,500,30,35\n";
 			string r = rest ?? RestHeader + "classic.rest.1,k,0,120,25\n";
+			string h = housing ?? ReadGameDataHousing();
 			string k = ranks ?? RanksHeader + "classic.rank.01,k,1,0,800,10,,-100,0\n";
-			string g = gigs ?? GigsHeader + "classic.gig.01,k,60,1200,10,8,classic.rank.01,10,\n";
+			string g = gigs ?? GigsHeader + "classic.gig.01,k,60,1200,10,8,classic.rank.01,10,,false\n";
 			string e = equipment ?? ReadGameDataEquipment();
 			string p = presets ?? ReadGameDataPresets();
 			string s = software ?? SoftwareHeader;
@@ -63,6 +80,9 @@ namespace CareerXP.Tests
 			string c = courses ?? ReadGameDataCourses();
 			string q = quizQuestions ?? ReadGameDataQuizQuestions();
 			string t = tournaments ?? ReadGameDataTournaments();
+			string tr = transports ?? ReadGameDataTransports();
+			string b = businesses ?? BusinessData;
+			string bl = balance ?? ReadGameDataBalance();
 
 			return new ClassicCatalogLoader(path =>
 			{
@@ -71,6 +91,8 @@ namespace CareerXP.Tests
 					case ClassicCatalogLoader.ActionsPath: return a;
 					case ClassicCatalogLoader.FoodPath: return f;
 					case ClassicCatalogLoader.RestPath: return r;
+					case ClassicCatalogLoader.HousingPath: return h;
+					case ClassicCatalogLoader.TransportPath: return tr;
 					case ClassicCatalogLoader.RanksPath: return k;
 					case ClassicCatalogLoader.GigsPath: return g;
 					case ClassicCatalogLoader.EquipmentPath: return e;
@@ -79,7 +101,9 @@ namespace CareerXP.Tests
 					case ClassicCatalogLoader.CoursesPath: return c;
 					case ClassicCatalogLoader.QuizQuestionsPath: return q;
 					case ClassicCatalogLoader.TournamentsPath: return t;
+					case ClassicCatalogLoader.BusinessesPath: return b;
 					case ClassicCatalogLoader.PresetsPath: return p;
+					case StartingConfigLoader.BalancePath: return bl;
 				}
 
 				throw new InvalidOperationException(path);
@@ -89,6 +113,27 @@ namespace CareerXP.Tests
 		private static string ReadGameDataEquipment()
 		{
 			string path = ClassicCatalogLoader.EquipmentPath.Replace('/', Path.DirectorySeparatorChar);
+
+			return File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8);
+		}
+
+		private static string ReadGameDataBalance()
+		{
+			string path = StartingConfigLoader.BalancePath.Replace('/', Path.DirectorySeparatorChar);
+
+			return File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8);
+		}
+
+		private static string ReadGameDataHousing()
+		{
+			string path = ClassicCatalogLoader.HousingPath.Replace('/', Path.DirectorySeparatorChar);
+
+			return File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8);
+		}
+
+		private static string ReadGameDataTransports()
+		{
+			string path = ClassicCatalogLoader.TransportPath.Replace('/', Path.DirectorySeparatorChar);
 
 			return File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8);
 		}
@@ -204,6 +249,28 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Load_CorporationRequirements_ReadsConfiguredBalanceThresholds()
+		{
+			ClassicCatalog catalog = Loader().Load();
+
+			Assert.AreEqual(3, catalog.CorporationRequirements.MinimumBusinessCount);
+			Assert.AreEqual(100000000, catalog.CorporationRequirements.MinimumCapitalMinor);
+		}
+
+		[Test]
+		public void Load_InvalidCorporationRequirements_ReportsBalanceRow()
+		{
+			string balance = ReadGameDataBalance().Replace(
+				"corporationMinBusinesses,3,count",
+				"corporationMinBusinesses,0,count");
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => Loader(balance: balance).Load());
+
+			Assert.AreEqual(StartingConfigLoader.BalancePath, exception.Table);
+			Assert.AreEqual(19, exception.Line);
+			StringAssert.Contains("minimumBusinessCount", exception.Message);
+		}
+
+		[Test]
 		public void Load_RealGameData_FoodCatalogMatchesInitialBalance()
 		{
 			ClassicCatalogLoader loader = new ClassicCatalogLoader(path => File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8));
@@ -267,6 +334,117 @@ namespace CareerXP.Tests
 				Assert.Greater(rest.DurationMinutes, 0, restIds[index] + " duration must be positive");
 				Assert.Greater(rest.EnergyGain, 0, restIds[index] + " energy gain must be positive");
 			}
+		}
+
+		[Test]
+		public void Load_RealGameData_HousingCatalogSeparatesRentAndPurchaseCosts()
+		{
+			ClassicCatalogLoader loader = new ClassicCatalogLoader(path => File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8));
+			ClassicCatalog catalog = loader.Load();
+			string[] housingIds = { "classic.housing.01", "classic.housing.02", "classic.housing.03", "classic.housing.04", "classic.housing.05", "classic.housing.06", "classic.housing.07", "classic.housing.08", "classic.housing.09", "classic.housing.10" };
+			HousingOwnershipType[] expectedOwnershipTypes =
+			{
+				HousingOwnershipType.Free,
+				HousingOwnershipType.Rental,
+				HousingOwnershipType.Rental,
+				HousingOwnershipType.Rental,
+				HousingOwnershipType.Rental,
+				HousingOwnershipType.Purchase,
+				HousingOwnershipType.Purchase,
+				HousingOwnershipType.Purchase,
+				HousingOwnershipType.Purchase,
+				HousingOwnershipType.Purchase
+			};
+			long[] expectedPurchaseMinor = { 0, 0, 0, 0, 0, 3500000, 7500000, 15000000, 40000000, 100000000 };
+			long[] expectedRentMinorMonthly = { 0, 10000, 25000, 45000, 85000, 0, 0, 0, 0, 0 };
+			int[] expectedComfort = { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+			int[] expectedResaleBps = { 0, 0, 0, 0, 0, 4000, 4000, 4000, 4000, 4000 };
+			long[] expectedMaintenanceMinorMonthly = { 0, 0, 0, 0, 0, 17500, 37500, 75000, 200000, 500000 };
+
+			Assert.AreEqual(10, catalog.Housing.Count);
+
+			for (int index = 0; index < housingIds.Length; index++)
+			{
+				HousingDefinition housing = catalog.Housing.Get(ContentId.Create(housingIds[index]));
+
+				Assert.AreEqual(housingIds[index] + ".name", housing.NameKey, housingIds[index] + " name key");
+				Assert.AreEqual(expectedOwnershipTypes[index], housing.OwnershipType, housingIds[index] + " ownership type");
+				Assert.AreEqual(expectedPurchaseMinor[index], housing.PurchaseMinor, housingIds[index] + " purchase cost");
+				Assert.AreEqual(expectedRentMinorMonthly[index], housing.RentMinorMonthly, housingIds[index] + " monthly rent");
+				Assert.AreEqual(expectedComfort[index], housing.Comfort, housingIds[index] + " comfort");
+				Assert.AreEqual(expectedResaleBps[index], housing.ResaleBps, housingIds[index] + " resale coefficient");
+				Assert.AreEqual(expectedMaintenanceMinorMonthly[index], housing.MaintenanceMinorMonthly, housingIds[index] + " monthly maintenance");
+			}
+		}
+
+		[Test]
+		public void Load_HousingWithUnknownOwnershipType_IsRefusedWithPathAndLine()
+		{
+			string housing = ReadGameDataHousing();
+			string validRow = "classic.housing.02,classic.housing.02.name,rental,0,10000,20,0,0";
+			string invalidRow = "classic.housing.02,classic.housing.02.name,lease,0,10000,20,0,0";
+			ClassicCatalogLoader loader = Loader(housing: housing.Replace(validRow, invalidRow));
+
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
+
+			Assert.AreEqual(ClassicCatalogLoader.HousingPath, exception.Table);
+			Assert.AreEqual(3, exception.Line);
+			StringAssert.Contains("Unknown housing ownership type", exception.Message);
+		}
+
+		[Test]
+		public void Load_HousingWithConflictingRentalCosts_IsRefused()
+		{
+			string housing = ReadGameDataHousing();
+			string validRow = "classic.housing.02,classic.housing.02.name,rental,0,10000,20,0,0";
+			string invalidRow = "classic.housing.02,classic.housing.02.name,rental,1,10000,20,0,0";
+			ClassicCatalogLoader loader = Loader(housing: housing.Replace(validRow, invalidRow));
+
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
+
+			Assert.AreEqual(3, exception.Line);
+			StringAssert.Contains("must be zero for rental housing", exception.Message);
+		}
+
+		[Test]
+		public void Load_HousingCatalogWithNineOffers_IsRefused()
+		{
+			string housing = ReadGameDataHousing();
+			string removedRow = "classic.housing.10,classic.housing.10.name,purchase,100000000,0,100,4000,500000";
+			ClassicCatalogLoader loader = Loader(housing: housing.Replace(removedRow, string.Empty));
+
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
+
+			Assert.AreEqual("Classic catalog", exception.Table);
+			StringAssert.Contains("exactly 10 offers", exception.Message);
+		}
+
+		[Test]
+		public void Load_HousingCatalogWithoutFreeOption_IsRefused()
+		{
+			string housing = ReadGameDataHousing();
+			string freeRow = "classic.housing.01,classic.housing.01.name,free,0,0,10,0,0";
+			string rentalRow = "classic.housing.01,classic.housing.01.name,rental,0,100,10,0,0";
+			ClassicCatalogLoader loader = Loader(housing: housing.Replace(freeRow, rentalRow));
+
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
+
+			StringAssert.Contains("must include exactly one free option", exception.Message);
+		}
+
+		[Test]
+		public void HousingDefinition_ComfortBoundsAndOwnershipCosts_AreValidated()
+		{
+			HousingDefinition freeAtLowerBoundary = new HousingDefinition(ContentId.Create("classic.housing.lower"), "housing.lower.name", HousingOwnershipType.Free, 0, 0, 0);
+			HousingDefinition purchaseAtUpperBoundary = new HousingDefinition(ContentId.Create("classic.housing.upper"), "housing.upper.name", HousingOwnershipType.Purchase, 1, 0, 100, 4000, 1);
+
+			Assert.AreEqual(0, freeAtLowerBoundary.Comfort);
+			Assert.AreEqual(100, purchaseAtUpperBoundary.Comfort);
+			Assert.Throws<ArgumentException>(() => new HousingDefinition(ContentId.Create("classic.housing.low"), "housing.low.name", HousingOwnershipType.Free, 0, 0, -1));
+			Assert.Throws<ArgumentException>(() => new HousingDefinition(ContentId.Create("classic.housing.high"), "housing.high.name", HousingOwnershipType.Free, 0, 0, 101));
+			Assert.Throws<ArgumentException>(() => new HousingDefinition(ContentId.Create("classic.housing.rent"), "housing.rent.name", HousingOwnershipType.Rental, 0, 0, 50));
+			Assert.Throws<ArgumentException>(() => new HousingDefinition(ContentId.Create("classic.housing.purchase"), "housing.purchase.name", HousingOwnershipType.Purchase, 0, 0, 50));
+			Assert.Throws<ArgumentException>(() => new HousingDefinition(ContentId.Create("classic.housing.free"), "housing.free.name", HousingOwnershipType.Free, 1, 0, 50));
 		}
 
 		[Test]
@@ -531,7 +709,7 @@ namespace CareerXP.Tests
 			int[] expectedXp = { 0, 50, 150, 350, 750, 1500, 3000, 5000, 8000, 12000 };
 			long[] expectedPayMinorPerHour = { 800, 1200, 1800, 2500, 3500, 5000, 7500, 10000, 14000, 20000 };
 			int[] expectedMinPcRating = { 10, 10, 10, 25, 25, 50, 50, 50, 50, 85 };
-			string[] expectedCourseIds = { null, "classic.course.basics", "classic.course.basics", null, "classic.course.csharp", "classic.course.sql", "classic.course.cpp", "classic.course.management", "classic.course.algorithms", null };
+			string[] expectedCourseIds = { null, "classic.course.basics", "classic.course.python", null, "classic.course.csharp", "classic.course.sql", "classic.course.cpp", "classic.course.management", "classic.course.algorithms", null };
 			int[] expectedMinKarma = { -100, -100, -100, -100, -100, -100, 0, 0, 0, 0 };
 			int[] expectedTournamentWins = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 };
 
@@ -665,6 +843,24 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Load_RealGameData_TravelFlagsDistinguishOnSiteGigsFromRemoteWork()
+		{
+			ClassicCatalogLoader loader = new ClassicCatalogLoader(path => File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8));
+			ClassicCatalog catalog = loader.Load();
+
+			for (int index = 1; index <= catalog.Gigs.Count; index++)
+			{
+				GigDefinition gig = catalog.Gigs.Get(ContentId.Create("classic.gig." + index.ToString("D2")));
+				bool expectedRequiresTravel = index == 2 || index == 3;
+
+				Assert.AreEqual(expectedRequiresTravel, gig.RequiresTravel, gig.Id.Value);
+			}
+
+			Assert.IsFalse(catalog.Actions.Get(ContentId.Create("classic.action.work_1")).RequiresTravel);
+			Assert.IsFalse(catalog.Actions.Get(ContentId.Create("classic.action.study")).RequiresTravel);
+		}
+
+		[Test]
 		public void Load_RealGameData_AllTwentyOneGigsHaveUniqueIdsAndLocalizedNames()
 		{
 			ClassicCatalogLoader loader = new ClassicCatalogLoader(path => File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8));
@@ -773,7 +969,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_ActionRequirementBoundaryValues_AreAccepted()
 		{
-			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.boundary,k,60,0,0,0,100,100,0,0,0,0,always,,0\n");
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.boundary,k,60,0,0,0,100,100,0,0,0,0,always,,0,false\n");
 
 			ActionRequirement requirements = loader.Load().Actions.Get(ContentId.Create("classic.action.boundary")).Requirements;
 
@@ -785,7 +981,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_ActionRequirementAboveBoundary_IsRefusedWithPathLineIdAndField()
 		{
-			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.work_1,k,60,0,0,101,20,,0,-8,0,0,rank_work,,0\n");
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.work_1,k,60,0,0,101,20,,0,-8,0,0,rank_work,,0,false\n");
 
 			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
 
@@ -797,7 +993,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_ActionMaximumBelowMinimum_IsRefused()
 		{
-			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.food_aid,k,60,0,0,0,20,19,0,0,15,0,food_aid_if_needed,,0\n");
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "classic.action.food_aid,k,60,0,0,0,20,19,0,0,15,0,food_aid_if_needed,,0,false\n");
 
 			Assert.Throws<CatalogImportException>(() => loader.Load());
 		}
@@ -805,7 +1001,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_GigWithUnknownRank_IsRefusedWithIdAndField()
 		{
-			ClassicCatalogLoader loader = Loader(gigs: GigsHeader + "classic.gig.01,k,60,1200,10,8,classic.rank.99,10,\n");
+			ClassicCatalogLoader loader = Loader(gigs: GigsHeader + "classic.gig.01,k,60,1200,10,8,classic.rank.99,10,,false\n");
 
 			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
 
@@ -816,7 +1012,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_GigWithZeroDuration_IsRefusedWithPathLineIdAndField()
 		{
-			ClassicCatalogLoader loader = Loader(gigs: GigsHeader + "classic.gig.01,k,0,1200,10,8,classic.rank.01,10,\n");
+			ClassicCatalogLoader loader = Loader(gigs: GigsHeader + "classic.gig.01,k,0,1200,10,8,classic.rank.01,10,,false\n");
 
 			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
 
@@ -874,7 +1070,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_MalformedId_IsRefused()
 		{
-			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "Bad Id,k,60,0,0,0,0,,0,0,0,0,always,,0\n");
+			ClassicCatalogLoader loader = Loader(actions: ActionsHeader + "Bad Id,k,60,0,0,0,0,,0,0,0,0,always,,0,false\n");
 
 			Assert.Throws<CatalogImportException>(() => loader.Load());
 		}
@@ -882,7 +1078,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void Load_DuplicateGigId_IsRefusedWithPathAndId()
 		{
-			string row = "classic.gig.01,k,60,1200,10,8,classic.rank.01,10,\n";
+			string row = "classic.gig.01,k,60,1200,10,8,classic.rank.01,10,,false\n";
 			ClassicCatalogLoader loader = Loader(gigs: GigsHeader + row + row);
 
 			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
@@ -1005,6 +1201,74 @@ namespace CareerXP.Tests
 			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
 
 			StringAssert.Contains("classic.education.2.durationMinutes", exception.Message);
+		}
+
+		[Test]
+		public void Load_RealGameData_BusinessCatalogMatchesPricesAndRankUnlocks()
+		{
+			ClassicCatalogLoader loader = new ClassicCatalogLoader(
+				path => File.ReadAllText(Path.Combine(GameDataRoot, path.Replace('/', Path.DirectorySeparatorChar)), Encoding.UTF8));
+			ClassicCatalog catalog = loader.Load();
+			long[] expectedSetupCostsMinor = { 100000, 300000, 800000, 1500000, 3000000, 6000000, 12000000, 25000000, 50000000 };
+			long[] expectedGrossMonthlyMinor = { 8000, 24000, 64000, 120000, 240000, 480000, 960000, 2000000, 4000000 };
+			long[] expectedUpkeepMonthlyMinor = { 3000, 9000, 24000, 45000, 90000, 180000, 360000, 750000, 1500000 };
+			long[] expectedUpgradeBaseCostsMinor = { 10000, 30000, 80000, 150000, 300000, 600000, 1200000, 2500000, 5000000 };
+
+			Assert.AreEqual(9, catalog.Businesses.Count);
+
+			for (int index = 0; index < catalog.Businesses.Count; index++)
+			{
+				BusinessDefinition business = catalog.Businesses.Get(ContentId.Create("classic.business." + (index + 1).ToString("00")));
+
+				Assert.AreEqual(expectedSetupCostsMinor[index], business.SetupCostMinor);
+				Assert.AreEqual(expectedGrossMonthlyMinor[index], business.GrossMonthlyMinor);
+				Assert.AreEqual(expectedUpkeepMonthlyMinor[index], business.UpkeepMonthlyMinor);
+				Assert.AreEqual(expectedUpgradeBaseCostsMinor[index], business.UpgradeBaseCostMinor);
+				Assert.AreEqual(1000, business.IncomeGrowthBpsPerLevel);
+				Assert.AreEqual(700, business.MaxNetReturnBps);
+				Assert.AreEqual(ContentId.Create("classic.rank." + (index + 2).ToString("00")), business.RequiredRankId);
+				Assert.AreEqual(5, business.MaxLevel);
+			}
+		}
+
+		[Test]
+		public void Load_BusinessCatalogWithoutNineEntries_IsRefused()
+		{
+			string businesses = BusinessData.Replace(
+				"classic.business.09,classic.business.09.name,50000000,4000000,1500000,classic.rank.01,5,5000000,1000,700\n",
+				string.Empty);
+			ClassicCatalogLoader loader = Loader(businesses: businesses);
+
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
+
+			StringAssert.Contains("Business catalog must define exactly 9 businesses", exception.Message);
+		}
+
+		[Test]
+		public void Load_BusinessWithUnknownUnlockRank_IsRefused()
+		{
+			string businesses = BusinessData.Replace(
+				"classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.01,5,10000,1000,700",
+				"classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.99,5,10000,1000,700");
+			ClassicCatalogLoader loader = Loader(businesses: businesses);
+
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
+
+			StringAssert.Contains("classic.business.01.requiredRankId", exception.Message);
+			StringAssert.Contains("classic.rank.99", exception.Message);
+		}
+
+		[Test]
+		public void Load_BusinessWithSetupCostOutsideBalanceRange_IsRefusedAtSourceRow()
+		{
+			string businesses = BusinessData.Replace(
+				"classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.01,5,10000,1000,700",
+				"classic.business.01,classic.business.01.name,99999,8000,3000,classic.rank.01,5,10000,1000,700");
+			ClassicCatalogLoader loader = Loader(businesses: businesses);
+
+			CatalogImportException exception = Assert.Throws<CatalogImportException>(() => loader.Load());
+
+			StringAssert.Contains("classic.business.01.setupCostMinor", exception.Message);
 		}
 	}
 }

@@ -11,7 +11,8 @@ namespace CareerXP
 		InvalidData,
 		QuotaExceeded,
 		Unavailable,
-		Failed
+		Failed,
+		RecoveryUnavailable
 	}
 
 	public readonly struct SessionTransitionResult

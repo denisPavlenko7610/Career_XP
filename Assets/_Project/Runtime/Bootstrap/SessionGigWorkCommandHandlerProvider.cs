@@ -29,7 +29,13 @@ namespace CareerXP.Bootstrap
 			if (!ReferenceEquals(_state, state))
 			{
 				_state = state;
-				_handler = new GigWorkCommandHandler(state, _catalogProvider.Catalog.Gigs, _catalogProvider.Catalog.Ranks);
+				_handler = new GigWorkCommandHandler(
+					state,
+					_catalogProvider.Catalog.Gigs,
+					_catalogProvider.Catalog.Ranks,
+					transports: _catalogProvider.Catalog.Transports,
+					housing: _catalogProvider.Catalog.Housing,
+					businesses: _catalogProvider.Catalog.Businesses);
 			}
 
 			handler = _handler;

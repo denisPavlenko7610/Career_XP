@@ -20,6 +20,11 @@ namespace CareerXP.Tests
 				return Task.FromResult(SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound));
 			}
 
+			public Task<SaveResult<GameSessionSaveData>> LoadBackupAsync(CancellationToken cancellationToken = default)
+			{
+				return Task.FromResult(SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound));
+			}
+
 			public Task<SaveResult<GameSessionSaveData>> SaveAsync(GameSessionSaveData data, CancellationToken cancellationToken = default)
 			{
 				SaveCalls++;
@@ -244,6 +249,131 @@ namespace CareerXP.Tests
 				Assert.AreNotEqual(firstSessionId, session.SessionId);
 				Assert.AreEqual(0, session.Revision);
 			}
+		}
+
+		[Test]
+		public void PropertyProjection_ExactBalancesAllowOffersAndShowCandidateCosts()
+		{
+			ContentCatalog<HousingDefinition> housing = CreatePropertyHousingCatalog();
+			ContentCatalog<TransportDefinition> transports = CreatePropertyTransportCatalog();
+			GameState state = CreatePropertyState(35000);
+
+			PropertyProjection projection = new PropertyProjectionQueryService(state, housing, transports).GetProjection();
+			HousingOptionProjection rental = FindHousing(projection, "classic.housing.02");
+			HousingOptionProjection purchase = FindHousing(projection, "classic.housing.06");
+			TransportOptionProjection transport = projection.Transport[0];
+
+			Assert.AreEqual(0, projection.CurrentMonthlyExpensesMinor);
+			Assert.IsTrue(rental.CanActivate, "An exact rent balance must allow moving in");
+			Assert.IsTrue(purchase.CanPurchase, "An exact purchase balance must allow buying");
+			Assert.IsTrue(transport.CanPurchase);
+			Assert.AreEqual(10000, rental.ProjectedMonthlyExpensesMinor);
+			Assert.AreEqual(175, purchase.ProjectedMonthlyExpensesMinor);
+			Assert.AreEqual(80, transport.ProjectedMonthlyExpensesMinor);
+		}
+
+		[Test]
+		public void PropertyProjection_InsufficientRentRefusesWithoutChangingState()
+		{
+			ContentCatalog<HousingDefinition> housing = CreatePropertyHousingCatalog();
+			ContentCatalog<TransportDefinition> transports = CreatePropertyTransportCatalog();
+			GameState state = CreatePropertyState(9999);
+			ContentId rentalId = ContentId.Create("classic.housing.02");
+			CommandResult result = new HousingChangeCommandHandler(state, housing).Handle(
+				new ChangeHousingCommand(rentalId, Guid.NewGuid()));
+			PropertyProjection projection = new PropertyProjectionQueryService(state, housing, transports).GetProjection();
+
+			Assert.AreEqual(CommandStatus.InsufficientFunds, result.Status);
+			Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, state.Housing.ActiveHousingId.Value);
+			Assert.AreEqual(9999, state.Character.Wallet.Balance.Cents);
+			Assert.IsFalse(FindHousing(projection, "classic.housing.02").CanActivate);
+			Assert.IsFalse(FindHousing(projection, "classic.housing.06").CanPurchase);
+		}
+
+		[Test]
+		public void PropertyProjection_AfterHousingAndTransportChanges_RefreshesEffectsAndExpenses()
+		{
+			ContentCatalog<HousingDefinition> housing = CreatePropertyHousingCatalog();
+			ContentCatalog<TransportDefinition> transports = CreatePropertyTransportCatalog();
+			GameState state = CreatePropertyState(100000);
+			ContentId rentalId = ContentId.Create("classic.housing.02");
+			ContentId transportId = ContentId.Create("classic.transport.01");
+			CommandResult housingResult = new HousingChangeCommandHandler(state, housing).Handle(
+				new ChangeHousingCommand(rentalId, Guid.NewGuid()));
+			CommandResult transportResult = new TransportTradeCommandHandler(state, transports).Handle(
+				new TransportTradeCommand(transportId, TransportTradeAction.Purchase, true, Guid.NewGuid()));
+			PropertyProjection projection = new PropertyProjectionQueryService(state, housing, transports).GetProjection();
+
+			Assert.IsTrue(housingResult.Succeeded);
+			Assert.IsTrue(transportResult.Succeeded);
+			Assert.AreEqual(10080, projection.CurrentMonthlyExpensesMinor);
+			Assert.AreEqual(400, projection.CurrentHousingEffectBps);
+			Assert.AreEqual(400, projection.CurrentTransportEffectBps);
+			Assert.IsTrue(FindHousing(projection, "classic.housing.02").IsActive);
+			Assert.IsTrue(projection.Transport[0].IsActive);
+		}
+
+		[Test]
+		public void PropertyProjection_OwnedHousingSalePreviewRemovesItsMaintenance()
+		{
+			ContentCatalog<HousingDefinition> housing = CreatePropertyHousingCatalog();
+			ContentCatalog<TransportDefinition> transports = CreatePropertyTransportCatalog();
+			GameState state = CreatePropertyState(100000);
+			ContentId purchaseId = ContentId.Create("classic.housing.06");
+			CommandResult purchaseResult = new HousingPurchaseCommandHandler(state, housing).Handle(
+				new PurchaseHousingCommand(purchaseId, true, Guid.NewGuid()));
+			PropertyProjection projection = new PropertyProjectionQueryService(state, housing, transports).GetProjection();
+			HousingOptionProjection purchased = FindHousing(projection, "classic.housing.06");
+
+			Assert.IsTrue(purchaseResult.Succeeded);
+			Assert.IsTrue(purchased.IsOwned);
+			Assert.IsTrue(purchased.IsActive);
+			Assert.AreEqual(175, projection.CurrentMonthlyExpensesMinor);
+			Assert.AreEqual(0, purchased.ProjectedMonthlyExpensesAfterSaleMinor);
+		}
+
+		private static ContentCatalog<HousingDefinition> CreatePropertyHousingCatalog()
+		{
+			return new ContentCatalog<HousingDefinition>(new HousingDefinition[]
+			{
+				new HousingDefinition(ContentId.Create("classic.housing.01"), "test.housing.free", HousingOwnershipType.Free, 0, 0, 10),
+				new HousingDefinition(ContentId.Create("classic.housing.02"), "test.housing.rental", HousingOwnershipType.Rental, 0, 10000, 20),
+				new HousingDefinition(ContentId.Create("classic.housing.06"), "test.housing.purchase", HousingOwnershipType.Purchase, 35000, 0, 60, 4000, 175)
+			});
+		}
+
+		private static ContentCatalog<TransportDefinition> CreatePropertyTransportCatalog()
+		{
+			return new ContentCatalog<TransportDefinition>(new TransportDefinition[]
+			{
+				new TransportDefinition(ContentId.Create("classic.transport.01"), "test.transport.name", 8000, 400, 4000, 80)
+			});
+		}
+
+		private static GameState CreatePropertyState(long moneyMinor)
+		{
+			return GameState.StartNew(
+				new StartingConfig(moneyMinor, 0, 0, 80, 85, 480),
+				new NeedsConfig(3),
+				new GameCalendar(30),
+				17);
+		}
+
+		private static HousingOptionProjection FindHousing(PropertyProjection projection, string id)
+		{
+			ContentId housingId = ContentId.Create(id);
+
+			foreach (HousingOptionProjection option in projection.Housing)
+			{
+				if (option.Definition.Id == housingId)
+				{
+					return option;
+				}
+			}
+
+			Assert.Fail("The housing option must exist: " + id);
+
+			return null;
 		}
 	}
 }

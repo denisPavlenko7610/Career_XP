@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using RD.Localization;
 using UnityEngine.UIElements;
@@ -8,9 +9,16 @@ namespace CareerXP.Presentation
 	public sealed class PcEquipmentPanelView : IDisposable
 	{
 		public const string RootName = "pc-equipment-panel";
+		public const string PartsTabName = "pc-equipment-parts-tab";
+		public const string PresetsTabName = "pc-equipment-presets-tab";
+		public const string PictureName = "pc-equipment-picture";
+		public const string SlotTogglePrefix = "pc-equipment-toggle-";
 		public const string TitleName = "pc-equipment-title";
 		public const string RatingName = "pc-equipment-rating";
 		public const string BalanceName = "pc-equipment-balance";
+		public const string PresetSectionName = "pc-equipment-presets";
+		public const string PresetListName = "pc-equipment-preset-list";
+		public const string PresetPrefix = "pc-equipment-preset-";
 		public const string SlotListName = "pc-equipment-slots";
 		public const string SlotPrefix = "pc-equipment-slot-";
 		public const string ItemPrefix = "pc-equipment-item-";
@@ -22,7 +30,14 @@ namespace CareerXP.Presentation
 		private readonly Label _rating;
 		private readonly Label _balance;
 		private readonly Label _emptyMessage;
+		private readonly VisualElement _presetSection;
+		private readonly Label _presetHeading;
+		private readonly VisualElement _presetList;
 		private readonly VisualElement _slotList;
+		private readonly Button _partsTab;
+		private readonly Button _presetsTab;
+		private readonly HashSet<string> _expandedSlots = new HashSet<string>();
+		private bool _showPresets;
 		private PcEquipmentProjection _projection;
 		private string _locale = "en";
 		private bool _purchaseBusy;
@@ -43,14 +58,32 @@ namespace CareerXP.Presentation
 			_rating = CreateLabel(RatingName, "text-primary");
 			_balance = CreateLabel(BalanceName, "text-secondary");
 			_emptyMessage = CreateLabel("pc-equipment-empty", "text-secondary");
+			_presetSection = new VisualElement();
+			_presetSection.name = PresetSectionName;
+			_presetSection.AddToClassList("pc-equipment-section");
+			_presetHeading = CreateLabel(PresetSectionName + "-title", "text-title");
+			_presetList = new VisualElement();
+			_presetList.name = PresetListName;
+			_presetList.AddToClassList("pc-equipment-presets");
+			_presetSection.Add(_presetHeading);
+			_presetSection.Add(_presetList);
 			_slotList = new VisualElement();
 			_slotList.name = SlotListName;
 			_slotList.AddToClassList("pc-equipment-slots");
-			_root.Add(_title);
-			_root.Add(_rating);
-			_root.Add(_balance);
-			_root.Add(_emptyMessage);
-			_root.Add(_slotList);
+			VisualElement content = SharedUiComponents.CreateSplit(_root, PictureName, out VisualElement picture);
+			picture.AddToClassList("split-picture--pc");
+			picture.Add(_rating);
+
+			VisualElement tabs = new VisualElement();
+			tabs.AddToClassList("sub-tabs");
+			_partsTab = SharedUiComponents.CreateSubTab(tabs, PartsTabName, () => ShowPresets(false));
+			_presetsTab = SharedUiComponents.CreateSubTab(tabs, PresetsTabName, () => ShowPresets(true));
+			content.Add(_title);
+			content.Add(tabs);
+			content.Add(_balance);
+			content.Add(_emptyMessage);
+			content.Add(_presetSection);
+			content.Add(_slotList);
 			parent.Add(_root);
 
 			RefreshLocalizedText();
@@ -109,10 +142,14 @@ namespace CareerXP.Presentation
 		private void RefreshContent()
 		{
 			_title.text = _localization.Get("pc.equipment.title");
+			_partsTab.text = _localization.Get("pc.equipment.parts.title");
+			_presetsTab.text = _localization.Get("pc.equipment.presets.title");
+			_presetList.Clear();
 			_slotList.Clear();
 
 			if (_projection == null)
 			{
+				_presetSection.style.display = DisplayStyle.None;
 				_rating.style.display = DisplayStyle.None;
 				_balance.style.display = DisplayStyle.None;
 				_emptyMessage.style.display = DisplayStyle.Flex;
@@ -124,14 +161,51 @@ namespace CareerXP.Presentation
 			CultureInfo culture = GetCulture(_locale);
 			_rating.style.display = DisplayStyle.Flex;
 			_balance.style.display = DisplayStyle.Flex;
+			ShowPresets(_showPresets);
 			_emptyMessage.style.display = DisplayStyle.None;
 			_rating.text = _localization.Get("pc.equipment.rating", _projection.CurrentRating.ToString("N0", culture));
 			_balance.text = _localization.Get("pc.equipment.balance", FormatMoney(_projection.BalanceMinor, culture));
+			_presetHeading.text = _localization.Get("pc.equipment.presets.title");
+
+			foreach (PcPresetProjection preset in _projection.Presets)
+			{
+				_presetList.Add(CreatePreset(preset, culture));
+			}
 
 			foreach (PcEquipmentSlotProjection slot in _projection.Slots)
 			{
 				_slotList.Add(CreateSlot(slot, culture));
 			}
+		}
+
+		private VisualElement CreatePreset(PcPresetProjection preset, CultureInfo culture)
+		{
+			VisualElement card = new VisualElement();
+			card.name = PresetPrefix + preset.Id.Value;
+			card.AddToClassList("pc-equipment-item");
+			SharedUiComponents.AddCardBanner(card, "pc");
+
+			Label name = CreateLabel(card.name + "-name", "text-primary");
+			name.text = _localization.Get(preset.NameKey);
+			Label details = CreateLabel(card.name + "-details", "text-secondary");
+			details.text = _localization.Get(
+				"pc.equipment.preset.details",
+				preset.Tier.ToString("N0", culture),
+				FormatMoney(preset.ExpectedPriceMinor, culture),
+				preset.ExpectedRating.ToString("N0", culture));
+			card.Add(name);
+			card.Add(details);
+
+			if (preset.IsCurrentConfiguration)
+			{
+				Label current = CreateLabel(card.name + "-current", "text-secondary");
+				current.text = _localization.Get("pc.equipment.preset.current");
+				card.Add(current);
+			}
+
+			SharedUiComponents.ArrangeAsRow(card);
+
+			return card;
 		}
 
 		private VisualElement CreateSlot(PcEquipmentSlotProjection slot, CultureInfo culture)
@@ -140,6 +214,7 @@ namespace CareerXP.Presentation
 			VisualElement section = new VisualElement();
 			section.name = SlotPrefix + slotId;
 			section.AddToClassList("pc-equipment-section");
+			section.AddToClassList("pc-equipment-slot");
 
 			Label heading = CreateLabel(section.name + "-title", "text-title");
 			heading.text = _localization.Get("pc.equipment.slot." + slotId);
@@ -150,19 +225,60 @@ namespace CareerXP.Presentation
 				? _localization.Get(
 					"pc.equipment.current",
 					_localization.Get(slot.CurrentItemNameKey),
+					slot.CurrentItemTier.ToString("N0", culture),
 					FormatRating(slot.CurrentRatingPoints, culture))
 				: _localization.Get("pc.equipment.empty-slot");
 			section.Add(current);
 
+			bool isExpanded = _expandedSlots.Contains(slotId);
+			bool hasNext = false;
+			int otherCount = 0;
+
 			foreach (PcEquipmentItemProjection item in slot.Items)
 			{
-				if (!item.IsEquipped)
+				if (item.IsEquipped)
 				{
-					section.Add(CreateItem(item, culture));
+					continue;
 				}
+
+				VisualElement card = CreateItem(item, culture);
+				bool isNext = !hasNext && !item.IsOwned && item.ItemRatingPoints > slot.CurrentRatingPoints;
+				hasNext = hasNext || isNext;
+				otherCount += isNext ? 0 : 1;
+				card.EnableInClassList("pc-equipment-item--next", isNext);
+				card.style.display = isNext || isExpanded ? DisplayStyle.Flex : DisplayStyle.None;
+				section.Add(card);
+			}
+
+			if (otherCount > 0)
+			{
+				Button toggle = new Button(() => ToggleSlot(slotId));
+				toggle.name = SlotTogglePrefix + slotId;
+				toggle.AddToClassList("pc-equipment-toggle");
+				toggle.text = _localization.Get(isExpanded ? "pc.equipment.less" : "pc.equipment.more");
+				section.Add(toggle);
 			}
 
 			return section;
+		}
+
+		private void ShowPresets(bool showPresets)
+		{
+			_showPresets = showPresets;
+			_presetSection.style.display = showPresets ? DisplayStyle.Flex : DisplayStyle.None;
+			_slotList.style.display = showPresets ? DisplayStyle.None : DisplayStyle.Flex;
+			_partsTab.EnableInClassList("sub-tab--selected", !showPresets);
+			_presetsTab.EnableInClassList("sub-tab--selected", showPresets);
+		}
+
+		private void ToggleSlot(string slotId)
+		{
+			if (!_expandedSlots.Remove(slotId))
+			{
+				_expandedSlots.Add(slotId);
+			}
+
+			RefreshContent();
 		}
 
 		private VisualElement CreateItem(PcEquipmentItemProjection item, CultureInfo culture)
@@ -170,6 +286,7 @@ namespace CareerXP.Presentation
 			VisualElement card = new VisualElement();
 			card.name = ItemPrefix + item.Id.Value;
 			card.AddToClassList("pc-equipment-item");
+			SharedUiComponents.AddCardBanner(card, "pc");
 
 			Label name = CreateLabel(card.name + "-name", "text-primary");
 			name.text = _localization.Get(item.NameKey);
@@ -201,6 +318,7 @@ namespace CareerXP.Presentation
 			card.Add(refund);
 			card.Add(net);
 			card.Add(purchase);
+			SharedUiComponents.ArrangeAsRow(card);
 
 			return card;
 		}

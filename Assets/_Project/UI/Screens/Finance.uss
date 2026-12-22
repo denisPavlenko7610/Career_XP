@@ -1,0 +1,85 @@
+.bank-summary-panel,
+.property-panel,
+.business-panel {
+	align-self: center;
+	flex-direction: column;
+	max-width: var(--content-max-width);
+}
+
+.bank-summary-interest-rule {
+	background-color: var(--color-info-soft);
+	border-radius: var(--radius-small);
+	color: var(--color-text-secondary);
+	font-size: var(--font-size-small);
+	margin-bottom: var(--space-3);
+	padding: var(--space-2);
+	white-space: normal;
+}
+
+.bank-summary-value {
+	background-color: var(--color-classic-row);
+	border-radius: var(--radius-small);
+	color: var(--color-text-primary);
+	margin-bottom: var(--space-2);
+	padding: var(--space-3);
+}
+
+.business-active-time-note {
+	color: var(--color-text-secondary);
+	font-size: var(--font-size-small);
+	margin-bottom: var(--space-2);
+	white-space: normal;
+}
+
+.bank-summary-title,
+.business-title,
+.property-title,
+.financial-journal-title {
+	-unity-background-image-tint-color: var(--color-positive);
+	background-position-x: left 10px;
+	background-position-y: center;
+	background-size: 20px 20px;
+	border-left-color: var(--color-positive);
+	padding-left: 40px;
+}
+
+.bank-summary-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-bank.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.business-title {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-business.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.bank-summary-panel,
+.business-panel,
+.property-panel,
+.financial-journal-panel {
+	border-top-color: var(--color-accent-line);
+	border-top-width: 2px;
+}
+
+.shell-root--medium .bank-summary-panel,
+.shell-root--wide .bank-summary-panel {
+	flex-direction: row;
+	flex-wrap: wrap;
+}
+
+.bank-summary-title,
+.bank-summary-interest-rule {
+	width: 100%;
+}
+
+.shell-root--medium .bank-summary-value,
+.shell-root--wide .bank-summary-value {
+	border-color: rgba(255, 255, 255, 0.06);
+	border-width: 1px;
+	font-size: var(--font-size-card-title);
+	margin-right: 1%;
+	min-height: 64px;
+	-unity-text-align: middle-left;
+	width: 32.3%;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}

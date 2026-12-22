@@ -104,7 +104,14 @@ namespace CareerXP.Tests
 				panel.Display(query.GetProjection());
 
 				Assert.AreEqual(4, host.Q<VisualElement>(LearningPanelView.EducationListName).childCount);
-				Assert.IsNotNull(host.Q<VisualElement>(LearningPanelView.EducationCardPrefix + catalog.StartingEducation.Id.Value));
+				string startingCard = LearningPanelView.EducationCardPrefix + catalog.StartingEducation.Id.Value;
+				Button details = host.Q<Button>(startingCard + "-details");
+				Label description = host.Q<Label>(startingCard + "-description");
+				Assert.AreEqual(DisplayStyle.None, description.style.display.value);
+				Submit(details);
+				Assert.AreEqual(DisplayStyle.Flex, description.style.display.value);
+				Submit(details);
+				Assert.AreEqual(DisplayStyle.None, description.style.display.value);
 				Assert.IsNotNull(host.Q<VisualElement>(LearningPanelView.CourseCardPrefix + course.Id.Value));
 				Button availableFilter = host.Q<Button>(LearningPanelView.AvailableFilterName);
 				Button purchasedFilter = host.Q<Button>(LearningPanelView.PurchasedFilterName);

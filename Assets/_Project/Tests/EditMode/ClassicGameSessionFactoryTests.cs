@@ -12,7 +12,7 @@ namespace CareerXP.Tests
 		{
 			private readonly Dictionary<string, string> _texts = new Dictionary<string, string>
 			{
-				{ StartingConfigLoader.BalancePath, "id,value\nstartMoneyMinor,15000\nstartXp,0\nstartKarma,0\nstartSatiety,80\nstartEnergy,85\nstartMinute,480\nstartPcRating,10\nsatietyLossPerHour,3\nmonthDays,30\n" },
+				{ StartingConfigLoader.BalancePath, "id,value\nstartMoneyMinor,15000\nstartXp,0\nstartKarma,0\nstartSatiety,80\nstartEnergy,85\nstartMinute,480\nstartPcRating,10\nsatietyLossPerHour,3\ncorporationMinBusinesses,3\ncorporationMinCapitalMinor,100000000\nmonthDays,30\n" },
 				{ ContentVersionLoader.Path, "contentVersion\n3\n" }
 			};
 
@@ -60,7 +60,24 @@ namespace CareerXP.Tests
 				new[] { ContentId.Create("classic.course.basics") },
 				2);
 			BankAccountSnapshot bank = new BankAccountSnapshot(Money.FromCents(5678), Money.FromCents(3456));
-			GameSessionSaveData data = new GameSessionSaveData(2, 71, character, minutesBeforeMonthBoundary, 8080UL, career: career, bank: bank);
+			BusinessSnapshot businesses = new BusinessSnapshot(new[]
+			{
+				new BusinessOwnershipSnapshot(
+					ContentId.Create("classic.business.01"),
+					1,
+					BusinessSnapshot.PlayerOwnerId,
+					123)
+			});
+			GameSessionSaveData data = new GameSessionSaveData(
+				2,
+				71,
+				character,
+				minutesBeforeMonthBoundary,
+				8080UL,
+				career: career,
+				bank: bank,
+				businesses: businesses,
+				corporation: new CorporationSnapshot(true, 4000));
 			FakeTextSource source = new FakeTextSource();
 			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(source, new ClassicCatalogProvider(source));
 
@@ -75,6 +92,11 @@ namespace CareerXP.Tests
 			Assert.AreEqual(career.TournamentWins, restored.State.Career.TournamentWins);
 			Assert.AreEqual(bank.DepositBalance, restored.State.Bank.DepositBalance);
 			Assert.AreEqual(bank.MinimumBalanceThisMonth, restored.State.Bank.MinimumBalanceThisMonth);
+			Assert.IsTrue(restored.State.Businesses.TryGet(ContentId.Create("classic.business.01"), out BusinessOwnershipSnapshot ownership));
+			Assert.AreEqual(BusinessSnapshot.PlayerOwnerId, ownership.OwnerId);
+			Assert.AreEqual(123, ownership.AcquiredAtMinute);
+			Assert.IsTrue(restored.State.Corporation.IsCreated);
+			Assert.AreEqual(4000, restored.State.Corporation.CreatedAtMinute);
 			Assert.AreEqual(71, restored.GameSeed);
 			Assert.AreEqual(6, restored.State.Equipment.EquippedItemCount);
 			Assert.AreEqual(10, restored.State.PcRating);

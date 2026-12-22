@@ -10,16 +10,22 @@ namespace CareerXP.Presentation
 {
 	public sealed class SessionShellView : IDisposable
 	{
+		private const string RootRouteId = "classic.profile";
+		private const string CareerRouteId = "classic.career";
+		private const string CourseRouteId = "classic.career.courses";
 		private const float CompactBreakpoint = 720f;
 		private const float WideBreakpoint = 1100f;
 
 		public const string MoneyName = "shell-money";
+		public const string RankSummaryName = "shell-rank";
 		public const string TimeName = "shell-time";
 		public const string TabButtonPrefix = "shell-tab-";
 		public const string TabPagePrefix = "shell-page-";
 		public const string TabTitlePrefix = "shell-title-";
 		public const string SelectedTabClass = "shell-tab--selected";
 		public const string ActionCardsName = "shell-action-cards";
+		public const string RoomButtonName = "shell-room";
+		public const string RoomClass = "shell-root--room";
 
 		private static readonly TabDefinition[] TabDefinitions =
 		{
@@ -46,21 +52,41 @@ namespace CareerXP.Presentation
 		private readonly LearningPanelView _learningPanel;
 		private readonly TournamentPanelView _tournamentPanel;
 		private readonly LifeRecoveryPanelView _lifeRecoveryPanel;
+		private readonly RoomView _room;
+		private readonly Button _roomButton;
+		private readonly FinanceHubView _financeHub;
 		private readonly BankSummaryPanelView _bankSummaryPanel;
+		private readonly BusinessPanelView _businessPanel;
+		private readonly PropertyPanelView _propertyPanel;
 		private readonly FinancialJournalPanelView _financialJournalPanel;
 		private readonly VisualElement _actionCardsRoot;
+		private readonly ScrollView _careerScroll;
 		private readonly Dictionary<string, ActionCardView> _actionCards = new Dictionary<string, ActionCardView>();
+		private readonly ScrollView[] _pageScrollViews;
 		private readonly VisualElement _layoutRoot;
 		private readonly VisualElement _body;
 		private readonly VisualElement _navigation;
 		private readonly VisualElement _pages;
+		private readonly VisualElement _header;
+		private readonly Label _rankSummary;
+		private readonly VisualElement _goal;
+		private readonly Label _nextRank;
+		private readonly ProgressBar _rankXp;
+		private readonly VisualElement _profileContent;
+		private readonly VisualElement _needs;
+		private readonly VisualElement _quickActions;
 		private readonly VisualElement _notificationContainer;
 		private readonly NotificationView _notificationView;
 		private ResponsiveLayout _responsiveLayout;
 		private GameSessionProjection _projection;
-		private bool _actionsBusy;
+		private Guid _displayedSessionId;
 		private bool _hasProjection;
 		private bool _disposed;
+		private bool _navigationRequestPending;
+		private bool _profileNavigationPending;
+		private bool _backRequested;
+		private Vector2 _courseReturnScrollOffset;
+		private bool _hasCourseReturnScrollOffset;
 
 		public SessionShellView(
 			VisualElement root,
@@ -94,6 +120,7 @@ namespace CareerXP.Presentation
 			}
 
 			_projectionQuery = projectionQuery ?? throw new ArgumentNullException(nameof(projectionQuery));
+			_layoutRoot = RequireClass(root, "shell-root");
 
 			if ((notificationCenter == null) != (notificationAssets == null)
 				|| (notificationCenter == null) != (notificationStack == null))
@@ -101,15 +128,27 @@ namespace CareerXP.Presentation
 				throw new ArgumentException("Notification center, assets, and stack must be provided together");
 			}
 
-			_profilePanel = new ProfilePanelView(Require<VisualElement>(root, TabPagePrefix + "profile"), localization);
+			VisualElement profilePage = Require<VisualElement>(root, TabPagePrefix + "profile");
+			ScrollView profileScroll = new ScrollView(ScrollViewMode.Vertical);
+			profileScroll.name = "shell-profile-scroll";
+			profileScroll.AddToClassList("shell-profile-scroll");
+			profilePage.Add(profileScroll);
+			_profilePanel = new ProfilePanelView(profileScroll, localization);
 			_profilePanel.ActionSubmitted += OnActionSubmitted;
+			_profilePanel.WorkRequested += OnProfileWorkRequested;
+			_profilePanel.StudyRequested += OnProfileStudyRequested;
 			VisualElement financePage = Require<VisualElement>(root, TabPagePrefix + "finance");
 			ScrollView financeScroll = new ScrollView(ScrollViewMode.Vertical);
 			financeScroll.name = "shell-finance-scroll";
 			financeScroll.AddToClassList("shell-finance-scroll");
 			financePage.Add(financeScroll);
-			_bankSummaryPanel = new BankSummaryPanelView(financeScroll, localization);
-			_financialJournalPanel = new FinancialJournalPanelView(financeScroll, localization);
+			_financeHub = new FinanceHubView(financeScroll, localization);
+			_bankSummaryPanel = new BankSummaryPanelView(_financeHub.OverviewContent, localization);
+			_businessPanel = new BusinessPanelView(_financeHub.BusinessContent, localization, _layoutRoot);
+			_businessPanel.ActionSubmitted += OnBusinessActionSubmitted;
+			_propertyPanel = new PropertyPanelView(_financeHub.PropertyContent, localization, _layoutRoot);
+			_propertyPanel.ActionSubmitted += OnPropertyActionSubmitted;
+			_financialJournalPanel = new FinancialJournalPanelView(_financeHub.JournalContent, localization);
 			VisualElement pcPage = Require<VisualElement>(root, TabPagePrefix + "pc");
 			ScrollView pcScroll = new ScrollView(ScrollViewMode.Vertical);
 			pcScroll.name = "shell-pc-scroll";
@@ -124,21 +163,25 @@ namespace CareerXP.Presentation
 			softwarePage.Add(softwareScroll);
 			_softwarePanel = new SoftwarePanelView(softwareScroll, localization);
 			_softwarePanel.PurchaseSubmitted += OnSoftwarePurchaseSubmitted;
+			_softwarePanel.RetryRequested += OnSoftwareRetryRequested;
 			VisualElement careerPage = Require<VisualElement>(root, TabPagePrefix + "career");
-			ScrollView careerScroll = new ScrollView(ScrollViewMode.Vertical);
-			careerScroll.name = "shell-career-scroll";
-			careerScroll.AddToClassList("shell-career-scroll");
-			careerPage.Add(careerScroll);
-			_learningPanel = new LearningPanelView(careerScroll, localization);
+			_careerScroll = new ScrollView(ScrollViewMode.Vertical);
+			_careerScroll.name = "shell-career-scroll";
+			_careerScroll.AddToClassList("shell-career-scroll");
+			careerPage.Add(_careerScroll);
+			_learningPanel = new LearningPanelView(_careerScroll, localization);
 			_learningPanel.PurchaseSubmitted += OnCoursePurchaseSubmitted;
 			_learningPanel.StudySubmitted += OnCourseStudySubmitted;
-			_careerWorkPanel = new CareerWorkPanelView(careerScroll, localization);
-			_tournamentPanel = new TournamentPanelView(careerScroll, localization);
+			_careerWorkPanel = new CareerWorkPanelView(_careerScroll, localization);
+			_careerWorkPanel.PromotionRequested += OnCareerWorkPromotionRequested;
+			_careerWorkPanel.CourseRouteRequested += OnCareerWorkCourseRouteRequested;
+			_careerWorkPanel.SolutionRouteRequested += OnCareerWorkSolutionRouteRequested;
+			_tournamentPanel = new TournamentPanelView(_careerScroll, localization);
 			_tournamentPanel.PlaySubmitted += OnTournamentPlaySubmitted;
 			_actionCardsRoot = new VisualElement();
 			_actionCardsRoot.name = ActionCardsName;
 			_actionCardsRoot.AddToClassList("shell-action-cards");
-			careerScroll.Add(_actionCardsRoot);
+			_careerScroll.Add(_actionCardsRoot);
 			VisualElement lifePage = Require<VisualElement>(root, TabPagePrefix + "life");
 			ScrollView lifeScroll = new ScrollView(ScrollViewMode.Vertical);
 			lifeScroll.name = "shell-life-scroll";
@@ -146,16 +189,62 @@ namespace CareerXP.Presentation
 			lifePage.Add(lifeScroll);
 			_lifeRecoveryPanel = new LifeRecoveryPanelView(lifeScroll, localization);
 			_lifeRecoveryPanel.ActionSubmitted += OnActionSubmitted;
-			_layoutRoot = RequireClass(root, "shell-root");
+			_pageScrollViews = new ScrollView[] { profileScroll, financeScroll, pcScroll, softwareScroll, _careerScroll, lifeScroll };
 			_body = RequireClass(root, "shell-body");
 			_navigation = RequireClass(root, "shell-navigation");
 			_pages = RequireClass(root, "shell-pages");
+			_profileContent = RequireClass(profileScroll, "profile-panel");
+			VisualElement careerContent = Require<VisualElement>(
+				_profileContent,
+				ProfilePanelView.CareerSectionName + SharedUiComponents.SectionContentSuffix);
+			_needs = Require<VisualElement>(_profileContent, ProfilePanelView.NeedsSectionName);
+			_quickActions = Require<VisualElement>(_profileContent, ProfilePanelView.QuickActionsSectionName);
+			_goal = new VisualElement();
+			_goal.AddToClassList("shell-goal");
+			_nextRank = new Label();
+			_nextRank.AddToClassList("shell-goal-title");
+			_rankXp = new ProgressBar();
+			_rankXp.AddToClassList("shell-goal-progress");
+			_goal.Add(_nextRank);
+			_goal.Add(_rankXp);
+			careerContent.Add(_goal);
 			_money = Require<Label>(root, MoneyName);
 			_time = Require<Label>(root, TimeName);
+			_money.AddToClassList("shell-money");
+			_time.AddToClassList("shell-time");
+			_header = RequireClass(root, "shell-header");
+			_rankSummary = new Label();
+			_rankSummary.name = RankSummaryName;
+			_rankSummary.AddToClassList("shell-rank");
+			_rankSummary.style.display = DisplayStyle.None;
+			_header.Add(_rankSummary);
+			_roomButton = new Button(ShowRoom);
+			_roomButton.name = RoomButtonName;
+			_roomButton.AddToClassList("shell-room-button");
+			_header.Insert(0, _roomButton);
+			_room = new RoomView(localization);
+			_room.ActionSubmitted += OnActionSubmitted;
+			_room.GigSubmitted += OnGigSubmitted;
+			_room.PromotionSubmitted += OnCareerWorkPromotionRequested;
+			_room.CoursePurchaseSubmitted += OnCoursePurchaseSubmitted;
+			_room.CourseStudySubmitted += OnCourseStudySubmitted;
+			_room.PartPurchaseSubmitted += OnEquipmentPurchaseSubmitted;
+			_room.SoftwarePurchaseSubmitted += OnSoftwarePurchaseSubmitted;
+			_room.MenuRequested += OnRoomMenuRequested;
+			_room.BankTransferSubmitted += OnBankTransferSubmitted;
+			_room.PropertyRequested += _propertyPanel.Request;
+			_room.BusinessRequested += _businessPanel.Request;
+			_room.CityRequested += OnRoomCityRequested;
+			_room.ProfileRequested += OnRoomProfileRequested;
+			_room.StudyRequested += OnRoomStudyRequested;
+			_room.PcRequested += OnRoomPcRequested;
+			_room.SoftwareRequested += OnRoomSoftwareRequested;
+			_layoutRoot.Insert(_layoutRoot.hierarchy.IndexOf(_navigation) + 1, _room.Root);
+			HideRoom();
 			_tabButtons = new Button[TabDefinitions.Length];
 			_tabTitles = new Label[TabDefinitions.Length];
 			_tabHandlers = new Action[TabDefinitions.Length];
-			IScreen[] screens = new IScreen[TabDefinitions.Length];
+			IScreen[] screens = new IScreen[TabDefinitions.Length + 1];
 
 			for (int index = 0; index < TabDefinitions.Length; index++)
 			{
@@ -167,6 +256,10 @@ namespace CareerXP.Presentation
 				_tabTitles[index] = Require<Label>(root, TabTitlePrefix + definition.ElementId);
 				screens[index] = new TabContentScreen(definition.RouteId, page);
 			}
+
+			screens[TabDefinitions.Length] = new TabContentScreen(
+				CourseRouteId,
+				Require<VisualElement>(root, TabPagePrefix + "career"));
 
 			_navigator = navigatorFactory.Create(screens) ?? throw new InvalidOperationException("The screen navigator factory returned no navigator");
 			_navigator.Changed += OnNavigationChanged;
@@ -183,7 +276,7 @@ namespace CareerXP.Presentation
 			}
 
 			RefreshLocalizedText();
-			_ = NavigateAsync(TabDefinitions[0].RouteId);
+			_ = NavigateRootAsync(TabDefinitions[0].RouteId);
 
 			if (notificationCenter != null)
 			{
@@ -215,7 +308,71 @@ namespace CareerXP.Presentation
 			get { return _navigator.CurrentScreenId; }
 		}
 
+		public bool IsRoomVisible { get; private set; }
+
+		public void ShowRoom()
+		{
+			if (_disposed || !_hasProjection)
+			{
+				return;
+			}
+
+			IsRoomVisible = true;
+			_room.CloseSheet();
+			_room.Root.style.display = DisplayStyle.Flex;
+			_layoutRoot.AddToClassList(RoomClass);
+		}
+
+		public bool TryNavigateBack()
+		{
+			if (_disposed)
+			{
+				return true;
+			}
+
+			if (IsRoomVisible)
+			{
+				return _room.GoBack();
+			}
+
+			if (_navigationRequestPending || _navigator.IsTransitioning)
+			{
+				if (!_backRequested)
+				{
+					_backRequested = true;
+					_ = ProcessQueuedBackAsync();
+				}
+
+				return true;
+			}
+
+			if (_navigator.Depth > 1)
+			{
+				_ = PopToParentAsync();
+
+				return true;
+			}
+
+			if (CurrentTabId != RootRouteId)
+			{
+				ShowRoom();
+				_ = NavigateRootAsync(RootRouteId);
+
+				return true;
+			}
+
+			ShowRoom();
+
+			return IsRoomVisible;
+		}
+
 		public event Action<PerformActionCommand> ActionSubmitted;
+
+		public event Action<CareerWorkProjection> CareerDisplayed;
+
+		public event Action<ContentId> GigSubmitted;
+
+		public event Action MenuRequested;
 
 		public event Action<ContentId> EquipmentPurchaseSubmitted;
 
@@ -226,6 +383,14 @@ namespace CareerXP.Presentation
 		public event Action<ContentId> CourseStudySubmitted;
 
 		public event Action<TournamentPlayCommand> TournamentPlaySubmitted;
+
+		public event Action<PropertyPanelAction> PropertyActionSubmitted;
+
+		public event Action<BankTransferCommand> BankTransferSubmitted;
+
+		public event Action<BusinessPanelAction> BusinessActionSubmitted;
+
+		public event Action<ContentId> PromotionSubmitted;
 
 		public void RefreshProjection()
 		{
@@ -244,21 +409,31 @@ namespace CareerXP.Presentation
 			DisplayProjection(projection);
 		}
 
-		public void SetActionsBusy(bool busy)
+		public void SetActionCommandBusy(Guid operationId, bool busy)
+		{
+			if (_disposed || operationId == Guid.Empty)
+			{
+				return;
+			}
+
+			_room.SetBusy(operationId, busy);
+			_profilePanel.SetBusy(operationId, busy);
+			_lifeRecoveryPanel.SetBusy(operationId, busy);
+
+			foreach (ActionCardView card in _actionCards.Values)
+			{
+				card.SetBusy(operationId, busy);
+			}
+		}
+
+		public void SetGigCommandBusy(bool busy)
 		{
 			if (_disposed)
 			{
 				return;
 			}
 
-			_actionsBusy = busy;
-			_profilePanel.SetBusy(busy);
-			_lifeRecoveryPanel.SetBusy(busy);
-
-			foreach (ActionCardView card in _actionCards.Values)
-			{
-				card.SetBusy(busy);
-			}
+			_room.SetCommandBusy(busy);
 		}
 
 		public void SetEquipmentPurchasesBusy(bool busy)
@@ -269,6 +444,69 @@ namespace CareerXP.Presentation
 			}
 
 			_pcEquipmentPanel.SetPurchaseBusy(busy);
+			_room.SetCommandBusy(busy);
+		}
+
+		public void SetPropertyCommandBusy(bool busy)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_propertyPanel.SetBusy(busy);
+			_room.SetCommandBusy(busy);
+		}
+
+		public void SetBusinessCommandBusy(bool busy)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_businessPanel.SetBusy(busy);
+			_room.SetCommandBusy(busy);
+		}
+
+		public void ShowBusinessCommandResult(CommandResult result)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_businessPanel.ShowCommandResult(result);
+		}
+
+		public void ShowBusinessCommandError()
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_businessPanel.ShowCommandError();
+		}
+
+		public void ShowPropertyCommandResult(CommandResult result)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_propertyPanel.ShowCommandResult(result);
+		}
+
+		public void ShowPropertyCommandError()
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_propertyPanel.ShowCommandError();
 		}
 
 		public void SetSoftwarePurchasesBusy(bool busy)
@@ -279,6 +517,32 @@ namespace CareerXP.Presentation
 			}
 
 			_softwarePanel.SetPurchaseBusy(busy);
+			_room.SetCommandBusy(busy);
+		}
+
+		public void ShowSoftwarePurchaseResult(AutoSaveCommandResult result)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			if (!result.CommandResult.Succeeded)
+			{
+				RefreshProjection();
+			}
+
+			_softwarePanel.ShowPurchaseResult(result);
+		}
+
+		public void ShowSoftwarePurchaseError()
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_softwarePanel.ShowPurchaseError();
 		}
 
 		public void SetLearningCommandsBusy(bool busy)
@@ -289,6 +553,7 @@ namespace CareerXP.Presentation
 			}
 
 			_learningPanel.SetCommandsBusy(busy);
+			_room.SetCommandBusy(busy);
 		}
 
 		public void ShowLearningCommandResult(ContentId courseId, CommandResult result)
@@ -341,6 +606,37 @@ namespace CareerXP.Presentation
 			_tournamentPanel.ShowCommandError();
 		}
 
+		public void SetPromotionCommandBusy(bool busy)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_careerWorkPanel.SetPromotionCommandBusy(busy);
+			_room.SetCommandBusy(busy);
+		}
+
+		public void ShowPromotionCommandResult(CommandResult result)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_careerWorkPanel.ShowPromotionCommandResult(result);
+		}
+
+		public void ShowPromotionCommandError()
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_careerWorkPanel.ShowPromotionCommandError();
+		}
+
 		public void Dispose()
 		{
 			if (_disposed)
@@ -349,20 +645,32 @@ namespace CareerXP.Presentation
 			}
 
 			_disposed = true;
+			_room.Dispose();
 			ClearActionCards();
 			_profilePanel.ActionSubmitted -= OnActionSubmitted;
+			_profilePanel.WorkRequested -= OnProfileWorkRequested;
+			_profilePanel.StudyRequested -= OnProfileStudyRequested;
 			_pcEquipmentPanel.PurchaseSubmitted -= OnEquipmentPurchaseSubmitted;
 			_pcEquipmentPanel.Dispose();
 			_softwarePanel.PurchaseSubmitted -= OnSoftwarePurchaseSubmitted;
+			_softwarePanel.RetryRequested -= OnSoftwareRetryRequested;
 			_softwarePanel.Dispose();
 			_learningPanel.PurchaseSubmitted -= OnCoursePurchaseSubmitted;
 			_learningPanel.StudySubmitted -= OnCourseStudySubmitted;
 			_learningPanel.Dispose();
+			_careerWorkPanel.PromotionRequested -= OnCareerWorkPromotionRequested;
+			_careerWorkPanel.CourseRouteRequested -= OnCareerWorkCourseRouteRequested;
+			_careerWorkPanel.SolutionRouteRequested -= OnCareerWorkSolutionRouteRequested;
+			_careerWorkPanel.Dispose();
 			_tournamentPanel.PlaySubmitted -= OnTournamentPlaySubmitted;
 			_tournamentPanel.Dispose();
 			_lifeRecoveryPanel.ActionSubmitted -= OnActionSubmitted;
 			_lifeRecoveryPanel.Dispose();
 			_bankSummaryPanel.Clear();
+			_businessPanel.ActionSubmitted -= OnBusinessActionSubmitted;
+			_businessPanel.Dispose();
+			_propertyPanel.ActionSubmitted -= OnPropertyActionSubmitted;
+			_propertyPanel.Dispose();
 			_financialJournalPanel.Clear();
 			_careerWorkPanel.Dispose();
 			_notificationView?.Dispose();
@@ -373,6 +681,13 @@ namespace CareerXP.Presentation
 			CoursePurchaseSubmitted = null;
 			CourseStudySubmitted = null;
 			TournamentPlaySubmitted = null;
+			PropertyActionSubmitted = null;
+			BankTransferSubmitted = null;
+			BusinessActionSubmitted = null;
+			PromotionSubmitted = null;
+			CareerDisplayed = null;
+			GigSubmitted = null;
+			MenuRequested = null;
 			_localization.LocaleChanged -= OnLocaleChanged;
 			_navigator.Changed -= OnNavigationChanged;
 			_layoutRoot.UnregisterCallback<GeometryChangedEvent>(OnLayoutRootGeometryChanged);
@@ -416,7 +731,7 @@ namespace CareerXP.Presentation
 
 		private void ApplyResponsiveLayout(float width)
 		{
-			if (width <= 0f)
+			if (float.IsNaN(width) || width <= 0f)
 			{
 				return;
 			}
@@ -439,37 +754,43 @@ namespace CareerXP.Presentation
 			_navigation.EnableInClassList("shell-navigation--medium", responsiveLayout == ResponsiveLayout.Medium);
 			_navigation.EnableInClassList("shell-navigation--wide", responsiveLayout == ResponsiveLayout.Wide);
 
-			if (responsiveLayout == ResponsiveLayout.Compact)
+			_navigation.RemoveFromHierarchy();
+
+			if (responsiveLayout == ResponsiveLayout.Medium)
 			{
-				MoveNavigationToCompactLayout();
+				_body.Insert(0, _navigation);
+			}
+			else if (responsiveLayout == ResponsiveLayout.Compact)
+			{
+				_layoutRoot.Insert(_layoutRoot.hierarchy.IndexOf(_body) + 1, _navigation);
 			}
 			else
 			{
-				MoveNavigationToSidebarLayout();
+				_layoutRoot.Insert(_layoutRoot.hierarchy.IndexOf(_body), _navigation);
 			}
+
+			UpdateContext();
 		}
 
-		private void MoveNavigationToCompactLayout()
+		private void UpdateContext()
 		{
-			if (_navigation.parent == _layoutRoot && _layoutRoot.hierarchy.IndexOf(_navigation) < _layoutRoot.hierarchy.IndexOf(_body))
+			bool isWide = _responsiveLayout == ResponsiveLayout.Wide && _hasProjection;
+			_rankSummary.style.display = isWide ? DisplayStyle.Flex : DisplayStyle.None;
+
+			if (isWide == (_needs.parent == _header))
 			{
 				return;
 			}
 
-			_navigation.RemoveFromHierarchy();
-			_layoutRoot.Insert(_layoutRoot.hierarchy.IndexOf(_body), _navigation);
-		}
-
-		private void MoveNavigationToSidebarLayout()
-		{
-			if (_navigation.parent == _body && _body.hierarchy.IndexOf(_navigation) == 0)
+			if (isWide)
 			{
-				return;
+				_header.Insert(_header.IndexOf(_rankSummary), _needs);
+				_header.Q(SessionMenuView.MenuButtonName)?.BringToFront();
 			}
-
-			_navigation.RemoveFromHierarchy();
-			int pagesIndex = _body.hierarchy.IndexOf(_pages);
-			_body.Insert(pagesIndex, _navigation);
+			else
+			{
+				_profileContent.Insert(_profileContent.IndexOf(_quickActions), _needs);
+			}
 		}
 
 		private void OnLocaleChanged(LocaleChanged change)
@@ -482,7 +803,10 @@ namespace CareerXP.Presentation
 			_learningPanel.SetLocale(change.CurrentLocale);
 			_tournamentPanel.RefreshLocalizedText();
 			_lifeRecoveryPanel.SetLocale(change.CurrentLocale);
+			_financeHub.SetLocale(change.CurrentLocale);
 			_bankSummaryPanel.SetLocale(change.CurrentLocale);
+			_businessPanel.SetLocale(change.CurrentLocale);
+			_propertyPanel.SetLocale(change.CurrentLocale);
 			_financialJournalPanel.SetLocale(change.CurrentLocale);
 
 			if (_hasProjection)
@@ -499,6 +823,8 @@ namespace CareerXP.Presentation
 		{
 			_money.text = _localization.Get("shell.header.money");
 			_time.text = _localization.Get("shell.header.time");
+			_roomButton.text = _localization.Get("room.title");
+			_room.RefreshLocalizedText();
 			_profilePanel.RefreshLocalizedText();
 			_pcEquipmentPanel.RefreshLocalizedText();
 			_softwarePanel.RefreshLocalizedText();
@@ -506,7 +832,10 @@ namespace CareerXP.Presentation
 			_learningPanel.RefreshLocalizedText();
 			_tournamentPanel.RefreshLocalizedText();
 			_lifeRecoveryPanel.RefreshLocalizedText();
+			_financeHub.RefreshLocalizedText();
 			_bankSummaryPanel.RefreshLocalizedText();
+			_businessPanel.RefreshLocalizedText();
+			_propertyPanel.RefreshLocalizedText();
 			_financialJournalPanel.RefreshLocalizedText();
 
 			for (int index = 0; index < TabDefinitions.Length; index++)
@@ -519,9 +848,26 @@ namespace CareerXP.Presentation
 
 		private void DisplayProjection(GameSessionProjection projection)
 		{
+			bool isNewSession = _displayedSessionId != projection.SessionId || !_hasProjection;
+
+			if (_displayedSessionId != projection.SessionId)
+			{
+				ResetPageState();
+				_displayedSessionId = projection.SessionId;
+			}
+
 			_projection = projection;
 			_hasProjection = true;
+			UpdateContext();
+			_room.Display(projection);
+
+			if (isNewSession)
+			{
+				ShowRoom();
+			}
+
 			DisplayProfile(projection.Snapshot, projection.CareerWork, projection.Actions);
+			CareerDisplayed?.Invoke(projection.CareerWork);
 			if (projection.PcEquipment == null)
 			{
 				_pcEquipmentPanel.Clear();
@@ -568,7 +914,26 @@ namespace CareerXP.Presentation
 				_tournamentPanel.Display(projection.Tournaments, projection.SessionId);
 			}
 
+			_financeHub.Display(projection);
 			_bankSummaryPanel.Display(projection.Bank);
+			if (projection.Business == null)
+			{
+				_businessPanel.Clear();
+			}
+			else
+			{
+				_businessPanel.Display(projection.Business);
+			}
+
+			if (projection.Property == null)
+			{
+				_propertyPanel.Clear();
+			}
+			else
+			{
+				_propertyPanel.Display(projection.Property);
+			}
+
 			_financialJournalPanel.Display(projection.Snapshot.FinancialJournal);
 			RefreshActionCards(projection);
 		}
@@ -580,6 +945,22 @@ namespace CareerXP.Presentation
 		{
 			string rankNameKey = careerWork == null ? null : careerWork.CurrentRank.NameKey;
 			_profilePanel.Display(snapshot, rankNameKey, actions);
+			CareerRankProjection next = careerWork?.NextRank;
+			_goal.style.display = next == null ? DisplayStyle.None : DisplayStyle.Flex;
+
+			if (next != null)
+			{
+				_nextRank.text = _localization.Get("career.work.next-rank", _localization.Get(next.NameKey));
+				_rankXp.highValue = Math.Max(1L, next.XpRequired);
+				_rankXp.value = careerWork.CurrentXp;
+				_rankXp.title = _localization.Get("shell.goal.xp", careerWork.CurrentXp, next.XpRequired);
+			}
+
+			string currentRank = string.IsNullOrWhiteSpace(rankNameKey)
+				? _localization.Get("profile.value.unavailable")
+				: _localization.Get(rankNameKey);
+			_rankSummary.text = next == null ? currentRank : currentRank + "   " + _rankXp.title;
+
 			_money.text = _localization.Get("shell.header.money.value", _profilePanel.FormatMoney(snapshot.MoneyMinor));
 
 			long day = snapshot.TotalMinutes / GameCalendar.MinutesPerDay + 1;
@@ -593,6 +974,9 @@ namespace CareerXP.Presentation
 		{
 			_projection = null;
 			_hasProjection = false;
+			HideRoom();
+			_room.Clear();
+			UpdateContext();
 			_profilePanel.Clear();
 			_pcEquipmentPanel.Clear();
 			_softwarePanel.Clear();
@@ -600,11 +984,26 @@ namespace CareerXP.Presentation
 			_learningPanel.Clear();
 			_tournamentPanel.Clear();
 			_lifeRecoveryPanel.Clear();
+			_financeHub.Clear();
 			_bankSummaryPanel.Clear();
+			_businessPanel.Clear();
+			_propertyPanel.Clear();
 			_financialJournalPanel.Clear();
 			_money.text = _localization.Get("shell.header.money");
 			_time.text = _localization.Get("shell.header.time");
 			ClearActionCards();
+			CareerDisplayed?.Invoke(null);
+		}
+
+		private void ResetPageState()
+		{
+			foreach (ScrollView scrollView in _pageScrollViews)
+			{
+				scrollView.scrollOffset = Vector2.zero;
+			}
+
+			_careerWorkPanel.Clear();
+			_learningPanel.Clear();
 		}
 
 		private void RefreshActionCards(GameSessionProjection projection)
@@ -630,7 +1029,6 @@ namespace CareerXP.Presentation
 						_localization,
 						OnActionSubmitted);
 					newCard.Refresh(action, _localization.Get(action.NameKey), projection.SessionId, projection.Revision);
-					newCard.SetBusy(_actionsBusy);
 
 					_actionCards.Add(actionId, newCard);
 				}
@@ -668,6 +1066,114 @@ namespace CareerXP.Presentation
 			ActionSubmitted?.Invoke(command);
 		}
 
+		private void HideRoom()
+		{
+			IsRoomVisible = false;
+			_room.Root.style.display = DisplayStyle.None;
+			_layoutRoot.RemoveFromClassList(RoomClass);
+		}
+
+		private void OnBankTransferSubmitted(BankTransferCommand command)
+		{
+			BankTransferSubmitted?.Invoke(command);
+		}
+
+		private void OnGigSubmitted(ContentId gigId)
+		{
+			GigSubmitted?.Invoke(gigId);
+		}
+
+		private void OnRoomMenuRequested()
+		{
+			MenuRequested?.Invoke();
+		}
+
+		private void OnRoomCityRequested()
+		{
+			OnTabButtonClicked("classic.finance");
+		}
+
+		private void OnRoomProfileRequested()
+		{
+			OnTabButtonClicked(RootRouteId);
+		}
+
+		private void OnRoomStudyRequested()
+		{
+			OnTabButtonClicked(CareerRouteId);
+		}
+
+		private void OnRoomPcRequested()
+		{
+			OnTabButtonClicked("classic.pc");
+		}
+
+		private void OnRoomSoftwareRequested()
+		{
+			OnTabButtonClicked("classic.software");
+		}
+
+		private void OnProfileWorkRequested()
+		{
+			_ = NavigateProfileCareerSectionAsync(CareerWorkPanelView.NextRequirementsName);
+		}
+
+		private void OnProfileStudyRequested()
+		{
+			_ = NavigateProfileCareerSectionAsync(LearningPanelView.CourseListName);
+		}
+
+		private async Awaitable NavigateProfileCareerSectionAsync(string targetName)
+		{
+			if (_disposed || _profileNavigationPending)
+			{
+				return;
+			}
+
+			_profileNavigationPending = true;
+
+			try
+			{
+				while (!_disposed && (_navigationRequestPending || _navigator.IsTransitioning))
+				{
+					await Awaitable.NextFrameAsync();
+				}
+
+				if (_disposed)
+				{
+					return;
+				}
+
+				await NavigateRootAsync(CareerRouteId);
+
+				while (!_disposed && (_navigationRequestPending || _navigator.IsTransitioning))
+				{
+					await Awaitable.NextFrameAsync();
+				}
+
+				if (_disposed)
+				{
+					return;
+				}
+
+				await Awaitable.NextFrameAsync();
+				VisualElement target = _careerScroll.Q<VisualElement>(targetName);
+
+				if (target != null)
+				{
+					_careerScroll.ScrollTo(target);
+				}
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+			}
+			finally
+			{
+				_profileNavigationPending = false;
+			}
+		}
+
 		private void OnEquipmentPurchaseSubmitted(ContentId equipmentId)
 		{
 			EquipmentPurchaseSubmitted?.Invoke(equipmentId);
@@ -676,6 +1182,17 @@ namespace CareerXP.Presentation
 		private void OnSoftwarePurchaseSubmitted(ContentId softwareId)
 		{
 			SoftwarePurchaseSubmitted?.Invoke(softwareId);
+		}
+
+		private void OnSoftwareRetryRequested()
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			RefreshProjection();
+			_softwarePanel.ClearPurchaseStatus();
 		}
 
 		private void OnCoursePurchaseSubmitted(ContentId courseId)
@@ -688,21 +1205,106 @@ namespace CareerXP.Presentation
 			CourseStudySubmitted?.Invoke(courseId);
 		}
 
+		private void OnCareerWorkCourseRouteRequested(ContentId courseId)
+		{
+			if (_disposed || _navigationRequestPending)
+			{
+				return;
+			}
+
+			_courseReturnScrollOffset = _careerScroll.scrollOffset;
+			_hasCourseReturnScrollOffset = true;
+			_ = NavigateCareerCourseAsync(courseId);
+		}
+
+		private async Awaitable NavigateCareerCourseAsync(ContentId courseId)
+		{
+			await NavigateSubpageAsync(CourseRouteId);
+
+			while (!_disposed && (_navigationRequestPending || _navigator.IsTransitioning))
+			{
+				await Awaitable.NextFrameAsync();
+			}
+
+			if (_disposed)
+			{
+				return;
+			}
+
+			if (_navigator.CurrentScreenId != CourseRouteId)
+			{
+				_hasCourseReturnScrollOffset = false;
+
+				return;
+			}
+
+			await Awaitable.NextFrameAsync();
+			_learningPanel.ScrollToCourse(courseId);
+		}
+
+		private void OnCareerWorkPromotionRequested(ContentId targetRankId)
+		{
+			PromotionSubmitted?.Invoke(targetRankId);
+		}
+
+		private void OnCareerWorkSolutionRouteRequested(string routeId)
+		{
+			for (int index = 0; index < TabDefinitions.Length; index++)
+			{
+				if (TabDefinitions[index].RouteId == routeId)
+				{
+					_ = NavigateSubpageAsync(routeId);
+
+					return;
+				}
+			}
+		}
+
 		private void OnTournamentPlaySubmitted(TournamentPlayCommand command)
 		{
 			TournamentPlaySubmitted?.Invoke(command);
 		}
 
+		private void OnPropertyActionSubmitted(PropertyPanelAction action)
+		{
+			PropertyActionSubmitted?.Invoke(action);
+		}
+
+		private void OnBusinessActionSubmitted(BusinessPanelAction action)
+		{
+			BusinessActionSubmitted?.Invoke(action);
+		}
+
 		private void OnNavigationChanged(ScreenNavigationChanged change)
 		{
-			if (change.CurrentScreenId != "classic.career")
+			UpdateContext();
+			bool isCareerRoute = change.CurrentScreenId == CareerRouteId || change.CurrentScreenId == CourseRouteId;
+
+			if (!isCareerRoute)
 			{
 				_tournamentPanel.CancelUnsubmittedAttempt();
 			}
 
+			if (change.Kind == ScreenNavigationChangeKind.Popped
+				&& change.CurrentScreenId == CareerRouteId
+				&& _hasCourseReturnScrollOffset)
+			{
+				_careerScroll.scrollOffset = _courseReturnScrollOffset;
+				_hasCourseReturnScrollOffset = false;
+			}
+			else if (change.Kind == ScreenNavigationChangeKind.Cleared
+				|| change.Kind == ScreenNavigationChangeKind.Replaced)
+			{
+				_hasCourseReturnScrollOffset = false;
+			}
+
+			string selectedRouteId = change.CurrentScreenId == CourseRouteId
+				? CareerRouteId
+				: change.CurrentScreenId;
+
 			for (int index = 0; index < TabDefinitions.Length; index++)
 			{
-				_tabButtons[index].EnableInClassList(SelectedTabClass, TabDefinitions[index].RouteId == change.CurrentScreenId);
+				_tabButtons[index].EnableInClassList(SelectedTabClass, TabDefinitions[index].RouteId == selectedRouteId);
 			}
 		}
 
@@ -710,15 +1312,39 @@ namespace CareerXP.Presentation
 		{
 			if (!_disposed)
 			{
-				_ = NavigateAsync(routeId);
+				HideRoom();
+				_ = NavigateRootAsync(routeId);
 			}
 		}
 
-		private async Awaitable NavigateAsync(string routeId)
+		private async Awaitable NavigateRootAsync(string routeId)
 		{
+			if (_disposed || _navigationRequestPending)
+			{
+				return;
+			}
+
+			_hasCourseReturnScrollOffset = false;
+
+			_navigationRequestPending = true;
+
 			try
 			{
-				if (_navigator.CurrentScreenId != routeId)
+				if (_navigator.Depth == 1 && _navigator.CurrentScreenId == routeId)
+				{
+					return;
+				}
+
+				if (_navigator.Depth > 1)
+				{
+					await _navigator.ClearAsync();
+				}
+
+				if (_navigator.Depth == 0)
+				{
+					await _navigator.PushAsync(routeId);
+				}
+				else
 				{
 					await _navigator.ReplaceAsync(routeId);
 				}
@@ -727,10 +1353,91 @@ namespace CareerXP.Presentation
 			{
 				Debug.LogException(exception);
 			}
+			finally
+			{
+				_navigationRequestPending = false;
+			}
+		}
+
+		private async Awaitable NavigateSubpageAsync(string routeId)
+		{
+			if (_disposed || _navigationRequestPending)
+			{
+				return;
+			}
+
+			IReadOnlyList<string> routeStack = _navigator.GetStack();
+
+			for (int index = 0; index < routeStack.Count; index++)
+			{
+				if (routeStack[index] == routeId)
+				{
+					return;
+				}
+			}
+
+			_navigationRequestPending = true;
+
+			try
+			{
+				if (_navigator.Depth == 0)
+				{
+					await _navigator.PushAsync(RootRouteId);
+				}
+
+				await _navigator.PushAsync(routeId);
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+			}
+			finally
+			{
+				_navigationRequestPending = false;
+			}
+		}
+
+		private async Awaitable PopToParentAsync()
+		{
+			if (_disposed || _navigationRequestPending)
+			{
+				return;
+			}
+
+			_navigationRequestPending = true;
+
+			try
+			{
+				await _navigator.PopAsync();
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+			}
+			finally
+			{
+				_navigationRequestPending = false;
+			}
+		}
+
+		private async Awaitable ProcessQueuedBackAsync()
+		{
+			while (!_disposed && (_navigationRequestPending || _navigator.IsTransitioning))
+			{
+				await Awaitable.NextFrameAsync();
+			}
+
+			_backRequested = false;
+
+			if (!_disposed)
+			{
+				TryNavigateBack();
+			}
 		}
 
 		private enum ResponsiveLayout
 		{
+			Uninitialized,
 			Compact,
 			Medium,
 			Wide
@@ -767,13 +1474,20 @@ namespace CareerXP.Presentation
 			public async Awaitable ShowAsync(object arguments = null)
 			{
 				_element.style.display = DisplayStyle.Flex;
+				_element.style.visibility = Visibility.Visible;
+				_element.style.position = Position.Relative;
 				IsVisible = true;
 				await Awaitable.NextFrameAsync();
 			}
 
 			public async Awaitable HideAsync()
 			{
-				_element.style.display = DisplayStyle.None;
+				_element.style.visibility = Visibility.Hidden;
+				_element.style.position = Position.Absolute;
+				_element.style.left = 0f;
+				_element.style.top = 0f;
+				_element.style.right = 0f;
+				_element.style.bottom = 0f;
 				IsVisible = false;
 				await Awaitable.NextFrameAsync();
 			}

@@ -93,6 +93,71 @@ namespace CareerXP
 			}
 		}
 
+		public async Task<SessionTransitionResult> ContinueFromBackupAsync(
+			bool confirmed,
+			CancellationToken cancellationToken = default)
+		{
+			ThrowIfDisposed();
+
+			if (!confirmed)
+			{
+				return SessionTransitionResult.Failure(SessionTransitionStatus.Cancelled);
+			}
+
+			if (_busy)
+			{
+				return SessionTransitionResult.Failure(SessionTransitionStatus.Busy);
+			}
+
+			_busy = true;
+
+			try
+			{
+				SaveResult<GameSessionSaveData> primary = await _savePort.LoadAsync(cancellationToken);
+
+				if (primary.Succeeded)
+				{
+					return SessionTransitionResult.Failure(SessionTransitionStatus.RecoveryUnavailable);
+				}
+
+				if (primary.Status != SaveStatus.InvalidData && primary.Status != SaveStatus.NotFound)
+				{
+					return SessionTransitionResult.Failure(MapStatus(primary.Status));
+				}
+
+				SaveResult<GameSessionSaveData> backup = await _savePort.LoadBackupAsync(cancellationToken);
+
+				if (!backup.Succeeded || backup.Data == null)
+				{
+					return SessionTransitionResult.Failure(backup.Status == SaveStatus.NotFound
+						? SessionTransitionStatus.RecoveryUnavailable
+						: MapStatus(backup.Status));
+				}
+
+				GameSessionState next = await _factory.RestoreAsync(backup.Data, cancellationToken);
+
+				if (next.State == null)
+				{
+					return SessionTransitionResult.Failure(SessionTransitionStatus.Failed);
+				}
+
+				SaveResult<GameSessionSaveData> restored = await _savePort.SaveAsync(backup.Data, cancellationToken);
+
+				if (!restored.Succeeded)
+				{
+					return SessionTransitionResult.Failure(MapStatus(restored.Status));
+				}
+
+				ReplaceSession(next);
+
+				return SessionTransitionResult.Success(_session);
+			}
+			finally
+			{
+				_busy = false;
+			}
+		}
+
 		public async Task<SessionTransitionResult> ResetAsync(bool confirmed, CancellationToken cancellationToken = default)
 		{
 			ThrowIfDisposed();

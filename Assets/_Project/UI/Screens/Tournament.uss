@@ -1,0 +1,25 @@
+.tournament-availability {
+	margin-bottom: var(--space-1);
+	margin-top: 0;
+}
+
+.tournament-question {
+	font-size: var(--font-size-card-title);
+	margin-bottom: var(--space-3);
+	white-space: normal;
+}
+
+.tournament-answer--selected {
+	background-color: var(--color-accent-soft);
+	border-color: var(--color-accent);
+	border-width: var(--border-width-focus);
+	color: var(--color-accent);
+}
+
+.tournament-card {
+	-unity-background-image-tint-color: var(--color-text-secondary);
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-trophy.svg");
+	background-position-x: right 14px;
+	background-position-y: top 14px;
+	background-size: 22px 22px;
+}

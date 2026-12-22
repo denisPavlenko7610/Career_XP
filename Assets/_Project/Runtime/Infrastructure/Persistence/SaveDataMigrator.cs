@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -67,6 +68,34 @@ namespace CareerXP.Infrastructure.Persistence
 				else if (version == 11)
 				{
 					payload = MigrateElevenToTwelve(payload);
+				}
+				else if (version == 12)
+				{
+					payload = MigrateTwelveToThirteen(payload);
+				}
+				else if (version == 13)
+				{
+					payload = MigrateThirteenToFourteen(payload);
+				}
+				else if (version == 14)
+				{
+					payload = MigrateFourteenToFifteen(payload);
+				}
+				else if (version == 15)
+				{
+					payload = MigrateFifteenToSixteen(payload);
+				}
+				else if (version == 16)
+				{
+					payload = MigrateSixteenToSeventeen(payload);
+				}
+				else if (version == 17)
+				{
+					payload = MigrateSeventeenToEighteen(payload);
+				}
+				else if (version == 18)
+				{
+					payload = MigrateEighteenToNineteen(payload);
 				}
 				else
 				{
@@ -691,6 +720,378 @@ namespace CareerXP.Infrastructure.Persistence
 			{
 				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
 			}
+		}
+
+		private static string MigrateTwelveToThirteen(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					bool hasHousing = false;
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 13);
+							}
+							else
+							{
+								property.WriteTo(writer);
+								hasHousing |= property.Name == "housing";
+							}
+						}
+
+						if (!hasHousing)
+						{
+							writer.WriteStartObject("housing");
+							writer.WriteString("activeHousingId", HousingSnapshot.BasicHousingIdValue);
+							writer.WriteNumber("monthlyRentMinor", 0);
+							writer.WriteNumber("nextRentPaymentMinute", 0);
+							writer.WriteEndObject();
+						}
+
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
+		}
+
+		private static string MigrateThirteenToFourteen(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					bool hasHousing = false;
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 14);
+							}
+							else if (property.Name == "housing")
+							{
+								WriteHousingWithOwnership(writer, property.Value);
+								hasHousing = true;
+							}
+							else
+							{
+								property.WriteTo(writer);
+							}
+						}
+
+						if (!hasHousing)
+						{
+							writer.WriteStartObject("housing");
+							writer.WriteString("activeHousingId", HousingSnapshot.BasicHousingIdValue);
+							writer.WriteNumber("monthlyRentMinor", 0);
+							writer.WriteNumber("nextRentPaymentMinute", 0);
+							writer.WriteStartArray("ownedHousingIds");
+							writer.WriteEndArray();
+							writer.WriteEndObject();
+						}
+
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
+		}
+
+		private static string MigrateFourteenToFifteen(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					bool hasTransport = false;
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 15);
+							}
+							else
+							{
+								property.WriteTo(writer);
+								hasTransport |= property.Name == "transport";
+							}
+						}
+
+						if (!hasTransport)
+						{
+							writer.WriteStartObject("transport");
+							writer.WriteNull("activeTransportId");
+							writer.WriteEndObject();
+						}
+
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
+		}
+
+		private static string MigrateFifteenToSixteen(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					bool hasOwnedBusinesses = false;
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 16);
+							}
+							else
+							{
+								property.WriteTo(writer);
+								hasOwnedBusinesses |= property.Name == "ownedBusinesses";
+							}
+						}
+
+						if (!hasOwnedBusinesses)
+						{
+							writer.WriteStartArray("ownedBusinesses");
+							writer.WriteEndArray();
+						}
+
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
+		}
+
+		private static string MigrateSixteenToSeventeen(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 17);
+							}
+							else if (property.Name != "corporationCreated" && property.Name != "corporationCreatedAtMinute")
+							{
+								property.WriteTo(writer);
+							}
+						}
+
+						writer.WriteBoolean("corporationCreated", false);
+						writer.WriteNumber("corporationCreatedAtMinute", -1);
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
+		}
+
+		private static string MigrateSeventeenToEighteen(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					List<string> processedOperationIds = new List<string>();
+					HashSet<Guid> uniqueOperationIds = new HashSet<Guid>();
+
+					if (document.RootElement.TryGetProperty("financialTransactions", out JsonElement transactions)
+						&& transactions.ValueKind == JsonValueKind.Array)
+					{
+						foreach (JsonElement transaction in transactions.EnumerateArray())
+						{
+							if (transaction.ValueKind == JsonValueKind.Object
+								&& transaction.TryGetProperty("operationId", out JsonElement operationIdElement)
+								&& operationIdElement.ValueKind == JsonValueKind.String
+								&& Guid.TryParseExact(operationIdElement.GetString(), "N", out Guid operationId)
+								&& operationId != Guid.Empty
+								&& uniqueOperationIds.Add(operationId))
+							{
+								processedOperationIds.Add(operationId.ToString("N"));
+							}
+						}
+					}
+
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 18);
+							}
+							else if (property.Name != "processedOperationIds")
+							{
+								property.WriteTo(writer);
+							}
+						}
+
+						writer.WriteStartArray("processedOperationIds");
+
+						for (int index = 0; index < processedOperationIds.Count; index++)
+						{
+							writer.WriteStringValue(processedOperationIds[index]);
+						}
+
+						writer.WriteEndArray();
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
+		}
+
+		private static string MigrateEighteenToNineteen(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 19);
+							}
+							else if (property.Name != "adRewards")
+							{
+								property.WriteTo(writer);
+							}
+						}
+
+						writer.WriteStartObject("adRewards");
+						writer.WriteNumber("utcDay", 0);
+						writer.WriteNumber("count", 0);
+						writer.WriteStartArray("claimIds");
+						writer.WriteEndArray();
+						writer.WriteEndObject();
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
+		}
+
+		private static void WriteHousingWithOwnership(Utf8JsonWriter writer, JsonElement housing)
+		{
+			if (housing.ValueKind != JsonValueKind.Object)
+			{
+				throw new InvalidSaveDataException("Save JSON housing is invalid.");
+			}
+
+			bool hasOwnedHousingIds = false;
+			writer.WriteStartObject("housing");
+
+			foreach (JsonProperty property in housing.EnumerateObject())
+			{
+				property.WriteTo(writer);
+				hasOwnedHousingIds |= property.Name == "ownedHousingIds";
+			}
+
+			if (!hasOwnedHousingIds)
+			{
+				writer.WriteStartArray("ownedHousingIds");
+				writer.WriteEndArray();
+			}
+
+			writer.WriteEndObject();
 		}
 
 		private static int ReadSchemaVersion(string payload)

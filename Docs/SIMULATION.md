@@ -9,9 +9,10 @@ Clock, command order and formulas for stage A. Numbers are initial design values
   defined in the GDD when the bank is built (A10).
 - Needs, work, study and business all read this clock. Nothing waits for real time and nothing runs while the game is closed.
 - Durations are never negative. A command that would advance time by less than zero is rejected.
-- Long commands advance through the next hour, day or month boundary in chronological order. Each boundary is processed
-  once; bank interest is credited when each month closes, before the next month starts. The command result is applied at
-  the end of elapsed time.
+- Long commands advance through the next hour, day, month boundary or saved rent due minute in chronological order.
+  Each boundary is processed once; bank interest is credited when each month closes, rent is charged at its saved due
+  minute, then owned property and active transport maintenance is charged at month close. The command result is applied
+  at the end of elapsed time.
 
 ## Command order
 
@@ -19,7 +20,8 @@ Every player action is a command handled by Application in this order:
 
 1. Check requirements (rank, items, courses, needs, money). On failure return a refusal and change nothing.
 2. Reserve the cost.
-3. Advance time in slices and process periodic boundary events as they are reached, including interest at month close.
+3. Advance time in slices and process periodic boundary events as they are reached, including interest at month close,
+   scheduled rent payments and monthly property/transport maintenance.
 4. Apply the result (XP, money, needs, items).
 5. Process any remaining overdue obligations (rent, periodic income and costs).
 6. Save.
@@ -31,7 +33,7 @@ command with the same id is applied once.
 
 | State | Owner | Changed by |
 |-------|-------|------------|
-| Clock, character, wallet, bank, items, courses, businesses | `Gameplay`, held by the session in `Application` | Command handlers only |
+| Clock, character, wallet, bank, housing, items, courses, businesses, corporation | `Gameplay`, held by the session in `Application` | Command handlers only |
 | Catalogs (actions, careers, items) | Built by Infrastructure, immutable in runtime | Never at runtime |
 | View models | `Presentation` | Read-only projections of session state |
 | Save data | `Infrastructure` | Written after each successful command |
@@ -56,13 +58,21 @@ UI never changes Gameplay state. It sends commands and renders query results.
 | Satiety | falls 3 points per game hour, fractional remainder carried |
 | Heavy work blocked | satiety below 20 or energy below 15 |
 | Bank interest | once per game month, 0.5 percent of the minimum monthly balance, up to $1,000 per month |
-| PC part resale | 40 percent of the original price |
+| PC, property and transport resale | 40 percent of the original price; property and transport rates are configured per catalog row |
 | Tournament | 5 questions, pass at 4 of 5, reward once per 7 game days |
+
+## Corporation capital
+
+- Required capital is $1,000,000 (`100,000,000` cents), calculated as the player's current wallet balance plus bank deposit balance.
+- Count only liquid funds; business purchase prices and upgrades, property, transport, unreceived income and borrowing do not count.
+- Opening requires at least three distinct businesses owned by the player and capital at or above the threshold. Exactly three businesses and exactly $1,000,000 qualify.
+- Opening is instantaneous, does not advance the game clock or spend capital, and records the corporation milestone once. The result is saved; repeat attempts cannot award it again.
 
 ## Never locked out
 
 - Free sleep and a minimal free meal (+15 satiety per 60 minutes) are always available.
-- Unpaid rent moves the player to basic housing; it never ends the game.
+- Unpaid rent moves the player to basic housing; unaffordable maintenance is skipped for that month without debt or a
+  repeated attempt. Neither can create a negative wallet balance.
 - Buying and selling must not create money, and repeated transfers must not repeat interest.
 
 ## Randomness
@@ -72,7 +82,8 @@ No call to `UnityEngine.Random` or system time in Gameplay and Application.
 
 ## Tests
 
-- EditMode tests cover every handler: normal path, refusal, boundary values, repeated command, day and month boundaries.
+- EditMode tests cover every handler: normal path, refusal, boundary values, repeated command, day and month boundaries,
+  and rent due dates.
 - `ArchitectureTests` keep Gameplay and Application free of engine and SDK types.
 - The balance probe (A15) runs accelerated strategies and reports time to each GDD section 07 checkpoint; mark long runs `Explicit`.
 

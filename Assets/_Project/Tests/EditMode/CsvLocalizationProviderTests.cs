@@ -79,6 +79,39 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_SecondTable_FillsMissingKeysWithoutOverridingFirst()
+		{
+			CsvLocalizationProvider provider = new CsvLocalizationProvider(
+				Sample,
+				"key,en,uk,ru,de\nhello,Other,Інше,Другое,Hallo\nitem.name,Laptop,Ноутбук,Ноутбук,Laptop\n");
+
+			Assert.IsTrue(provider.TryGet("hello", null, out string hello));
+			Assert.AreEqual("Hello", hello);
+			Assert.IsTrue(provider.TryGet("item.name", null, out string item));
+			Assert.AreEqual("Laptop", item);
+
+			provider.SetLocaleAsync("ru");
+
+			Assert.IsTrue(provider.TryGet("item.name", null, out string localizedItem));
+			Assert.AreEqual("Ноутбук", localizedItem);
+		}
+
+		[Test]
+		public void Constructor_DuplicateKeyInsideSecondTable_IsRefused()
+		{
+			CatalogImportException error = Assert.Throws<CatalogImportException>(
+				() => new CsvLocalizationProvider(Sample, "key,en,uk,ru\nb,1,2,3\nb,4,5,6\n"));
+
+			StringAssert.Contains("duplicate key b", error.Message);
+		}
+
+		[Test]
+		public void Constructor_NoTables_IsRefused()
+		{
+			Assert.Throws<ArgumentException>(() => new CsvLocalizationProvider());
+		}
+
+		[Test]
 		public void Constructor_MissingLanguageColumn_IsRefused()
 		{
 			Assert.Throws<CatalogImportException>(() => new CsvLocalizationProvider("key,en,uk\na,1,2\n"));

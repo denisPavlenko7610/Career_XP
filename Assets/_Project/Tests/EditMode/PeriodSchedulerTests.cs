@@ -139,5 +139,93 @@ namespace CareerXP.Tests
 			Assert.AreEqual(long.MaxValue, before.MinimumBalanceThisMonth.Cents);
 			Assert.AreEqual(0, before.LastInterestMonth);
 		}
+
+		[Test]
+		public void Process_RentDueAtEndMinute_IsChargedAndRescheduled()
+		{
+			GameCalendar calendar = Calendar;
+			ContentId rentalId = ContentId.Create("classic.housing.02");
+			long rentDueMinute = 480 + calendar.MinutesPerMonth;
+			HousingSnapshot housing = new HousingSnapshot(rentalId, 10000, rentDueMinute);
+			int paymentCount = 0;
+			long paymentMinute = -1;
+
+			BankAccountSnapshot bank = PeriodScheduler.Process(
+				calendar,
+				rentDueMinute - 1,
+				rentDueMinute,
+				null,
+				housing,
+				Money.FromCents(10001),
+				null,
+				(minute, rent) =>
+				{
+					paymentCount++;
+					paymentMinute = minute;
+				},
+				out HousingSnapshot housingAfter,
+				out Money walletAfter);
+
+			Assert.IsNull(bank);
+			Assert.AreEqual(1, paymentCount);
+			Assert.AreEqual(rentDueMinute, paymentMinute);
+			Assert.AreEqual(1, walletAfter.Cents);
+			Assert.AreEqual(rentalId, housingAfter.ActiveHousingId);
+			Assert.AreEqual(rentDueMinute + calendar.MinutesPerMonth, housingAfter.NextRentPaymentMinute);
+		}
+
+		[Test]
+		public void Process_RentDueWithoutEnoughMoney_MovesToBasicHousingWithoutOverdraft()
+		{
+			GameCalendar calendar = Calendar;
+			long rentDueMinute = 480 + calendar.MinutesPerMonth;
+			HousingSnapshot housing = new HousingSnapshot(ContentId.Create("classic.housing.02"), 10000, rentDueMinute);
+			int paymentCount = 0;
+
+			PeriodScheduler.Process(
+				calendar,
+				rentDueMinute - 1,
+				rentDueMinute,
+				null,
+				housing,
+				Money.FromCents(9999),
+				null,
+				(minute, rent) => paymentCount++,
+				out HousingSnapshot housingAfter,
+				out Money walletAfter);
+
+			Assert.AreEqual(0, paymentCount);
+			Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, housingAfter.ActiveHousingId.Value);
+			Assert.IsFalse(housingAfter.HasRental);
+			Assert.AreEqual(0, housingAfter.NextRentPaymentMinute);
+			Assert.AreEqual(9999, walletAfter.Cents);
+		}
+
+		[Test]
+		public void Process_LongInterval_ChargesEachAffordableRentAndFallsBackAtFirstUnpaidDate()
+		{
+			GameCalendar calendar = Calendar;
+			long rentDueMinute = 480 + calendar.MinutesPerMonth;
+			HousingSnapshot housing = new HousingSnapshot(ContentId.Create("classic.housing.02"), 10000, rentDueMinute);
+			int paymentCount = 0;
+			long endMinute = rentDueMinute + 2 * calendar.MinutesPerMonth;
+
+			PeriodScheduler.Process(
+				calendar,
+				rentDueMinute - 1,
+				endMinute,
+				null,
+				housing,
+				Money.FromCents(20000),
+				null,
+				(minute, rent) => paymentCount++,
+				out HousingSnapshot housingAfter,
+				out Money walletAfter);
+
+			Assert.AreEqual(2, paymentCount);
+			Assert.AreEqual(0, walletAfter.Cents);
+			Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, housingAfter.ActiveHousingId.Value);
+			Assert.IsFalse(housingAfter.HasRental);
+		}
 	}
 }

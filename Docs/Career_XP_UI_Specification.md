@@ -38,17 +38,17 @@ B/C: предлагаемые группы корневой навигации `
 
 D: те же семантические route ID (`career.market`, `learning.catalog`, `assets.tools`, `world.news`), но локализованные названия, вложенные разделы и видимость зависят от capabilities сессии. Например, `career.market` = «Занятия общины» в stone_age; `assets.exchange` = обмен; `learning.catalog` = наставники. Отсутствующий банк скрыть, а существующий, но временно недоступный инструмент показывать с требованиями. Переход по ссылке из новости повторно валидирует capability; если маршрут недоступен, открыть ближайший доступный раздел с объяснением. UI никогда не выдаёт доступ сам.
 
-Навигационный стек: Menu → Session shell → Root tab → Subpage → Details → Modal. Back/Esc/Android Back закрывает верхнюю модаль, затем страницу, затем возвращает к корню вкладки, затем предлагает меню/выход (с учётом платформы). Не расходует игровое время. При переключении вкладки сохранять фильтры, позицию прокрутки и выделение в рамках жизни; при смене жизни очищать. Системный Back не должен приводить к повтору команды. Длинные deep links использовать только по устойчивым ID. Web: не перехватывать Back браузера без проверки интеграции; обеспечить видимый Back в игре.
+Навигационный стек: Menu → Session shell → Root tab → Subpage → Details → Modal. Back/Esc/Android Back закрывает верхнюю модаль, затем страницу, затем возвращает к корню вкладки, затем предлагает меню/выход (с учётом платформы). Не расходует игровое время. Фильтры, позиция прокрутки и выделение сохраняются независимо для каждого route при неизменном `sessionId`; при его смене сбрасываются к значениям по умолчанию. Системный Back не должен приводить к повтору команды. Длинные deep links использовать только по устойчивым ID. Web: не перехватывать Back браузера без проверки интеграции; обеспечить видимый Back в игре.
 
 ## 03. Компоновка и адаптивность
 
-Единицы ниже — логические единицы дизайна после масштабирования панели, не физические пиксели. Базовый портрет 390×844. Начальные breakpoint: compact <720, medium 720–1099, wide ≥1100; измерять доступную ширину корневого UI после safe area, а не модель устройства. При смене размера не пересоздавать сессию. Минимальная целевая ширина 320; горизонтальный скролл допускается только внутри специализированной таблицы/графика, не всей страницы.
+Единицы ниже — логические единицы дизайна после масштабирования панели, не физические пиксели. Базовый портрет 390×844. Начальные breakpoint: compact <720, medium 720–1099, wide ≥1100; измерять доступную ширину корневого UI после safe area, а не модель устройства. При смене размера сохранять активный route, позицию прокрутки страницы и текущую сессию. Минимальная целевая ширина 320; горизонтальный скролл допускается только внутри специализированной таблицы/графика, не всей страницы.
 
 | Зона | Compact | Medium | Wide |
 |---|---|---|---|
 | Header | 52–64, деньги/ресурс, дата, меню, новости с B | То же + статус | 56–72, контекст эпохи/работы |
-| Навигация | Под фиксированным header: 6 иконок с локализованными подписями, 64–76 | Слева 64–88, иконки с подписями/tooltip | Слева 208–248 |
-| Контент | 1 колонка, вертикальный ScrollView | 1–2 колонки по min-width | Центр 1–2 колонки, max-width ~1100 |
+| Навигация | Внизу экрана: 6 иконок с локализованными подписями, 64–76 | Слева 64–88, иконки с подписями/tooltip | Classic: горизонтальные вкладки под header. B–D: слева 208–248 |
+| Контент | 1 колонка, вертикальный ScrollView | 1–2 колонки по min-width | Classic: до 3 колонок, шкалы над содержимым, справа карьера и быстрые действия |
 | Контекст справа | В карточках/переходах | Встроенный блок | 260–320 при достаточной ширине; иначе скрыть и дать прямой маршрут |
 | Диалог | Bottom sheet или полноэкранный при длинном тексте | Центр, до 600 | Центр 420–640; длинные детали в отдельной странице |
 
@@ -86,44 +86,39 @@ localized and must be shown in full without rounding or truncation.
 
 | Screen | 320 | 390 | 1280 |
 |---|---|---|---|
-| Profile | Header → six-item top navigation → XP/rank/karma section → satiety and energy rows → quick actions in a 2×2 grid. | Same order with comfortable row spacing; keep the four quick actions together below the status sections. | Left navigation → profile summary and needs in the center → work/study/food/rest actions beside the summary; optional context rail is nonessential. |
+| Profile | Header → six-item top navigation → XP/rank/karma section → satiety and energy rows → Work/Study/Eat/Rest quick actions in a 2×2 grid. Work opens rank requirements and orders; Study opens courses. | Same order with comfortable row spacing; keep the four quick actions together below the status sections. | Left navigation → profile summary and needs in the center → work/study/food/rest actions beside the summary; optional context rail is nonessential. |
 | Work | Header and top navigation → current-job section → filters in a sheet → stacked offer cards, each showing pay period, requirements and a visible action. | Header and top navigation → current-job card → compact filter row → stacked offer cards with full pay and action visible. | Left navigation → filters and offer list in the center → selected-offer details in the right rail when space permits; keep the apply action on the offer card. |
 | PC | Header and top navigation → compact PC summary → one slot per row → upgrade cards stacked with full price and effect → compare in a sheet. | Same single-column order; slot values and upgrade prices remain visible without horizontal scrolling. | Left navigation → build summary and slot list in the center → selected part comparison and requirements in the optional right rail. |
-| Finance / bank | Header and top navigation → full balance card → bank actions/account → property and business cards stacked vertically. | Same single-column order with the balance prominent and account actions immediately below it. | Left navigation → balance and account/ledger in the center → property and business cards in the adjacent content column or context rail. |
+| Finance / bank | Header and top navigation → full balance card → bank actions/account → property comparison and business cards stacked vertically. Property cards show ownership, active status, effects, prices and monthly costs. | Same single-column order with the balance prominent and account actions immediately below it; property comparisons remain stacked and readable. | Left navigation → balance and account/ledger in the center → property and business cards in the adjacent content column or context rail. |
 
 At every width, the six Classic routes remain Profile, Finance, Computer, Programs, Study/Work and Rest/Life; narrow labels
-may be abbreviated visually but retain their full localized accessible names. The Work route is one tap from the persistent
-navigation or the Profile quick action; an offer card exposes its action directly, so applying from Profile takes at most
-two taps. Format the entire localized money value (for example, `$1,234.56`) as a single readable amount; allow wrapping
-or a taller card rather than clipping, ellipsizing or shrinking financial text below the specification.
+may be abbreviated visually but retain their full localized accessible names. The Work and Study sections are one tap from
+their Profile quick actions; rank requirements and course lists are brought into view, and an available action takes at
+most one additional tap. An offer card exposes its action directly, so applying from Profile takes at most two taps.
+Format the entire localized money value (for example, `$1,234.56`) as a single readable amount; allow wrapping or a taller
+card rather than clipping, ellipsizing or shrinking financial text below the specification.
 
 ## 04. Visual system
 
-Approved Classic/Modern tokens follow GDD section 11: graphite-blue chrome, dark section strips, cool-gray list rows,
-teal actions, green positive states, amber warnings and red negative states. Keep labels readable; avoid neon outlines
-and decorative gradients. These opaque sRGB values are canonical for `Assets/_Project/UI/Theme/Tokens.uss`.
+Approved Classic/Modern tokens follow GDD section 11 ("midnight and amber"): one navy background family, one amber
+accent, pictures graded to the same tones and monochrome outline icons; no glows. These opaque sRGB values are
+canonical for `Assets/_Project/UI/Theme/Tokens.uss`.
 
 | Token | USS variable | Value | Use |
 |---|---|---|---|
-| Background | `--color-background` | `#101722` | Page background |
-| Surface | `--color-surface` | `#192433` | Cards and list surfaces |
-| Raised surface | `--color-surface-raised` | `#243449` | Selected surfaces and dialogs |
-| Border | `--color-border` | `#43546A` | Decorative dividers only |
-| Primary text | `--color-text-primary` | `#F1F5F9` | Main labels and values |
-| Secondary text | `--color-text-secondary` | `#B6C4D5` | Supporting text |
-| Accent | `--color-accent` | `#5EEAD4` | Primary action and selected route |
-| On accent | `--color-on-accent` | `#102822` | Text on accent controls |
-| Accent hover | `--color-accent-hover` | `#34D0C6` | Hover-only accent state |
-| Positive | `--color-positive` | `#86EFAC` | Income and improvements |
-| Warning | `--color-warning` | `#FCD34D` | Risk and requirements |
-| Negative | `--color-negative` | `#FCA5A5` | Costs and refusal |
-| Focus | `--color-focus` | `#93C5FD` | Visible keyboard focus indicator |
-| Classic chrome | `--color-classic-chrome` | `#0B1119` | Compact navigation and dark shell chrome |
-| Classic section | `--color-classic-section` | `#334155` | Section title strips |
-| Classic row | `--color-classic-row` | `#E2E8F0` | List and profile data rows |
-| Classic row alternate | `--color-classic-row-alt` | `#CBD5E1` | Secondary information surfaces |
-| Classic primary ink | `--color-classic-ink` | `#1E293B` | Text on light rows |
-| Classic secondary ink | `--color-classic-muted-ink` | `#475569` | Supporting text on light rows |
+| Background | `--color-background` | `#141C36` | Page background |
+| Surface | `--color-surface` | `#212C52` | Cards and list surfaces |
+| Raised surface | `--color-surface-raised` | `#2B3864` | Selected surfaces and dialogs |
+| Border | `--color-border` | `#3E4D7A` | Decorative dividers only |
+| Primary text | `--color-text-primary` | `#F8F1E6` | Main labels and values |
+| Secondary text | `--color-text-secondary` | `#CFD8EE` | Supporting text |
+| Accent | `--color-accent` | `#F3BD76` | Primary action and selected route |
+| On accent | `--color-on-accent` | `#241806` | Text on accent controls |
+| Accent hover | `--color-accent-hover` | `#F8CD92` | Hover-only accent state |
+| Positive | `--color-positive` | `#A9E2B2` | Income and improvements |
+| Warning | `--color-warning` | `#F2C46D` | Risk and requirements |
+| Negative | `--color-negative` | `#F0A49A` | Costs and refusal |
+| Focus | `--color-focus` | `#A8C8F5` | Visible keyboard focus indicator |
 
 | Token group | Approved values |
 |---|---|
@@ -150,30 +145,26 @@ important visual boundaries. All listed text and focus combinations exceed their
 
 | Foreground | Background | Ratio |
 |---|---|---:|
-| Primary text `#F1F5F9` | Background `#101722` / surface `#192433` / raised `#243449` | 16.42 / 14.29 / 11.53:1 |
-| Secondary text `#B6C4D5` | Background `#101722` / surface `#192433` / raised `#243449` | 10.14 / 8.83 / 7.13:1 |
-| On-accent text `#102822` | Accent `#5EEAD4` / hover `#34D0C6` | 10.53 / 8.14:1 |
-| Accent `#5EEAD4` | Background `#101722` / surface `#192433` | 12.16 / 10.58:1 |
-| Positive `#86EFAC` | Background `#101722` / surface `#192433` | 12.81 / 11.15:1 |
-| Warning `#FCD34D` | Background `#101722` / surface `#192433` | 12.47 / 10.86:1 |
-| Negative `#FCA5A5` | Background `#101722` / surface `#192433` | 9.48 / 8.25:1 |
-| Focus `#93C5FD` | Background `#101722` / surface `#192433` / raised `#243449` | 9.97 / 8.68 / 7.01:1 |
-| Classic primary ink `#1E293B` | Classic row `#E2E8F0` | 11.87:1 |
-| Classic secondary ink `#475569` | Classic row `#E2E8F0` | 6.15:1 |
-| Primary text `#F1F5F9` | Classic section `#334155` | 9.45:1 |
+| Primary text `#F8F1E6` | Background `#141C36` / surface `#212C52` / raised `#2B3864` | 14.98 / 12.1 / 10.1:1 |
+| Secondary text `#CFD8EE` | Background `#141C36` / surface `#212C52` / raised `#2B3864` | 11.78 / 9.51 / 7.94:1 |
+| On-accent text `#241806` | Accent `#F3BD76` | 8.92:1 |
+| Accent `#F3BD76` | Surface `#212C52` | 7.99:1 |
+| Positive `#A9E2B2` | Surface `#212C52` | 9.19:1 |
+| Warning `#F2C46D` | Surface `#212C52` | 8.33:1 |
+| Negative `#F0A49A` | Surface `#212C52` | 6.78:1 |
+| Focus `#A8C8F5` | Background `#141C36` | 9.8:1 |
 
-The border color is only decorative (2.33:1 against the background and 2.02:1 against a surface); never use it as the
-sole indicator of focus, selection, availability or status. Pair status colors with text, icons or signs. These are
-static color checks, not rendered-text or platform accessibility certification.
+The border color is only decorative; never use it as the sole indicator of focus, selection, availability or status.
+Pair status colors with text, icons or signs. These are static color checks, not rendered-text or platform
+accessibility certification.
 
-For the first UI slice, keep `PanelSettings` at `ConstantPhysicalSize` with reference/fallback DPI 160 so touch targets
-have a physical-size target; choose responsive layouts from the post-scale available width. Editor/Game View at a
+`PanelSettings` uses `ScaleWithScreenSize` with `Expand` and a 390x640 reference: the panel is never smaller than
+390x640 logical units, so text and touch targets stay readable on low resolutions; choose responsive layouts from the post-scale available width. Editor/Game View at a
 reported 110 DPI differs from a 160 DPI target, so do not treat it as device-scale proof. Real Android and Web checks
 remain under `UI-A01.03`.
 
 Implementation decision: replace the probe's earlier palette with these canonical tokens; use USS variables for colors,
-spacing, radii, focus width and type sizes. The Classic section-strip and light-row hierarchy extends, rather than replaces,
-the graphite-blue base palette. The standard UI icon box is 24 logical units; documented exceptions may use 20 or 32, while
+spacing, radii, focus width and type sizes. Lists use one row per item on a surface panel with thin dividers. The standard UI icon box is 24 logical units; documented exceptions may use 20 or 32, while
 illustrations use 64/96. A critical action always retains a text label.
 Support default/hover/focus/pressed/
 selected/disabled/busy/success/error states. Respect reduced-motion settings; keep ordinary animations to 100–200 ms
@@ -256,9 +247,9 @@ tokens. A single submit or pointer click invokes the handler once; disabled and 
 | A-S01 `menu` | Название, Continue, New Game, Settings, выход там, где применимо | Нет сейва → Continue недоступна; повреждение → recovery; не показывать эпохи |
 | A-S02 `settings` | Язык EN/UK/RU, громкость/звук, вибрация, масштаб текста, сброс | Переключение без рестарта жизни; сброс игры отдельно от настроек |
 | A-S03 `classic.profile` | XP, ранг, карма/статус, деньги, сытость и энергия, быстрые действия | После действия один согласованный snapshot; предупреждения о низких нуждах |
-| A-S04 `classic.career.rank` | 10 рангов, текущая/следующая ступень, условия повышения, работа 1/2/4 ч | Оплата сразу, закрытый ранг с причинами, повышение только после commit |
-| A-S05 `classic.career.gigs` | 21 подработка, фильтры, карточка времени/XP/цены/энергии | Недостаток ПК/ПО/опыта/состояния объясняется; переход к решению |
-| A-S06 `classic.pc` | Рейтинг ПК, CPU/GPU/RAM/SSD/монитор/интернет, пресеты | Не суммировать пресет с компонентами; показать текущую конфигурацию |
+| A-S04 `classic.career.rank` | All 10 ranks, current/next rank, XP, pay, additional requirements, promotion, and selectable 1/2/4-hour work blocks | Rank and work availability plus work-block duration, immediate reward, XP, and energy effects come from Query; promotion updates only after its result; a successful work block credits the wallet immediately, not as monthly salary |
+| A-S05 `classic.career.gigs` | All 21 side jobs, localized-name/ID search, availability filter, time/XP/reward/energy and requirements from the career projection | Clearing search and availability filter reveals all catalog entries; filtering changes visible cards only, never progression; unmet requirements open a solution route, and Back restores the source card and scroll position |
+| A-S06 `classic.pc` | Рейтинг ПК, CPU/GPU/RAM/SSD/монитор/интернет, текущие детали и их уровни, пять пресетов с полной ценой комплекта и целевым рейтингом | Текущий пресет определяется точным совпадением шести ID экипированных деталей; пресет не добавляет бонус к фактическому рейтингу |
 | A-S07 `classic.pc.compare` | Сравнение слота или пресета, стоимость замены/продажи, новый рейтинг | Подтвердить замену; отказ при изменении остатка; старый предмет корректно учтён |
 | A-S08 `classic.software` | Лицензии, категории, owned/available/locked, требования и открываемые действия | Купленное нельзя купить повторно; ссылка на соответствующий заказ |
 | A-S09 `classic.career.education` | 4 вида образования, требования, время, стоимость, эффект | Текущий уровень выделен; закрытое образование объясняет требования |
@@ -267,11 +258,11 @@ tokens. A single submit or pointer click invokes the handler once; disabled and 
 | A-S12 `classic.life.food` | 8 блюд, цена, время, восстановление, бесплатная помощь | При $0 есть путь к восстановлению; полная сытость не ломает шкалу |
 | A-S13 `classic.life.rest` | 6 вариантов отдыха, сон, досуг, стоимость и эффекты | Бесплатный отдых доступен; предупреждение о расходе времени |
 | A-S14 `classic.career.tournament` | 3 сложности, условия участия, тренировочный режим, cooldown | 5 вопросов, текущий шаг, отправка один раз, итог/награда/причина отказа |
-| A-S15 `classic.life.housing` | 10 вариантов жилья, текущее, цена и бонус, сравнение | Покупка/смена по правилам экономики, явные последствия |
-| A-S16 `classic.life.transport` | 10 видов транспорта, стоимость, текущий и сравнение | Доступность и владение из данных, не из UI |
-| A-S17 `classic.finance.business` | 9 бизнесов, требования, цена, доход, период выплаты | Не выдавать доход при открытии страницы; купленное отображается отдельно |
+| A-S15 `classic.life.housing` | 10 вариантов жилья, текущее, цена, эффект и ежемесячные расходы, сравнение | Покупка/смена по правилам экономики, явные последствия; финансовый прогноз обновляется из состояния |
+| A-S16 `classic.life.transport` | 10 видов транспорта, стоимость, текущий эффект и ежемесячные расходы, сравнение | Доступность и владение из данных, не из UI; финансовый прогноз обновляется из состояния |
+| A-S17 `classic.finance.business` | 9 бизнесов, раздельные списки купленных и доступных, требования ранга, цена, доход/обслуживание/чистый прогноз за игровой месяц, уровень, окупаемость и стоимость улучшения | Выплаты только при продвижении игровых часов; открытие страницы не начисляет доход; для закрытой игры начисления не обещаются |
 | A-S18 `classic.finance.corporation` | Условия создания, список выполненных требований, итог | Повтор создания не списывает средства; цель достигнута без принудительного конца игры |
-| A-S19 `save.recovery` | Повреждённое сохранение, резервный вариант, retry, меню | Не удалять/перезаписывать исходник без подтверждения |
+| A-S19 `save.recovery` | Ошибка primary, статус валидности backup, retry загрузки primary, подтверждаемое восстановление backup, возврат в главное меню | При отмене/ошибке файлы и текущая сессия не меняются; backup нельзя восстановить до успешной проверки |
 | A-S20 `tutorial` | Контекстные шаги: первая работа, еда, сон, апгрейд, банк | Пропуск/повтор, без повторных наград и блокирования обычной навигации |
 
 Пример карточки подработки (цифры из GDD §3, а не самостоятельный баланс UI):

@@ -5,18 +5,25 @@ namespace CareerXP
 {
 	public sealed class CareerWorkProjection
 	{
+		private readonly IReadOnlyList<CareerRankProjection> _ranks;
 		private readonly IReadOnlyList<CareerGigProjection> _gigs;
 
 		internal CareerWorkProjection(
 			CareerRankProjection currentRank,
 			CareerRankProjection nextRank,
 			long currentXp,
+			IEnumerable<CareerRankProjection> ranks,
 			IEnumerable<CareerGigProjection> gigs)
 		{
 			CurrentRank = currentRank ?? throw new ArgumentNullException(nameof(currentRank));
 			if (currentXp < 0)
 			{
 				throw new ArgumentOutOfRangeException(nameof(currentXp), currentXp, "currentXp must not be negative");
+			}
+
+			if (ranks == null)
+			{
+				throw new ArgumentNullException(nameof(ranks));
 			}
 
 			if (gigs == null)
@@ -26,6 +33,8 @@ namespace CareerXP
 
 			NextRank = nextRank;
 			CurrentXp = currentXp;
+			List<CareerRankProjection> rankCopy = new List<CareerRankProjection>(ranks);
+			_ranks = rankCopy.AsReadOnly();
 			List<CareerGigProjection> copy = new List<CareerGigProjection>(gigs);
 			_gigs = copy.AsReadOnly();
 		}
@@ -36,6 +45,11 @@ namespace CareerXP
 
 		public long CurrentXp { get; }
 
+		public IReadOnlyList<CareerRankProjection> Ranks
+		{
+			get { return _ranks; }
+		}
+
 		public IReadOnlyList<CareerGigProjection> Gigs
 		{
 			get { return _gigs; }
@@ -44,7 +58,22 @@ namespace CareerXP
 
 	public sealed class CareerRankProjection
 	{
-		internal CareerRankProjection(CareerRankDefinition rank, bool isAvailable, RequirementFailure failure)
+		internal CareerRankProjection(
+			CareerRankDefinition rank,
+			bool isCurrent,
+			bool isReached,
+			bool isNext,
+			bool isAvailable,
+			RequirementFailure failure,
+			long currentXp,
+			int currentPcRating,
+			int currentKarma,
+			int currentTournamentWins,
+			bool xpRequirementMet,
+			bool pcRatingRequirementMet,
+			bool karmaRequirementMet,
+			bool tournamentWinsRequirementMet,
+			bool requiredCourseCompleted)
 		{
 			if (rank == null)
 			{
@@ -61,10 +90,22 @@ namespace CareerXP
 			RequiredCourseNameKey = rank.RequiredCourseId.HasValue
 				? rank.RequiredCourseId.Value.Value + ".name"
 				: null;
+			RequiredCourseCompleted = !rank.RequiredCourseId.HasValue || requiredCourseCompleted;
 			MinKarma = rank.MinKarma;
 			TournamentWinsRequired = rank.TournamentWinsRequired;
+			IsCurrent = isCurrent;
+			IsReached = isReached;
+			IsNext = isNext;
 			IsAvailable = isAvailable;
 			Failure = failure;
+			CurrentXp = currentXp;
+			CurrentPcRating = currentPcRating;
+			CurrentKarma = currentKarma;
+			CurrentTournamentWins = currentTournamentWins;
+			XpRequirementMet = xpRequirementMet;
+			PcRatingRequirementMet = pcRatingRequirementMet;
+			KarmaRequirementMet = karmaRequirementMet;
+			TournamentWinsRequirementMet = tournamentWinsRequirementMet;
 		}
 
 		public ContentId Id { get; }
@@ -83,22 +124,58 @@ namespace CareerXP
 
 		public string RequiredCourseNameKey { get; }
 
+		public bool RequiredCourseCompleted { get; }
+
 		public int MinKarma { get; }
 
 		public int TournamentWinsRequired { get; }
 
+		public bool IsCurrent { get; }
+
+		public bool IsReached { get; }
+
+		public bool IsNext { get; }
+
 		public bool IsAvailable { get; }
 
 		public RequirementFailure Failure { get; }
+
+		public long CurrentXp { get; }
+
+		public int CurrentPcRating { get; }
+
+		public int CurrentKarma { get; }
+
+		public int CurrentTournamentWins { get; }
+
+		public bool XpRequirementMet { get; }
+
+		public bool PcRatingRequirementMet { get; }
+
+		public bool KarmaRequirementMet { get; }
+
+		public bool TournamentWinsRequirementMet { get; }
 	}
 
 	public sealed class CareerGigProjection
 	{
-		internal CareerGigProjection(GigDefinition gig, string requiredRankNameKey, RequirementResult requirement)
+		internal CareerGigProjection(
+			GigDefinition gig,
+			string currentRankNameKey,
+			string requiredRankNameKey,
+			int currentPcRating,
+			int currentEnergy,
+			RequirementResult requirement,
+			int durationMinutes)
 		{
 			if (gig == null)
 			{
 				throw new ArgumentNullException(nameof(gig));
+			}
+
+			if (string.IsNullOrWhiteSpace(currentRankNameKey))
+			{
+				throw new ArgumentException("currentRankNameKey is required", nameof(currentRankNameKey));
 			}
 
 			if (string.IsNullOrWhiteSpace(requiredRankNameKey))
@@ -108,13 +185,16 @@ namespace CareerXP
 
 			Id = gig.Id;
 			NameKey = gig.NameKey;
-			DurationMinutes = gig.DurationMinutes;
+			CurrentRankNameKey = currentRankNameKey;
+			DurationMinutes = durationMinutes;
 			RewardMinor = gig.RewardMinor;
 			RewardXp = gig.RewardXp;
 			EnergyCost = gig.EnergyCost;
 			RequiredRankId = gig.RequiredRankId;
 			RequiredRankNameKey = requiredRankNameKey;
+			CurrentPcRating = currentPcRating;
 			MinPcRating = gig.MinPcRating;
+			CurrentEnergy = currentEnergy;
 			RequiredSoftwareId = gig.RequiredSoftwareId;
 			RequiredSoftwareNameKey = gig.RequiredSoftwareId.HasValue
 				? gig.RequiredSoftwareId.Value.Value + ".name"
@@ -126,6 +206,8 @@ namespace CareerXP
 		public ContentId Id { get; }
 
 		public string NameKey { get; }
+
+		public string CurrentRankNameKey { get; }
 
 		public int DurationMinutes { get; }
 
@@ -139,7 +221,11 @@ namespace CareerXP
 
 		public string RequiredRankNameKey { get; }
 
+		public int CurrentPcRating { get; }
+
 		public int MinPcRating { get; }
+
+		public int CurrentEnergy { get; }
 
 		public ContentId? RequiredSoftwareId { get; }
 

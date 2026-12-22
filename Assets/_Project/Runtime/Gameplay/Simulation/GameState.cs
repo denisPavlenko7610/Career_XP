@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace CareerXP
 {
@@ -10,6 +11,12 @@ namespace CareerXP
 		private readonly CourseState _courses;
 		private readonly BankAccount _bank;
 		private readonly FinancialJournal _financialJournal;
+		private readonly HousingState _housing;
+		private readonly TransportState _transport;
+		private readonly BusinessState _businesses;
+		private readonly CorporationState _corporation;
+		private readonly HashSet<Guid> _processedOperationIdLookup = new HashSet<Guid>();
+		private readonly List<Guid> _processedOperationIds = new List<Guid>();
 
 		public GameState(
 			CharacterState character,
@@ -21,7 +28,11 @@ namespace CareerXP
 			PcEquipmentState equipment = null,
 			SoftwareState software = null,
 			CourseState courses = null,
-			FinancialJournalSnapshot financialJournal = null
+			FinancialJournalSnapshot financialJournal = null,
+			HousingSnapshot housing = null,
+			TransportSnapshot transport = null,
+			BusinessSnapshot businesses = null,
+			CorporationSnapshot corporation = null
 		)
 		{
 			Character = character ?? throw new ArgumentNullException(nameof(character));
@@ -35,6 +46,10 @@ namespace CareerXP
 			_courses = courses;
 			_bank = new BankAccount(Character.Wallet);
 			_financialJournal = new FinancialJournal(financialJournal);
+			_housing = new HousingState(housing);
+			_transport = new TransportState(transport);
+			_businesses = new BusinessState(businesses);
+			_corporation = new CorporationState(corporation);
 
 			if (pcRating < 0 || pcRating > StartingConfig.MaximumPcRating)
 			{
@@ -55,6 +70,8 @@ namespace CareerXP
 		public NeedsConfig Needs { get; }
 
 		public CareerProgression Career { get; }
+
+		public AdRewardState AdRewards { get; } = new AdRewardState();
 
 		public PcEquipmentState Equipment
 		{
@@ -81,6 +98,44 @@ namespace CareerXP
 			get { return _financialJournal; }
 		}
 
+		public HousingState Housing
+		{
+			get { return _housing; }
+		}
+
+		public TransportState Transport
+		{
+			get { return _transport; }
+		}
+
+		public BusinessState Businesses
+		{
+			get { return _businesses; }
+		}
+
+		public CorporationState Corporation
+		{
+			get { return _corporation; }
+		}
+
+		public bool HasProcessedOperation(Guid operationId)
+		{
+			return _processedOperationIdLookup.Contains(operationId);
+		}
+
+		public void RecordProcessedOperation(Guid operationId)
+		{
+			if (operationId == Guid.Empty)
+			{
+				throw new ArgumentException("operationId must not be empty", nameof(operationId));
+			}
+
+			if (_processedOperationIdLookup.Add(operationId))
+			{
+				_processedOperationIds.Add(operationId);
+			}
+		}
+
 		public int PcRating
 		{
 			get { return _equipment != null ? _equipment.Rating : _pcRating; }
@@ -98,7 +153,12 @@ namespace CareerXP
 				_software != null ? _software.Capture() : null,
 				_courses != null ? _courses.Capture() : null,
 				_bank.Capture(),
-				_financialJournal.Capture());
+				_financialJournal.Capture(),
+				_housing.Capture(),
+				_transport.Capture(),
+				_businesses.Capture(),
+				_corporation.Capture(),
+				_processedOperationIds);
 		}
 
 		public void Restore(GameStateSnapshot snapshot)
@@ -141,11 +201,22 @@ namespace CareerXP
 			}
 
 			_financialJournal.Restore(snapshot.FinancialJournal);
+			_housing.Restore(snapshot.Housing);
+			_transport.Restore(snapshot.Transport);
+			_businesses.Restore(snapshot.Businesses);
+			_corporation.Restore(snapshot.Corporation);
 
 			Clock.Restore(snapshot.Minute);
 			Random.Restore(snapshot.RandomState);
 			_pcRating = snapshot.PcRating;
 			Career.Restore(snapshot.Career);
+			_processedOperationIds.Clear();
+			_processedOperationIdLookup.Clear();
+
+			for (int index = 0; index < snapshot.ProcessedOperationIds.Count; index++)
+			{
+				RecordProcessedOperation(snapshot.ProcessedOperationIds[index]);
+			}
 		}
 
 		public static GameState StartNew(

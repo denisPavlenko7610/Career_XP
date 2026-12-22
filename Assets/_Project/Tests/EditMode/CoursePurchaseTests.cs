@@ -148,10 +148,11 @@ namespace CareerXP.Tests
 			GameSessionSavePortAdapter savePort = new GameSessionSavePortAdapter(rawSavePort);
 			AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
 			CoursePurchaseCommandHandler handler = new CoursePurchaseCommandHandler(state, catalog.Courses);
+			Guid operationId = Guid.NewGuid();
 			AutoSaveCommandResult purchase = await autoSave.HandleAsync(
 				session,
 				handler,
-				new CoursePurchaseCommand(course.Id, Guid.NewGuid()));
+				new CoursePurchaseCommand(course.Id, operationId));
 			SaveResult<GameSessionSaveData> loaded = await savePort.LoadAsync();
 
 			Assert.IsTrue(purchase.CommandResult.Succeeded);
@@ -169,12 +170,14 @@ namespace CareerXP.Tests
 				loaded.Data.Career,
 				loaded.Data.Equipment,
 				loaded.Data.Software,
-				loaded.Data.Courses));
+				loaded.Data.Courses,
+				financialJournal: loaded.Data.FinancialJournal,
+				processedOperationIds: loaded.Data.ProcessedOperationIds));
 			CoursePurchaseCommandHandler restoredHandler = new CoursePurchaseCommandHandler(restoredState, catalog.Courses);
 			long restoredMoney = restoredState.Character.MoneyMinor;
-			CommandResult repeatedPurchase = restoredHandler.Handle(new CoursePurchaseCommand(course.Id, Guid.NewGuid()));
+			CommandResult repeatedPurchase = restoredHandler.Handle(new CoursePurchaseCommand(course.Id, operationId));
 
-			Assert.AreEqual(CommandStatus.CourseAlreadyOwned, repeatedPurchase.Status);
+			Assert.IsTrue(repeatedPurchase.IsReplay);
 			Assert.AreEqual(restoredMoney, restoredState.Character.MoneyMinor);
 			Assert.IsTrue(restoredState.Courses.HasCourse(course.Id));
 		}

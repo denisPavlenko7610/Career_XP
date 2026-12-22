@@ -2,7 +2,7 @@ namespace CareerXP
 {
 	public sealed class GigDefinition : IContentDefinition
 	{
-		public GigDefinition(ContentId id, string nameKey, int durationMinutes, long rewardMinor, int rewardXp, int energyCost, ContentId requiredRankId, int minPcRating, ContentId? requiredSoftwareId)
+		public GigDefinition(ContentId id, string nameKey, int durationMinutes, long rewardMinor, int rewardXp, int energyCost, ContentId requiredRankId, int minPcRating, ContentId? requiredSoftwareId, bool requiresTravel = false)
 		{
 			Id = DefinitionGuard.Id(id);
 			NameKey = DefinitionGuard.Text(id, "nameKey", nameKey);
@@ -19,6 +19,7 @@ namespace CareerXP
 			RequiredRankId = requiredRankId;
 			MinPcRating = DefinitionGuard.NotNegative(id, "minPcRating", minPcRating);
 			RequiredSoftwareId = requiredSoftwareId;
+			RequiresTravel = requiresTravel;
 		}
 
 		public ContentId Id { get; }
@@ -38,5 +39,7 @@ namespace CareerXP
 		public int MinPcRating { get; }
 
 		public ContentId? RequiredSoftwareId { get; }
+
+		public bool RequiresTravel { get; }
 	}
 }

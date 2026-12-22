@@ -1,9 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 
 namespace CareerXP
 {
 	public sealed class GameSessionSaveData
 	{
+		private readonly ReadOnlyCollection<Guid> _processedOperationIds;
+
 		public GameSessionSaveData(
 			int contentVersion,
 			long gameSeed,
@@ -16,7 +20,13 @@ namespace CareerXP
 			SoftwareSnapshot software = null,
 			CourseSnapshot courses = null,
 			BankAccountSnapshot bank = null,
-			FinancialJournalSnapshot financialJournal = null
+			FinancialJournalSnapshot financialJournal = null,
+			HousingSnapshot housing = null,
+			TransportSnapshot transport = null,
+			BusinessSnapshot businesses = null,
+			CorporationSnapshot corporation = null,
+			IReadOnlyCollection<Guid> processedOperationIds = null,
+			AdRewardSnapshot adRewards = null
 		)
 		{
 			if (contentVersion <= 0)
@@ -35,6 +45,7 @@ namespace CareerXP
 			}
 
 			ContentVersion = contentVersion;
+			AdRewards = adRewards ?? AdRewardSnapshot.Empty;
 			GameSeed = gameSeed;
 			Character = character;
 			TotalMinutes = totalMinutes;
@@ -46,9 +57,34 @@ namespace CareerXP
 			Courses = courses;
 			Bank = bank ?? new BankAccountSnapshot(Money.Zero, Money.Zero);
 			FinancialJournal = financialJournal ?? FinancialJournalSnapshot.Empty;
+			Housing = housing ?? HousingSnapshot.Starting;
+			Transport = transport ?? TransportSnapshot.Empty;
+			Businesses = businesses ?? BusinessSnapshot.Empty;
+			Corporation = corporation ?? CorporationSnapshot.Empty;
+			Guid[] operationIds = new Guid[processedOperationIds != null ? processedOperationIds.Count : 0];
+			HashSet<Guid> uniqueOperationIds = new HashSet<Guid>();
+			int index = 0;
+
+			if (processedOperationIds != null)
+			{
+				foreach (Guid operationId in processedOperationIds)
+				{
+					if (operationId == Guid.Empty || !uniqueOperationIds.Add(operationId))
+					{
+						throw new ArgumentException("Processed operation ids must be unique and non-empty", nameof(processedOperationIds));
+					}
+
+					operationIds[index] = operationId;
+					index++;
+				}
+			}
+
+			_processedOperationIds = Array.AsReadOnly(operationIds);
 		}
 
 		public int ContentVersion { get; }
+
+		public AdRewardSnapshot AdRewards { get; }
 
 		public long GameSeed { get; }
 
@@ -71,5 +107,18 @@ namespace CareerXP
 		public BankAccountSnapshot Bank { get; }
 
 		public FinancialJournalSnapshot FinancialJournal { get; }
+
+		public HousingSnapshot Housing { get; }
+
+		public TransportSnapshot Transport { get; }
+
+		public BusinessSnapshot Businesses { get; }
+
+		public CorporationSnapshot Corporation { get; }
+
+		public IReadOnlyList<Guid> ProcessedOperationIds
+		{
+			get { return _processedOperationIds; }
+		}
 	}
 }

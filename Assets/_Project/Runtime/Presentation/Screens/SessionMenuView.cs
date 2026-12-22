@@ -15,6 +15,7 @@ namespace CareerXP.Presentation
 		public const string ContinueButtonName = "session-menu-continue";
 		public const string NewGameButtonName = "session-menu-new-game";
 		public const string SettingsButtonName = "session-menu-settings";
+		public const string ExitButtonName = "session-menu-exit";
 		public const string LanguageFieldName = "session-menu-language";
 		public const string VolumeSliderName = "session-menu-volume";
 		public const string VibrationToggleName = "session-menu-vibration";
@@ -23,6 +24,18 @@ namespace CareerXP.Presentation
 		public const string CancelResetButtonName = "session-menu-reset-cancel";
 		public const string MainStatusName = "session-menu-main-status";
 		public const string SettingsStatusName = "session-menu-settings-status";
+		public const string RecoveryPanelName = "session-menu-recovery-panel";
+		public const string RecoveryStatusName = "session-menu-recovery-status";
+		public const string RecoveryBackupStatusName = "session-menu-recovery-backup-status";
+		public const string RecoveryRetryButtonName = "session-menu-recovery-retry";
+		public const string RecoveryRestoreButtonName = "session-menu-recovery-restore";
+		public const string RecoveryMenuButtonName = "session-menu-recovery-menu";
+		public const string ConfirmRecoveryButtonName = "session-menu-recovery-confirm";
+		public const string CancelRecoveryButtonName = "session-menu-recovery-cancel";
+		public const string CreditsLabelName = "session-menu-credits";
+		public const string CareerPathName = "session-menu-career";
+		public const string TaglineName = "session-menu-tagline";
+		public const string PrivacyOptionsButtonName = "session-menu-ad-privacy";
 
 		private readonly ILocalizationService _localization;
 		private readonly ISettingsService _settings;
@@ -30,33 +43,53 @@ namespace CareerXP.Presentation
 		private readonly Button _continueButton;
 		private readonly Button _newGameButton;
 		private readonly Button _settingsButton;
+		private readonly Button _exitButton;
 		private readonly Button _backButton;
 		private readonly Button _resetButton;
-		private readonly Button _confirmResetButton;
-		private readonly Button _cancelResetButton;
+		private readonly Button _privacyButton;
+		private readonly ConfirmationDialogView _resetDialog;
+		private readonly ConfirmationDialogView _backupRecoveryDialog;
+		private readonly Button _recoveryRetryButton;
+		private readonly Button _recoveryRestoreButton;
+		private readonly Button _recoveryMenuButton;
 		private readonly DropdownField _languageField;
 		private readonly Slider _volumeSlider;
 		private readonly Label _volumeLabel;
 		private readonly Toggle _vibrationToggle;
 		private readonly Label _vibrationLabel;
+		private readonly Label _creditsLabel;
 		private readonly Label _mainTitle;
 		private readonly Label _settingsTitle;
-		private readonly Label _resetTitle;
-		private readonly Label _resetMessage;
 		private readonly Label _mainStatus;
 		private readonly Label _settingsStatus;
+		private readonly Label _recoveryTitle;
+		private readonly Label _recoveryStatus;
+		private readonly Label _recoveryBackupStatus;
 		private readonly VisualElement _mainPanel;
 		private readonly VisualElement _settingsPanel;
-		private readonly VisualElement _resetPanel;
+		private readonly VisualElement _recoveryPanel;
+		private readonly VisualElement _careerPath;
+		private readonly Label _tagline;
+		private readonly List<string> _rankNameKeys = new List<string>();
+		private int _currentRankIndex = -1;
 		private bool _continueAvailable;
+		private bool _backupAvailable;
 		private bool _busy;
 		private bool _isSettingsVisible;
+		private bool _isRecoveryVisible;
 		private bool _isResetConfirmationVisible;
 		private bool _disposed;
 		private string _mainStatusKey;
 		private string _settingsStatusKey;
+		private string _recoveryStatusKey;
+		private string _recoveryBackupStatusKey;
 
 		public SessionMenuView(VisualElement root, ILocalizationService localization, ISettingsService settings)
+			: this(root, localization, settings, SupportsExitAction(Application.platform))
+		{
+		}
+
+		public SessionMenuView(VisualElement root, ILocalizationService localization, ISettingsService settings, bool exitActionAvailable)
 		{
 			if (root == null)
 			{
@@ -86,13 +119,42 @@ namespace CareerXP.Presentation
 			_continueButton = CreateButton(ContinueButtonName, "button-primary");
 			_newGameButton = CreateButton(NewGameButtonName, "button-secondary");
 			_settingsButton = CreateButton(SettingsButtonName, "button-secondary");
+			_exitButton = exitActionAvailable ? CreateButton(ExitButtonName, "button-secondary") : null;
 			_mainStatus = CreateLabel(MainStatusName, "text-warning");
 			_mainStatus.AddToClassList("session-menu-status");
+			_mainStatus.AddToClassList(SharedUiComponents.EmptyStatusClass);
+			_tagline = CreateLabel(TaglineName, "text-body");
 			_mainPanel.Add(_mainTitle);
+			_mainPanel.Add(_tagline);
 			_mainPanel.Add(_continueButton);
 			_mainPanel.Add(_newGameButton);
 			_mainPanel.Add(_settingsButton);
+			if (_exitButton != null)
+			{
+				_mainPanel.Add(_exitButton);
+			}
+
 			_mainPanel.Add(_mainStatus);
+
+			_recoveryPanel = CreatePanel(RecoveryPanelName);
+			_recoveryTitle = CreateLabel("session-menu-recovery-title", "text-title");
+			_recoveryStatus = CreateLabel(RecoveryStatusName, "text-warning");
+			_recoveryStatus.AddToClassList("session-menu-status");
+			_recoveryStatus.AddToClassList(SharedUiComponents.EmptyStatusClass);
+			_recoveryBackupStatus = CreateLabel(RecoveryBackupStatusName, "text-body");
+			_recoveryRetryButton = CreateButton(RecoveryRetryButtonName, "button-primary");
+			_recoveryRetryButton.clicked += OnRecoveryRetryClicked;
+			_recoveryRestoreButton = CreateButton(RecoveryRestoreButtonName, "button-secondary");
+			_recoveryRestoreButton.clicked += OnRecoveryRestoreClicked;
+			_recoveryMenuButton = CreateButton(RecoveryMenuButtonName, "button-secondary");
+			_recoveryMenuButton.clicked += OnRecoveryMenuClicked;
+			_recoveryPanel.Add(_recoveryTitle);
+			_recoveryPanel.Add(_recoveryStatus);
+			_recoveryPanel.Add(_recoveryBackupStatus);
+			_recoveryPanel.Add(_recoveryRetryButton);
+			_recoveryPanel.Add(_recoveryRestoreButton);
+			_recoveryPanel.Add(_recoveryMenuButton);
+			_recoveryPanel.style.display = DisplayStyle.None;
 
 			_settingsPanel = CreatePanel("session-menu-settings-panel");
 			_settingsTitle = CreateLabel("session-menu-settings-title", "text-title");
@@ -117,39 +179,69 @@ namespace CareerXP.Presentation
 			vibrationRow.Add(_vibrationToggle);
 			_backButton = CreateButton("session-menu-back", "button-secondary");
 			_resetButton = CreateButton(ResetButtonName, "button-destructive");
+			_privacyButton = CreateButton(PrivacyOptionsButtonName, "button-secondary");
+			_privacyButton.style.display = DisplayStyle.None;
+			_privacyButton.clicked += OnPrivacyClicked;
 			_settingsStatus = CreateLabel(SettingsStatusName, "text-warning");
 			_settingsStatus.AddToClassList("session-menu-status");
+			_settingsStatus.AddToClassList(SharedUiComponents.EmptyStatusClass);
 			_settingsPanel.Add(_settingsTitle);
 			_settingsPanel.Add(_languageField);
 			_settingsPanel.Add(_volumeLabel);
 			_settingsPanel.Add(_volumeSlider);
 			_settingsPanel.Add(vibrationRow);
+			_creditsLabel = CreateLabel(CreditsLabelName, "text-caption");
+			_creditsLabel.AddToClassList("session-menu-credits");
 			_settingsPanel.Add(_settingsStatus);
+			_settingsPanel.Add(_privacyButton);
 			_settingsPanel.Add(_resetButton);
 			_settingsPanel.Add(_backButton);
+			_settingsPanel.Add(_creditsLabel);
 
-			_resetPanel = CreatePanel("session-menu-reset-panel");
-			_resetTitle = CreateLabel("session-menu-reset-title", "text-title");
-			_resetMessage = CreateLabel("session-menu-reset-message", "text-body");
-			_confirmResetButton = CreateButton(ConfirmResetButtonName, "button-destructive");
-			_cancelResetButton = CreateButton(CancelResetButtonName, "button-secondary");
-			_resetPanel.Add(_resetTitle);
-			_resetPanel.Add(_resetMessage);
-			_resetPanel.Add(_confirmResetButton);
-			_resetPanel.Add(_cancelResetButton);
-
+			_careerPath = new VisualElement();
+			_careerPath.name = CareerPathName;
+			_careerPath.AddToClassList("session-menu-career");
+			_careerPath.pickingMode = PickingMode.Ignore;
+			_careerPath.style.display = DisplayStyle.None;
 			Root.Add(_mainPanel);
+			Root.Add(_careerPath);
 			Root.Add(_settingsPanel);
-			Root.Add(_resetPanel);
-			root.Add(Root);
+			Root.Add(_recoveryPanel);
+			_resetDialog = new ConfirmationDialogView(
+				Root,
+				_localization,
+				"session-menu-reset-panel",
+				"session-menu-reset-title",
+				"session-menu-reset-message",
+				ConfirmResetButtonName,
+				CancelResetButtonName,
+				true,
+				"settings.reset.confirm",
+				"settings.reset.cancel");
+			_backupRecoveryDialog = new ConfirmationDialogView(
+				Root,
+				_localization,
+				"session-menu-recovery-confirmation",
+				"session-menu-recovery-confirmation-title",
+				"session-menu-recovery-confirmation-message",
+				ConfirmRecoveryButtonName,
+				CancelRecoveryButtonName,
+				false,
+				"menu.recovery.confirm",
+				"menu.recovery.cancel");
+			VisualElement shellRoot = root.Q<VisualElement>(className: "shell-root");
+			(shellRoot ?? root).Add(Root);
 
 			_continueButton.clicked += OnContinueClicked;
 			_newGameButton.clicked += OnNewGameClicked;
 			_settingsButton.clicked += OnSettingsClicked;
+			if (_exitButton != null)
+			{
+				_exitButton.clicked += OnExitClicked;
+			}
+
 			_backButton.clicked += OnBackClicked;
 			_resetButton.clicked += OnResetClicked;
-			_confirmResetButton.clicked += OnConfirmResetClicked;
-			_cancelResetButton.clicked += OnCancelResetClicked;
 			_localization.LocaleChanged += OnLocaleChanged;
 
 			AudioListener.volume = _settings.Get(UserPreferenceKeys.AudioVolume);
@@ -159,11 +251,33 @@ namespace CareerXP.Presentation
 
 		public event Action ContinueRequested;
 		public event Action NewGameRequested;
+		public event Action ExitRequested;
 		public event Action ResetConfirmed;
+		public event Action RecoveryRetryRequested;
+		public event Action BackupRecoveryConfirmed;
+		public event Action PrivacyOptionsRequested;
 
 		public VisualElement Root { get; }
 
+		public static bool SupportsExitAction(RuntimePlatform platform)
+		{
+			return platform == RuntimePlatform.WindowsPlayer
+				|| platform == RuntimePlatform.WSAPlayerX86
+				|| platform == RuntimePlatform.WSAPlayerX64
+				|| platform == RuntimePlatform.WSAPlayerARM;
+		}
+
 		public bool IsVisible { get; private set; }
+
+		public bool IsSettingsVisible
+		{
+			get { return _isSettingsVisible; }
+		}
+
+		public bool IsRecoveryVisible
+		{
+			get { return _isRecoveryVisible; }
+		}
 
 		public void SetContinueStatus(SaveStatus status)
 		{
@@ -173,6 +287,57 @@ namespace CareerXP.Presentation
 				: GetSaveStatusKey(status);
 			RefreshLocalizedText();
 			UpdateButtonStates();
+		}
+
+		public void SetRecoveryStatus(SaveStatus primaryStatus, SaveStatus backupStatus)
+		{
+			SetContinueStatus(primaryStatus);
+			_backupAvailable = backupStatus == SaveStatus.Succeeded;
+			_recoveryStatusKey = GetSaveStatusKey(primaryStatus);
+			_recoveryBackupStatusKey = GetBackupStatusKey(backupStatus);
+			_isRecoveryVisible = primaryStatus == SaveStatus.InvalidData
+				|| (primaryStatus == SaveStatus.NotFound && _backupAvailable);
+
+			RefreshLocalizedText();
+
+			if (_isRecoveryVisible)
+			{
+				ShowRecovery();
+			}
+			else if (IsVisible && !_isSettingsVisible)
+			{
+				ShowMenu();
+			}
+		}
+
+		public void ShowCareer(IReadOnlyList<string> rankNameKeys, int currentRankIndex)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_rankNameKeys.Clear();
+
+			if (rankNameKeys != null)
+			{
+				_rankNameKeys.AddRange(rankNameKeys);
+			}
+
+			_currentRankIndex = currentRankIndex;
+			int stage = RoomSceneView.GetStage(currentRankIndex);
+
+			for (int index = 1; index <= 2; index++)
+			{
+				Root.EnableInClassList("session-menu-overlay--stage" + index, index == stage);
+			}
+
+			RefreshCareerPath();
+		}
+
+		public void SetPrivacyOptionsVisible(bool visible)
+		{
+			_privacyButton.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
 		}
 
 		public void SetBusy(bool busy)
@@ -190,7 +355,11 @@ namespace CareerXP.Presentation
 
 			string key = GetTransitionStatusKey(result.Status);
 
-			if (_isSettingsVisible)
+			if (_isRecoveryVisible)
+			{
+				_recoveryStatusKey = key;
+			}
+			else if (_isSettingsVisible)
 			{
 				_settingsStatusKey = key;
 			}
@@ -211,11 +380,15 @@ namespace CareerXP.Presentation
 
 			IsVisible = true;
 			_isSettingsVisible = false;
+			_isRecoveryVisible = false;
 			_isResetConfirmationVisible = false;
+			_resetDialog.Dismiss();
+			_backupRecoveryDialog.Dismiss();
 			Root.style.display = DisplayStyle.Flex;
 			_mainPanel.style.display = DisplayStyle.Flex;
 			_settingsPanel.style.display = DisplayStyle.None;
-			_resetPanel.style.display = DisplayStyle.None;
+			_recoveryPanel.style.display = DisplayStyle.None;
+			RefreshCareerPath();
 		}
 
 		public void ShowSettings()
@@ -227,11 +400,35 @@ namespace CareerXP.Presentation
 
 			IsVisible = true;
 			_isSettingsVisible = true;
+			_isRecoveryVisible = false;
 			_isResetConfirmationVisible = false;
+			_resetDialog.Dismiss();
+			_backupRecoveryDialog.Dismiss();
 			Root.style.display = DisplayStyle.Flex;
 			_mainPanel.style.display = DisplayStyle.None;
 			_settingsPanel.style.display = DisplayStyle.Flex;
-			_resetPanel.style.display = DisplayStyle.None;
+			_recoveryPanel.style.display = DisplayStyle.None;
+			RefreshCareerPath();
+		}
+
+		private void ShowRecovery()
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			IsVisible = true;
+			_isSettingsVisible = false;
+			_isRecoveryVisible = true;
+			_isResetConfirmationVisible = false;
+			_resetDialog.Dismiss();
+			_backupRecoveryDialog.Dismiss();
+			Root.style.display = DisplayStyle.Flex;
+			_mainPanel.style.display = DisplayStyle.None;
+			_settingsPanel.style.display = DisplayStyle.None;
+			_recoveryPanel.style.display = DisplayStyle.Flex;
+			UpdateButtonStates();
 		}
 
 		public void ShowResetConfirmation()
@@ -242,39 +439,29 @@ namespace CareerXP.Presentation
 			}
 
 			IsVisible = true;
-			_isSettingsVisible = false;
+			_isSettingsVisible = true;
+			_isRecoveryVisible = false;
 			_isResetConfirmationVisible = true;
 			Root.style.display = DisplayStyle.Flex;
 			_mainPanel.style.display = DisplayStyle.None;
-			_settingsPanel.style.display = DisplayStyle.None;
-			_resetPanel.style.display = DisplayStyle.Flex;
+			_settingsPanel.style.display = DisplayStyle.Flex;
+			_recoveryPanel.style.display = DisplayStyle.None;
+			_backupRecoveryDialog.Dismiss();
+			_resetDialog.Show(
+				"settings.reset.title",
+				"settings.reset.confirmation",
+				OnResetDialogConfirmed,
+				OnResetDialogCancelled);
 		}
 
 		public void CancelReset()
 		{
-			if (!_isResetConfirmationVisible || _disposed)
-			{
-				return;
-			}
-
-			_isResetConfirmationVisible = false;
-			_isSettingsVisible = true;
-			_settingsPanel.style.display = DisplayStyle.Flex;
-			_resetPanel.style.display = DisplayStyle.None;
+			_resetDialog.Cancel();
 		}
 
 		public void ConfirmReset()
 		{
-			if (!_isResetConfirmationVisible || _disposed)
-			{
-				return;
-			}
-
-			_isResetConfirmationVisible = false;
-			_isSettingsVisible = true;
-			_settingsPanel.style.display = DisplayStyle.Flex;
-			_resetPanel.style.display = DisplayStyle.None;
-			ResetConfirmed?.Invoke();
+			_resetDialog.Confirm();
 		}
 
 		public void Hide()
@@ -285,6 +472,10 @@ namespace CareerXP.Presentation
 			}
 
 			IsVisible = false;
+			_isRecoveryVisible = false;
+			_isResetConfirmationVisible = false;
+			_resetDialog.Dismiss();
+			_backupRecoveryDialog.Dismiss();
 			Root.style.display = DisplayStyle.None;
 		}
 
@@ -330,13 +521,22 @@ namespace CareerXP.Presentation
 			_continueButton.clicked -= OnContinueClicked;
 			_newGameButton.clicked -= OnNewGameClicked;
 			_settingsButton.clicked -= OnSettingsClicked;
+			if (_exitButton != null)
+			{
+				_exitButton.clicked -= OnExitClicked;
+			}
+
 			_backButton.clicked -= OnBackClicked;
 			_resetButton.clicked -= OnResetClicked;
-			_confirmResetButton.clicked -= OnConfirmResetClicked;
-			_cancelResetButton.clicked -= OnCancelResetClicked;
+			_privacyButton.clicked -= OnPrivacyClicked;
+			_recoveryRetryButton.clicked -= OnRecoveryRetryClicked;
+			_recoveryRestoreButton.clicked -= OnRecoveryRestoreClicked;
+			_recoveryMenuButton.clicked -= OnRecoveryMenuClicked;
 			_languageField.UnregisterValueChangedCallback(OnLanguageChanged);
 			_volumeSlider.UnregisterValueChangedCallback(OnVolumeChanged);
 			_vibrationToggle.UnregisterValueChangedCallback(OnVibrationChanged);
+			_resetDialog.Dispose();
+			_backupRecoveryDialog.Dispose();
 			_menuButton.RemoveFromHierarchy();
 			Root.RemoveFromHierarchy();
 		}
@@ -389,9 +589,47 @@ namespace CareerXP.Presentation
 			NewGameRequested?.Invoke();
 		}
 
+		private void OnRecoveryRetryClicked()
+		{
+			RecoveryRetryRequested?.Invoke();
+		}
+
+		private void OnRecoveryRestoreClicked()
+		{
+			if (!_backupAvailable || _busy)
+			{
+				return;
+			}
+
+			_backupRecoveryDialog.Show(
+				"menu.recovery.confirmation.title",
+				"menu.recovery.confirmation.message",
+				OnBackupRecoveryConfirmed,
+				OnBackupRecoveryCancelled);
+		}
+
+		private void OnRecoveryMenuClicked()
+		{
+			ShowMenu();
+		}
+
+		private void OnBackupRecoveryConfirmed()
+		{
+			BackupRecoveryConfirmed?.Invoke();
+		}
+
+		private void OnBackupRecoveryCancelled()
+		{
+		}
+
 		private void OnSettingsClicked()
 		{
 			ShowSettings();
+		}
+
+		private void OnExitClicked()
+		{
+			ExitRequested?.Invoke();
 		}
 
 		private void OnBackClicked()
@@ -399,19 +637,27 @@ namespace CareerXP.Presentation
 			ShowMenu();
 		}
 
+		private void OnPrivacyClicked()
+		{
+			PrivacyOptionsRequested?.Invoke();
+		}
+
 		private void OnResetClicked()
 		{
 			ShowResetConfirmation();
 		}
 
-		private void OnConfirmResetClicked()
+		private void OnResetDialogConfirmed()
 		{
-			ConfirmReset();
+			_isResetConfirmationVisible = false;
+			_isSettingsVisible = true;
+			ResetConfirmed?.Invoke();
 		}
 
-		private void OnCancelResetClicked()
+		private void OnResetDialogCancelled()
 		{
-			CancelReset();
+			_isResetConfirmationVisible = false;
+			_isSettingsVisible = true;
 		}
 
 		private void OnLanguageChanged(ChangeEvent<string> change)
@@ -446,7 +692,18 @@ namespace CareerXP.Presentation
 			_continueButton.text = _localization.Get("menu.continue");
 			_newGameButton.text = _localization.Get("menu.new-game");
 			_settingsButton.text = _localization.Get("menu.settings");
+			if (_exitButton != null)
+			{
+				_exitButton.text = _localization.Get("menu.exit");
+			}
+
+			_tagline.text = _localization.Get("menu.tagline");
+			RefreshCareerPath();
 			_settingsTitle.text = _localization.Get("settings.title");
+			_recoveryTitle.text = _localization.Get("menu.recovery.title");
+			_recoveryRetryButton.text = _localization.Get("menu.recovery.retry");
+			_recoveryRestoreButton.text = _localization.Get("menu.recovery.restore");
+			_recoveryMenuButton.text = _localization.Get("menu.recovery.menu");
 			_languageField.label = _localization.Get("settings.language");
 			_languageField.choices = new List<string>
 			{
@@ -462,14 +719,40 @@ namespace CareerXP.Presentation
 			_vibrationToggle.SetValueWithoutNotify(_settings.Get(UserPreferenceKeys.VibrationEnabled));
 			_backButton.text = _localization.Get("settings.back");
 			_resetButton.text = _localization.Get("settings.reset");
-			_resetTitle.text = _localization.Get("settings.reset.title");
-			_resetMessage.text = _localization.Get("settings.reset.confirmation");
-			_confirmResetButton.text = _localization.Get("settings.reset.confirm");
-			_cancelResetButton.text = _localization.Get("settings.reset.cancel");
-			_mainStatus.text = _mainStatusKey == null ? string.Empty : _localization.Get(_mainStatusKey);
-			_settingsStatus.text = _settingsStatusKey == null ? string.Empty : _localization.Get(_settingsStatusKey);
+			_privacyButton.text = _localization.Get("settings.ad-privacy");
+			_creditsLabel.text = _localization.Get("settings.credits.icons");
+			_resetDialog.RefreshLocalizedText();
+			_backupRecoveryDialog.RefreshLocalizedText();
+			SharedUiComponents.SetStatusText(_mainStatus, _mainStatusKey == null ? string.Empty : _localization.Get(_mainStatusKey));
+			SharedUiComponents.SetStatusText(_settingsStatus, _settingsStatusKey == null ? string.Empty : _localization.Get(_settingsStatusKey));
+			SharedUiComponents.SetStatusText(_recoveryStatus, _recoveryStatusKey == null ? string.Empty : _localization.Get(_recoveryStatusKey));
+			_recoveryBackupStatus.text = _recoveryBackupStatusKey == null ? string.Empty : _localization.Get(_recoveryBackupStatusKey);
 			_volumeSlider.SetValueWithoutNotify(_settings.Get(UserPreferenceKeys.AudioVolume) * 100f);
 			UpdateButtonStates();
+		}
+
+		private void RefreshCareerPath()
+		{
+			_careerPath.Clear();
+			bool isVisible = _rankNameKeys.Count > 0 && !_isSettingsVisible && !_isRecoveryVisible;
+			_careerPath.style.display = isVisible ? DisplayStyle.Flex : DisplayStyle.None;
+
+			for (int index = 0; index < _rankNameKeys.Count; index++)
+			{
+				VisualElement step = new VisualElement();
+				step.AddToClassList("session-menu-rank");
+				step.EnableInClassList("session-menu-rank--reached", index <= _currentRankIndex);
+				step.EnableInClassList("session-menu-rank--current", index == _currentRankIndex);
+
+				VisualElement dot = new VisualElement();
+				dot.AddToClassList("session-menu-rank-dot");
+				step.Add(dot);
+
+				Label name = new Label(_localization.Get(_rankNameKeys[index]));
+				name.AddToClassList("session-menu-rank-name");
+				step.Add(name);
+				_careerPath.Add(step);
+			}
 		}
 
 		private void UpdateButtonStates()
@@ -477,10 +760,19 @@ namespace CareerXP.Presentation
 			_continueButton.SetEnabled(_continueAvailable && !_busy);
 			_newGameButton.SetEnabled(!_busy);
 			_settingsButton.SetEnabled(!_busy);
+			if (_exitButton != null)
+			{
+				_exitButton.SetEnabled(!_busy);
+			}
+
 			_backButton.SetEnabled(!_busy);
 			_resetButton.SetEnabled(!_busy);
-			_confirmResetButton.SetEnabled(!_busy);
-			_cancelResetButton.SetEnabled(!_busy);
+			_privacyButton.SetEnabled(!_busy);
+			_recoveryRetryButton.SetEnabled(_isRecoveryVisible && !_busy);
+			_recoveryRestoreButton.SetEnabled(_isRecoveryVisible && _backupAvailable && !_busy);
+			_recoveryMenuButton.SetEnabled(_isRecoveryVisible && !_busy);
+			_resetDialog.SetEnabled(!_busy);
+			_backupRecoveryDialog.SetEnabled(!_busy);
 			_menuButton.SetEnabled(!_busy);
 			_languageField.SetEnabled(!_busy);
 			_volumeSlider.SetEnabled(!_busy);
@@ -525,6 +817,8 @@ namespace CareerXP.Presentation
 		{
 			switch (status)
 			{
+				case SaveStatus.Succeeded:
+					return null;
 				case SaveStatus.NotFound:
 					return "menu.error.no-save";
 				case SaveStatus.InvalidData:
@@ -554,8 +848,25 @@ namespace CareerXP.Presentation
 					return "menu.error.quota";
 				case SessionTransitionStatus.Unavailable:
 					return "menu.error.unavailable";
+				case SessionTransitionStatus.RecoveryUnavailable:
+					return "menu.recovery.unavailable";
 				default:
 					return "menu.error.failed";
+			}
+		}
+
+		private static string GetBackupStatusKey(SaveStatus status)
+		{
+			switch (status)
+			{
+				case SaveStatus.Succeeded:
+					return "menu.recovery.backup-available";
+				case SaveStatus.NotFound:
+					return "menu.recovery.backup-missing";
+				case SaveStatus.InvalidData:
+					return "menu.recovery.backup-invalid";
+				default:
+					return "menu.recovery.backup-unavailable";
 			}
 		}
 	}

@@ -112,6 +112,7 @@ namespace CareerXP
 			IsPurchased = isPurchased;
 			IsCompleted = isCompleted;
 			RemainingMinutes = remainingMinutes;
+			NextBlockMinutes = Math.Min(course.BlockMinutes, remainingMinutes);
 			CanPurchase = canPurchase;
 			List<string> rankNameKeys = new List<string>(requiredRankNameKeys);
 			_requiredRankNameKeys = rankNameKeys.AsReadOnly();
@@ -136,6 +137,8 @@ namespace CareerXP
 		public int RemainingMinutes { get; }
 
 		public bool CanPurchase { get; }
+
+		public int NextBlockMinutes { get; }
 
 		public bool CanStudy
 		{

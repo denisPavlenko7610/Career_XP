@@ -12,7 +12,7 @@ namespace CareerXP
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_ranks = ranks ?? throw new ArgumentNullException(nameof(ranks));
-			_ledger = ledger ?? new OperationLedger();
+			_ledger = ledger ?? new OperationLedger(_state);
 		}
 
 		public bool IsBusy { get; private set; }

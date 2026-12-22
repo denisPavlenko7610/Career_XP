@@ -1,0 +1,109 @@
+namespace CareerXP.Presentation
+{
+	public enum RoomOptionKind
+	{
+		Work,
+		Gig,
+		Food,
+		Rest,
+		Course,
+		CourseBuy,
+		Part,
+		Software,
+		Deposit,
+		Withdraw,
+		Housing,
+		HousingSale,
+		Transport,
+		TransportSale,
+		Business,
+		BusinessUpgrade
+	}
+
+	public sealed class RoomOption
+	{
+		public RoomOption(
+			ContentId id,
+			RoomOptionKind kind,
+			string nameKey,
+			string picture,
+			int durationMinutes,
+			long moneyDeltaMinor,
+			int xp,
+			int energyDelta,
+			int satietyDelta,
+			bool isAvailable,
+			RequirementFailure failure,
+			float progress = -1f,
+			string reasonKey = null,
+			int ratingBefore = 0,
+			int ratingAfter = 0,
+			long monthlyMinor = 0,
+			int effectBps = 0,
+			int level = 0,
+			int maxLevel = 0,
+			string actionKey = null)
+		{
+			MonthlyMinor = monthlyMinor;
+			EffectBps = effectBps;
+			Level = level;
+			MaxLevel = maxLevel;
+			ActionKey = actionKey;
+			Progress = progress;
+			ReasonKey = reasonKey;
+			RatingBefore = ratingBefore;
+			RatingAfter = ratingAfter;
+			Id = id;
+			Kind = kind;
+			NameKey = nameKey;
+			Picture = picture;
+			DurationMinutes = durationMinutes;
+			MoneyDeltaMinor = moneyDeltaMinor;
+			Xp = xp;
+			EnergyDelta = energyDelta;
+			SatietyDelta = satietyDelta;
+			IsAvailable = isAvailable;
+			Failure = failure;
+		}
+
+		public ContentId Id { get; }
+
+		public RoomOptionKind Kind { get; }
+
+		public string NameKey { get; }
+
+		public string Picture { get; }
+
+		public int DurationMinutes { get; }
+
+		public long MoneyDeltaMinor { get; }
+
+		public int Xp { get; }
+
+		public int EnergyDelta { get; }
+
+		public int SatietyDelta { get; }
+
+		public bool IsAvailable { get; }
+
+		public RequirementFailure Failure { get; }
+
+		public float Progress { get; }
+
+		public string ReasonKey { get; }
+
+		public int RatingBefore { get; }
+
+		public int RatingAfter { get; }
+
+		public long MonthlyMinor { get; }
+
+		public int EffectBps { get; }
+
+		public int Level { get; }
+
+		public int MaxLevel { get; }
+
+		public string ActionKey { get; }
+	}
+}

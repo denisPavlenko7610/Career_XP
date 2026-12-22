@@ -110,6 +110,40 @@ namespace CareerXP.Infrastructure.Persistence
 					minimumBalanceThisMonthCents = data.bank.minimumBalanceThisMonthCents,
 					lastInterestMonth = data.bank.lastInterestMonth
 				};
+			SaveHousingData housing = data.housing == null
+				? null
+				: new SaveHousingData
+				{
+					activeHousingId = data.housing.activeHousingId,
+					monthlyRentMinor = data.housing.monthlyRentMinor,
+					nextRentPaymentMinute = data.housing.nextRentPaymentMinute,
+					ownedHousingIds = data.housing.ownedHousingIds == null
+						? null
+						: (string[])data.housing.ownedHousingIds.Clone()
+				};
+			SaveTransportData transport = data.transport == null
+				? null
+				: new SaveTransportData { activeTransportId = data.transport.activeTransportId };
+			SaveBusinessData[] ownedBusinesses = null;
+
+			if (data.ownedBusinesses != null)
+			{
+				ownedBusinesses = new SaveBusinessData[data.ownedBusinesses.Length];
+
+				for (int index = 0; index < data.ownedBusinesses.Length; index++)
+				{
+					SaveBusinessData business = data.ownedBusinesses[index];
+					ownedBusinesses[index] = business == null
+						? null
+						: new SaveBusinessData
+						{
+							businessId = business.businessId,
+							level = business.level,
+							ownerId = business.ownerId,
+							acquiredAtMinute = business.acquiredAtMinute
+						};
+				}
+			}
 			SaveEquipmentData equipment = data.equipment == null
 				? null
 				: new SaveEquipmentData
@@ -201,7 +235,15 @@ namespace CareerXP.Infrastructure.Persistence
 				tournamentRewardOperationIds = data.tournamentRewardOperationIds == null
 					? null
 					: (string[])data.tournamentRewardOperationIds.Clone(),
-				equipment = equipment
+				processedOperationIds = data.processedOperationIds == null
+					? null
+					: (string[])data.processedOperationIds.Clone(),
+				equipment = equipment,
+				housing = housing,
+				transport = transport,
+				ownedBusinesses = ownedBusinesses,
+				corporationCreated = data.corporationCreated,
+				corporationCreatedAtMinute = data.corporationCreatedAtMinute
 			};
 		}
 	}

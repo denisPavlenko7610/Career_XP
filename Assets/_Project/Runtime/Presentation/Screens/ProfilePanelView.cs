@@ -27,6 +27,8 @@ namespace CareerXP.Presentation
 		public const string NeedsSectionHeadingName = NeedsSectionName + SharedUiComponents.SectionTitleSuffix;
 		public const string QuickActionsSectionName = "profile-quick-actions-section";
 		public const string QuickActionsHeadingName = QuickActionsSectionName + SharedUiComponents.SectionTitleSuffix;
+		public const string QuickWorkButtonName = "profile-quick-work";
+		public const string QuickStudyButtonName = "profile-quick-study";
 		public const string QuickFoodButtonName = "profile-quick-food";
 		public const string QuickFoodFailureName = QuickFoodButtonName + "-failure";
 		public const string QuickSleepButtonName = "profile-quick-sleep";
@@ -48,6 +50,8 @@ namespace CareerXP.Presentation
 		private readonly NeedBarView _satiety;
 		private readonly NeedBarView _energy;
 		private readonly VisualElement _quickActionsSection;
+		private readonly Button _quickWorkButton;
+		private readonly Button _quickStudyButton;
 		private readonly Button _quickFoodButton;
 		private readonly Label _quickFoodFailure;
 		private readonly Button _quickSleepButton;
@@ -60,7 +64,8 @@ namespace CareerXP.Presentation
 		private bool _hasSnapshot;
 		private bool _hasQuickFoodAction;
 		private bool _hasQuickSleepAction;
-		private bool _isBusy;
+		private Guid _quickFoodBusyOperationId;
+		private Guid _quickSleepBusyOperationId;
 
 		public ProfilePanelView(VisualElement parent, ILocalizationService localization)
 		{
@@ -84,14 +89,33 @@ namespace CareerXP.Presentation
 			VisualElement careerContent = careerSection.Q<VisualElement>(CareerSectionName + SharedUiComponents.SectionContentSuffix);
 			ConfigureSection(careerSection, _careerSectionHeading, careerContent);
 
+			careerSection.AddToClassList("profile-section--hero");
+			VisualElement heroBackdrop = CreateDecoration("profile-hero-backdrop");
+			heroBackdrop.pickingMode = PickingMode.Ignore;
+			careerSection.Insert(0, heroBackdrop);
 			_rank = CreateLabel(RankName);
+			_rank.AddToClassList("profile-rank-title");
 			_xp = CreateLabel(XpName);
+			_xp.AddToClassList("profile-stat-tile");
+			_xp.AddToClassList("profile-stat-tile--xp");
 			_karma = CreateLabel(KarmaName);
+			_karma.AddToClassList("profile-karma-chip");
 			_pcRating = CreateLabel(PcRatingName);
-			careerContent.Add(_rank);
-			careerContent.Add(_xp);
-			careerContent.Add(_karma);
-			careerContent.Add(_pcRating);
+			_pcRating.AddToClassList("profile-stat-tile");
+			_pcRating.AddToClassList("profile-stat-tile--pc");
+			VisualElement heroRow = CreateDecoration("profile-hero-row");
+			VisualElement avatar = CreateDecoration("profile-avatar");
+			avatar.pickingMode = PickingMode.Ignore;
+			VisualElement heroIdentity = CreateDecoration("profile-hero-identity");
+			heroIdentity.Add(_rank);
+			heroIdentity.Add(_karma);
+			heroRow.Add(avatar);
+			heroRow.Add(heroIdentity);
+			VisualElement statRow = CreateDecoration("profile-stat-row");
+			statRow.Add(_xp);
+			statRow.Add(_pcRating);
+			careerContent.Add(heroRow);
+			careerContent.Add(statRow);
 
 			VisualElement moneySection = SharedUiComponents.CreateSection(
 				panel,
@@ -104,6 +128,7 @@ namespace CareerXP.Presentation
 			_money = CreateLabel(MoneyName);
 			_money.AddToClassList("text-financial");
 			_money.AddToClassList("profile-money-value");
+			moneySection.AddToClassList("profile-section--money");
 			moneyContent.Add(_money);
 
 			VisualElement needsSection = SharedUiComponents.CreateSection(
@@ -113,6 +138,7 @@ namespace CareerXP.Presentation
 			_needsSectionHeading = needsSection.Q<Label>(NeedsSectionHeadingName);
 			VisualElement needsContent = needsSection.Q<VisualElement>(NeedsSectionName + SharedUiComponents.SectionContentSuffix);
 			ConfigureSection(needsSection, _needsSectionHeading, needsContent);
+			needsSection.AddToClassList("profile-section--needs");
 
 			parent.Add(panel);
 			_satiety = new NeedBarView(needsContent, SatietyName, "profile.satiety", NeedBarDirection.HigherIsBetter, _localization);
@@ -131,21 +157,57 @@ namespace CareerXP.Presentation
 			_quickActionsHeading = _quickActionsSection.Q<Label>(QuickActionsHeadingName);
 			VisualElement quickActionsContent = _quickActionsSection.Q<VisualElement>(QuickActionsSectionName + SharedUiComponents.SectionContentSuffix);
 			ConfigureSection(_quickActionsSection, _quickActionsHeading, quickActionsContent);
+			_quickActionsSection.AddToClassList("profile-section--actions");
+			_quickWorkButton = CreateQuickActionButton(QuickWorkButtonName, _localization.Get("profile.quick.work"));
+			_quickWorkButton.AddToClassList("profile-quick-action--work");
+			_quickWorkButton.clicked += OnQuickWorkClicked;
+			_quickStudyButton = CreateQuickActionButton(QuickStudyButtonName, _localization.Get("profile.quick.study"));
+			_quickStudyButton.AddToClassList("profile-quick-action--study");
+			_quickStudyButton.clicked += OnQuickStudyClicked;
 			_quickFoodButton = CreateQuickActionButton(QuickFoodButtonName, _localization.Get("profile.quick.food"));
+			_quickFoodButton.AddToClassList("profile-quick-action--food");
 			_quickFoodButton.clicked += OnQuickFoodClicked;
 			_quickFoodFailure = CreateQuickActionFailure(QuickFoodFailureName);
 			_quickSleepButton = CreateQuickActionButton(QuickSleepButtonName, _localization.Get("profile.quick.sleep"));
+			_quickSleepButton.AddToClassList("profile-quick-action--sleep");
 			_quickSleepButton.clicked += OnQuickSleepClicked;
 			_quickSleepFailure = CreateQuickActionFailure(QuickSleepFailureName);
-			quickActionsContent.Add(_quickFoodButton);
-			quickActionsContent.Add(_quickFoodFailure);
-			quickActionsContent.Add(_quickSleepButton);
-			quickActionsContent.Add(_quickSleepFailure);
+			VisualElement navigationRow = CreateQuickActionRow("profile-quick-navigation-row");
+			VisualElement workCell = CreateQuickActionCell(QuickWorkButtonName + "-cell", false);
+			workCell.Add(_quickWorkButton);
+			VisualElement studyCell = CreateQuickActionCell(QuickStudyButtonName + "-cell", true);
+			studyCell.Add(_quickStudyButton);
+			navigationRow.Add(workCell);
+			navigationRow.Add(studyCell);
+			quickActionsContent.Add(navigationRow);
+			VisualElement recoveryRow = CreateQuickActionRow("profile-quick-recovery-row");
+			VisualElement foodCell = CreateQuickActionCell(QuickFoodButtonName + "-cell", false);
+			foodCell.Add(_quickFoodButton);
+			foodCell.Add(_quickFoodFailure);
+			VisualElement sleepCell = CreateQuickActionCell(QuickSleepButtonName + "-cell", true);
+			sleepCell.Add(_quickSleepButton);
+			sleepCell.Add(_quickSleepFailure);
+			recoveryRow.Add(foodCell);
+			recoveryRow.Add(sleepCell);
+			quickActionsContent.Add(recoveryRow);
 
 			Clear();
 		}
 
 		public event Action<PerformActionCommand> ActionSubmitted;
+
+		public event Action WorkRequested;
+
+		public event Action StudyRequested;
+
+		private static VisualElement CreateDecoration(string className)
+		{
+			VisualElement element = new VisualElement();
+			element.name = className;
+			element.AddToClassList(className);
+
+			return element;
+		}
 
 		private static void ConfigureSection(VisualElement section, Label heading, VisualElement content)
 		{
@@ -175,13 +237,31 @@ namespace CareerXP.Presentation
 			_rankNameKey = null;
 			_hasQuickFoodAction = false;
 			_hasQuickSleepAction = false;
-			_isBusy = false;
+			_quickFoodBusyOperationId = Guid.Empty;
+			_quickSleepBusyOperationId = Guid.Empty;
 			RefreshText();
 		}
 
-		public void SetBusy(bool busy)
+		public void SetBusy(Guid operationId, bool busy)
 		{
-			_isBusy = busy;
+			if (busy || operationId == Guid.Empty)
+			{
+				return;
+			}
+
+			if (_quickFoodBusyOperationId == operationId)
+			{
+				_quickFoodBusyOperationId = Guid.Empty;
+			}
+			else if (_quickSleepBusyOperationId == operationId)
+			{
+				_quickSleepBusyOperationId = Guid.Empty;
+			}
+			else
+			{
+				return;
+			}
+
 			RefreshQuickActions();
 		}
 
@@ -257,6 +337,25 @@ namespace CareerXP.Presentation
 			return button;
 		}
 
+		private static VisualElement CreateQuickActionRow(string name)
+		{
+			VisualElement row = new VisualElement();
+			row.name = name;
+			row.AddToClassList("profile-quick-action-row");
+
+			return row;
+		}
+
+		private static VisualElement CreateQuickActionCell(string name, bool isLast)
+		{
+			VisualElement cell = new VisualElement();
+			cell.name = name;
+			cell.AddToClassList("profile-quick-action-cell");
+			cell.EnableInClassList("profile-quick-action-cell--last", isLast);
+
+			return cell;
+		}
+
 		private static Label CreateQuickActionFailure(string name)
 		{
 			Label label = CreateLabel(name);
@@ -290,18 +389,22 @@ namespace CareerXP.Presentation
 		private void RefreshQuickActions()
 		{
 			_quickActionsSection.style.display = _hasSnapshot ? DisplayStyle.Flex : DisplayStyle.None;
+			_quickWorkButton.text = _localization.Get("profile.quick.work");
+			_quickStudyButton.text = _localization.Get("profile.quick.study");
 			RefreshQuickAction(
 				_quickFoodButton,
 				_quickFoodFailure,
 				"profile.quick.food",
 				_hasQuickFoodAction,
-				_quickFoodAction);
+				_quickFoodAction,
+				_quickFoodBusyOperationId != Guid.Empty);
 			RefreshQuickAction(
 				_quickSleepButton,
 				_quickSleepFailure,
 				"profile.quick.sleep",
 				_hasQuickSleepAction,
-				_quickSleepAction);
+				_quickSleepAction,
+				_quickSleepBusyOperationId != Guid.Empty);
 		}
 
 		private void RefreshQuickAction(
@@ -309,11 +412,12 @@ namespace CareerXP.Presentation
 			Label failure,
 			string localizationKey,
 			bool hasAction,
-			ActionQueryResult action)
+			ActionQueryResult action,
+			bool isBusy)
 		{
-			button.text = _localization.Get(_isBusy ? "life.recovery.action.busy" : localizationKey);
+			button.text = _localization.Get(isBusy ? "life.recovery.action.busy" : localizationKey);
 			bool available = _hasSnapshot && hasAction && action.IsAvailable;
-			button.SetEnabled(!_isBusy && available);
+			button.SetEnabled(!isBusy && available);
 
 			if (!_hasSnapshot || (hasAction && action.IsAvailable))
 			{
@@ -331,17 +435,31 @@ namespace CareerXP.Presentation
 
 		private void OnQuickFoodClicked()
 		{
-			SubmitQuickAction(_hasQuickFoodAction, _quickFoodAction);
+			SubmitQuickAction(_hasQuickFoodAction, _quickFoodAction, true);
+		}
+
+		private void OnQuickWorkClicked()
+		{
+			WorkRequested?.Invoke();
+		}
+
+		private void OnQuickStudyClicked()
+		{
+			StudyRequested?.Invoke();
 		}
 
 		private void OnQuickSleepClicked()
 		{
-			SubmitQuickAction(_hasQuickSleepAction, _quickSleepAction);
+			SubmitQuickAction(_hasQuickSleepAction, _quickSleepAction, false);
 		}
 
-		private void SubmitQuickAction(bool hasAction, ActionQueryResult action)
+		private void SubmitQuickAction(bool hasAction, ActionQueryResult action, bool isFood)
 		{
-			if (!_hasSnapshot || _isBusy || !hasAction || !action.IsAvailable)
+			bool isBusy = isFood
+				? _quickFoodBusyOperationId != Guid.Empty
+				: _quickSleepBusyOperationId != Guid.Empty;
+
+			if (!_hasSnapshot || isBusy || !hasAction || !action.IsAvailable)
 			{
 				return;
 			}
@@ -353,8 +471,18 @@ namespace CareerXP.Presentation
 				return;
 			}
 
-			SetBusy(true);
 			PerformActionCommand command = new PerformActionCommand(action.ActionId, action.DurationMinutes, Guid.NewGuid());
+
+			if (isFood)
+			{
+				_quickFoodBusyOperationId = command.OperationId;
+			}
+			else
+			{
+				_quickSleepBusyOperationId = command.OperationId;
+			}
+
+			RefreshQuickActions();
 
 			try
 			{
@@ -362,7 +490,7 @@ namespace CareerXP.Presentation
 			}
 			catch
 			{
-				SetBusy(false);
+				SetBusy(command.OperationId, false);
 
 				throw;
 			}

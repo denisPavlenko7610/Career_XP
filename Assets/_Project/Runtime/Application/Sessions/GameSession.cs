@@ -93,7 +93,13 @@ namespace CareerXP
 				snapshot.Software,
 				snapshot.Courses,
 				snapshot.Bank,
-				snapshot.FinancialJournal);
+				snapshot.FinancialJournal,
+				snapshot.Housing,
+				snapshot.Transport,
+				snapshot.Businesses,
+				snapshot.Corporation,
+				snapshot.ProcessedOperationIds,
+				State.AdRewards.Capture());
 		}
 
 		public bool IsDisposed

@@ -63,7 +63,8 @@ namespace CareerXP.Tests
 			Assert.AreEqual(98, sandwich.SatietyAfter);
 			Assert.AreEqual(85, sandwich.EnergyBefore);
 			Assert.AreEqual(85, sandwich.EnergyAfter);
-			Assert.AreEqual(56, sleep.SatietyAfter);
+			Assert.AreEqual(471, sleep.DurationMinutes);
+			Assert.AreEqual(57, sleep.SatietyAfter);
 			Assert.AreEqual(100, sleep.EnergyAfter);
 			Assert.AreEqual(480, state.Clock.TotalMinutes);
 			Assert.AreEqual(15000, state.Character.MoneyMinor);

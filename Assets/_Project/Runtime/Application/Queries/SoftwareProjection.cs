@@ -94,7 +94,7 @@ namespace CareerXP
 
 	public sealed class SoftwareGigProjection
 	{
-		internal SoftwareGigProjection(ContentId id, string nameKey, bool isAvailable)
+		internal SoftwareGigProjection(ContentId id, string nameKey, bool isAvailable, RequirementFailure failure)
 		{
 			if (!id.IsValid)
 			{
@@ -109,6 +109,7 @@ namespace CareerXP
 			Id = id;
 			NameKey = nameKey;
 			IsAvailable = isAvailable;
+			Failure = failure;
 		}
 
 		public ContentId Id { get; }
@@ -116,5 +117,7 @@ namespace CareerXP
 		public string NameKey { get; }
 
 		public bool IsAvailable { get; }
+
+		public RequirementFailure Failure { get; }
 	}
 }

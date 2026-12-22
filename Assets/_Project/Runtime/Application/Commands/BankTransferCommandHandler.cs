@@ -10,7 +10,7 @@ namespace CareerXP
 		public BankTransferCommandHandler(GameState state, OperationLedger ledger = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
-			_ledger = ledger ?? new OperationLedger();
+			_ledger = ledger ?? new OperationLedger(_state);
 		}
 
 		public bool IsBusy { get; private set; }

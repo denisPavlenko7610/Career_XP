@@ -16,7 +16,9 @@ namespace CareerXP
 			SoftwareProjection software = null,
 			LearningProjection learning = null,
 			FoodRestProjection foodRest = null,
-			TournamentProjection tournaments = null)
+			TournamentProjection tournaments = null,
+			PropertyProjection property = null,
+			BusinessProjection business = null)
 		{
 			if (snapshot.SessionId == Guid.Empty)
 			{
@@ -36,6 +38,8 @@ namespace CareerXP
 			Learning = learning;
 			FoodRest = foodRest;
 			Tournaments = tournaments;
+			Property = property;
+			Business = business;
 			List<ActionQueryResult> copy = new List<ActionQueryResult>(actions);
 			_actions = copy.AsReadOnly();
 		}
@@ -55,6 +59,10 @@ namespace CareerXP
 		public FoodRestProjection FoodRest { get; }
 
 		public TournamentProjection Tournaments { get; }
+
+		public PropertyProjection Property { get; }
+
+		public BusinessProjection Business { get; }
 
 		public Guid SessionId
 		{

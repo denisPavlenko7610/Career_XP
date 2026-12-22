@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using CareerXP.Infrastructure.Persistence;
 using NUnit.Framework;
@@ -36,6 +37,21 @@ namespace CareerXP.Tests
 					-250,
 					0)
 			});
+			HousingSnapshot housing = new HousingSnapshot(
+				ContentId.Create("classic.housing.03"),
+				25000,
+				150000,
+				new[] { ContentId.Create("classic.housing.06") });
+			TransportSnapshot transport = new TransportSnapshot(ContentId.Create("classic.transport.03"));
+			BusinessSnapshot businesses = new BusinessSnapshot(new[]
+			{
+				new BusinessOwnershipSnapshot(
+					ContentId.Create("classic.business.01"),
+					2,
+					BusinessSnapshot.PlayerOwnerId,
+					2345)
+			});
+			CorporationSnapshot corporation = new CorporationSnapshot(true, 98000);
 			GameSessionSaveData expected = new GameSessionSaveData(
 				2,
 				-123,
@@ -48,7 +64,12 @@ namespace CareerXP.Tests
 				software,
 				courses,
 				bank,
-				financialJournal);
+				financialJournal,
+				housing,
+				transport,
+				businesses,
+				corporation,
+				processedOperationIds: new[] { Guid.ParseExact("0123456789abcdef0123456789abcdef", "N") });
 
 			SaveResult<GameSessionSaveData> saved = await adapter.SaveAsync(expected);
 			SaveResult<SaveData> stored = await savePort.LoadAsync();
@@ -68,12 +89,25 @@ namespace CareerXP.Tests
 			Assert.AreEqual(6543, stored.Data.bank.depositBalanceCents);
 			Assert.AreEqual(1234, stored.Data.bank.minimumBalanceThisMonthCents);
 			Assert.AreEqual(6, stored.Data.bank.lastInterestMonth);
+			Assert.AreEqual("classic.housing.03", stored.Data.housing.activeHousingId);
+			Assert.AreEqual(25000, stored.Data.housing.monthlyRentMinor);
+			Assert.AreEqual(150000, stored.Data.housing.nextRentPaymentMinute);
+			CollectionAssert.AreEqual(new[] { "classic.housing.06" }, stored.Data.housing.ownedHousingIds);
+			Assert.AreEqual("classic.transport.03", stored.Data.transport.activeTransportId);
+			Assert.AreEqual(1, stored.Data.ownedBusinesses.Length);
+			Assert.AreEqual("classic.business.01", stored.Data.ownedBusinesses[0].businessId);
+			Assert.AreEqual(2, stored.Data.ownedBusinesses[0].level);
+			Assert.AreEqual(BusinessSnapshot.PlayerOwnerIdValue, stored.Data.ownedBusinesses[0].ownerId);
+			Assert.AreEqual(2345, stored.Data.ownedBusinesses[0].acquiredAtMinute);
+			Assert.IsTrue(stored.Data.corporationCreated);
+			Assert.AreEqual(98000, stored.Data.corporationCreatedAtMinute);
 			Assert.AreEqual(1, stored.Data.financialTransactions.Length);
 			Assert.AreEqual("purchase-1", stored.Data.financialTransactions[0].operationId);
 			Assert.AreEqual(1, stored.Data.tournamentCooldowns.Length);
 			Assert.AreEqual("classic.tournament.1", stored.Data.tournamentCooldowns[0].tournamentId);
 			Assert.AreEqual(2345, stored.Data.tournamentCooldowns[0].lastWinMinute);
 			CollectionAssert.AreEqual(new[] { "tournament-operation-1" }, stored.Data.tournamentRewardOperationIds);
+			CollectionAssert.AreEqual(new[] { "0123456789abcdef0123456789abcdef" }, stored.Data.processedOperationIds);
 			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
 			Assert.AreEqual(expected.ContentVersion, loaded.Data.ContentVersion);
 			Assert.AreEqual(expected.GameSeed, loaded.Data.GameSeed);
@@ -88,6 +122,9 @@ namespace CareerXP.Tests
 			Assert.AreEqual(ContentId.Create("classic.tournament.1"), loaded.Data.Career.TournamentCooldowns[0].TournamentId);
 			Assert.AreEqual(2345, loaded.Data.Career.TournamentCooldowns[0].LastWinMinute);
 			CollectionAssert.AreEqual(new[] { "tournament-operation-1" }, loaded.Data.Career.TournamentRewardOperationIds);
+			CollectionAssert.AreEqual(
+				new[] { Guid.ParseExact("0123456789abcdef0123456789abcdef", "N") },
+				loaded.Data.ProcessedOperationIds);
 			CollectionAssert.AreEqual(equipment.OwnedItemIds, loaded.Data.Equipment.OwnedItemIds);
 			CollectionAssert.AreEqual(equipment.EquippedItemIds, loaded.Data.Equipment.EquippedItemIds);
 			CollectionAssert.AreEqual(software.OwnedSoftwareIds, loaded.Data.Software.OwnedSoftwareIds);
@@ -95,6 +132,18 @@ namespace CareerXP.Tests
 			Assert.AreEqual(bank.DepositBalance, loaded.Data.Bank.DepositBalance);
 			Assert.AreEqual(bank.MinimumBalanceThisMonth, loaded.Data.Bank.MinimumBalanceThisMonth);
 			Assert.AreEqual(bank.LastInterestMonth, loaded.Data.Bank.LastInterestMonth);
+			Assert.AreEqual(housing.ActiveHousingId, loaded.Data.Housing.ActiveHousingId);
+			Assert.AreEqual(housing.MonthlyRentMinor, loaded.Data.Housing.MonthlyRentMinor);
+			Assert.AreEqual(housing.NextRentPaymentMinute, loaded.Data.Housing.NextRentPaymentMinute);
+			CollectionAssert.AreEqual(housing.OwnedHousingIds, loaded.Data.Housing.OwnedHousingIds);
+			Assert.AreEqual(transport.ActiveTransportId, loaded.Data.Transport.ActiveTransportId);
+			Assert.AreEqual(1, loaded.Data.Businesses.OwnedBusinesses.Count);
+			Assert.AreEqual(ContentId.Create("classic.business.01"), loaded.Data.Businesses.OwnedBusinesses[0].BusinessId);
+			Assert.AreEqual(2, loaded.Data.Businesses.OwnedBusinesses[0].Level);
+			Assert.AreEqual(BusinessSnapshot.PlayerOwnerId, loaded.Data.Businesses.OwnedBusinesses[0].OwnerId);
+			Assert.AreEqual(2345, loaded.Data.Businesses.OwnedBusinesses[0].AcquiredAtMinute);
+			Assert.IsTrue(loaded.Data.Corporation.IsCreated);
+			Assert.AreEqual(98000, loaded.Data.Corporation.CreatedAtMinute);
 			Assert.AreEqual(1, loaded.Data.FinancialJournal.Entries.Count);
 			Assert.AreEqual("purchase-1", loaded.Data.FinancialJournal.Entries[0].OperationId);
 			Assert.AreEqual(-250, loaded.Data.FinancialJournal.Entries[0].WalletDeltaCents);
@@ -107,6 +156,36 @@ namespace CareerXP.Tests
 			Assert.AreEqual(bank.DepositBalance, loadedBank.DepositBalance);
 			Assert.AreEqual(expected.Character.Xp, loaded.Data.Character.Xp);
 			Assert.AreEqual(expected.Character.SatietyRemainder, loaded.Data.Character.SatietyRemainder);
+		}
+
+		[Test]
+		public async Task LoadBackupAsync_ReturnsTypedSaveDataFromBackupSlot()
+		{
+			InMemorySavePort savePort = new InMemorySavePort();
+			GameSessionSavePortAdapter adapter = new GameSessionSavePortAdapter(savePort);
+			GameSessionSaveData backup = new GameSessionSaveData(
+				2,
+				101,
+				new CharacterSnapshot(Money.FromCents(12000), 50, 0, 80, 0, 85),
+				480,
+				71);
+			GameSessionSaveData primary = new GameSessionSaveData(
+				2,
+				202,
+				new CharacterSnapshot(Money.FromCents(24000), 100, 1, 90, 0, 75),
+				960,
+				82);
+
+			SaveResult<GameSessionSaveData> firstSave = await adapter.SaveAsync(backup);
+			SaveResult<GameSessionSaveData> secondSave = await adapter.SaveAsync(primary);
+			SaveResult<GameSessionSaveData> loadedBackup = await adapter.LoadBackupAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, firstSave.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, secondSave.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, loadedBackup.Status);
+			Assert.AreEqual(backup.GameSeed, loadedBackup.Data.GameSeed);
+			Assert.AreEqual(backup.Character.Money.Cents, loadedBackup.Data.Character.Money.Cents);
+			Assert.AreEqual(backup.TotalMinutes, loadedBackup.Data.TotalMinutes);
 		}
 
 		[Test]

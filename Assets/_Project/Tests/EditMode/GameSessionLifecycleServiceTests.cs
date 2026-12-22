@@ -48,16 +48,26 @@ namespace CareerXP.Tests
 			public FakeSessionSavePort()
 			{
 				LoadResult = SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound);
+				BackupResult = SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound);
+				SaveResponse = SaveResult<GameSessionSaveData>.Success(null);
 				DeleteResult = SaveResult<GameSessionSaveData>.Success(null);
 			}
 
 			public SaveResult<GameSessionSaveData> LoadResult { get; set; }
 
+			public SaveResult<GameSessionSaveData> BackupResult { get; set; }
+
 			public SaveResult<GameSessionSaveData> DeleteResult { get; set; }
+
+			public SaveResult<GameSessionSaveData> SaveResponse { get; set; }
+
+			public GameSessionSaveData BackupData { get; set; }
 
 			public GameSessionSaveData SavedData { get; private set; }
 
 			public int SaveCalls { get; private set; }
+
+			public int BackupLoadCalls { get; private set; }
 
 			public int DeleteCalls { get; private set; }
 
@@ -69,12 +79,25 @@ namespace CareerXP.Tests
 						: SaveResult<GameSessionSaveData>.Success(SavedData));
 			}
 
+			public Task<SaveResult<GameSessionSaveData>> LoadBackupAsync(CancellationToken cancellationToken = default)
+			{
+				BackupLoadCalls++;
+
+				return Task.FromResult(BackupData == null
+					? BackupResult
+					: SaveResult<GameSessionSaveData>.Success(BackupData));
+			}
+
 			public Task<SaveResult<GameSessionSaveData>> SaveAsync(GameSessionSaveData data, CancellationToken cancellationToken = default)
 			{
 				SaveCalls++;
-				SavedData = data;
 
-				return Task.FromResult(SaveResult<GameSessionSaveData>.Success(null));
+				if (SaveResponse.Succeeded)
+				{
+					SavedData = data;
+				}
+
+				return Task.FromResult(SaveResponse);
 			}
 
 			public Task<SaveResult<GameSessionSaveData>> DeleteAsync(CancellationToken cancellationToken = default)
@@ -261,6 +284,109 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public async Task ContinueFromBackupAsync_WithoutConfirmation_DoesNotReadOrReplaceSaves()
+		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			savePort.LoadResult = SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
+			savePort.BackupData = CreateRecoverySaveData(12345, 99);
+			GameSessionLifecycleService service = CreateService(savePort);
+			GameSession current = (await service.StartNewAsync(17)).Session;
+			GameSessionSaveData before = current.CaptureSaveData();
+
+			SessionTransitionResult result = await service.ContinueFromBackupAsync(false);
+
+			Assert.AreEqual(SessionTransitionStatus.Cancelled, result.Status);
+			Assert.AreSame(current, service.CurrentSession);
+			Assert.AreEqual(0, savePort.BackupLoadCalls);
+			Assert.AreEqual(0, savePort.SaveCalls);
+			AssertSaveDataEqual(before, current.CaptureSaveData());
+			Assert.AreEqual(SaveStatus.InvalidData, savePort.LoadResult.Status);
+		}
+
+		[Test]
+		public async Task ContinueFromBackupAsync_WhenPrimaryIsCorruptAndBackupIsValid_RestoresAndPersistsBackup()
+		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			savePort.LoadResult = SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
+			GameSessionSaveData backup = CreateRecoverySaveData(23456, 99);
+			savePort.BackupData = backup;
+			GameSessionLifecycleService service = CreateService(savePort);
+			GameSession current = (await service.StartNewAsync(17)).Session;
+
+			SessionTransitionResult result = await service.ContinueFromBackupAsync(true);
+
+			Assert.AreEqual(SessionTransitionStatus.Succeeded, result.Status);
+			Assert.AreSame(current, result.Session);
+			Assert.AreSame(current, service.CurrentSession);
+			Assert.AreEqual(99, current.GameSeed);
+			Assert.AreEqual(23456, current.State.Character.MoneyMinor);
+			Assert.AreEqual(987, current.State.Character.Xp);
+			Assert.AreEqual(1234, current.State.Clock.TotalMinutes);
+			Assert.AreEqual(1, savePort.BackupLoadCalls);
+			Assert.AreEqual(1, savePort.SaveCalls);
+			Assert.AreSame(backup, savePort.SavedData);
+		}
+
+		[Test]
+		public async Task ContinueFromBackupAsync_WhenBackupIsInvalid_LeavesCurrentSessionAndPrimaryUntouched()
+		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			savePort.LoadResult = SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
+			savePort.BackupResult = SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
+			GameSessionLifecycleService service = CreateService(savePort);
+			GameSession current = (await service.StartNewAsync(17)).Session;
+			GameSessionSaveData before = current.CaptureSaveData();
+
+			SessionTransitionResult result = await service.ContinueFromBackupAsync(true);
+
+			Assert.AreEqual(SessionTransitionStatus.InvalidData, result.Status);
+			Assert.AreSame(current, service.CurrentSession);
+			AssertSaveDataEqual(before, current.CaptureSaveData());
+			Assert.AreEqual(SaveStatus.InvalidData, savePort.LoadResult.Status);
+			Assert.AreEqual(0, savePort.SaveCalls);
+		}
+
+		[Test]
+		public async Task ContinueFromBackupAsync_WhenRestoringPrimaryFails_LeavesCurrentSessionAndFilesUntouched()
+		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			savePort.LoadResult = SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
+			savePort.BackupData = CreateRecoverySaveData(23456, 99);
+			savePort.SaveResponse = SaveResult<GameSessionSaveData>.Failure(SaveStatus.Failed);
+			GameSessionLifecycleService service = CreateService(savePort);
+			GameSession current = (await service.StartNewAsync(17)).Session;
+			GameSessionSaveData before = current.CaptureSaveData();
+
+			SessionTransitionResult result = await service.ContinueFromBackupAsync(true);
+
+			Assert.AreEqual(SessionTransitionStatus.Failed, result.Status);
+			Assert.AreSame(current, service.CurrentSession);
+			AssertSaveDataEqual(before, current.CaptureSaveData());
+			Assert.AreEqual(SaveStatus.InvalidData, savePort.LoadResult.Status);
+			Assert.IsNull(savePort.SavedData);
+			Assert.AreEqual(1, savePort.SaveCalls);
+		}
+
+		[Test]
+		public async Task ContinueFromBackupAsync_WhenPrimaryIsValid_RefusesToOverwriteIt()
+		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			savePort.LoadResult = SaveResult<GameSessionSaveData>.Success(CreateRecoverySaveData(5000, 3));
+			savePort.BackupData = CreateRecoverySaveData(6000, 4);
+			GameSessionLifecycleService service = CreateService(savePort);
+			GameSession current = (await service.StartNewAsync(17)).Session;
+			GameSessionSaveData before = current.CaptureSaveData();
+
+			SessionTransitionResult result = await service.ContinueFromBackupAsync(true);
+
+			Assert.AreEqual(SessionTransitionStatus.RecoveryUnavailable, result.Status);
+			Assert.AreSame(current, service.CurrentSession);
+			AssertSaveDataEqual(before, current.CaptureSaveData());
+			Assert.AreEqual(0, savePort.BackupLoadCalls);
+			Assert.AreEqual(0, savePort.SaveCalls);
+		}
+
+		[Test]
 		public async Task ResetAsync_WithoutConfirmation_DoesNotDeleteOrDisposeCurrentSession()
 		{
 			FakeSessionSavePort savePort = new FakeSessionSavePort();
@@ -422,6 +548,13 @@ namespace CareerXP.Tests
 			lifetime.ReplaceState(new GameSessionState(state, 5, 2));
 
 			return new GameSessionLifecycleService(lifetime, new FakeSessionFactory(), savePort);
+		}
+
+		private static GameSessionSaveData CreateRecoverySaveData(long moneyMinor, long gameSeed)
+		{
+			CharacterSnapshot character = new CharacterSnapshot(Money.FromCents(moneyMinor), 987, -3, 70, 30, 2);
+
+			return new GameSessionSaveData(2, gameSeed, character, 1234, 7654321UL);
 		}
 	}
 }

@@ -29,7 +29,12 @@ namespace CareerXP.Bootstrap
 			if (!ReferenceEquals(_state, state))
 			{
 				_state = state;
-				_handler = new CourseStudyCommandHandler(state, _catalogProvider.Catalog.Courses);
+				_handler = new CourseStudyCommandHandler(
+					state,
+					_catalogProvider.Catalog.Courses,
+					housing: _catalogProvider.Catalog.Housing,
+					transports: _catalogProvider.Catalog.Transports,
+					businesses: _catalogProvider.Catalog.Businesses);
 			}
 
 			handler = _handler;

@@ -44,11 +44,176 @@ class ValidateGameDataTests(unittest.TestCase):
 
 			action(validate_game_data(root))
 
+	@staticmethod
+	def _housing_test_csv(offer_count: int = 10, include_free: bool = True) -> str:
+		rows = [
+			"classic.housing.01,classic.housing.01.name,free,0,0,10,0,0",
+			"classic.housing.02,classic.housing.02.name,rental,0,10000,20,0,0",
+			"classic.housing.03,classic.housing.03.name,rental,0,25000,30,0,0",
+			"classic.housing.04,classic.housing.04.name,rental,0,45000,40,0,0",
+			"classic.housing.05,classic.housing.05.name,rental,0,85000,50,0,0",
+			"classic.housing.06,classic.housing.06.name,purchase,3500000,0,60,4000,17500",
+			"classic.housing.07,classic.housing.07.name,purchase,7500000,0,70,4000,37500",
+			"classic.housing.08,classic.housing.08.name,purchase,15000000,0,80,4000,75000",
+			"classic.housing.09,classic.housing.09.name,purchase,40000000,0,90,4000,200000",
+			"classic.housing.10,classic.housing.10.name,purchase,100000000,0,100,4000,500000",
+		]
+
+		if not include_free:
+			rows[0] = "classic.housing.01,classic.housing.01.name,rental,0,100,10,0,0"
+
+		return "id,nameKey,ownershipType,purchaseMinor,rentMinorMonthly,comfort,resaleBps,maintenanceMinorMonthly\n" + "\n".join(rows[:offer_count]) + "\n"
+
+	@staticmethod
+	def _transport_test_csv(vehicle_count: int = 10) -> str:
+		rows = [
+			f"classic.transport.{index:02},classic.transport.{index:02}.name,{index * 100},{400 * index},4000,1"
+			for index in range(1, vehicle_count + 1)
+		]
+
+		return "id,nameKey,priceMinor,travelTimeReductionBps,resaleBps,maintenanceMinorMonthly\n" + "\n".join(rows) + "\n"
+
+	@staticmethod
+	def _business_test_csv(business_count: int = 9) -> str:
+		setup_costs = (100000, 300000, 800000, 1500000, 3000000, 6000000, 12000000, 25000000, 50000000)
+		rows = []
+
+		for index, setup_cost_minor in enumerate(setup_costs[:business_count], start=1):
+			gross_monthly_minor = setup_cost_minor * 8 // 100
+			upkeep_monthly_minor = setup_cost_minor * 3 // 100
+			rows.append(
+				f"classic.business.{index:02},classic.business.{index:02}.name,{setup_cost_minor},{gross_monthly_minor},{upkeep_monthly_minor},classic.rank.02,5,{setup_cost_minor // 10},1000,700"
+			)
+
+		return "id,nameKey,setupCostMinor,grossMonthlyMinor,upkeepMonthlyMinor,requiredRankId,maxLevel,upgradeBaseCostMinor,incomeGrowthBpsPerLevel,maxNetReturnBps\n" + "\n".join(rows) + "\n"
+
+	@staticmethod
+	def _business_test_ranks() -> str:
+		return "id,requiredCourseId\n" + "\n".join(f"classic.rank.{rank:02}," for rank in range(2, 11)) + "\n"
+
+	@staticmethod
+	def _business_test_localization() -> str:
+		rows = [f"classic.business.{index:02}.name,Test business,Test business,Test business" for index in range(1, 10)]
+
+		return "key,en,uk,ru\n" + "\n".join(rows) + "\n"
+
 	def test_project_game_data_passes_validation(self) -> None:
 		game_data = PROJECT_ROOT / "Assets" / "_Project" / "Content" / "GameData"
 		issues = validate_game_data(game_data)
 
 		self.assertEqual([], [str(issue) for issue in issues])
+
+	def test_housing_catalog_rejects_invalid_types_costs_and_comfort(self) -> None:
+		housing = self._housing_test_csv()
+		housing = housing.replace("classic.housing.02,classic.housing.02.name,rental,0,10000,20,0,0", "classic.housing.02,classic.housing.02.name,lease,0,10000,20,0,0")
+		housing = housing.replace("classic.housing.03,classic.housing.03.name,rental,0,25000,30,0,0", "classic.housing.03,classic.housing.03.name,rental,1,25000,30,0,0")
+		housing = housing.replace("classic.housing.06,classic.housing.06.name,purchase,3500000,0,60,4000,17500", "classic.housing.06,classic.housing.06.name,purchase,3500000,1,101,10000,0")
+		files = {"Catalogs/Classic/Housing.csv": housing}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("classic.housing.02.ownershipType", messages)
+			self.assertIn("classic.housing.03.purchaseMinor", messages)
+			self.assertIn("classic.housing.06.rentMinorMonthly", messages)
+			self.assertIn("classic.housing.06.comfort", messages)
+			self.assertIn("classic.housing.06.resaleBps", messages)
+			self.assertIn("classic.housing.06.maintenanceMinorMonthly", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
+	def test_housing_catalog_requires_ten_offers_and_one_free_option(self) -> None:
+		files = {"Catalogs/Classic/Housing.csv": self._housing_test_csv(offer_count=9, include_free=False)}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("must define exactly 10 offers", messages)
+			self.assertIn("must include exactly one free option", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
+	def test_transport_catalog_rejects_wrong_count_and_invalid_values(self) -> None:
+		transports = self._transport_test_csv(vehicle_count=9)
+		transports = transports.replace("classic.transport.01,classic.transport.01.name,100,400,4000,1", "classic.transport.01,classic.transport.01.name,0,10001,10000,0")
+		files = {"Catalogs/Classic/Transport.csv": transports}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("must define exactly 10 vehicles", messages)
+			self.assertIn("classic.transport.01.priceMinor: must be positive", messages)
+			self.assertIn("classic.transport.01.travelTimeReductionBps", messages)
+			self.assertIn("classic.transport.01.resaleBps", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
+	def test_business_catalog_requires_nine_entries_and_price_boundaries(self) -> None:
+		businesses = self._business_test_csv(business_count=8).replace(
+			"classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.02,5,10000,1000,700",
+			"classic.business.01,classic.business.01.name,99999,8000,3000,classic.rank.02,5,10000,1000,700",
+		)
+		files = {
+			"Catalogs/Classic/Businesses.csv": businesses,
+			"Catalogs/Classic/CareerRanks.csv": self._business_test_ranks(),
+			"Localization/Strings.csv": self._business_test_localization(),
+		}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("must define exactly 9 businesses", messages)
+			self.assertIn("classic.business.01.setupCostMinor", messages)
+			self.assertIn("must span setup costs from 1000 to 500000 dollars", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
+	def test_business_catalog_rejects_invalid_monthly_return_and_level(self) -> None:
+		businesses = self._business_test_csv().replace(
+			"classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.02,5,10000,1000,700",
+			"classic.business.01,classic.business.01.name,100000,3100,3000,classic.rank.02,4,10000,1000,700",
+		)
+		files = {
+			"Catalogs/Classic/Businesses.csv": businesses,
+			"Catalogs/Classic/CareerRanks.csv": self._business_test_ranks(),
+			"Localization/Strings.csv": self._business_test_localization(),
+		}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("classic.business.01.upkeepMonthlyMinor", messages)
+			self.assertIn("net monthly return must be between 3% and 7% of setup cost", messages)
+			self.assertIn("classic.business.01.maxLevel: must be 5", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
+	def test_business_catalog_rejects_invalid_upgrade_values(self) -> None:
+		businesses = self._business_test_csv().replace(
+			"classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.02,5,10000,1000,700",
+			"classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.02,5,9999,0,701",
+		)
+		files = {
+			"Catalogs/Classic/Businesses.csv": businesses,
+			"Catalogs/Classic/CareerRanks.csv": self._business_test_ranks(),
+			"Localization/Strings.csv": self._business_test_localization(),
+		}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("classic.business.01.upgradeBaseCostMinor: must equal 10% of setupCostMinor", messages)
+			self.assertIn("classic.business.01.incomeGrowthBpsPerLevel: must be between 1 and 10000", messages)
+			self.assertIn("classic.business.01.maxNetReturnBps: must be between 300 and 700", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
+
+	def test_travel_flag_is_required_for_actions_and_gigs(self) -> None:
+		files = {
+			"Catalogs/Classic/Actions.csv": "id,nameKey\nclassic.action.remote,classic.action.remote.name\n",
+			"Catalogs/Classic/Gigs.csv": "id,nameKey,requiresTravel\nclassic.gig.remote,classic.gig.remote.name,yes\n",
+		}
+
+		def assert_issues(issues) -> None:
+			messages = "\n".join(str(issue) for issue in issues)
+			self.assertIn("Catalogs/Classic/Actions.csv:1: <schema>.requiresTravel: required column is missing", messages)
+			self.assertIn("classic.gig.remote.requiresTravel: must be true or false", messages)
+
+		self._with_temporary_game_data(files, assert_issues)
 
 	def test_project_quiz_answers_map_to_one_correct_option(self) -> None:
 		game_data = PROJECT_ROOT / "Assets" / "_Project" / "Content" / "GameData"
@@ -235,11 +400,11 @@ class ValidateGameDataTests(unittest.TestCase):
 			current.mkdir()
 			self._write_game_data(baseline, {
 				"ContentVersion.csv": "contentVersion\n1\n",
-				"Catalogs/Classic/Actions.csv": "id,costMinor\nclassic.action.study,100\n",
+				"Catalogs/Classic/Actions.csv": "id,costMinor,requiresTravel\nclassic.action.study,100,false\n",
 			})
 			self._write_game_data(current, {
 				"ContentVersion.csv": "contentVersion\n2\n",
-				"Catalogs/Classic/Actions.csv": "id,costMinor\nclassic.action.study,200\n",
+				"Catalogs/Classic/Actions.csv": "id,costMinor,requiresTravel\nclassic.action.study,200,false\n",
 			})
 			self.assertEqual([], validate_game_data(baseline))
 			self.assertEqual([], validate_game_data(current))
@@ -278,8 +443,8 @@ class ValidateGameDataTests(unittest.TestCase):
 
 	def test_action_stat_boundaries_are_accepted(self) -> None:
 		files = {
-			"Catalogs/Classic/Actions.csv": "id,nameKey,durationMinutes,costMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId,targetPcRating\n"
-			"classic.action.boundary,classic.action.boundary.name,0,0,0,100,100,0,-5,0,0,always,120\n",
+			"Catalogs/Classic/Actions.csv": "id,nameKey,durationMinutes,costMinor,minimumEnergy,minimumSatiety,maximumSatiety,rewardXp,energyDelta,satietyDelta,cooldownMinutes,handlerId,targetPcRating,requiresTravel\n"
+			"classic.action.boundary,classic.action.boundary.name,0,0,0,100,100,0,-5,0,0,always,120,false\n",
 			"Localization/Strings.csv": "key,en,uk,ru\nclassic.action.boundary.name,Boundary,Boundary,Boundary\n",
 		}
 
@@ -375,10 +540,11 @@ class ValidateGameDataTests(unittest.TestCase):
 			"Catalogs/Classic/CareerRanks.csv": "id,requiredCourseId,prerequisiteRankId\n"
 			"classic.rank.01,classic.course.basics,\n"
 			"classic.rank.02,classic.course.csharp,classic.rank.01\n",
-			"Catalogs/Classic/Businesses.csv": "id,requiredRankId\nclassic.business.01,classic.rank.02\n",
+			"Catalogs/Classic/Businesses.csv": self._business_test_csv(),
 			"Catalogs/Classic/Equipment.csv": "id,prerequisiteEquipmentId\n"
 			"classic.pc.cpu.1,\n"
 			"classic.pc.cpu.2,classic.pc.cpu.1\n",
+			"Localization/Strings.csv": self._business_test_localization(),
 		}
 
 		self._with_temporary_game_data(files, lambda issues: self.assertEqual([], issues))
@@ -392,11 +558,12 @@ class ValidateGameDataTests(unittest.TestCase):
 			"Catalogs/Classic/CareerRanks.csv": "id,requiredCourseId,prerequisiteRankId\n"
 			"classic.rank.01,classic.course.a,classic.rank.02\n"
 			"classic.rank.02,classic.course.b,classic.rank.01\n",
-			"Catalogs/Classic/Businesses.csv": "id,requiredRankId\nclassic.business.01,classic.rank.01\n",
+			"Catalogs/Classic/Businesses.csv": self._business_test_csv(),
 			"Catalogs/Classic/Equipment.csv": "id,prerequisiteEquipmentId\n"
 			"classic.pc.cpu.1,classic.pc.cpu.2\n"
 			"classic.pc.cpu.2,classic.pc.cpu.1\n"
 			"classic.pc.cpu.3,classic.pc.cpu.1\n",
+			"Localization/Strings.csv": self._business_test_localization(),
 		}
 
 		def assert_issues(issues) -> None:

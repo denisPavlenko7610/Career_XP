@@ -6,8 +6,13 @@ namespace CareerXP
 	public sealed class PcEquipmentProjection
 	{
 		private readonly IReadOnlyList<PcEquipmentSlotProjection> _slots;
+		private readonly IReadOnlyList<PcPresetProjection> _presets;
 
-		internal PcEquipmentProjection(int currentRating, long balanceMinor, IEnumerable<PcEquipmentSlotProjection> slots)
+		internal PcEquipmentProjection(
+			int currentRating,
+			long balanceMinor,
+			IEnumerable<PcEquipmentSlotProjection> slots,
+			IEnumerable<PcPresetProjection> presets)
 		{
 			if (currentRating < 0)
 			{
@@ -24,19 +29,86 @@ namespace CareerXP
 				throw new ArgumentNullException(nameof(slots));
 			}
 
+			if (presets == null)
+			{
+				throw new ArgumentNullException(nameof(presets));
+			}
+
 			CurrentRating = currentRating;
 			BalanceMinor = balanceMinor;
 			_slots = new List<PcEquipmentSlotProjection>(slots).AsReadOnly();
+			_presets = new List<PcPresetProjection>(presets).AsReadOnly();
 		}
 
 		public int CurrentRating { get; }
 
 		public long BalanceMinor { get; }
 
+		public IReadOnlyList<PcPresetProjection> Presets
+		{
+			get { return _presets; }
+		}
+
 		public IReadOnlyList<PcEquipmentSlotProjection> Slots
 		{
 			get { return _slots; }
 		}
+	}
+
+	public sealed class PcPresetProjection
+	{
+		internal PcPresetProjection(
+			ContentId id,
+			string nameKey,
+			int tier,
+			long expectedPriceMinor,
+			int expectedRating,
+			bool isCurrentConfiguration)
+		{
+			if (!id.IsValid)
+			{
+				throw new ArgumentException("Preset id must be valid", nameof(id));
+			}
+
+			if (string.IsNullOrWhiteSpace(nameKey))
+			{
+				throw new ArgumentException("Preset name key must not be empty", nameof(nameKey));
+			}
+
+			if (tier <= 0)
+			{
+				throw new ArgumentOutOfRangeException(nameof(tier));
+			}
+
+			if (expectedPriceMinor < 0)
+			{
+				throw new ArgumentOutOfRangeException(nameof(expectedPriceMinor));
+			}
+
+			if (expectedRating < 0)
+			{
+				throw new ArgumentOutOfRangeException(nameof(expectedRating));
+			}
+
+			Id = id;
+			NameKey = nameKey;
+			Tier = tier;
+			ExpectedPriceMinor = expectedPriceMinor;
+			ExpectedRating = expectedRating;
+			IsCurrentConfiguration = isCurrentConfiguration;
+		}
+
+		public ContentId Id { get; }
+
+		public string NameKey { get; }
+
+		public int Tier { get; }
+
+		public long ExpectedPriceMinor { get; }
+
+		public int ExpectedRating { get; }
+
+		public bool IsCurrentConfiguration { get; }
 	}
 
 	public sealed class PcEquipmentSlotProjection
@@ -47,6 +119,7 @@ namespace CareerXP
 			PcEquipmentSlot slot,
 			ContentId? currentItemId,
 			string currentItemNameKey,
+			int currentItemTier,
 			decimal currentRatingPoints,
 			IEnumerable<PcEquipmentItemProjection> items)
 		{
@@ -60,19 +133,26 @@ namespace CareerXP
 				throw new ArgumentOutOfRangeException(nameof(currentRatingPoints));
 			}
 
+			if (currentItemTier < 0)
+			{
+				throw new ArgumentOutOfRangeException(nameof(currentItemTier));
+			}
+
 			if (items == null)
 			{
 				throw new ArgumentNullException(nameof(items));
 			}
 
-			if (currentItemId.HasValue != !string.IsNullOrWhiteSpace(currentItemNameKey))
+			if (currentItemId.HasValue != !string.IsNullOrWhiteSpace(currentItemNameKey)
+				|| currentItemId.HasValue != (currentItemTier > 0))
 			{
-				throw new ArgumentException("Current item id and name key must be provided together");
+				throw new ArgumentException("Current item id, name key and tier must be provided together");
 			}
 
 			Slot = slot;
 			CurrentItemId = currentItemId;
 			CurrentItemNameKey = currentItemNameKey;
+			CurrentItemTier = currentItemTier;
 			CurrentRatingPoints = currentRatingPoints;
 			_items = new List<PcEquipmentItemProjection>(items).AsReadOnly();
 		}
@@ -82,6 +162,8 @@ namespace CareerXP
 		public ContentId? CurrentItemId { get; }
 
 		public string CurrentItemNameKey { get; }
+
+		public int CurrentItemTier { get; }
 
 		public decimal CurrentRatingPoints { get; }
 

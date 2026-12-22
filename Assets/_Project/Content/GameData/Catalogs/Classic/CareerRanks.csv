@@ -1,7 +1,7 @@
 id,nameKey,rank,xpRequired,payMinorPerHour,minPcRating,requiredCourseId,minKarma,tournamentWinsRequired
 classic.rank.01,classic.rank.01.name,1,0,800,10,,-100,0
 classic.rank.02,classic.rank.02.name,2,50,1200,10,classic.course.basics,-100,0
-classic.rank.03,classic.rank.03.name,3,150,1800,10,classic.course.basics,-100,0
+classic.rank.03,classic.rank.03.name,3,150,1800,10,classic.course.python,-100,0
 classic.rank.04,classic.rank.04.name,4,350,2500,25,,-100,0
 classic.rank.05,classic.rank.05.name,5,750,3500,25,classic.course.csharp,-100,0
 classic.rank.06,classic.rank.06.name,6,1500,5000,50,classic.course.sql,-100,0

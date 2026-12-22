@@ -221,3 +221,6 @@ CLAUDE.local.md
 /Assets/RD/DependencyInjection/Runtime/
 /Assets/RD/DependencyInjection/Foundation/
 /Assets/RD/DependencyInjection/Editor/
+
+# Android signing
+/Keystore/

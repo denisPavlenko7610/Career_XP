@@ -6,16 +6,25 @@ namespace CareerXP
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<CourseDefinition> _courses;
+		private readonly ContentCatalog<HousingDefinition> _housing;
+		private readonly ContentCatalog<TransportDefinition> _transports;
+		private readonly ContentCatalog<BusinessDefinition> _businesses;
 		private readonly OperationLedger _ledger;
 
 		public CourseStudyCommandHandler(
 			GameState state,
 			ContentCatalog<CourseDefinition> courses,
-			OperationLedger ledger = null)
+			OperationLedger ledger = null,
+			ContentCatalog<HousingDefinition> housing = null,
+			ContentCatalog<TransportDefinition> transports = null,
+			ContentCatalog<BusinessDefinition> businesses = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_courses = courses ?? throw new ArgumentNullException(nameof(courses));
-			_ledger = ledger ?? new OperationLedger();
+			_housing = housing;
+			_transports = transports;
+			_businesses = businesses;
+			_ledger = ledger ?? new OperationLedger(_state);
 		}
 
 		public bool IsBusy { get; private set; }
@@ -99,7 +108,14 @@ namespace CareerXP
 					actionBefore = _state.Capture();
 				}
 
-				GameStateSnapshot outcome = ActionOutcomeCalculator.Calculate(actionBefore, action, _state.Needs, _state.Clock.Calendar);
+				GameStateSnapshot outcome = ActionOutcomeCalculator.Calculate(
+					actionBefore,
+					action,
+					_state.Needs,
+					_state.Clock.Calendar,
+					housingCatalog: _housing,
+					transportCatalog: _transports,
+					businessCatalog: _businesses);
 				_state.Restore(outcome);
 				_state.Courses.ConsumeStudyMinutes(course.Id, studyMinutes);
 			}
@@ -112,8 +128,9 @@ namespace CareerXP
 			}
 
 			_state.Log.Record(_state.Clock.TotalMinutes, "course.study." + course.Id.Value, CommandOutcome.Success);
+			long moneyDeltaMinor = _state.Character.MoneyMinor - before.Character.Money.Cents;
 
-			return CommandResult.Success(_state.Clock.TotalMinutes, 0, _state.Character.Xp - before.Character.Xp);
+			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, _state.Character.Xp - before.Character.Xp);
 		}
 
 		private static ActionDefinition CreateStudyAction(CourseDefinition course, int studyMinutes, int xpReward, int energyCost)

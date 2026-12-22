@@ -55,7 +55,16 @@ namespace CareerXP
 			}
 
 			GameSnapshot snapshot = new GameSnapshot(state.Capture(), sessionId, revision);
-			ActionQueryService actionQuery = new ActionQueryService(state, actions);
+			ActionQueryService actionQuery = catalog == null
+				? new ActionQueryService(state, actions)
+				: new ActionQueryService(
+					state,
+					actions,
+					catalog.Rest,
+					catalog.Housing,
+					catalog.Transports,
+					catalog.Businesses,
+					catalog.Ranks);
 			BankAccountSnapshot bankSnapshot = state.Bank.Capture();
 			GameTime currentTime = state.Clock.Now;
 			long nextInterestMonth = currentTime.Month + 1;
@@ -67,10 +76,10 @@ namespace CareerXP
 				nextInterestMonth);
 			CareerWorkProjection careerWork = catalog == null
 				? null
-				: new CareerWorkProjectionQueryService(state, catalog.Ranks, catalog.Gigs).GetProjection();
+				: new CareerWorkProjectionQueryService(state, catalog.Ranks, catalog.Gigs, catalog.Transports).GetProjection();
 			PcEquipmentProjection pcEquipment = catalog == null || state.Equipment == null
 				? null
-				: new PcEquipmentProjectionQueryService(state, catalog.Equipment).GetProjection();
+				: new PcEquipmentProjectionQueryService(state, catalog.Equipment, catalog.Presets).GetProjection();
 			SoftwareProjection software = catalog == null || state.Software == null || careerWork == null
 				? null
 				: new SoftwareProjectionQueryService(state, catalog.Software, careerWork).GetProjection();
@@ -83,7 +92,24 @@ namespace CareerXP
 			TournamentProjection tournaments = catalog == null
 				? null
 				: new TournamentProjectionQueryService(state, catalog.Tournaments, catalog.QuizQuestions).GetProjection();
-			GameSessionProjection result = new GameSessionProjection(snapshot, actionQuery.GetActions(), bank, careerWork, pcEquipment, software, learning, foodRest, tournaments);
+			PropertyProjection property = catalog == null
+				? null
+				: new PropertyProjectionQueryService(state, catalog.Housing, catalog.Transports).GetProjection();
+			BusinessProjection business = catalog == null
+				? null
+				: new BusinessProjectionQueryService(state, catalog.Businesses, catalog.Ranks).GetProjection();
+			GameSessionProjection result = new GameSessionProjection(
+				snapshot,
+				actionQuery.GetActions(),
+				bank,
+				careerWork,
+				pcEquipment,
+				software,
+				learning,
+				foodRest,
+				tournaments,
+				property,
+				business);
 
 			if (!ReferenceEquals(_session.State, state) || _session.SessionId != sessionId || _session.Revision != revision)
 			{

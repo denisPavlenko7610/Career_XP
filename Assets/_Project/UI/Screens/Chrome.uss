@@ -1,0 +1,239 @@
+.shell-header {
+	align-items: center;
+	flex-direction: row;
+	flex-shrink: 0;
+	min-height: var(--shell-header-height);
+	padding: var(--space-2) var(--space-6);
+	background-color: var(--color-background);
+}
+
+.shell-header-spacer {
+	flex-grow: 1;
+	flex-shrink: 1;
+	min-width: 0;
+}
+
+.shell-brand-mark {
+	display: none;
+}
+
+.shell-chip {
+	flex-shrink: 1;
+	min-width: 0;
+	margin: 0 var(--space-4) 0 0;
+	padding: 6px 0 6px 28px;
+	white-space: normal;
+	background-repeat: no-repeat;
+	background-size: 20px 20px;
+	background-position-x: left 0;
+	background-position-y: center;
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-chip--money {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-wallet.svg");
+	font-size: var(--font-size-title);
+	color: var(--color-text-primary);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.shell-chip--time {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-clock.svg");
+	flex-shrink: 0;
+	font-size: var(--font-size-small);
+	color: var(--color-text-secondary);
+}
+
+.shell-navigation {
+	flex-direction: row;
+	flex-shrink: 0;
+	width: 100%;
+	min-height: var(--shell-navigation-height);
+	padding: var(--space-1);
+	background-color: var(--color-background);
+	border-color: var(--color-border);
+}
+
+.shell-tab {
+	flex-basis: 0;
+	flex-grow: 1;
+	min-width: 0;
+	min-height: var(--touch-target);
+	margin: 0 1px;
+	padding: 34px 0 4px 0;
+	font-size: 11px;
+	white-space: normal;
+	-unity-text-align: lower-center;
+	background-color: transparent;
+	background-repeat: no-repeat;
+	background-size: 22px 22px;
+	background-position-x: center;
+	background-position-y: top 8px;
+	border-width: var(--border-width);
+	border-color: transparent;
+	border-radius: var(--radius-small);
+	color: var(--color-text-secondary);
+}
+
+.shell-tab--profile {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-profile.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-tab--finance {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-wallet.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-tab--pc {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-pc.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-tab--software {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-software.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-tab--career {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-career.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-tab--life {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-life.svg");
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.shell-tab:hover {
+	background-color: var(--color-surface);
+	color: var(--color-text-primary);
+}
+
+.shell-tab:focus {
+	border-color: var(--color-focus);
+}
+
+.shell-tab--selected,
+.shell-tab--selected:hover {
+	color: var(--color-accent);
+	-unity-background-image-tint-color: var(--color-accent);
+	background-color: var(--color-surface);
+}
+
+.shell-root--compact .shell-header {
+	padding-left: var(--space-3);
+	padding-right: var(--space-3);
+}
+
+.shell-root--compact .shell-header-spacer {
+	flex-grow: 1;
+}
+
+.shell-root--compact .shell-chip--money {
+	font-size: var(--font-size-card-title);
+}
+
+.shell-root--compact .shell-chip--time {
+	font-size: var(--font-size-caption);
+	margin-right: var(--space-2);
+}
+
+.shell-root--compact .shell-navigation {
+	border-top-width: var(--border-width);
+}
+
+.shell-root--medium .shell-navigation {
+	flex-direction: column;
+	width: var(--shell-navigation-width-medium);
+	height: 100%;
+	min-height: 0;
+	padding: var(--space-2);
+	border-right-width: var(--border-width);
+}
+
+.shell-root--medium .shell-tab {
+	flex-grow: 0;
+	flex-basis: auto;
+	width: 100%;
+	min-width: var(--touch-target);
+	min-height: var(--shell-navigation-item-height-medium);
+	margin: 0 0 6px 0;
+}
+
+.shell-root--wide .shell-navigation {
+	padding: 0 var(--space-6);
+	border-bottom-width: var(--border-width);
+}
+
+.shell-root--wide .shell-tab {
+	flex-grow: 0;
+	flex-basis: auto;
+	margin: 0 var(--space-6) 0 0;
+	padding: var(--space-2) 0 var(--space-2) 30px;
+	font-size: var(--font-size-body);
+	-unity-text-align: middle-left;
+	background-size: 20px 20px;
+	background-position-x: left 0;
+	background-position-y: center;
+	border-radius: 0;
+	border-bottom-width: var(--border-width-accent);
+}
+
+.shell-root--wide .shell-tab:hover,
+.shell-root--wide .shell-tab--selected {
+	background-color: transparent;
+}
+
+.shell-root--wide .shell-tab--selected {
+	border-bottom-color: var(--color-accent);
+}
+
+.shell-root .button-primary,
+.shell-root .button-primary:focus {
+	background-color: var(--color-accent);
+	color: var(--color-on-accent);
+}
+
+.shell-root .ui-card .button,
+.shell-root .profile-quick-action,
+.shell-root .education-details {
+	background-color: transparent;
+	color: var(--color-accent);
+	border-color: var(--color-accent-line);
+}
+
+.shell-root .ui-card .button:hover,
+.shell-root .profile-quick-action:hover,
+.shell-root .education-details:hover,
+.shell-root .button-primary:hover {
+	background-color: var(--color-accent-hover);
+	color: var(--color-on-accent);
+}
+
+.shell-root .button:focus {
+	border-color: var(--color-focus);
+}
+
+.shell-root .button:disabled {
+	background-color: var(--color-surface-sunken);
+	color: var(--color-text-muted);
+	border-color: var(--color-border-subtle);
+}
+
+.shell-root .ui-need-bar-progress .unity-progress-bar__progress {
+	background-color: var(--color-border-strong);
+}
+
+.shell-pages > .profile-section--needs .unity-progress-bar__title {
+	display: none;
+}
+
+.shell-root .shell-pages > .profile-section--needs .ui-need-bar-progress .unity-progress-bar__background {
+	min-height: 8px;
+	height: 8px;
+}
+
+.shell-root .shell-pages > .profile-section--needs .ui-need-bar-progress .unity-progress-bar__progress {
+	background-color: var(--color-text-primary);
+}

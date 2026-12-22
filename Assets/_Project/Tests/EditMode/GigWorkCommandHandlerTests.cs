@@ -21,6 +21,11 @@ namespace CareerXP.Tests
 				return Task.FromResult(SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound));
 			}
 
+			public Task<SaveResult<GameSessionSaveData>> LoadBackupAsync(CancellationToken cancellationToken = default)
+			{
+				return Task.FromResult(SaveResult<GameSessionSaveData>.Failure(SaveStatus.NotFound));
+			}
+
 			public Task<SaveResult<GameSessionSaveData>> SaveAsync(
 				GameSessionSaveData data,
 				CancellationToken cancellationToken = default)
@@ -143,7 +148,7 @@ namespace CareerXP.Tests
 		{
 			ClassicCatalog catalog = LoadCatalog();
 			GameState state = CreateCharacter(
-				completedCourses: new[] { "classic.course.basics", "classic.course.csharp", "classic.course.sql" },
+				completedCourses: new[] { "classic.course.basics", "classic.course.python", "classic.course.csharp", "classic.course.sql" },
 				ownedSoftware: new[]
 				{
 					"classic.software.ide",
@@ -216,7 +221,7 @@ namespace CareerXP.Tests
 			ClassicCatalog catalog = LoadCatalog();
 			CourseDefinition course = catalog.Courses.Get(Id("classic.course.csharp"));
 			GameState state = CreateCharacter(
-				completedCourses: new[] { "classic.course.basics" },
+				completedCourses: new[] { "classic.course.basics", "classic.course.python" },
 				ownedSoftware: new[] { "classic.software.ide", "classic.software.testing", "classic.software.server" },
 				catalog: catalog);
 			CoursePurchaseResult purchaseResult = state.Courses.Purchase(course.Id, state.Character.Wallet, out long courseMoneyDeltaMinor);

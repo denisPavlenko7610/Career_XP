@@ -1,0 +1,289 @@
+.confirmation-dialog-overlay {
+	align-items: center;
+	background-color: var(--color-overlay);
+	bottom: 0;
+	justify-content: center;
+	left: 0;
+	padding: var(--space-4);
+	position: absolute;
+	right: 0;
+	top: 0;
+}
+
+.confirmation-dialog-panel {
+	align-self: center;
+	background-color: var(--color-surface-raised);
+	border-color: var(--color-border);
+	border-radius: var(--radius-large);
+	border-top-color: var(--color-accent);
+	border-width: var(--border-width);
+	flex-direction: column;
+	max-width: 480px;
+	padding: var(--space-6);
+	width: 100%;
+}
+
+.confirmation-dialog-title {
+	margin-bottom: var(--space-2);
+}
+
+.confirmation-dialog-message {
+	color: var(--color-text-secondary);
+	margin-bottom: var(--space-4);
+	white-space: normal;
+}
+
+.confirmation-dialog-actions {
+	flex-direction: column;
+	width: 100%;
+}
+
+.confirmation-dialog-button {
+	margin-top: var(--space-2);
+	min-height: var(--touch-target);
+	width: 100%;
+}
+
+.session-menu-button {
+	flex-grow: 0;
+	flex-shrink: 0;
+	margin-left: var(--space-2);
+	max-width: var(--shell-menu-button-width);
+	min-height: 40px;
+	min-width: var(--shell-menu-button-width);
+	width: var(--shell-menu-button-width);
+}
+
+.session-menu-overlay {
+	align-items: center;
+	background-color: var(--color-background-deep);
+	background-image: none;
+	background-size: cover;
+	bottom: 0;
+	justify-content: center;
+	left: 0;
+	padding: var(--space-4);
+	position: absolute;
+	right: 0;
+	top: 0;
+}
+
+.session-menu-panel {
+	align-self: center;
+	background-color: var(--color-surface);
+	border-color: var(--color-border);
+	border-radius: var(--radius-large);
+	border-top-color: var(--color-accent);
+	border-top-width: var(--border-width-accent);
+	max-width: 440px;
+	padding: var(--space-6);
+	width: 100%;
+}
+
+.session-menu-panel > .text-title {
+	font-size: var(--font-size-display);
+	margin-bottom: var(--space-4);
+	-unity-text-align: middle-center;
+}
+
+.session-menu-action {
+	margin-bottom: var(--space-2);
+	min-height: 52px;
+	width: 100%;
+}
+
+.session-menu-label {
+	margin-bottom: var(--space-2);
+	white-space: normal;
+}
+
+.session-menu-control {
+	flex-grow: 1;
+	min-height: var(--touch-target);
+}
+
+.session-menu-status {
+	background-color: var(--color-warning-soft);
+	border-left-color: var(--color-warning);
+	border-left-width: var(--border-width-accent);
+	border-radius: var(--radius-small);
+	padding: var(--space-2);
+}
+
+.session-menu-vibration-row {
+	align-items: center;
+	justify-content: space-between;
+}
+
+.shell-root--compact .session-menu-button {
+	max-width: 72px;
+	min-width: 72px;
+	width: 72px;
+	padding-left: var(--space-1);
+	padding-right: var(--space-1);
+}
+
+.shell-root--wide .session-menu-button {
+	width: var(--shell-menu-wide);
+	min-width: var(--shell-menu-wide);
+	max-width: var(--shell-menu-wide);
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-settings.svg");
+	background-position-x: var(--space-2);
+	background-position-y: center;
+	background-size: var(--icon-size) var(--icon-size);
+	padding-left: var(--shell-hero-icon);
+}
+
+.session-menu-credits {
+	color: var(--color-text-muted);
+	margin-top: var(--space-3);
+	white-space: normal;
+}
+
+.session-menu-overlay {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu.png");
+	background-size: cover;
+	background-position-x: center;
+	background-position-y: center;
+	background-repeat: no-repeat;
+	align-items: flex-start;
+	padding: 0;
+}
+
+#session-menu-settings-panel,
+#session-menu-recovery-panel {
+	position: absolute;
+	align-self: center;
+	top: 10%;
+}
+
+#session-menu-main {
+	align-self: flex-start;
+	justify-content: center;
+	height: 100%;
+	max-width: 560px;
+	width: 560px;
+	padding: var(--space-6) 180px 120px var(--space-8);
+	background-color: transparent;
+	background-image: url("project://database/Assets/_Project/Art/Room/scrim-left.png");
+	-unity-background-scale-mode: stretch-to-fill;
+	border-width: 0;
+	border-radius: 0;
+}
+
+#session-menu-main > .text-title {
+	-unity-text-align: middle-left;
+	font-size: 56px;
+	margin-bottom: 0;
+}
+
+#session-menu-tagline {
+	margin-bottom: var(--space-6);
+}
+
+.session-menu-career {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	flex-direction: row;
+	padding: var(--space-4) var(--space-4) var(--space-3);
+	background-color: var(--color-background);
+}
+
+.session-menu-rank {
+	flex-grow: 1;
+	flex-basis: 0;
+	align-items: center;
+}
+
+.session-menu-rank-dot {
+	width: 14px;
+	height: 14px;
+	margin-bottom: var(--space-2);
+	border-radius: 7px;
+	background-color: var(--color-border);
+}
+
+.session-menu-rank--reached > .session-menu-rank-dot {
+	background-color: var(--color-accent);
+}
+
+.session-menu-rank--current > .session-menu-rank-dot {
+	width: 22px;
+	height: 22px;
+	margin-top: -4px;
+	margin-bottom: 4px;
+	border-radius: 11px;
+}
+
+.session-menu-rank-name {
+	white-space: normal;
+	-unity-text-align: upper-center;
+	font-size: var(--font-size-small);
+	color: var(--color-text-secondary);
+}
+
+.session-menu-rank--current > .session-menu-rank-name {
+	color: var(--color-accent);
+}
+
+.shell-root--compact #session-menu-main {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	padding: var(--space-6) var(--space-4) 84px;
+	background-image: none;
+	background-color: var(--color-background);
+}
+
+.shell-root--compact .session-menu-rank-name {
+	display: none;
+}
+
+.shell-root--compact .session-menu-rank--current > .session-menu-rank-name {
+	display: flex;
+	width: 120px;
+}
+
+.shell-root--compact #session-menu-settings-panel,
+.shell-root--compact #session-menu-recovery-panel {
+	position: relative;
+	top: 0;
+}
+
+.shell-root--compact .session-menu-overlay {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-phone.png");
+	background-size: 100% auto;
+	background-position-y: top;
+}
+
+.shell-root--compact .session-menu-career {
+	padding-left: 48px;
+	padding-right: 48px;
+}
+
+.session-menu-overlay.session-menu-overlay--stage1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-1.png");
+}
+
+.shell-root--compact .session-menu-overlay.session-menu-overlay--stage1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-phone-1.png");
+}
+
+.session-menu-overlay.session-menu-overlay--stage2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-2.png");
+}
+
+.shell-root--compact .session-menu-overlay.session-menu-overlay--stage2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-phone-2.png");
+}
+
+.shell-root .session-menu-action {
+	border-radius: 18px;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}

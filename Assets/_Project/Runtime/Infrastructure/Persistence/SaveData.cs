@@ -6,7 +6,7 @@ namespace CareerXP.Infrastructure.Persistence
 	[Serializable]
 	public sealed class SaveData
 	{
-		public const int CurrentSchemaVersion = 12;
+		public const int CurrentSchemaVersion = 19;
 
 		public int schemaVersion = CurrentSchemaVersion;
 		public int contentVersion;
@@ -28,7 +28,22 @@ namespace CareerXP.Infrastructure.Persistence
 		public SaveFinancialTransactionData[] financialTransactions = new SaveFinancialTransactionData[0];
 		public SaveTournamentCooldownData[] tournamentCooldowns = new SaveTournamentCooldownData[0];
 		public string[] tournamentRewardOperationIds = new string[0];
+		public string[] processedOperationIds = new string[0];
 		public SaveEquipmentData equipment;
+		public SaveHousingData housing = new SaveHousingData();
+		public SaveTransportData transport = new SaveTransportData();
+		public SaveBusinessData[] ownedBusinesses = new SaveBusinessData[0];
+		public bool corporationCreated;
+		public long corporationCreatedAtMinute = -1;
+		public SaveAdRewardData adRewards = new SaveAdRewardData();
+	}
+
+	[Serializable]
+	public sealed class SaveAdRewardData
+	{
+		public long utcDay;
+		public int count;
+		public string[] claimIds = new string[0];
 	}
 
 	[Serializable]
@@ -92,5 +107,29 @@ namespace CareerXP.Infrastructure.Persistence
 	{
 		public string courseId;
 		public int remainingMinutes;
+	}
+
+	[Serializable]
+	public sealed class SaveHousingData
+	{
+		public string activeHousingId = HousingSnapshot.BasicHousingIdValue;
+		public long monthlyRentMinor;
+		public long nextRentPaymentMinute;
+		public string[] ownedHousingIds = new string[0];
+	}
+
+	[Serializable]
+	public sealed class SaveTransportData
+	{
+		public string activeTransportId = string.Empty;
+	}
+
+	[Serializable]
+	public sealed class SaveBusinessData
+	{
+		public string businessId;
+		public int level;
+		public string ownerId;
+		public long acquiredAtMinute;
 	}
 }

@@ -11,5 +11,5 @@ Modules/Framework/Tutorials
 Modules/Presentation/Haptics
 Modules/Presentation/Notifications
 Modules/Presentation/ScreenNavigation
-Modules/Utils/Csv
+Modules/Framework/Csv
 EditorTools

@@ -16,57 +16,52 @@ namespace CareerXP
 
 		public FoodRestProjection GetProjection()
 		{
-			ActionQueryService actionQuery = new ActionQueryService(_state, _catalog.Actions);
+			ActionQueryService actionQuery = new ActionQueryService(
+				_state,
+				_catalog.Actions,
+				_catalog.Rest,
+				_catalog.Housing,
+				_catalog.Transports,
+				_catalog.Businesses);
 			List<FoodRestOptionProjection> food = new List<FoodRestOptionProjection>(_catalog.Food.Count);
 			List<FoodRestOptionProjection> rest = new List<FoodRestOptionProjection>(_catalog.Rest.Count);
 
 			foreach (FoodDefinition definition in _catalog.Food.All)
 			{
-				food.Add(CreateOption(
-					definition.Id,
-					definition.NameKey,
-					definition.PriceMinor,
-					definition.DurationMinutes,
-					actionQuery));
+				ActionDefinition action = actionQuery.GetEffectiveAction(definition.Id);
+
+				if (action == null || action.CostMinor != definition.PriceMinor || action.DurationMinutes != definition.DurationMinutes)
+				{
+					throw new InvalidOperationException("Food catalog does not match its action: " + definition.Id.Value);
+				}
+
+				food.Add(CreateOption(action, actionQuery));
 			}
 
 			foreach (RestDefinition definition in _catalog.Rest.All)
 			{
-				rest.Add(CreateOption(
-					definition.Id,
-					definition.NameKey,
-					definition.PriceMinor,
-					definition.DurationMinutes,
-					actionQuery));
+				ActionDefinition action = actionQuery.GetEffectiveAction(definition.Id);
+
+				if (action == null || action.CostMinor != definition.PriceMinor)
+				{
+					throw new InvalidOperationException("Rest catalog does not match its action: " + definition.Id.Value);
+				}
+
+				rest.Add(CreateOption(action, actionQuery));
 			}
 
 			return new FoodRestProjection(food, rest);
 		}
 
-		private FoodRestOptionProjection CreateOption(
-			ContentId id,
-			string nameKey,
-			long costMinor,
-			int durationMinutes,
-			ActionQueryService actionQuery)
+		private FoodRestOptionProjection CreateOption(ActionDefinition action, ActionQueryService actionQuery)
 		{
-			if (!_catalog.Actions.TryGet(id, out ActionDefinition action))
-			{
-				throw new InvalidOperationException("Food or rest item has no matching action: " + id.Value);
-			}
-
-			if (action.CostMinor != costMinor || action.DurationMinutes != durationMinutes)
-			{
-				throw new InvalidOperationException("Food or rest catalog does not match its action: " + id.Value);
-			}
-
-			ActionForecast forecast = actionQuery.Preview(id);
+			ActionForecast forecast = actionQuery.Preview(action.Id);
 
 			return new FoodRestOptionProjection(
-				id,
-				nameKey,
-				costMinor,
-				durationMinutes,
+				action.Id,
+				action.NameKey,
+				action.CostMinor,
+				action.DurationMinutes,
 				forecast.Before,
 				forecast.After,
 				forecast.Succeeded,

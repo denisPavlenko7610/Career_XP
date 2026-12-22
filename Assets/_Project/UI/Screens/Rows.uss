@@ -1,0 +1,115 @@
+.learning-course-list,
+.career-work-gig-list {
+	flex-direction: column;
+	width: 100%;
+}
+
+.ui-row {
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	width: 100%;
+	margin: 0;
+	padding: var(--space-3) var(--space-2);
+	border-width: 0;
+	border-bottom-width: var(--border-width);
+	border-color: var(--color-border);
+	border-radius: 0;
+	background-color: transparent;
+	flex-shrink: 0;
+}
+
+.ui-row > .ui-card-banner {
+	display: none;
+}
+
+.ui-row-info {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	flex-grow: 1;
+	flex-shrink: 1;
+	min-width: 0;
+	margin-right: var(--space-4);
+}
+
+.ui-row-info > * {
+	margin: 0 var(--space-4) 0 0;
+	padding: 0;
+	white-space: normal;
+	font-size: var(--font-size-small);
+	color: var(--color-text-secondary);
+	flex-shrink: 1;
+}
+
+.ui-row-info > .text-title {
+	width: 100%;
+	font-size: var(--font-size-card-title);
+	color: var(--color-text-primary);
+}
+
+.ui-row-info > .text-positive {
+	color: var(--color-positive);
+}
+
+.ui-row-info > .text-warning {
+	color: var(--color-warning);
+}
+
+.ui-row-info > .learning-course-progress {
+	width: 100%;
+	max-width: 420px;
+}
+
+.ui-row > .button {
+	flex-shrink: 0;
+	min-width: 180px;
+	max-width: 260px;
+	margin: 0;
+	white-space: normal;
+}
+
+.shell-root--compact .ui-row {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.shell-root--compact .ui-row-info {
+	margin: 0 0 var(--space-2) 0;
+}
+
+.shell-root--compact .ui-row > .button {
+	max-width: 100%;
+}
+
+.shell-root .ui-row > .button {
+	background-color: transparent;
+	color: var(--color-accent);
+	border-color: var(--color-accent-line);
+}
+
+.shell-root .ui-row > .button:hover {
+	background-color: var(--color-accent-hover);
+	color: var(--color-on-accent);
+}
+
+.shell-root .ui-row > .button:disabled {
+	background-color: transparent;
+	color: var(--color-text-muted);
+	border-color: var(--color-border-subtle);
+}
+
+.shell-root .ui-card--bannered.ui-row {
+	width: 100%;
+	margin: 0;
+	padding: var(--space-3) var(--space-2);
+	background-color: transparent;
+	border-width: 0;
+	border-bottom-width: var(--border-width);
+	border-color: var(--color-border);
+	border-radius: 0;
+}
+
+.shell-root .ui-card--bannered.ui-row:hover {
+	background-color: var(--color-surface-raised);
+}

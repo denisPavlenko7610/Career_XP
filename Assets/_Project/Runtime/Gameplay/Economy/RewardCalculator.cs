@@ -50,6 +50,28 @@ namespace CareerXP
 			return Money.FromCents((long)roundedCents);
 		}
 
+		public static Money RankWorkIncome(CareerRankDefinition rank, int durationMinutes, int pcRating)
+		{
+			if (rank == null)
+			{
+				throw new ArgumentNullException(nameof(rank));
+			}
+
+			if (durationMinutes <= 0 || durationMinutes % GameCalendar.MinutesPerHour != 0)
+			{
+				throw new ArgumentOutOfRangeException(nameof(durationMinutes), durationMinutes, "Rank work duration must use whole hours");
+			}
+
+			int hours = durationMinutes / GameCalendar.MinutesPerHour;
+			long basePayMinor = checked(rank.PayMinorPerHour * hours);
+
+			return Income(
+				Money.FromCents(basePayMinor),
+				PcRatingCalculator.EquipmentMultiplierBps(pcRating),
+				NeutralMultiplierBps,
+				NeutralMultiplierBps);
+		}
+
 		public static long Xp(long baseXp, int multiplierBps = NeutralMultiplierBps)
 		{
 			if (baseXp < 0)

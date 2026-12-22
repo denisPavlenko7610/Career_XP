@@ -26,6 +26,27 @@ namespace CareerXP
 		UnknownTournament,
 		InvalidTournamentAnswers,
 		TournamentWinLimitExceeded,
-		TournamentCooldownActive
+		TournamentCooldownActive,
+		UnknownHousing,
+		HousingAlreadyActive,
+		HousingNotAvailable,
+		ClockLimitExceeded,
+		HousingAlreadyOwned,
+		HousingPurchaseCancelled,
+		HousingNotOwned,
+		HousingSaleCancelled,
+		UnknownTransport,
+		TransportAlreadyOwned,
+		TransportNotOwned,
+		TransportPurchaseCancelled,
+		TransportSaleCancelled,
+		UnknownBusiness,
+		BusinessAlreadyOwned,
+		BusinessRankNotMet,
+		BusinessNotOwned,
+		BusinessAtMaximumLevel,
+		CorporationAlreadyCreated,
+		CorporationBusinessRequirementNotMet,
+		CorporationCapitalRequirementNotMet
 	}
 }

@@ -103,6 +103,122 @@ namespace CareerXP.Tests
 			Assert.AreEqual(299, state.Character.MoneyMinor);
 		}
 
+		[TestCase("classic.action.work_1", 60, 800L, 10, -8)]
+		[TestCase("classic.action.work_2", 120, 1600L, 20, -16)]
+		[TestCase("classic.action.work_4", 240, 3200L, 40, -32)]
+		public void GetActions_RankWorkBlocksForecastCurrentRankPayAndEffects(
+			string actionId,
+			int durationMinutes,
+			long expectedRewardMinor,
+			int expectedXp,
+			int expectedEnergyDelta)
+		{
+			GameState state = NewGame();
+			ActionQueryService queries = new ActionQueryService(state, Catalog.Actions, ranks: Catalog.Ranks);
+			ActionQueryResult block = FindAction(queries.GetActions(), actionId);
+
+			Assert.IsTrue(block.IsAvailable);
+			Assert.AreEqual(durationMinutes, block.DurationMinutes);
+			Assert.AreEqual(expectedRewardMinor, block.RewardMinor);
+			Assert.AreEqual(expectedXp, block.RewardXp);
+			Assert.AreEqual(expectedEnergyDelta, block.EnergyDelta);
+			Assert.AreEqual(0, block.CostMinor);
+
+			ActionForecast forecast = queries.Preview(block.ActionId);
+
+			Assert.IsTrue(forecast.Succeeded);
+			Assert.AreEqual(15000 + expectedRewardMinor, forecast.After.MoneyMinor);
+			Assert.AreEqual(expectedXp, forecast.After.Xp);
+			Assert.AreEqual(480 + durationMinutes, forecast.After.TotalMinutes);
+			Assert.AreEqual(85 + expectedEnergyDelta, forecast.After.Energy);
+			Assert.AreEqual(80 - durationMinutes / 60 * 3, forecast.After.Satiety);
+			Assert.AreEqual(15000, state.Character.MoneyMinor);
+			Assert.AreEqual(0, state.Character.Xp);
+			Assert.AreEqual(480, state.Clock.TotalMinutes);
+
+			ActionCommandHandler handler = new ActionCommandHandler(
+				state,
+				Catalog.Actions,
+				new IActionStep[] { new RankWorkActionStep(Catalog.Ranks) });
+			CommandResult result = handler.Handle(new PerformActionCommand(block.ActionId, durationMinutes, Guid.NewGuid()));
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.AreEqual(expectedRewardMinor, result.MoneyDeltaMinor);
+			Assert.AreEqual(expectedXp, result.XpDelta);
+			Assert.AreEqual(forecast.After.MoneyMinor, state.Character.MoneyMinor);
+			Assert.AreEqual(forecast.After.Xp, state.Character.Xp);
+			Assert.AreEqual(forecast.After.TotalMinutes, state.Clock.TotalMinutes);
+			Assert.AreEqual(forecast.After.Energy, state.Character.Energy);
+			Assert.AreEqual(forecast.After.Satiety, state.Character.Satiety);
+		}
+
+		[TestCase(32, true, RequirementFailure.None)]
+		[TestCase(31, false, RequirementFailure.EnergyTooLow)]
+		public void GetActions_FourHourWorkBlockAvailabilityUsesExactEnergyBoundary(
+			int energy,
+			bool expectedAvailable,
+			RequirementFailure expectedFailure)
+		{
+			GameState state = NewGame(energy: energy);
+			ActionQueryService queries = new ActionQueryService(state, Catalog.Actions, ranks: Catalog.Ranks);
+			GameSnapshot before = queries.GetSnapshot();
+			ActionQueryResult block = FindAction(queries.GetActions(), "classic.action.work_4");
+
+			Assert.AreEqual(expectedAvailable, block.IsAvailable);
+			Assert.AreEqual(expectedFailure, block.Failure);
+
+			ActionForecast forecast = queries.Preview(block.ActionId);
+
+			Assert.AreEqual(expectedAvailable, forecast.Succeeded);
+
+			if (!expectedAvailable)
+			{
+				Assert.AreEqual(expectedFailure, forecast.Failure);
+				Assert.AreEqual(before.MoneyMinor, forecast.After.MoneyMinor);
+				Assert.AreEqual(before.Xp, forecast.After.Xp);
+				Assert.AreEqual(before.TotalMinutes, forecast.After.TotalMinutes);
+				Assert.AreEqual(before.Energy, forecast.After.Energy);
+				Assert.AreEqual(before.Satiety, forecast.After.Satiety);
+			}
+
+			Assert.AreEqual(before.MoneyMinor, state.Character.MoneyMinor);
+			Assert.AreEqual(before.TotalMinutes, state.Clock.TotalMinutes);
+		}
+
+		[TestCase(15, true, RequirementFailure.None)]
+		[TestCase(14, false, RequirementFailure.EnergyTooLow)]
+		public void GetActions_OneHourWorkBlockAvailabilityUsesMinimumEnergyBoundary(
+			int energy,
+			bool expectedAvailable,
+			RequirementFailure expectedFailure)
+		{
+			GameState state = NewGame(energy: energy);
+			ActionQueryService queries = new ActionQueryService(state, Catalog.Actions, ranks: Catalog.Ranks);
+			ActionQueryResult block = FindAction(queries.GetActions(), "classic.action.work_1");
+
+			Assert.AreEqual(expectedAvailable, block.IsAvailable);
+			Assert.AreEqual(expectedFailure, block.Failure);
+		}
+
+		[Test]
+		public void GetActions_RankWorkIncomeUsesCurrentPromotedRank()
+		{
+			GameState state = NewGame();
+			state.Character.AddXp(50);
+			state.Career.RecordCourseCompletion(ContentId.Create("classic.course.basics"));
+			PromotionCommandHandler promotionHandler = new PromotionCommandHandler(state, Catalog.Ranks);
+			CommandResult promotion = promotionHandler.Handle(new PromoteCareerCommand(
+				ContentId.Create("classic.rank.02"),
+				Guid.NewGuid()));
+
+			Assert.IsTrue(promotion.Succeeded, promotion.ToString());
+
+			ActionQueryService queries = new ActionQueryService(state, Catalog.Actions, ranks: Catalog.Ranks);
+			ActionQueryResult block = FindAction(queries.GetActions(), "classic.action.work_1");
+
+			Assert.AreEqual(1200, block.RewardMinor);
+		}
+
 		[Test]
 		public void PreviewAction_DeterministicForecastMatchesCommit()
 		{

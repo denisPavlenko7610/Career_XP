@@ -256,6 +256,46 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public async Task Handle_ReplayedStudyAfterReload_DoesNotAwardXpOrTimeAgain()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			CourseDefinition course = catalog.Courses.Get(ContentId.Create("classic.course.csharp"));
+			GameState state = CreateState(catalog, course.CostMinor);
+			PurchaseCourse(state, course);
+			Guid operationId = Guid.NewGuid();
+			CourseStudyCommand command = new CourseStudyCommand(course.Id, operationId);
+
+			using (GameSession session = new GameSession())
+			{
+				session.ReplaceState(new GameSessionState(state, 73, 1));
+				GameSessionSavePortAdapter savePort = new GameSessionSavePortAdapter(new InMemorySavePort());
+				AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
+				CourseStudyCommandHandler handler = new CourseStudyCommandHandler(state, catalog.Courses);
+				AutoSaveCommandResult first = await autoSave.HandleAsync(session, handler, command);
+				SaveResult<GameSessionSaveData> loaded = await savePort.LoadAsync();
+
+				Assert.IsTrue(first.CommandResult.Succeeded);
+				Assert.AreEqual(SaveStatus.Succeeded, first.SaveStatus);
+				Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+
+				GameDataSource restoredSource = new GameDataSource();
+				ClassicCatalogProvider restoredCatalogProvider = new ClassicCatalogProvider(restoredSource);
+				ClassicGameSessionFactory restoredFactory = new ClassicGameSessionFactory(restoredSource, restoredCatalogProvider);
+				GameSessionState restoredSessionState = await restoredFactory.RestoreAsync(loaded.Data);
+				CourseStudyCommandHandler restoredHandler = new CourseStudyCommandHandler(
+					restoredSessionState.State,
+					restoredCatalogProvider.Catalog.Courses);
+				CommandResult replay = restoredHandler.Handle(command);
+
+				Assert.IsTrue(replay.IsReplay);
+				Assert.AreEqual(12, restoredSessionState.State.Character.Xp);
+				Assert.AreEqual(540, restoredSessionState.State.Clock.TotalMinutes);
+				Assert.IsTrue(restoredSessionState.State.Courses.TryGetRemainingMinutes(course.Id, out int remainingMinutes));
+				Assert.AreEqual(180, remainingMinutes);
+			}
+		}
+
+		[Test]
 		public async Task Handle_AutosavesCourseCompletionAndRestoresQualificationAfterReload()
 		{
 			ClassicCatalog catalog = LoadCatalog();

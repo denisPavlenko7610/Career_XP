@@ -133,3 +133,11 @@ Localization: EN, UK, RU.
 | `Assets/_Project/Editor` | [AGENTS.md](Assets/_Project/Editor/AGENTS.md) |
 | `Assets/_Project/Tests` | [AGENTS.md](Assets/_Project/Tests/AGENTS.md) |
 | `Assets/UnityTemplates` | [AGENTS.md](Assets/UnityTemplates/AGENTS.md) |
+
+## Partial types
+
+- Do not use `partial` types. Allow `partial` only when a framework or source generator requires it (for example attributes or Unity/source-generated code); otherwise keep each type in one file.
+
+## No side branches
+
+- Commit directly to `master`. Do not create feature or task branches unless the user asks for one.

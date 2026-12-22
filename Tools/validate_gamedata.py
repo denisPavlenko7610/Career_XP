@@ -58,9 +58,11 @@ RANGE_FIELDS = {
 	"minimumSatiety": (Decimal("0"), Decimal("100")),
 	"maximumSatiety": (Decimal("0"), Decimal("100")),
 	"targetPcRating": (Decimal("1"), Decimal("120")),
+	"travelTimeReductionBps": (Decimal("1"), Decimal("10000")),
 	"minKarma": (Decimal("-100"), Decimal("100")),
 	"maxKarma": (Decimal("-100"), Decimal("100")),
 	"correctIndex": (Decimal("0"), Decimal("2")),
+	"comfort": (Decimal("0"), Decimal("100")),
 }
 RANGE_PAIRS = {
 	"Actions.csv": (("minimumSatiety", "maximumSatiety"),),
@@ -105,6 +107,48 @@ QUIZ_REQUIRED_FIELDS = (
 )
 QUIZ_OPTION_FIELDS = ("optionAKey", "optionBKey", "optionCKey")
 QUIZ_LOCALIZATION_FIELDS = ("en", "uk", "ru")
+HOUSING_PATH = "Catalogs/Classic/Housing.csv"
+BUSINESSES_PATH = "Catalogs/Classic/Businesses.csv"
+BUSINESS_REQUIRED_FIELDS = (
+	"id",
+	"nameKey",
+	"setupCostMinor",
+	"grossMonthlyMinor",
+	"upkeepMonthlyMinor",
+	"requiredRankId",
+	"maxLevel",
+	"upgradeBaseCostMinor",
+	"incomeGrowthBpsPerLevel",
+	"maxNetReturnBps",
+)
+BUSINESS_EXPECTED_COUNT = 9
+BUSINESS_MIN_SETUP_COST_MINOR = 100000
+BUSINESS_MAX_SETUP_COST_MINOR = 50000000
+BUSINESS_MAX_LEVEL = 5
+HOUSING_REQUIRED_FIELDS = (
+	"id",
+	"nameKey",
+	"ownershipType",
+	"purchaseMinor",
+	"rentMinorMonthly",
+	"comfort",
+	"resaleBps",
+	"maintenanceMinorMonthly",
+)
+HOUSING_OWNERSHIP_TYPES = {"free", "rental", "purchase"}
+HOUSING_EXPECTED_COUNT = 10
+TRANSPORT_PATH = "Catalogs/Classic/Transport.csv"
+TRANSPORT_REQUIRED_FIELDS = (
+	"id",
+	"nameKey",
+	"priceMinor",
+	"travelTimeReductionBps",
+	"resaleBps",
+	"maintenanceMinorMonthly",
+)
+TRANSPORT_EXPECTED_COUNT = 10
+TRAVEL_FLAG_PATHS = ("Catalogs/Classic/Actions.csv", "Catalogs/Classic/Gigs.csv")
+TRAVEL_FLAG_FIELD = "requiresTravel"
 
 
 @dataclass(frozen=True)
@@ -280,6 +324,259 @@ def _validate_numeric_fields(table: CsvTable, issues: list[ValidationIssue]) -> 
 
 				if balance_value < 0:
 					_add_issue(issues, table.path, record.line, _record_id(record.values), "value", "must not be negative for unit " + unit)
+
+
+def _validate_housing(tables: dict[str, CsvTable], issues: list[ValidationIssue]) -> None:
+	table = tables.get(HOUSING_PATH)
+
+	if table is None:
+		return
+
+	missing_fields = [field for field in HOUSING_REQUIRED_FIELDS if field not in table.headers]
+
+	for field in missing_fields:
+		_add_issue(issues, table.path, 1, "<schema>", field, "required column is missing")
+
+	if missing_fields:
+		return
+
+	if len(table.records) != HOUSING_EXPECTED_COUNT:
+		_add_issue(issues, table.path, 1, "<catalog>", "rowCount", "must define exactly " + str(HOUSING_EXPECTED_COUNT) + " offers")
+
+	free_count = 0
+
+	for record in table.records:
+		record_id = _record_id(record.values)
+		ownership_type = record.values["ownershipType"]
+
+		if ownership_type not in HOUSING_OWNERSHIP_TYPES:
+			_add_issue(issues, table.path, record.line, record_id, "ownershipType", "must be free, rental or purchase")
+
+			continue
+
+		purchase_text = record.values["purchaseMinor"].strip()
+		rent_text = record.values["rentMinorMonthly"].strip()
+		resale_text = record.values["resaleBps"].strip()
+		maintenance_text = record.values["maintenanceMinorMonthly"].strip()
+
+		numeric_values = (
+			("purchaseMinor", purchase_text),
+			("rentMinorMonthly", rent_text),
+			("resaleBps", resale_text),
+			("maintenanceMinorMonthly", maintenance_text),
+		)
+		invalid_numeric_value = False
+
+		for field, value in numeric_values:
+			if not value:
+				_add_issue(issues, table.path, record.line, record_id, field, "must not be empty")
+				invalid_numeric_value = True
+			elif not re.fullmatch(r"[+-]?[0-9]+", value):
+				invalid_numeric_value = True
+
+		if invalid_numeric_value:
+			continue
+
+		purchase_minor = int(purchase_text)
+		rent_minor_monthly = int(rent_text)
+		resale_bps = int(resale_text)
+		maintenance_minor_monthly = int(maintenance_text)
+
+		if resale_bps < 0 or resale_bps >= 10000:
+			_add_issue(issues, table.path, record.line, record_id, "resaleBps", "must be between 0 and 9999")
+
+		if maintenance_minor_monthly < 0:
+			_add_issue(issues, table.path, record.line, record_id, "maintenanceMinorMonthly", "must not be negative")
+
+		if ownership_type == "free":
+			free_count += 1
+
+			if purchase_minor != 0 or rent_minor_monthly != 0 or resale_bps != 0 or maintenance_minor_monthly != 0:
+				_add_issue(issues, table.path, record.line, record_id, "ownershipType", "free housing must have zero purchase, rent, resale and maintenance values")
+		elif ownership_type == "rental":
+			if purchase_minor != 0:
+				_add_issue(issues, table.path, record.line, record_id, "purchaseMinor", "must be zero for rental housing")
+
+			if rent_minor_monthly <= 0:
+				_add_issue(issues, table.path, record.line, record_id, "rentMinorMonthly", "must be positive for rental housing")
+
+			if resale_bps != 0 or maintenance_minor_monthly != 0:
+				_add_issue(issues, table.path, record.line, record_id, "resaleBps", "resale and maintenance values must be zero for rental housing")
+		else:
+			if purchase_minor <= 0:
+				_add_issue(issues, table.path, record.line, record_id, "purchaseMinor", "must be positive for purchased housing")
+
+			if rent_minor_monthly != 0:
+				_add_issue(issues, table.path, record.line, record_id, "rentMinorMonthly", "must be zero for purchased housing")
+
+			if resale_bps <= 0:
+				_add_issue(issues, table.path, record.line, record_id, "resaleBps", "must be positive for purchased housing")
+
+			if maintenance_minor_monthly <= 0:
+				_add_issue(issues, table.path, record.line, record_id, "maintenanceMinorMonthly", "must be positive for purchased housing")
+
+	if free_count != 1:
+		_add_issue(issues, table.path, 1, "<catalog>", "ownershipType", "must include exactly one free option")
+
+
+def _validate_transports(tables: dict[str, CsvTable], issues: list[ValidationIssue]) -> None:
+	table = tables.get(TRANSPORT_PATH)
+
+	if table is None:
+		return
+
+	missing_fields = [field for field in TRANSPORT_REQUIRED_FIELDS if field not in table.headers]
+
+	for field in missing_fields:
+		_add_issue(issues, table.path, 1, "<schema>", field, "required column is missing")
+
+	if missing_fields:
+		return
+
+	if len(table.records) != TRANSPORT_EXPECTED_COUNT:
+		_add_issue(issues, table.path, 1, "<catalog>", "rowCount", "must define exactly " + str(TRANSPORT_EXPECTED_COUNT) + " vehicles")
+
+	for record in table.records:
+		record_id = _record_id(record.values)
+		price_text = record.values["priceMinor"].strip()
+		resale_text = record.values["resaleBps"].strip()
+		maintenance_text = record.values["maintenanceMinorMonthly"].strip()
+
+		if not price_text:
+			_add_issue(issues, table.path, record.line, record_id, "priceMinor", "must not be empty")
+		elif re.fullmatch(r"[+-]?[0-9]+", price_text) and int(price_text) <= 0:
+			_add_issue(issues, table.path, record.line, record_id, "priceMinor", "must be positive")
+
+		if not resale_text:
+			_add_issue(issues, table.path, record.line, record_id, "resaleBps", "must not be empty")
+		elif re.fullmatch(r"[+-]?[0-9]+", resale_text):
+			resale_bps = int(resale_text)
+
+			if resale_bps <= 0 or resale_bps >= 10000:
+				_add_issue(issues, table.path, record.line, record_id, "resaleBps", "must be between 1 and 9999")
+
+		if not maintenance_text:
+			_add_issue(issues, table.path, record.line, record_id, "maintenanceMinorMonthly", "must not be empty")
+		elif re.fullmatch(r"[+-]?[0-9]+", maintenance_text) and int(maintenance_text) <= 0:
+			_add_issue(issues, table.path, record.line, record_id, "maintenanceMinorMonthly", "must be positive")
+
+
+def _validate_businesses(tables: dict[str, CsvTable], issues: list[ValidationIssue]) -> None:
+	table = tables.get(BUSINESSES_PATH)
+
+	if table is None:
+		return
+
+	missing_fields = [field for field in BUSINESS_REQUIRED_FIELDS if field not in table.headers]
+
+	for field in missing_fields:
+		_add_issue(issues, table.path, 1, "<schema>", field, "required column is missing")
+
+	if missing_fields:
+		return
+
+	if len(table.records) != BUSINESS_EXPECTED_COUNT:
+		_add_issue(issues, table.path, 1, "<catalog>", "rowCount", "must define exactly " + str(BUSINESS_EXPECTED_COUNT) + " businesses")
+
+	includes_minimum_setup_cost = False
+	includes_maximum_setup_cost = False
+
+	for record in table.records:
+		record_id = _record_id(record.values)
+		numeric_values: dict[str, int] = {}
+		invalid_numeric_value = False
+
+		for field in (
+			"setupCostMinor",
+			"grossMonthlyMinor",
+			"upkeepMonthlyMinor",
+			"maxLevel",
+			"upgradeBaseCostMinor",
+			"incomeGrowthBpsPerLevel",
+			"maxNetReturnBps",
+		):
+			value_text = record.values[field].strip()
+
+			if not value_text or not re.fullmatch(r"[+-]?[0-9]+", value_text):
+				invalid_numeric_value = True
+
+				continue
+
+			numeric_values[field] = int(value_text)
+
+		if invalid_numeric_value:
+			continue
+
+		setup_cost_minor = numeric_values["setupCostMinor"]
+		gross_monthly_minor = numeric_values["grossMonthlyMinor"]
+		upkeep_monthly_minor = numeric_values["upkeepMonthlyMinor"]
+		max_level = numeric_values["maxLevel"]
+		upgrade_base_cost_minor = numeric_values["upgradeBaseCostMinor"]
+		income_growth_bps_per_level = numeric_values["incomeGrowthBpsPerLevel"]
+		max_net_return_bps = numeric_values["maxNetReturnBps"]
+
+		if setup_cost_minor < BUSINESS_MIN_SETUP_COST_MINOR or setup_cost_minor > BUSINESS_MAX_SETUP_COST_MINOR:
+			_add_issue(
+				issues,
+				table.path,
+				record.line,
+				record_id,
+				"setupCostMinor",
+				"must be between " + str(BUSINESS_MIN_SETUP_COST_MINOR) + " and " + str(BUSINESS_MAX_SETUP_COST_MINOR),
+			)
+
+		includes_minimum_setup_cost |= setup_cost_minor == BUSINESS_MIN_SETUP_COST_MINOR
+		includes_maximum_setup_cost |= setup_cost_minor == BUSINESS_MAX_SETUP_COST_MINOR
+
+		if gross_monthly_minor <= 0:
+			_add_issue(issues, table.path, record.line, record_id, "grossMonthlyMinor", "must be positive")
+
+		if upkeep_monthly_minor < 0:
+			_add_issue(issues, table.path, record.line, record_id, "upkeepMonthlyMinor", "must not be negative")
+
+		if setup_cost_minor > 0 and gross_monthly_minor > upkeep_monthly_minor:
+			net_monthly_minor = gross_monthly_minor - upkeep_monthly_minor
+
+			if net_monthly_minor * 10000 < setup_cost_minor * 300 or net_monthly_minor * 10000 > setup_cost_minor * 700:
+				_add_issue(issues, table.path, record.line, record_id, "upkeepMonthlyMinor", "net monthly return must be between 3% and 7% of setup cost")
+		elif setup_cost_minor > 0 and gross_monthly_minor <= upkeep_monthly_minor:
+			_add_issue(issues, table.path, record.line, record_id, "upkeepMonthlyMinor", "must be less than grossMonthlyMinor")
+
+		if max_level != BUSINESS_MAX_LEVEL:
+			_add_issue(issues, table.path, record.line, record_id, "maxLevel", "must be " + str(BUSINESS_MAX_LEVEL))
+
+		if upgrade_base_cost_minor <= 0:
+			_add_issue(issues, table.path, record.line, record_id, "upgradeBaseCostMinor", "must be positive")
+		elif setup_cost_minor > 0 and upgrade_base_cost_minor * 10 != setup_cost_minor:
+			_add_issue(issues, table.path, record.line, record_id, "upgradeBaseCostMinor", "must equal 10% of setupCostMinor")
+
+		if income_growth_bps_per_level < 1 or income_growth_bps_per_level > 10000:
+			_add_issue(issues, table.path, record.line, record_id, "incomeGrowthBpsPerLevel", "must be between 1 and 10000")
+
+		if max_net_return_bps < 300 or max_net_return_bps > 700:
+			_add_issue(issues, table.path, record.line, record_id, "maxNetReturnBps", "must be between 300 and 700")
+
+	if not includes_minimum_setup_cost or not includes_maximum_setup_cost:
+		_add_issue(issues, table.path, 1, "<catalog>", "setupCostMinor", "must span setup costs from 1000 to 500000 dollars")
+
+
+def _validate_travel_flags(tables: dict[str, CsvTable], issues: list[ValidationIssue]) -> None:
+	for path in TRAVEL_FLAG_PATHS:
+		table = tables.get(path)
+
+		if table is None:
+			continue
+
+		if TRAVEL_FLAG_FIELD not in table.headers:
+			_add_issue(issues, table.path, 1, "<schema>", TRAVEL_FLAG_FIELD, "required column is missing")
+
+			continue
+
+		for record in table.records:
+			value = record.values[TRAVEL_FLAG_FIELD].strip().lower()
+
+			if value not in ("true", "false"):
+				_add_issue(issues, table.path, record.line, _record_id(record.values), TRAVEL_FLAG_FIELD, "must be true or false")
 
 
 def _validate_identifiers(table: CsvTable, issues: list[ValidationIssue]) -> set[str]:
@@ -873,6 +1170,10 @@ def validate_game_data(game_data_root: Path) -> list[ValidationIssue]:
 		_validate_numeric_fields(table, issues)
 		_validate_range_pairs(table, issues)
 
+	_validate_housing(tables, issues)
+	_validate_transports(tables, issues)
+	_validate_businesses(tables, issues)
+	_validate_travel_flags(tables, issues)
 	_validate_references(tables, identifiers, issues)
 	_validate_progression_graph(tables, identifiers, issues)
 	_validate_localization_references(tables, issues)

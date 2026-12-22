@@ -11,6 +11,9 @@ namespace CareerXP.Bootstrap
 		[SerializeField]
 		private TextAsset _uiStrings;
 
+		[SerializeField]
+		private TextAsset _contentStrings;
+
 		public static ApplicationLifetimeScope Current => _current;
 
 		protected override void Awake()
@@ -51,7 +54,7 @@ namespace CareerXP.Bootstrap
 			}
 
 			ApplicationInstaller.Install(builder);
-			LocalizationInstaller.Install(builder, _uiStrings.text);
+			LocalizationInstaller.Install(builder, _uiStrings.text, _contentStrings == null ? null : _contentStrings.text);
 		}
 	}
 }

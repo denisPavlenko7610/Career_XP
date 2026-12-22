@@ -1,4 +1,6 @@
 using System;
+using System.Threading.Tasks;
+using CareerXP.Infrastructure.Persistence;
 using NUnit.Framework;
 
 namespace CareerXP.Tests
@@ -94,6 +96,46 @@ namespace CareerXP.Tests
 			Assert.AreEqual(875, restoredState.Character.Wallet.Balance.Cents);
 			Assert.AreEqual(125, restoredState.Bank.DepositBalance.Cents);
 			Assert.AreEqual(1, restoredState.FinancialJournal.Capture().Entries.Count);
+		}
+
+		[Test]
+		public async Task Handle_ReplayedAfterSaveLoad_DoesNotMoveMoneyTwice()
+		{
+			GameState state = NewGame();
+			state.Bank.TryDeposit(Money.FromCents(300));
+			Guid operationId = Guid.NewGuid();
+			BankTransferCommand command = new BankTransferCommand(BankTransferDirection.Withdraw, "200", operationId);
+
+			using (GameSession session = new GameSession())
+			{
+				session.ReplaceState(new GameSessionState(state, 17, 1));
+				InMemorySavePort innerSavePort = new InMemorySavePort();
+				GameSessionSavePortAdapter savePort = new GameSessionSavePortAdapter(innerSavePort);
+				AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
+				BankTransferCommandHandler handler = new BankTransferCommandHandler(state);
+				AutoSaveCommandResult first = await autoSave.HandleAsync(session, handler, command);
+				SaveResult<GameSessionSaveData> loaded = await savePort.LoadAsync();
+
+				Assert.IsTrue(first.CommandResult.Succeeded);
+				Assert.AreEqual(SaveStatus.Succeeded, first.SaveStatus);
+				Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+
+				GameState restoredState = NewGame();
+				restoredState.Restore(new GameStateSnapshot(
+					loaded.Data.Character,
+					loaded.Data.TotalMinutes,
+					loaded.Data.RandomState,
+					bank: loaded.Data.Bank,
+					financialJournal: loaded.Data.FinancialJournal,
+					processedOperationIds: loaded.Data.ProcessedOperationIds));
+				BankTransferCommandHandler restoredHandler = new BankTransferCommandHandler(restoredState);
+				CommandResult replay = restoredHandler.Handle(command);
+
+				Assert.IsTrue(replay.IsReplay);
+				Assert.AreEqual(900, restoredState.Character.Wallet.Balance.Cents);
+				Assert.AreEqual(100, restoredState.Bank.DepositBalance.Cents);
+				Assert.AreEqual(1, restoredState.FinancialJournal.Capture().Entries.Count);
+			}
 		}
 
 		[Test]

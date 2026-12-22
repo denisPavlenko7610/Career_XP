@@ -7,11 +7,16 @@ namespace CareerXP
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<PcEquipmentDefinition> _equipment;
+		private readonly ContentCatalog<PcPresetDefinition> _presets;
 
-		public PcEquipmentProjectionQueryService(GameState state, ContentCatalog<PcEquipmentDefinition> equipment)
+		public PcEquipmentProjectionQueryService(
+			GameState state,
+			ContentCatalog<PcEquipmentDefinition> equipment,
+			ContentCatalog<PcPresetDefinition> presets)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_equipment = equipment ?? throw new ArgumentNullException(nameof(equipment));
+			_presets = presets ?? throw new ArgumentNullException(nameof(presets));
 		}
 
 		public PcEquipmentProjection GetProjection()
@@ -22,7 +27,19 @@ namespace CareerXP
 			}
 
 			List<PcEquipmentSlotProjection> slots = new List<PcEquipmentSlotProjection>();
+			List<PcPresetProjection> presets = new List<PcPresetProjection>();
 			decimal totalRatingPoints = _state.Equipment.RatingPoints;
+
+			foreach (PcPresetDefinition preset in _presets.All)
+			{
+				presets.Add(new PcPresetProjection(
+					preset.Id,
+					preset.NameKey,
+					preset.Tier,
+					preset.ExpectedPriceMinor,
+					preset.ExpectedRating,
+					IsCurrentConfiguration(preset)));
+			}
 
 			foreach (PcEquipmentSlot slot in Enum.GetValues(typeof(PcEquipmentSlot)))
 			{
@@ -74,10 +91,43 @@ namespace CareerXP
 				}
 
 				string currentItemNameKey = currentItem == null ? null : currentItem.NameKey;
-				slots.Add(new PcEquipmentSlotProjection(slot, currentItemId, currentItemNameKey, currentRatingPoints, items));
+				int currentItemTier = currentItem == null ? 0 : currentItem.Tier;
+				slots.Add(new PcEquipmentSlotProjection(
+					slot,
+					currentItemId,
+					currentItemNameKey,
+					currentItemTier,
+					currentRatingPoints,
+					items));
 			}
 
-			return new PcEquipmentProjection(_state.Equipment.Rating, _state.Character.MoneyMinor, slots);
+			return new PcEquipmentProjection(_state.Equipment.Rating, _state.Character.MoneyMinor, slots, presets);
+		}
+
+		private bool IsCurrentConfiguration(PcPresetDefinition preset)
+		{
+			int slotCount = Enum.GetValues(typeof(PcEquipmentSlot)).Length;
+
+			if (preset.EquipmentIds.Count != slotCount || _state.Equipment.EquippedItemCount != slotCount)
+			{
+				return false;
+			}
+
+			HashSet<PcEquipmentSlot> matchedSlots = new HashSet<PcEquipmentSlot>();
+
+			foreach (ContentId equipmentId in preset.EquipmentIds)
+			{
+				PcEquipmentDefinition item = _equipment.Get(equipmentId);
+
+				if (!matchedSlots.Add(item.Slot)
+					|| !_state.Equipment.TryGetEquippedItem(item.Slot, out ContentId equippedItemId)
+					|| equippedItemId != equipmentId)
+				{
+					return false;
+				}
+			}
+
+			return matchedSlots.Count == slotCount;
 		}
 	}
 }

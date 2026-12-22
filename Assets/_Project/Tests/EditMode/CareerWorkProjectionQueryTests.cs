@@ -36,16 +36,49 @@ namespace CareerXP.Tests
 
 			Assert.AreEqual("classic.rank.01", projection.CurrentRank.Id.Value);
 			Assert.AreEqual("classic.rank.02", projection.NextRank.Id.Value);
+			Assert.AreEqual(10, projection.Ranks.Count);
+			Assert.AreSame(projection.CurrentRank, projection.Ranks[0]);
+			Assert.AreSame(projection.NextRank, projection.Ranks[1]);
+			Assert.IsTrue(projection.Ranks[0].IsCurrent);
+			Assert.IsTrue(projection.Ranks[1].IsNext);
+			Assert.IsFalse(projection.Ranks[2].IsCurrent);
+			Assert.IsFalse(projection.Ranks[2].IsReached);
+			Assert.IsFalse(projection.Ranks[2].IsNext);
+			Assert.IsFalse(projection.Ranks[1].XpRequirementMet);
+			Assert.IsFalse(projection.Ranks[9].PcRatingRequirementMet);
+			Assert.IsFalse(projection.Ranks[9].TournamentWinsRequirementMet);
+			Assert.Throws<System.NotSupportedException>(() => ((System.Collections.Generic.IList<CareerRankProjection>)projection.Ranks).Clear());
 			Assert.AreEqual(0, projection.CurrentXp);
 			Assert.AreEqual(21, projection.Gigs.Count);
 			Assert.IsTrue(projection.Gigs[0].IsAvailable);
 			Assert.AreEqual(1200, projection.Gigs[0].RewardMinor);
 			Assert.AreEqual(RequirementFailure.XpTooLow, projection.NextRank.Failure);
+			Assert.IsFalse(projection.NextRank.RequiredCourseCompleted);
+			Assert.AreEqual(catalog.Ranks.Get(ContentId.Create("classic.rank.01")).NameKey, projection.Gigs[3].CurrentRankNameKey);
+			Assert.AreEqual(catalog.Ranks.Get(ContentId.Create("classic.rank.02")).NameKey, projection.Gigs[3].RequiredRankNameKey);
+			Assert.AreEqual(10, projection.Gigs[3].CurrentPcRating);
+			Assert.AreEqual(85, projection.Gigs[3].CurrentEnergy);
 			Assert.AreEqual(RequirementFailure.RankTooLow, projection.Gigs[3].Failure);
 			Assert.AreEqual(15000, state.Character.MoneyMinor);
 			Assert.AreEqual(0, state.Character.Xp);
 			Assert.AreEqual(480, state.Clock.TotalMinutes);
 			Assert.Throws<System.NotSupportedException>(() => ((System.Collections.Generic.IList<CareerGigProjection>)projection.Gigs).Clear());
+		}
+
+		[Test]
+		public void GetProjection_RankLadderMatchesCatalogOrder()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState();
+			CareerWorkProjection projection = new CareerWorkProjectionQueryService(state, catalog.Ranks, catalog.Gigs).GetProjection();
+
+			Assert.AreEqual(catalog.Ranks.Count, projection.Ranks.Count);
+
+			for (int index = 0; index < catalog.Ranks.Count; index++)
+			{
+				Assert.AreEqual(catalog.Ranks.All[index].Id, projection.Ranks[index].Id);
+				Assert.AreEqual(catalog.Ranks.All[index].Rank, projection.Ranks[index].Rank);
+			}
 		}
 
 		[TestCase(49, false, RequirementFailure.XpTooLow)]
@@ -61,6 +94,28 @@ namespace CareerXP.Tests
 
 			Assert.AreEqual(expectedAvailable, projection.NextRank.IsAvailable);
 			Assert.AreEqual(expectedFailure, projection.NextRank.Failure);
+			Assert.IsTrue(projection.NextRank.RequiredCourseCompleted);
+			Assert.AreEqual(xp >= 50, projection.NextRank.XpRequirementMet);
+		}
+
+		[Test]
+		public void GetProjection_MaximumRank_HasNoNextRankAndMarksPriorRanksReached()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState(12000, pcRating: 85);
+			state.Career.Restore(new CareerProgressionSnapshot(ContentId.Create("classic.rank.10"), new ContentId[0], 1));
+			CareerWorkProjection projection = new CareerWorkProjectionQueryService(state, catalog.Ranks, catalog.Gigs).GetProjection();
+
+			Assert.AreEqual(10, projection.Ranks.Count);
+			Assert.IsNull(projection.NextRank);
+			Assert.AreSame(projection.Ranks[9], projection.CurrentRank);
+			Assert.IsTrue(projection.Ranks[9].IsCurrent);
+
+			for (int index = 0; index < projection.Ranks.Count - 1; index++)
+			{
+				Assert.IsTrue(projection.Ranks[index].IsReached, projection.Ranks[index].Id.Value);
+				Assert.IsFalse(projection.Ranks[index].IsCurrent, projection.Ranks[index].Id.Value);
+			}
 		}
 
 		[TestCase(8, 10, true, RequirementFailure.None)]
@@ -81,6 +136,8 @@ namespace CareerXP.Tests
 
 			Assert.AreEqual(expectedAvailable, gig.IsAvailable);
 			Assert.AreEqual(expectedFailure, gig.Failure);
+			Assert.AreEqual(pcRating, gig.CurrentPcRating);
+			Assert.AreEqual(energy, gig.CurrentEnergy);
 		}
 
 		[Test]

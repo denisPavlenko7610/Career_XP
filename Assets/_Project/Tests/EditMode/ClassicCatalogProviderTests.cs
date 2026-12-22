@@ -63,6 +63,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(10, provider.Catalog.Courses.Count);
 			Assert.AreEqual(30, provider.Catalog.QuizQuestions.Count);
 			Assert.AreEqual(3, provider.Catalog.Tournaments.Count);
+			Assert.AreEqual(9, provider.Catalog.Businesses.Count);
 		}
 
 		[Test]

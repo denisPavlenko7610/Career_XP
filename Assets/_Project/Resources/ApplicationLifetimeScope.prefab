@@ -49,3 +49,4 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects: []
   _uiStrings: {fileID: 4900000, guid: 1c45efc91bafafb46960a33e9eceab87, type: 3}
+  _contentStrings: {fileID: 4900000, guid: 90ab5052c7c0ff14eb481f3b26095a78, type: 3}

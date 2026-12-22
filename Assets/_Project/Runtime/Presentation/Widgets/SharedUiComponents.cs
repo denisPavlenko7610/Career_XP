@@ -18,6 +18,119 @@ namespace CareerXP.Presentation
 		public const string SectionTitleSuffix = "-title";
 		public const string SectionContentSuffix = "-content";
 		public const string StatusIconGlyphSuffix = "-glyph";
+		public const string EmptyStatusClass = "ui-status--empty";
+
+		public const string CardBannerName = "card-banner";
+
+		public static VisualElement CreateSplit(VisualElement root, string pictureName, out VisualElement picture)
+		{
+			if (root == null)
+			{
+				throw new ArgumentNullException(nameof(root));
+			}
+
+			root.AddToClassList("split-panel");
+			picture = new VisualElement();
+			picture.name = pictureName;
+			picture.pickingMode = PickingMode.Ignore;
+			picture.AddToClassList("split-picture");
+			root.Add(picture);
+
+			VisualElement content = new VisualElement();
+			content.AddToClassList("split-content");
+			root.Add(content);
+
+			return content;
+		}
+
+		public static Button CreateSubTab(VisualElement parent, string name, Action onClick)
+		{
+			if (parent == null)
+			{
+				throw new ArgumentNullException(nameof(parent));
+			}
+
+			Button tab = new Button(onClick);
+			tab.name = name;
+			tab.AddToClassList("sub-tab");
+			parent.Add(tab);
+
+			return tab;
+		}
+
+		public static void ArrangeAsRow(VisualElement card)
+		{
+			if (card == null)
+			{
+				throw new ArgumentNullException(nameof(card));
+			}
+
+			VisualElement info = new VisualElement();
+			info.AddToClassList("ui-row-info");
+
+			for (int index = 0; index < card.childCount; index++)
+			{
+				VisualElement child = card[index];
+
+				if (child is Button || child.name == CardBannerName)
+				{
+					continue;
+				}
+
+				info.Add(child);
+				index--;
+			}
+
+			card.Insert(0, info);
+			card.AddToClassList("ui-row");
+		}
+
+		public static VisualElement AddCardBanner(VisualElement card, string theme)
+		{
+			if (card == null)
+			{
+				throw new ArgumentNullException(nameof(card));
+			}
+
+			if (string.IsNullOrWhiteSpace(theme))
+			{
+				throw new ArgumentException("A banner theme is required", nameof(theme));
+			}
+
+			VisualElement banner = new VisualElement();
+			banner.name = CardBannerName;
+			banner.pickingMode = PickingMode.Ignore;
+			banner.AddToClassList("ui-card-banner");
+			banner.AddToClassList("ui-card-banner--" + theme);
+
+			VisualElement emblem = new VisualElement();
+			emblem.pickingMode = PickingMode.Ignore;
+			emblem.AddToClassList("ui-card-banner-emblem");
+
+			VisualElement icon = new VisualElement();
+			icon.pickingMode = PickingMode.Ignore;
+			icon.AddToClassList("ui-card-banner-icon");
+
+			emblem.Add(icon);
+			banner.Add(emblem);
+			card.Insert(0, banner);
+			card.AddToClassList("ui-card--bannered");
+			card.AddToClassList("ui-card--" + theme);
+
+			return banner;
+		}
+
+		public static void SetStatusText(Label label, string text)
+		{
+			if (label == null)
+			{
+				throw new ArgumentNullException(nameof(label));
+			}
+
+			string value = text ?? string.Empty;
+			label.text = value;
+			label.EnableInClassList(EmptyStatusClass, value.Length == 0);
+		}
 
 		public static VisualElement CreateCard(VisualElement parent, string name)
 		{

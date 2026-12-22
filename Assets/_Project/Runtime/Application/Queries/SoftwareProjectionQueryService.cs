@@ -37,7 +37,7 @@ namespace CareerXP
 				{
 					if (gig.RequiredSoftwareId.HasValue && gig.RequiredSoftwareId.Value == software.Id)
 					{
-						relatedGigs.Add(new SoftwareGigProjection(gig.Id, gig.NameKey, gig.IsAvailable));
+						relatedGigs.Add(new SoftwareGigProjection(gig.Id, gig.NameKey, gig.IsAvailable, gig.Failure));
 					}
 				}
 

@@ -2,7 +2,7 @@ namespace CareerXP
 {
 	public sealed class ActionDefinition : IContentDefinition
 	{
-		public ActionDefinition(ContentId id, string nameKey, int durationMinutes, long costMinor, ActionRequirement requirements, ActionEffect effects, int cooldownMinutes, string handlerId)
+		public ActionDefinition(ContentId id, string nameKey, int durationMinutes, long costMinor, ActionRequirement requirements, ActionEffect effects, int cooldownMinutes, string handlerId, bool requiresTravel = false)
 		{
 			Id = DefinitionGuard.Id(id);
 			NameKey = DefinitionGuard.Text(id, "nameKey", nameKey);
@@ -12,6 +12,7 @@ namespace CareerXP
 			Effects = effects;
 			CooldownMinutes = DefinitionGuard.NotNegative(id, "cooldownMinutes", cooldownMinutes);
 			HandlerId = DefinitionGuard.Text(id, "handlerId", handlerId);
+			RequiresTravel = requiresTravel;
 		}
 
 		public ContentId Id { get; }
@@ -44,5 +45,7 @@ namespace CareerXP
 		}
 
 		public string HandlerId { get; }
+
+		public bool RequiresTravel { get; }
 	}
 }

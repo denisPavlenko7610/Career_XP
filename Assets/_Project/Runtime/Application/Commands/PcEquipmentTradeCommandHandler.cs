@@ -15,7 +15,7 @@ namespace CareerXP
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_equipment = equipment ?? throw new ArgumentNullException(nameof(equipment));
-			_ledger = ledger ?? new OperationLedger();
+			_ledger = ledger ?? new OperationLedger(_state);
 		}
 
 		public bool IsBusy { get; private set; }

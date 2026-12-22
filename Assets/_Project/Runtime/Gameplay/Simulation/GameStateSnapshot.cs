@@ -1,7 +1,13 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+
 namespace CareerXP
 {
 	public readonly struct GameStateSnapshot
 	{
+		private readonly ReadOnlyCollection<Guid> _processedOperationIds;
+
 		public GameStateSnapshot(
 			CharacterSnapshot character,
 			long minute,
@@ -12,7 +18,12 @@ namespace CareerXP
 			SoftwareSnapshot software = null,
 			CourseSnapshot courses = null,
 			BankAccountSnapshot bank = null,
-			FinancialJournalSnapshot financialJournal = null
+			FinancialJournalSnapshot financialJournal = null,
+			HousingSnapshot housing = null,
+			TransportSnapshot transport = null,
+			BusinessSnapshot businesses = null,
+			CorporationSnapshot corporation = null,
+			IReadOnlyCollection<Guid> processedOperationIds = null
 		)
 		{
 			if (pcRating < 0 || pcRating > StartingConfig.MaximumPcRating)
@@ -30,6 +41,29 @@ namespace CareerXP
 			Courses = courses;
 			Bank = bank;
 			FinancialJournal = financialJournal ?? FinancialJournalSnapshot.Empty;
+			Housing = housing ?? HousingSnapshot.Starting;
+			Transport = transport ?? TransportSnapshot.Empty;
+			Businesses = businesses ?? BusinessSnapshot.Empty;
+			Corporation = corporation ?? CorporationSnapshot.Empty;
+			Guid[] operationIds = new Guid[processedOperationIds != null ? processedOperationIds.Count : 0];
+			HashSet<Guid> uniqueOperationIds = new HashSet<Guid>();
+			int index = 0;
+
+			if (processedOperationIds != null)
+			{
+				foreach (Guid operationId in processedOperationIds)
+				{
+					if (operationId == Guid.Empty || !uniqueOperationIds.Add(operationId))
+					{
+						throw new ArgumentException("Processed operation ids must be unique and non-empty", nameof(processedOperationIds));
+					}
+
+					operationIds[index] = operationId;
+					index++;
+				}
+			}
+
+			_processedOperationIds = Array.AsReadOnly(operationIds);
 		}
 
 		public CharacterSnapshot Character { get; }
@@ -51,5 +85,18 @@ namespace CareerXP
 		public BankAccountSnapshot Bank { get; }
 
 		public FinancialJournalSnapshot FinancialJournal { get; }
+
+		public HousingSnapshot Housing { get; }
+
+		public TransportSnapshot Transport { get; }
+
+		public BusinessSnapshot Businesses { get; }
+
+		public CorporationSnapshot Corporation { get; }
+
+		public IReadOnlyList<Guid> ProcessedOperationIds
+		{
+			get { return _processedOperationIds ?? Array.AsReadOnly(new Guid[0]); }
+		}
 	}
 }

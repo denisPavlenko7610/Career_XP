@@ -86,6 +86,53 @@ namespace CareerXP.Presentation
 			RefreshContent();
 		}
 
+		public bool ScrollToCourse(ContentId courseId)
+		{
+			if (_disposed || _projection == null || !courseId.IsValid)
+			{
+				return false;
+			}
+
+			LearningCourseProjection targetCourse = null;
+
+			foreach (LearningCourseProjection course in _projection.Courses)
+			{
+				if (course.Id == courseId)
+				{
+					targetCourse = course;
+
+					break;
+				}
+			}
+
+			if (targetCourse == null)
+			{
+				return false;
+			}
+
+			if (targetCourse.IsPurchased != _showPurchasedCourses)
+			{
+				_showPurchasedCourses = targetCourse.IsPurchased;
+				RefreshContent();
+			}
+
+			VisualElement courseCard = _courseList.Q<VisualElement>(CourseCardPrefix + courseId.Value);
+
+			if (courseCard == null)
+			{
+				return false;
+			}
+
+			ScrollView careerScroll = _root.parent as ScrollView;
+
+			if (careerScroll != null)
+			{
+				careerScroll.ScrollTo(courseCard);
+			}
+
+			return true;
+		}
+
 		public void Clear()
 		{
 			_projection = null;
@@ -261,38 +308,62 @@ namespace CareerXP.Presentation
 				VisualElement card = new VisualElement();
 				card.name = EducationCardPrefix + education.Id.Value;
 				card.AddToClassList("learning-education-card");
+				SharedUiComponents.AddCardBanner(card, "education");
+				card.AddToClassList("education-level-" + education.Level.ToString(CultureInfo.InvariantCulture));
 				card.AddToClassList("layout-column");
 
 				Label name = CreateLabel(card.name + "-name", "text-primary");
 				name.text = _localization.Get(education.NameKey);
-				Label level = CreateLabel(card.name + "-level", "text-secondary");
-				level.text = _localization.Get("learning.education.level", education.Level.ToString("N0", culture));
-				Label status = CreateLabel(card.name + "-status", education.IsStarting ? "text-positive" : "text-secondary");
-				status.text = education.IsStarting ? _localization.Get("learning.education.starting") : string.Empty;
-				Label price = CreateLabel(card.name + "-price", "text-secondary");
-				price.text = _localization.Get("learning.education.cost", FormatMoney(education.CostMinor, culture));
-				Label duration = CreateLabel(card.name + "-duration", "text-secondary");
-				duration.text = _localization.Get("learning.education.duration", education.DurationMinutes.ToString("N0", culture));
-				Label reward = CreateLabel(card.name + "-reward", "text-secondary");
-				reward.text = _localization.Get("learning.education.reward", education.RewardXp.ToString("N0", culture));
+				name.AddToClassList("education-heading");
 				card.Add(name);
+
+				Label level = CreateLabel(card.name + "-level", "education-level");
+				level.text = _localization.Get("learning.education.level", education.Level.ToString("N0", culture));
 				card.Add(level);
-				card.Add(status);
-				card.Add(price);
-				card.Add(duration);
+
+				Label summary = CreateLabel(card.name + "-summary", "education-summary");
+				summary.text = _localization.Get("learning.education.summary",
+					FormatMoney(education.CostMinor, culture), education.DurationMinutes.ToString("N0", culture));
+				card.Add(summary);
+
+				Label reward = CreateLabel(card.name + "-reward", "education-reward");
+				reward.text = _localization.Get("learning.education.xp", education.RewardXp.ToString("N0", culture));
 				card.Add(reward);
 
-				if (!string.IsNullOrWhiteSpace(education.PrerequisiteNameKey))
+				Label requirement = CreateLabel(card.name + "-status", "education-requirement");
+				requirement.text = education.IsStarting
+					? _localization.Get("learning.education.starting")
+					: _localization.Get("learning.education.prerequisite", _localization.Get(education.PrerequisiteNameKey));
+				card.Add(requirement);
+
+				if (education.Level >= 1 && education.Level <= 4)
 				{
-					Label prerequisite = CreateLabel(card.name + "-prerequisite", "text-secondary");
-					prerequisite.text = _localization.Get(
-						"learning.education.prerequisite",
-						_localization.Get(education.PrerequisiteNameKey));
-					card.Add(prerequisite);
+					AddEducationDetails(card, education.Level);
 				}
 
 				_educationList.Add(card);
 			}
+		}
+
+		private void AddEducationDetails(VisualElement card, int level)
+		{
+			Label description = CreateLabel(card.name + "-description", "education-description");
+			description.text = _localization.Get("learning.education.description." + level.ToString(CultureInfo.InvariantCulture));
+			description.style.display = DisplayStyle.None;
+			card.Add(description);
+
+			Button details = new Button();
+			details.name = card.name + "-details";
+			details.AddToClassList("button");
+			details.AddToClassList("education-details");
+			details.text = _localization.Get("learning.education.details");
+			details.clicked += () =>
+			{
+				bool expand = description.style.display.value == DisplayStyle.None;
+				description.style.display = expand ? DisplayStyle.Flex : DisplayStyle.None;
+				details.text = _localization.Get(expand ? "learning.education.collapse" : "learning.education.details");
+			};
+			card.Add(details);
 		}
 
 		private void RefreshCourseList()
@@ -335,6 +406,7 @@ namespace CareerXP.Presentation
 			VisualElement card = new VisualElement();
 			card.name = CourseCardPrefix + course.Id.Value;
 			card.AddToClassList("learning-course-card");
+			SharedUiComponents.AddCardBanner(card, "course");
 			card.AddToClassList("layout-column");
 
 			Label name = CreateLabel(card.name + "-name", "text-title");
@@ -431,6 +503,7 @@ namespace CareerXP.Presentation
 			}
 
 			card.Add(action);
+			SharedUiComponents.ArrangeAsRow(card);
 
 			return card;
 		}

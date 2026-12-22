@@ -1,0 +1,773 @@
+.shell-root--room > .shell-header,
+.shell-root--room > .shell-body,
+.shell-root--room > .shell-navigation {
+	display: none;
+}
+
+.room {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	overflow: hidden;
+	background-color: var(--room-night);
+}
+
+.room-scene {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+}
+
+.room-layer {
+	position: absolute;
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+}
+
+.room-wall--day {
+	background-image: url("project://database/Assets/_Project/Art/Room/wall-day.png");
+}
+
+.room-wall--evening {
+	background-image: url("project://database/Assets/_Project/Art/Room/wall-evening.png");
+}
+
+.room-wall--night {
+	background-image: url("project://database/Assets/_Project/Art/Room/wall-night.png");
+}
+
+.room-window--day {
+	background-image: url("project://database/Assets/_Project/Art/Room/window-day.png");
+}
+
+.room-window--evening {
+	background-image: url("project://database/Assets/_Project/Art/Room/window-evening.png");
+}
+
+.room-window--night {
+	background-image: url("project://database/Assets/_Project/Art/Room/window-night.png");
+}
+
+.room-floor {
+	background-image: url("project://database/Assets/_Project/Art/Room/floor.png");
+}
+
+.room-shelf {
+	background-image: url("project://database/Assets/_Project/Art/Room/shelf.png");
+}
+
+.room-desk {
+	background-image: url("project://database/Assets/_Project/Art/Room/desk.png");
+}
+
+.room-hero {
+	background-image: url("project://database/Assets/_Project/Art/Room/hero.png");
+}
+
+.room-bed {
+	background-image: url("project://database/Assets/_Project/Art/Room/bed.png");
+}
+
+.room-fridge {
+	background-image: url("project://database/Assets/_Project/Art/Room/fridge.png");
+}
+
+.room-plant {
+	background-image: url("project://database/Assets/_Project/Art/Room/plant.png");
+}
+
+.room-cat {
+	background-image: url("project://database/Assets/_Project/Art/Room/cat.png");
+}
+
+.room-rug {
+	background-color: var(--room-rug);
+	border-radius: 50%;
+}
+
+.room Button {
+	margin: 0;
+	border-width: 0;
+	white-space: normal;
+	color: var(--color-text-primary);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.room Label {
+	margin: 0;
+	padding: 0;
+	color: var(--color-text-primary);
+}
+
+.room .room-hotspot {
+	flex-direction: row;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 14px 0 8px;
+	border-width: 2px;
+	border-color: var(--room-accent);
+	border-radius: 24px;
+	background-color: var(--room-panel);
+}
+
+.room .room-hotspot:hover,
+.room .room-hotspot:focus {
+	background-color: var(--room-raised);
+	border-color: var(--color-text-primary);
+}
+
+.room-hotspot-badge {
+	width: 32px;
+	height: 32px;
+	margin-right: 8px;
+	border-radius: 16px;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--room-accent);
+}
+
+.room .room-hotspot-label {
+	white-space: nowrap;
+	font-size: 17px;
+}
+
+.room-icon {
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position-x: center;
+	background-position-y: center;
+	-unity-background-image-tint-color: var(--color-text-primary);
+}
+
+.room-hotspot-badge > .room-icon {
+	-unity-background-image-tint-color: var(--color-on-accent);
+}
+
+.room-icon--food {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-food.svg");
+}
+
+.room-icon--energy {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-energy.svg");
+}
+
+.room-icon--clock {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-clock.svg");
+}
+
+.room-icon--settings {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-settings.svg");
+}
+
+.room-icon--work {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-pc.svg");
+}
+
+.room-icon--rest {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-sleep.svg");
+}
+
+.room-icon--city {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-home.svg");
+}
+
+.room-top {
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	top: 12px;
+	flex-direction: row;
+	align-items: center;
+}
+
+.room-top-spacer {
+	flex-grow: 1;
+}
+
+.room-wallet {
+	padding: 6px 16px;
+	border-radius: 18px;
+	background-color: var(--room-panel);
+}
+
+.room .room-money {
+	font-size: 20px;
+	color: var(--room-accent);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.room .room-time {
+	font-size: 14px;
+	color: var(--color-text-secondary);
+}
+
+.room .room-need,
+.room .room-menu {
+	width: 48px;
+	height: 58px;
+	margin-left: 6px;
+	padding: 4px;
+	align-items: center;
+	justify-content: center;
+	border-width: 2px;
+	border-color: transparent;
+	border-radius: 18px;
+	background-color: var(--room-panel);
+}
+
+.room .room-need:hover,
+.room .room-menu:hover,
+.room .room-need:focus,
+.room .room-menu:focus {
+	border-color: var(--room-accent);
+}
+
+.need-ring {
+	width: 34px;
+	height: 34px;
+	align-items: center;
+	justify-content: center;
+}
+
+.need-ring > .room-icon {
+	width: 15px;
+	height: 15px;
+}
+
+.room .room-need-value {
+	font-size: 13px;
+	-unity-text-align: middle-center;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.room-bottom {
+	position: absolute;
+	bottom: 14px;
+	left: 50%;
+	width: 580px;
+	translate: -50% 0;
+	flex-direction: row;
+	align-items: center;
+	padding: 12px;
+	border-radius: 26px;
+	background-color: var(--room-panel);
+}
+
+.shell-root--compact .room-bottom {
+	left: 14px;
+	right: 14px;
+	width: auto;
+	translate: 0 0;
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.room .room-goal {
+	flex-grow: 1;
+	flex-basis: 0;
+	margin-right: 14px;
+	padding: 4px 8px;
+	border-radius: 14px;
+	background-color: transparent;
+}
+
+.shell-root--compact .room .room-goal {
+	flex-basis: auto;
+	flex-grow: 0;
+	margin: 0 0 12px 0;
+}
+
+.room .room-goal:hover,
+.room .room-goal:focus {
+	background-color: var(--room-raised);
+}
+
+.room-goal-row {
+	flex-direction: row;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.room .room-goal-title {
+	font-size: 16px;
+	flex-shrink: 1;
+	white-space: normal;
+}
+
+.room .room-goal-value {
+	font-size: 16px;
+	color: var(--room-accent);
+}
+
+.room-goal-track {
+	height: 10px;
+	border-radius: 5px;
+	overflow: hidden;
+	background-color: var(--room-track);
+}
+
+.room-goal-fill {
+	height: 100%;
+	border-radius: 5px;
+	background-color: var(--room-accent);
+}
+
+.room .room-cta {
+	min-height: 56px;
+	min-width: 240px;
+	padding: 6px 18px;
+	flex-shrink: 0;
+	font-size: 19px;
+	border-width: 2px;
+	border-color: transparent;
+	border-radius: 18px;
+	color: var(--color-on-accent);
+	background-color: var(--room-accent);
+}
+
+.room .room-cta:hover {
+	background-color: var(--color-accent-hover);
+}
+
+.room .room-cta:focus {
+	border-color: var(--color-text-primary);
+}
+
+.room .room-cta:disabled {
+	color: var(--color-text-secondary);
+	background-color: var(--room-track);
+}
+
+.room-shade {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	background-color: var(--room-shade);
+}
+
+.room-sheet {
+	position: absolute;
+	right: 20px;
+	top: 82px;
+	bottom: 20px;
+	width: 430px;
+	padding: 18px;
+	border-radius: 26px;
+	background-color: var(--room-panel);
+}
+
+.shell-root--compact .room-sheet {
+	left: 0;
+	right: 0;
+	top: auto;
+	bottom: 0;
+	width: auto;
+	height: 72%;
+	padding: 14px 14px 18px 14px;
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.room-sheet-header {
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	flex-shrink: 0;
+	margin-bottom: 10px;
+}
+
+.room .room-sheet-title {
+	font-size: 26px;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.room .room-sheet-close {
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	font-size: 28px;
+	border-radius: 16px;
+	background-color: var(--room-raised);
+}
+
+.room-tabs {
+	flex-direction: row;
+	flex-shrink: 0;
+	margin-bottom: 12px;
+	padding: 4px;
+	border-radius: 18px;
+	background-color: var(--room-night);
+}
+
+.room .room-tab {
+	flex-grow: 1;
+	flex-basis: 0;
+	min-height: 44px;
+	padding: 2px;
+	font-size: 14px;
+	border-radius: 14px;
+	background-color: transparent;
+}
+
+.room .room-tab:hover,
+.room .room-tab:focus {
+	background-color: var(--room-raised);
+}
+
+.room .room-tab--selected,
+.room .room-tab--selected:hover,
+.room .room-tab--selected:focus {
+	color: var(--color-on-accent);
+	background-color: var(--room-accent);
+}
+
+.room .room-sheet-close:hover,
+.room .room-sheet-close:focus {
+	color: var(--color-on-accent);
+	background-color: var(--room-accent);
+}
+
+.room-options {
+	flex-grow: 1;
+	flex-shrink: 1;
+	min-height: 0;
+	margin-bottom: 12px;
+}
+
+.room .room-option {
+	flex-direction: row;
+	align-items: center;
+	flex-shrink: 0;
+	margin-bottom: 8px;
+	padding: 9px;
+	border-width: 2px;
+	border-color: transparent;
+	border-radius: 20px;
+	background-color: var(--room-raised);
+}
+
+.room .room-option:hover,
+.room .room-option:focus {
+	border-color: var(--room-track);
+}
+
+.room .room-option--selected,
+.room .room-option--selected:hover,
+.room .room-option--selected:focus {
+	border-color: var(--room-accent);
+}
+
+.room-option-picture {
+	width: 62px;
+	height: 62px;
+	flex-shrink: 0;
+	margin-right: 12px;
+	background-size: contain;
+}
+
+.room-option--locked > .room-option-picture {
+	opacity: 0.45;
+}
+
+.room-option-info {
+	flex-grow: 1;
+	flex-shrink: 1;
+	align-items: flex-start;
+}
+
+.room .room-option-title {
+	font-size: 18px;
+	white-space: normal;
+	-unity-text-align: middle-left;
+}
+
+.room .room-option--locked .room-option-title {
+	color: var(--color-text-secondary);
+}
+
+.room-option-facts {
+	flex-direction: row;
+	flex-wrap: wrap;
+	margin-top: 3px;
+}
+
+.room .room-option-reason {
+	font-size: 15px;
+	color: var(--color-warning);
+}
+
+.room-fact {
+	flex-direction: row;
+	align-items: center;
+	margin-right: 14px;
+}
+
+.room-fact > .room-icon {
+	width: 16px;
+	height: 16px;
+	margin-right: 4px;
+	-unity-background-image-tint-color: var(--color-text-secondary);
+}
+
+.room .room-fact-text {
+	font-size: 16px;
+	color: var(--color-text-secondary);
+}
+
+.room .room-fact--gain > .room-fact-text {
+	color: var(--color-positive);
+}
+
+.room-fact--gain > .room-icon {
+	-unity-background-image-tint-color: var(--color-positive);
+}
+
+.shell-root .shell-room-button {
+	min-height: 48px;
+	margin: 0 var(--space-4) 0 0;
+	padding: 0 16px;
+	font-size: 16px;
+	border-width: 0;
+	border-radius: 16px;
+	color: var(--color-on-accent);
+	background-color: var(--color-accent);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.shell-root--compact .shell-room-button {
+	margin-right: var(--space-2);
+	padding: 0 10px;
+}
+
+.room-item--food-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-food-1.png");
+}
+
+.room-item--food-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-food-2.png");
+}
+
+.room-item--food-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-food-3.png");
+}
+
+.room-item--food-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-food-4.png");
+}
+
+.room-item--food-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-food-5.png");
+}
+
+.room-item--food-6 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-food-6.png");
+}
+
+.room-item--food-7 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-food-7.png");
+}
+
+.room-item--food-8 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-food-8.png");
+}
+
+.room-item--food-aid {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-food-aid.png");
+}
+
+.room-item--gig-code {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-gig-code.png");
+}
+
+.room-item--gig-doc {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-gig-doc.png");
+}
+
+.room-item--gig-game {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-gig-game.png");
+}
+
+.room-item--gig-server {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-gig-server.png");
+}
+
+.room-item--gig-test {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-gig-test.png");
+}
+
+.room-item--gig-tool {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-gig-tool.png");
+}
+
+.room-item--gig-web {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-gig-web.png");
+}
+
+.room-item--promotion {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-promotion.png");
+}
+
+.room-item--rest-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-rest-1.png");
+}
+
+.room-item--rest-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-rest-2.png");
+}
+
+.room-item--rest-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-rest-3.png");
+}
+
+.room-item--rest-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-rest-4.png");
+}
+
+.room-item--rest-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-rest-5.png");
+}
+
+.room-item--rest-6 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-rest-6.png");
+}
+
+.room-item--rest-humor {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-rest-humor.png");
+}
+
+.room-item--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-work.png");
+}
+
+.room-option-track {
+	height: 8px;
+	width: 100%;
+	margin-top: 6px;
+	border-radius: 4px;
+	overflow: hidden;
+	background-color: var(--room-track);
+}
+
+.room .room-more {
+	min-height: 48px;
+	flex-shrink: 0;
+	margin: 4px 0 0 0;
+	font-size: 15px;
+	border-radius: 16px;
+	background-color: var(--room-raised);
+}
+
+.room .room-more:hover,
+.room .room-more:focus {
+	color: var(--color-on-accent);
+	background-color: var(--room-accent);
+}
+
+.room-item--course-0 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-course-0.png");
+}
+
+.room-item--course-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-course-1.png");
+}
+
+.room-item--course-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-course-2.png");
+}
+
+.room-item--course-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-course-3.png");
+}
+
+.room-item--part-cpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-part-cpu.png");
+}
+
+.room-item--part-gpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-part-gpu.png");
+}
+
+.room-item--part-ram {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-part-ram.png");
+}
+
+.room-item--part-ssd {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-part-ssd.png");
+}
+
+.room-item--part-monitor {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-part-monitor.png");
+}
+
+.room-item--part-internet {
+	background-image: url("project://database/Assets/_Project/Art/Room/item-part-internet.png");
+}
+
+.room .room-hotspot--plain {
+	padding: 0 16px;
+	justify-content: center;
+}
+
+.shell-root--compact .room-bottom--city,
+.room-bottom--city {
+	justify-content: center;
+}
+
+.room-bottom--city > .room-cta {
+	flex-grow: 1;
+}
+
+.city-sky {
+	background-image: url("project://database/Assets/_Project/Art/Room/city-sky.png");
+	-unity-background-scale-mode: scale-and-crop;
+	background-position-y: bottom;
+}
+
+.city-road {
+	background-image: url("project://database/Assets/_Project/Art/Room/city-road.png");
+}
+
+.city-bank,
+.room-item--city-bank {
+	background-image: url("project://database/Assets/_Project/Art/Room/city-bank.png");
+}
+
+.city-house,
+.room-item--city-house {
+	background-image: url("project://database/Assets/_Project/Art/Room/city-house.png");
+}
+
+.city-shop,
+.room-item--city-shop {
+	background-image: url("project://database/Assets/_Project/Art/Room/city-shop.png");
+}
+
+.city-garage,
+.room-item--city-garage {
+	background-image: url("project://database/Assets/_Project/Art/Room/city-garage.png");
+}
+
+.room-desk--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/desk-1.png");
+}
+
+.room-decor--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/decor-1.png");
+}
+
+.room-desk--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/desk-2.png");
+}
+
+.room-decor--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/decor-2.png");
+}

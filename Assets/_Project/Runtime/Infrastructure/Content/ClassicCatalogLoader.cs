@@ -8,6 +8,9 @@ namespace CareerXP.Infrastructure.Content
 		public const string ActionsPath = "Catalogs/Classic/Actions.csv";
 		public const string FoodPath = "Catalogs/Classic/Food.csv";
 		public const string RestPath = "Catalogs/Classic/Rest.csv";
+		public const string HousingPath = "Catalogs/Classic/Housing.csv";
+		public const string TransportPath = "Catalogs/Classic/Transport.csv";
+		public const string BusinessesPath = "Catalogs/Classic/Businesses.csv";
 		public const string RanksPath = "Catalogs/Classic/CareerRanks.csv";
 		public const string GigsPath = "Catalogs/Classic/Gigs.csv";
 		public const string EquipmentPath = "Catalogs/Classic/Equipment.csv";
@@ -18,7 +21,7 @@ namespace CareerXP.Infrastructure.Content
 		public const string TournamentsPath = "Catalogs/Classic/Tournaments.csv";
 		public const string PresetsPath = DefinitionJson.PcPresetsPath;
 
-		public static readonly string[] Paths = { ActionsPath, FoodPath, RestPath, RanksPath, GigsPath, EquipmentPath, SoftwarePath, EducationPath, CoursesPath, QuizQuestionsPath, TournamentsPath, PresetsPath };
+		public static readonly string[] Paths = { ActionsPath, FoodPath, RestPath, HousingPath, TransportPath, RanksPath, GigsPath, EquipmentPath, SoftwarePath, EducationPath, CoursesPath, QuizQuestionsPath, TournamentsPath, BusinessesPath, PresetsPath, StartingConfigLoader.BalancePath };
 
 		private readonly Func<string, string> _readText;
 
@@ -48,7 +51,8 @@ namespace CareerXP.Infrastructure.Content
 						row.GetOptionalInt("targetPcRating"),
 						row.GetInt("karmaDelta")),
 					row.GetInt("cooldownMinutes"),
-					row.GetString("handlerId"));
+					row.GetString("handlerId"),
+					row.GetBool("requiresTravel"));
 			});
 
 			ContentCatalog<FoodDefinition> food = Build(FoodPath, row => new FoodDefinition(
@@ -64,6 +68,33 @@ namespace CareerXP.Infrastructure.Content
 				row.GetLong("priceMinor"),
 				row.GetInt("durationMinutes"),
 				row.GetInt("energyGain")));
+			ContentCatalog<HousingDefinition> housing = Build(HousingPath, row => new HousingDefinition(
+				Id(row, "id"),
+				row.GetString("nameKey"),
+				HousingOwnershipTypeValue(row.GetString("ownershipType")),
+				row.GetLong("purchaseMinor"),
+				row.GetLong("rentMinorMonthly"),
+				row.GetInt("comfort"),
+				row.GetInt("resaleBps"),
+				row.GetLong("maintenanceMinorMonthly")));
+			ContentCatalog<TransportDefinition> transports = Build(TransportPath, row => new TransportDefinition(
+				Id(row, "id"),
+				row.GetString("nameKey"),
+				row.GetLong("priceMinor"),
+				row.GetInt("travelTimeReductionBps"),
+				row.GetInt("resaleBps"),
+				row.GetLong("maintenanceMinorMonthly")));
+			ContentCatalog<BusinessDefinition> businesses = Build(BusinessesPath, row => new BusinessDefinition(
+				Id(row, "id"),
+				row.GetString("nameKey"),
+				row.GetLong("setupCostMinor"),
+				row.GetLong("grossMonthlyMinor"),
+				row.GetLong("upkeepMonthlyMinor"),
+				Id(row, "requiredRankId"),
+				row.GetInt("maxLevel"),
+				row.GetLong("upgradeBaseCostMinor"),
+				row.GetInt("incomeGrowthBpsPerLevel"),
+				row.GetInt("maxNetReturnBps")));
 
 			List<ActionDefinition> actionDefinitions = new List<ActionDefinition>(configuredActions.All);
 
@@ -115,7 +146,8 @@ namespace CareerXP.Infrastructure.Content
 				row.GetInt("energyCost"),
 				Id(row, "requiredRankId"),
 				row.GetInt("minPcRating"),
-				OptionalId(row, "requiredSoftwareId")));
+				OptionalId(row, "requiredSoftwareId"),
+				row.GetBool("requiresTravel")));
 
 			ContentCatalog<PcEquipmentDefinition> equipment = Build(EquipmentPath, row => new PcEquipmentDefinition(
 				Id(row, "id"),
@@ -166,14 +198,60 @@ namespace CareerXP.Infrastructure.Content
 				row.GetInt("passCount"),
 				row.GetInt("cooldownDays")));
 			ContentCatalog<PcPresetDefinition> presets = DefinitionJson.ReadPcPresets(PresetsPath, _readText(PresetsPath));
+			CorporationRequirements corporationRequirements = LoadCorporationRequirements();
 
 			try
 			{
-				return new ClassicCatalog(actions, food, rest, ranks, gigs, equipment, presets, software, education, courses, quizQuestions, tournaments);
+				return new ClassicCatalog(actions, food, rest, housing, ranks, gigs, equipment, presets, software, education, courses, quizQuestions, tournaments, transports, businesses, corporationRequirements);
 			}
 			catch (ArgumentException exception)
 			{
 				throw new CatalogImportException("Classic catalog", 0, exception.Message, exception);
+			}
+		}
+
+		private CorporationRequirements LoadCorporationRequirements()
+		{
+			string path = StartingConfigLoader.BalancePath;
+			CatalogTable table = CatalogTable.Parse(path, _readText(path), "id", "value");
+			CatalogRow minimumBusinessCountRow = null;
+			CatalogRow minimumCapitalRow = null;
+
+			foreach (CatalogRow row in table.Rows)
+			{
+				string id = row.GetString("id");
+
+				if (id == "corporationMinBusinesses")
+				{
+					minimumBusinessCountRow = row;
+				}
+				else if (id == "corporationMinCapitalMinor")
+				{
+					minimumCapitalRow = row;
+				}
+			}
+
+			if (minimumBusinessCountRow == null)
+			{
+				throw new CatalogImportException(path, 0, "missing balance row 'corporationMinBusinesses'");
+			}
+
+			if (minimumCapitalRow == null)
+			{
+				throw new CatalogImportException(path, 0, "missing balance row 'corporationMinCapitalMinor'");
+			}
+
+			try
+			{
+				return new CorporationRequirements(
+					minimumBusinessCountRow.GetInt("value"),
+					minimumCapitalRow.GetLong("value"));
+			}
+			catch (ArgumentOutOfRangeException exception)
+			{
+				CatalogRow row = exception.ParamName == "minimumBusinessCount" ? minimumBusinessCountRow : minimumCapitalRow;
+
+				throw new CatalogImportException(path, row.Line, exception.ParamName + ": " + exception.Message, exception);
 			}
 		}
 
@@ -219,6 +297,17 @@ namespace CareerXP.Infrastructure.Content
 			}
 
 			return ContentId.Create(value);
+		}
+
+		private static HousingOwnershipType HousingOwnershipTypeValue(string value)
+		{
+			switch (value)
+			{
+				case "free": return HousingOwnershipType.Free;
+				case "rental": return HousingOwnershipType.Rental;
+				case "purchase": return HousingOwnershipType.Purchase;
+				default: throw new ArgumentException("Unknown housing ownership type '" + value + "'", nameof(value));
+			}
 		}
 
 		private static PcEquipmentSlot EquipmentSlot(string value)

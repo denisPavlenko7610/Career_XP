@@ -1,0 +1,133 @@
+.financial-journal-panel,
+.software-panel,
+.career-work-panel,
+.tournament-panel,
+.learning-panel {
+	align-self: center;
+	flex-direction: column;
+	max-width: var(--content-max-width);
+	width: 100%;
+}
+
+.software-license,
+.career-work-section,
+.tournament-section,
+.learning-section,
+.bank-summary-panel,
+.property-panel,
+.business-panel {
+	background-color: var(--color-surface);
+	border-color: var(--color-border-subtle);
+	border-radius: var(--radius-medium);
+	border-width: var(--border-width);
+	margin-bottom: var(--space-4);
+	padding: var(--space-4);
+	width: 100%;
+}
+
+.career-work-section > .text-title,
+.tournament-section > .text-title,
+.learning-section > .text-title,
+.software-panel > .text-title,
+.bank-summary-title,
+.property-title,
+.business-title,
+.financial-journal-title,
+.career-work-title {
+	border-left-color: var(--color-accent);
+	border-left-width: var(--border-width-accent);
+	font-size: var(--font-size-card-title);
+	margin-bottom: var(--space-3);
+	padding-left: var(--space-2);
+}
+
+.property-card,
+.business-card,
+.financial-journal-entry,
+.software-order,
+.career-work-rank-card,
+.tournament-card {
+	background-color: var(--color-classic-row);
+	border-color: var(--color-border-subtle);
+	border-radius: var(--radius-small);
+	border-width: var(--border-width);
+	margin-bottom: 0;
+	margin-top: var(--space-2);
+	padding: var(--space-3);
+	width: 100%;
+	transition-property: border-color, background-color;
+	transition-duration: 0.15s, 0.15s;
+}
+
+.property-card:hover,
+.business-card:hover,
+.career-work-rank-card:hover,
+.tournament-card:hover {
+	border-color: var(--color-border-strong);
+}
+
+.software-detail,
+.career-work-detail,
+.tournament-detail,
+.bank-summary-value {
+	color: var(--color-text-secondary);
+	margin-bottom: var(--space-1);
+	white-space: normal;
+}
+
+.software-purchase {
+	margin-top: var(--space-2);
+	width: 100%;
+}
+
+.shell-root--wide .financial-journal-panel,
+.shell-root--wide .software-panel,
+.shell-root--wide .career-work-panel,
+.shell-root--wide .tournament-panel,
+.shell-root--wide .learning-panel,
+.shell-root--wide .bank-summary-panel,
+.shell-root--wide .property-panel,
+.shell-root--wide .business-panel,
+.shell-root--wide .shell-action-cards {
+	max-width: 960px;
+}
+
+.software-license > .text-primary,
+.tournament-card > .text-title {
+	color: var(--color-text-primary);
+	font-size: var(--font-size-card-title);
+	margin-bottom: var(--space-1);
+	white-space: normal;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.software-license > .text-secondary,
+.tournament-card > .text-secondary {
+	font-size: var(--font-size-small);
+	margin-bottom: 2px;
+}
+
+.software-license,
+.career-work-section,
+.tournament-section,
+.learning-section,
+.bank-summary-panel,
+.property-panel,
+.business-panel,
+.financial-journal-panel {
+	background-color: rgba(33, 44, 82, 0.82);
+	border-color: rgba(148, 163, 184, 0.14);
+}
+
+.shell-root--wide .financial-journal-panel,
+.shell-root--wide .software-panel,
+.shell-root--wide .career-work-panel,
+.shell-root--wide .tournament-panel,
+.shell-root--wide .learning-panel,
+.shell-root--wide .bank-summary-panel,
+.shell-root--wide .property-panel,
+.shell-root--wide .business-panel,
+.shell-root--wide .shell-action-cards,
+.shell-root--wide .shell-page > .text-title {
+	max-width: 100%;
+}

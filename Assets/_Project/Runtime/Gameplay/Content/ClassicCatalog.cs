@@ -9,6 +9,7 @@ namespace CareerXP
 			ContentCatalog<ActionDefinition> actions,
 			ContentCatalog<FoodDefinition> food,
 			ContentCatalog<RestDefinition> rest,
+			ContentCatalog<HousingDefinition> housing,
 			ContentCatalog<CareerRankDefinition> ranks,
 			ContentCatalog<GigDefinition> gigs,
 			ContentCatalog<PcEquipmentDefinition> equipment,
@@ -17,11 +18,15 @@ namespace CareerXP
 			ContentCatalog<EducationDefinition> education,
 			ContentCatalog<CourseDefinition> courses,
 			ContentCatalog<QuizQuestionDefinition> quizQuestions,
-			ContentCatalog<TournamentDefinition> tournaments)
+			ContentCatalog<TournamentDefinition> tournaments,
+			ContentCatalog<TransportDefinition> transports,
+			ContentCatalog<BusinessDefinition> businesses,
+			CorporationRequirements corporationRequirements)
 		{
 			Actions = actions ?? throw new ArgumentNullException(nameof(actions));
 			Food = food ?? throw new ArgumentNullException(nameof(food));
 			Rest = rest ?? throw new ArgumentNullException(nameof(rest));
+			Housing = housing ?? throw new ArgumentNullException(nameof(housing));
 			Ranks = ranks ?? throw new ArgumentNullException(nameof(ranks));
 			Gigs = gigs ?? throw new ArgumentNullException(nameof(gigs));
 			Equipment = equipment ?? throw new ArgumentNullException(nameof(equipment));
@@ -31,8 +36,14 @@ namespace CareerXP
 			Courses = courses ?? throw new ArgumentNullException(nameof(courses));
 			QuizQuestions = quizQuestions ?? throw new ArgumentNullException(nameof(quizQuestions));
 			Tournaments = tournaments ?? throw new ArgumentNullException(nameof(tournaments));
+			Transports = transports ?? throw new ArgumentNullException(nameof(transports));
+			Businesses = businesses ?? throw new ArgumentNullException(nameof(businesses));
+			CorporationRequirements = corporationRequirements ?? throw new ArgumentNullException(nameof(corporationRequirements));
 
 			StartingEducation = ValidateEducation(Education);
+			ValidateHousing(Housing);
+			ValidateTransports(Transports);
+			ValidateBusinesses(Businesses, Ranks);
 			ValidateEquipment(Equipment);
 			ValidatePresets(Presets, Equipment);
 			ValidateTournamentQuestions(Tournaments, QuizQuestions);
@@ -59,6 +70,8 @@ namespace CareerXP
 
 		public ContentCatalog<RestDefinition> Rest { get; }
 
+		public ContentCatalog<HousingDefinition> Housing { get; }
+
 		public ContentCatalog<CareerRankDefinition> Ranks { get; }
 
 		public ContentCatalog<GigDefinition> Gigs { get; }
@@ -76,6 +89,12 @@ namespace CareerXP
 		public ContentCatalog<QuizQuestionDefinition> QuizQuestions { get; }
 
 		public ContentCatalog<TournamentDefinition> Tournaments { get; }
+
+		public ContentCatalog<TransportDefinition> Transports { get; }
+
+		public ContentCatalog<BusinessDefinition> Businesses { get; }
+
+		public CorporationRequirements CorporationRequirements { get; }
 
 		public EducationDefinition StartingEducation { get; }
 
@@ -156,6 +175,85 @@ namespace CareerXP
 			}
 
 			return startingEducation;
+		}
+
+		private static void ValidateHousing(ContentCatalog<HousingDefinition> housing)
+		{
+			const int expectedHousingCount = 10;
+
+			if (housing.Count != expectedHousingCount)
+			{
+				throw new ArgumentException("Housing catalog must define exactly " + expectedHousingCount + " offers");
+			}
+
+			int freeHousingCount = 0;
+
+			foreach (HousingDefinition definition in housing.All)
+			{
+				if (definition.OwnershipType == HousingOwnershipType.Free)
+				{
+					freeHousingCount++;
+				}
+			}
+
+			if (freeHousingCount != 1)
+			{
+				throw new ArgumentException("Housing catalog must include exactly one free option");
+			}
+		}
+
+		private static void ValidateTransports(ContentCatalog<TransportDefinition> transports)
+		{
+			const int expectedTransportCount = 10;
+
+			if (transports.Count != expectedTransportCount)
+			{
+				throw new ArgumentException("Transport catalog must define exactly " + expectedTransportCount + " vehicles");
+			}
+		}
+
+		private static void ValidateBusinesses(
+			ContentCatalog<BusinessDefinition> businesses,
+			ContentCatalog<CareerRankDefinition> ranks)
+		{
+			const int expectedBusinessCount = 9;
+			const long minimumSetupCostMinor = 100000L;
+			const long maximumSetupCostMinor = 50000000L;
+
+			if (businesses.Count != expectedBusinessCount)
+			{
+				throw new ArgumentException("Business catalog must define exactly " + expectedBusinessCount + " businesses");
+			}
+
+			bool includesMinimumSetupCost = false;
+			bool includesMaximumSetupCost = false;
+
+			foreach (BusinessDefinition definition in businesses.All)
+			{
+				if (definition.SetupCostMinor < minimumSetupCostMinor || definition.SetupCostMinor > maximumSetupCostMinor)
+				{
+					throw DefinitionGuard.Fail(
+						definition.Id,
+						"setupCostMinor",
+						"must be between " + minimumSetupCostMinor + " and " + maximumSetupCostMinor);
+				}
+
+				if (!ranks.Contains(definition.RequiredRankId))
+				{
+					throw DefinitionGuard.Fail(
+						definition.Id,
+						"requiredRankId",
+						"refers to unknown rank " + definition.RequiredRankId.Value);
+				}
+
+				includesMinimumSetupCost |= definition.SetupCostMinor == minimumSetupCostMinor;
+				includesMaximumSetupCost |= definition.SetupCostMinor == maximumSetupCostMinor;
+			}
+
+			if (!includesMinimumSetupCost || !includesMaximumSetupCost)
+			{
+				throw new ArgumentException("Business catalog must span setup costs from 1000 to 500000 dollars");
+			}
 		}
 
 		private static void ValidateTournamentQuestions(

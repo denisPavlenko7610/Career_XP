@@ -11,7 +11,35 @@ namespace CareerXP
 			NeedsConfig needs,
 			GameCalendar calendar,
 			PcEquipmentSnapshot equipment = null,
-			long additionalRefundMinor = 0)
+			long additionalRefundMinor = 0,
+			ContentCatalog<HousingDefinition> housingCatalog = null,
+			ContentCatalog<TransportDefinition> transportCatalog = null,
+			ContentCatalog<BusinessDefinition> businessCatalog = null)
+		{
+			return Calculate(
+				before,
+				action,
+				needs,
+				calendar,
+				out _,
+				equipment,
+				additionalRefundMinor,
+				housingCatalog,
+				transportCatalog,
+				businessCatalog);
+		}
+
+		public static GameStateSnapshot Calculate(
+			GameStateSnapshot before,
+			ActionDefinition action,
+			NeedsConfig needs,
+			GameCalendar calendar,
+			out long scheduledWalletDeltaMinor,
+			PcEquipmentSnapshot equipment = null,
+			long additionalRefundMinor = 0,
+			ContentCatalog<HousingDefinition> housingCatalog = null,
+			ContentCatalog<TransportDefinition> transportCatalog = null,
+			ContentCatalog<BusinessDefinition> businessCatalog = null)
 		{
 			CharacterSnapshot initial = before.Character;
 			CharacterState character = CharacterState.StartNew(new StartingConfig(
@@ -35,11 +63,17 @@ namespace CareerXP
 
 			long minuteAfter = before.Minute + action.DurationMinutes;
 			FinancialJournal financialJournal = new FinancialJournal(before.FinancialJournal);
+			Money walletBeforeScheduledPayments = character.Wallet.Balance;
 			BankAccountSnapshot bank = PeriodScheduler.Process(
 				calendar,
 				before.Minute,
 				minuteAfter,
 				before.Bank,
+				before.Housing,
+				character.Wallet.Balance,
+				before.Transport,
+				housingCatalog,
+				transportCatalog,
 				(closedMonth, minute, interest) => financialJournal.Record(new FinancialTransactionSnapshot(
 					"bank.interest." + closedMonth.ToString(CultureInfo.InvariantCulture),
 					FinancialTransactionType.Interest,
@@ -47,7 +81,63 @@ namespace CareerXP
 					minute,
 					interest.Cents,
 					0,
-					interest.Cents)));
+					interest.Cents)),
+				(minute, rent) => financialJournal.Record(new FinancialTransactionSnapshot(
+					"housing.rent." + minute.ToString(CultureInfo.InvariantCulture),
+					FinancialTransactionType.Expense,
+					"finance.journal.source.housing_rent",
+					minute,
+					rent.Cents,
+					-rent.Cents,
+					0)),
+				(closedMonth, housingId, maintenance) => financialJournal.Record(new FinancialTransactionSnapshot(
+					"housing.maintenance." + housingId.Value + "." + closedMonth.ToString(CultureInfo.InvariantCulture),
+					FinancialTransactionType.Expense,
+					"finance.journal.source.housing_maintenance",
+					closedMonth * calendar.MinutesPerMonth,
+					maintenance.Cents,
+					-maintenance.Cents,
+					0)),
+				(closedMonth, transportId, maintenance) => financialJournal.Record(new FinancialTransactionSnapshot(
+					"transport.maintenance." + transportId.Value + "." + closedMonth.ToString(CultureInfo.InvariantCulture),
+					FinancialTransactionType.Expense,
+					"finance.journal.source.transport_maintenance",
+					closedMonth * calendar.MinutesPerMonth,
+					maintenance.Cents,
+					-maintenance.Cents,
+					0)),
+				before.Businesses,
+				businessCatalog,
+				(closedMonth, report) =>
+				{
+					if (report.GrossIncomeMinor > 0)
+					{
+						financialJournal.Record(new FinancialTransactionSnapshot(
+							"business.income." + closedMonth.ToString(CultureInfo.InvariantCulture),
+							FinancialTransactionType.Income,
+							"finance.journal.source.business_income",
+							report.MonthCloseMinute,
+							report.GrossIncomeMinor,
+							report.GrossIncomeMinor,
+							0));
+					}
+
+					if (report.OperatingExpensesMinor > 0)
+					{
+						financialJournal.Record(new FinancialTransactionSnapshot(
+							"business.expenses." + closedMonth.ToString(CultureInfo.InvariantCulture),
+							FinancialTransactionType.Expense,
+							"finance.journal.source.business_expenses",
+							report.MonthCloseMinute,
+							report.OperatingExpensesMinor,
+							-report.OperatingExpensesMinor,
+							0));
+					}
+				},
+				out HousingSnapshot housingAfter,
+				out Money walletAfter);
+			scheduledWalletDeltaMinor = walletAfter.Cents - walletBeforeScheduledPayments.Cents;
+			character.Wallet.Restore(walletAfter);
 			character.DecaySatiety(action.DurationMinutes, needs.SatietyLossPerHour);
 			character.AddSatiety(action.SatietyDelta);
 
@@ -85,7 +175,12 @@ namespace CareerXP
 				before.Software,
 				before.Courses,
 				bank,
-				financialJournal.Capture());
+				financialJournal.Capture(),
+				housingAfter,
+				before.Transport,
+				before.Businesses,
+				before.Corporation,
+				before.ProcessedOperationIds);
 		}
 	}
 }

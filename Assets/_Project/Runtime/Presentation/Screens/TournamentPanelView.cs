@@ -292,6 +292,7 @@ namespace CareerXP.Presentation
 				VisualElement card = new VisualElement();
 				card.name = TournamentCardPrefix + tournament.Id.Value;
 				card.AddToClassList("tournament-card");
+				SharedUiComponents.AddCardBanner(card, "tournament");
 				Label title = CreateLabel(card.name + "-title", "text-title");
 				title.text = _localization.Get(tournament.NameKey);
 				Label details = CreateLabel(card.name + "-details", "text-secondary");

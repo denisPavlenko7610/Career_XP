@@ -1,0 +1,41 @@
+.career-work-search {
+	margin-bottom: var(--space-2);
+	margin-left: 0;
+	margin-right: 0;
+	min-height: var(--touch-target);
+	width: 100%;
+}
+
+.career-work-filter {
+	margin-bottom: var(--space-2);
+	width: 100%;
+}
+
+.career-work-rank-status {
+	color: var(--color-text-secondary);
+	font-size: var(--font-size-small);
+	margin-bottom: var(--space-1);
+	white-space: normal;
+}
+
+.career-work-rank-card {
+	-unity-background-image-tint-color: var(--color-text-secondary);
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-rank.svg");
+	background-position-x: right 14px;
+	background-position-y: top 14px;
+	background-size: 22px 22px;
+}
+
+.career-work-rank-card--current {
+	background-color: var(--color-accent-soft);
+	border-color: var(--color-accent-line);
+	border-left-color: var(--color-accent);
+	border-left-width: var(--border-width-accent);
+	-unity-background-image-tint-color: var(--color-accent);
+}
+
+.career-work-rank-card--next {
+	border-left-color: var(--color-warning);
+	border-left-width: var(--border-width-accent);
+	-unity-background-image-tint-color: var(--color-warning);
+}

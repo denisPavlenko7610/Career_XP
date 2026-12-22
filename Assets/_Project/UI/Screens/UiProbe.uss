@@ -1,5 +1,6 @@
 .probe-warning {
 	align-items: flex-start;
+	flex-shrink: 0;
 	width: 100%;
 }
 

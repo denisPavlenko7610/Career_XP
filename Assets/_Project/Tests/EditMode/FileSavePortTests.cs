@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using CareerXP.Infrastructure.Persistence;
@@ -218,6 +219,111 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public async Task LoadAsync_SchemaSeventeenMigratesFinancialOperationIds()
+		{
+			string operationId = Guid.NewGuid().ToString("N");
+			SaveData legacyData = CreateSaveData(1234);
+			legacyData.schemaVersion = 17;
+			legacyData.financialTransactions = new[]
+			{
+				new SaveFinancialTransactionData
+				{
+					operationId = operationId,
+					type = (int)FinancialTransactionType.Expense,
+					sourceKey = "test.purchase",
+					minute = 2305,
+					amountCents = 50,
+					walletDeltaCents = -50,
+					depositDeltaCents = 0
+				}
+			};
+			string serialized = new UnityJsonSaveSerializer().Serialize(legacyData);
+			string legacyPayload;
+
+			using (JsonDocument document = JsonDocument.Parse(serialized))
+			using (MemoryStream stream = new MemoryStream())
+			{
+				Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+				using (writer)
+				{
+					writer.WriteStartObject();
+
+					foreach (JsonProperty property in document.RootElement.EnumerateObject())
+					{
+						if (property.Name != "processedOperationIds")
+						{
+							property.WriteTo(writer);
+						}
+					}
+
+					writer.WriteEndObject();
+					writer.Flush();
+				}
+
+				legacyPayload = Encoding.UTF8.GetString(stream.ToArray());
+			}
+
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(19, loaded.Data.schemaVersion);
+			CollectionAssert.AreEqual(new[] { operationId }, loaded.Data.processedOperationIds);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaFourteenAddsEmptyActiveTransport()
+		{
+			string currentPayload = new UnityJsonSaveSerializer().Serialize(CreateSaveData(1234));
+			string legacyPayload;
+
+			using (JsonDocument document = JsonDocument.Parse(currentPayload))
+			using (MemoryStream stream = new MemoryStream())
+			{
+				Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+				using (writer)
+				{
+					writer.WriteStartObject();
+
+					foreach (JsonProperty property in document.RootElement.EnumerateObject())
+					{
+						if (property.Name == "transport")
+						{
+							continue;
+						}
+
+						if (property.Name == "schemaVersion")
+						{
+							writer.WriteNumber("schemaVersion", 14);
+						}
+						else
+						{
+							property.WriteTo(writer);
+						}
+					}
+
+					writer.WriteEndObject();
+					writer.Flush();
+				}
+
+				legacyPayload = Encoding.UTF8.GetString(stream.ToArray());
+			}
+
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual(string.Empty, loaded.Data.transport.activeTransportId);
+		}
+
+		[Test]
 		public async Task LoadAsync_SchemaFourAddsEmptySoftwareOwnership()
 		{
 			string legacyPayload = "{\"schemaVersion\":4,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":0,\"equipment\":null,\"hasEquipmentState\":false,\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":0}}";
@@ -371,8 +477,134 @@ namespace CareerXP.Tests
 			SaveResult<SaveData> loaded = await _port.LoadAsync();
 
 			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
-			Assert.AreEqual(12, loaded.Data.schemaVersion);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
 			CollectionAssert.AreEqual(new[] { "legacy-tournament-id" }, loaded.Data.tournamentRewardOperationIds);
+			Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, loaded.Data.housing.activeHousingId);
+			Assert.AreEqual(0, loaded.Data.housing.monthlyRentMinor);
+			Assert.AreEqual(0, loaded.Data.housing.nextRentPaymentMinute);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaTwelveAddsBasicHousingState()
+		{
+			string legacyPayload = "{\"schemaVersion\":12,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":0,\"hasEquipmentState\":false,\"hasCourseProgress\":false,\"courseProgress\":[],\"equipment\":null,\"ownedSoftwareIds\":[],\"ownedCourseIds\":[],\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":0},\"bank\":{\"depositBalanceCents\":0,\"minimumBalanceThisMonthCents\":0,\"lastInterestMonth\":0},\"financialTransactions\":[],\"tournamentCooldowns\":[],\"tournamentRewardOperationIds\":[]}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, loaded.Data.housing.activeHousingId);
+			Assert.AreEqual(0, loaded.Data.housing.monthlyRentMinor);
+			Assert.AreEqual(0, loaded.Data.housing.nextRentPaymentMinute);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaThirteenAddsEmptyOwnedHousingList()
+		{
+			string legacyPayload = "{\"schemaVersion\":13,\"contentVersion\":1,\"gameSeed\":1,\"rngState\":1,\"pcRating\":10,\"currentRankId\":\"classic.rank.01\",\"completedCourseIds\":[],\"tournamentWins\":0,\"hasEquipmentState\":false,\"hasCourseProgress\":false,\"courseProgress\":[],\"equipment\":null,\"ownedSoftwareIds\":[],\"ownedCourseIds\":[],\"clock\":{\"totalMinutes\":480},\"character\":{\"xp\":0,\"karma\":0,\"satiety\":80,\"satietyRemainder\":0,\"energy\":85},\"wallet\":{\"balanceCents\":0},\"bank\":{\"depositBalanceCents\":0,\"minimumBalanceThisMonthCents\":0,\"lastInterestMonth\":0},\"financialTransactions\":[],\"tournamentCooldowns\":[],\"tournamentRewardOperationIds\":[],\"housing\":{\"activeHousingId\":\"classic.housing.02\",\"monthlyRentMinor\":1000,\"nextRentPaymentMinute\":1500}}";
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), legacyPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual("classic.housing.02", loaded.Data.housing.activeHousingId);
+			Assert.AreEqual(1000, loaded.Data.housing.monthlyRentMinor);
+			CollectionAssert.IsEmpty(loaded.Data.housing.ownedHousingIds);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaFifteenAddsEmptyBusinessOwnership()
+		{
+			string currentPayload = new UnityJsonSaveSerializer().Serialize(CreateSaveData(2300));
+			string schemaFifteenPayload;
+
+			using (JsonDocument document = JsonDocument.Parse(currentPayload))
+			using (MemoryStream stream = new MemoryStream())
+			{
+				Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+				using (writer)
+				{
+					writer.WriteStartObject();
+
+					foreach (JsonProperty property in document.RootElement.EnumerateObject())
+					{
+						if (property.Name == "schemaVersion")
+						{
+							writer.WriteNumber("schemaVersion", 15);
+						}
+						else if (property.Name != "ownedBusinesses")
+						{
+							property.WriteTo(writer);
+						}
+					}
+
+					writer.WriteEndObject();
+					writer.Flush();
+				}
+
+				schemaFifteenPayload = Encoding.UTF8.GetString(stream.ToArray());
+			}
+
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), schemaFifteenPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.IsEmpty(loaded.Data.ownedBusinesses);
+			Assert.AreEqual(2300, loaded.Data.wallet.balanceCents);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaSixteenAddsEmptyCorporationState()
+		{
+			string currentPayload = new UnityJsonSaveSerializer().Serialize(CreateSaveData(2300));
+			string schemaSixteenPayload;
+
+			using (JsonDocument document = JsonDocument.Parse(currentPayload))
+			using (MemoryStream stream = new MemoryStream())
+			{
+				Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+				using (writer)
+				{
+					writer.WriteStartObject();
+
+					foreach (JsonProperty property in document.RootElement.EnumerateObject())
+					{
+						if (property.Name == "schemaVersion")
+						{
+							writer.WriteNumber("schemaVersion", 16);
+						}
+						else if (property.Name != "corporationCreated" && property.Name != "corporationCreatedAtMinute")
+						{
+							property.WriteTo(writer);
+						}
+					}
+
+					writer.WriteEndObject();
+					writer.Flush();
+				}
+
+				schemaSixteenPayload = Encoding.UTF8.GetString(stream.ToArray());
+			}
+
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), schemaSixteenPayload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.IsFalse(loaded.Data.corporationCreated);
+			Assert.AreEqual(-1, loaded.Data.corporationCreatedAtMinute);
+			Assert.AreEqual(2300, loaded.Data.wallet.balanceCents);
 		}
 
 		[Test]

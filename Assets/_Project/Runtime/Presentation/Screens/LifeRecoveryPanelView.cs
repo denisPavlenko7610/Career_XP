@@ -9,6 +9,9 @@ namespace CareerXP.Presentation
 	public sealed class LifeRecoveryPanelView : IDisposable
 	{
 		public const string RootName = "life-recovery-panel";
+		public const string FoodTabName = "life-recovery-food-tab";
+		public const string RestTabName = "life-recovery-rest-tab";
+		public const string PictureName = "life-recovery-picture";
 		public const string FoodListName = "life-recovery-food-list";
 		public const string RestListName = "life-recovery-rest-list";
 		public const string TitleName = "life-recovery-title";
@@ -29,12 +32,17 @@ namespace CareerXP.Presentation
 		private readonly Label _title;
 		private readonly Label _foodTitle;
 		private readonly Label _restTitle;
+		private readonly VisualElement _picture;
+		private readonly VisualElement _foodSection;
+		private readonly VisualElement _restSection;
+		private readonly Button _foodTab;
+		private readonly Button _restTab;
 		private readonly Dictionary<string, Button> _buttons = new Dictionary<string, Button>();
 		private readonly Dictionary<string, bool> _buttonAvailability = new Dictionary<string, bool>();
 		private readonly Dictionary<string, string> _buttonLocalizationKeys = new Dictionary<string, string>();
+		private readonly Dictionary<string, Guid> _busyOperationIdsByAction = new Dictionary<string, Guid>();
 		private FoodRestProjection _projection;
 		private string _locale = "en";
-		private bool _isBusy;
 		private bool _disposed;
 
 		public LifeRecoveryPanelView(VisualElement parent, ILocalizationService localization)
@@ -50,23 +58,31 @@ namespace CareerXP.Presentation
 			_root.AddToClassList("life-recovery-panel");
 			_root.AddToClassList("layout-column");
 			_title = CreateLabel(TitleName, "text-title");
-			_root.Add(_title);
+			VisualElement content = SharedUiComponents.CreateSplit(_root, PictureName, out _picture);
+			content.Add(_title);
 
-			VisualElement foodSection = CreateSection("life-recovery-food-section");
+			VisualElement tabs = new VisualElement();
+			tabs.AddToClassList("sub-tabs");
+			_foodTab = SharedUiComponents.CreateSubTab(tabs, FoodTabName, () => ShowSection(true));
+			_restTab = SharedUiComponents.CreateSubTab(tabs, RestTabName, () => ShowSection(false));
+			content.Add(tabs);
+
+			_foodSection = CreateSection("life-recovery-food-section");
 			_foodTitle = CreateLabel(FoodTitleName, "text-title");
 			_foodList = CreateList(FoodListName);
-			foodSection.Add(_foodTitle);
-			foodSection.Add(_foodList);
-			_root.Add(foodSection);
+			_foodSection.Add(_foodTitle);
+			_foodSection.Add(_foodList);
+			content.Add(_foodSection);
 
-			VisualElement restSection = CreateSection("life-recovery-rest-section");
+			_restSection = CreateSection("life-recovery-rest-section");
 			_restTitle = CreateLabel(RestTitleName, "text-title");
 			_restList = CreateList(RestListName);
-			restSection.Add(_restTitle);
-			restSection.Add(_restList);
-			_root.Add(restSection);
+			_restSection.Add(_restTitle);
+			_restSection.Add(_restList);
+			content.Add(_restSection);
 			parent.Add(_root);
 
+			ShowSection(true);
 			RefreshLocalizedText();
 			Clear();
 		}
@@ -117,18 +133,35 @@ namespace CareerXP.Presentation
 		public void Clear()
 		{
 			_projection = null;
-			_isBusy = false;
+			_busyOperationIdsByAction.Clear();
 			RefreshOptions();
 		}
 
-		public void SetBusy(bool busy)
+		public void SetBusy(Guid operationId, bool busy)
 		{
-			if (_disposed)
+			if (_disposed || busy || operationId == Guid.Empty)
 			{
 				return;
 			}
 
-			_isBusy = busy;
+			string actionId = null;
+
+			foreach (KeyValuePair<string, Guid> busyOperation in _busyOperationIdsByAction)
+			{
+				if (busyOperation.Value == operationId)
+				{
+					actionId = busyOperation.Key;
+
+					break;
+				}
+			}
+
+			if (actionId == null)
+			{
+				return;
+			}
+
+			_busyOperationIdsByAction.Remove(actionId);
 			RefreshButtonStates();
 		}
 
@@ -143,6 +176,8 @@ namespace CareerXP.Presentation
 			_title.text = _localization.Get("life.recovery.title");
 			_foodTitle.text = _localization.Get("life.recovery.food.title");
 			_restTitle.text = _localization.Get("life.recovery.rest.title");
+			_foodTab.text = _foodTitle.text;
+			_restTab.text = _restTitle.text;
 
 			if (_projection != null)
 			{
@@ -165,6 +200,16 @@ namespace CareerXP.Presentation
 			_buttonLocalizationKeys.Clear();
 			_root.RemoveFromHierarchy();
 			ActionSubmitted = null;
+		}
+
+		private void ShowSection(bool isFood)
+		{
+			_foodSection.style.display = isFood ? DisplayStyle.Flex : DisplayStyle.None;
+			_restSection.style.display = isFood ? DisplayStyle.None : DisplayStyle.Flex;
+			_foodTab.EnableInClassList("sub-tab--selected", isFood);
+			_restTab.EnableInClassList("sub-tab--selected", !isFood);
+			_picture.EnableInClassList("split-picture--food", isFood);
+			_picture.EnableInClassList("split-picture--rest", !isFood);
 		}
 
 		private static VisualElement CreateSection(string name)
@@ -227,6 +272,7 @@ namespace CareerXP.Presentation
 			VisualElement card = new VisualElement();
 			card.name = CardName(option.Id);
 			card.AddToClassList("life-recovery-card");
+			SharedUiComponents.AddCardBanner(card, isFood ? "food" : "rest");
 			card.AddToClassList("layout-column");
 			card.AddToClassList("surface");
 			card.AddToClassList("padding-4");
@@ -268,25 +314,28 @@ namespace CareerXP.Presentation
 			button.AddToClassList("button-primary");
 			button.AddToClassList("life-recovery-action");
 			string buttonLocalizationKey = isFood ? "life.recovery.action.food" : "life.recovery.action.rest";
-			button.text = _localization.Get(_isBusy ? "life.recovery.action.busy" : buttonLocalizationKey);
+			bool isBusy = _busyOperationIdsByAction.ContainsKey(option.Id.Value);
+			button.text = _localization.Get(isBusy ? "life.recovery.action.busy" : buttonLocalizationKey);
 			button.clicked += () => OnActionClicked(option);
 			card.Add(button);
+			SharedUiComponents.ArrangeAsRow(card);
 			parent.Add(card);
 			_buttons.Add(option.Id.Value, button);
 			_buttonAvailability.Add(option.Id.Value, option.IsAvailable);
 			_buttonLocalizationKeys.Add(option.Id.Value, buttonLocalizationKey);
-			button.SetEnabled(!_isBusy && option.IsAvailable);
+			button.SetEnabled(!isBusy && option.IsAvailable);
 		}
 
 		private void OnActionClicked(FoodRestOptionProjection option)
 		{
-			if (_disposed || _isBusy || !option.IsAvailable)
+			if (_disposed || _busyOperationIdsByAction.ContainsKey(option.Id.Value) || !option.IsAvailable)
 			{
 				return;
 			}
 
-			SetBusy(true);
 			PerformActionCommand command = new PerformActionCommand(option.Id, option.DurationMinutes, Guid.NewGuid());
+			_busyOperationIdsByAction.Add(option.Id.Value, command.OperationId);
+			RefreshButtonStates();
 
 			try
 			{
@@ -294,7 +343,7 @@ namespace CareerXP.Presentation
 			}
 			catch
 			{
-				SetBusy(false);
+				SetBusy(command.OperationId, false);
 
 				throw;
 			}
@@ -304,8 +353,9 @@ namespace CareerXP.Presentation
 		{
 			foreach (KeyValuePair<string, Button> button in _buttons)
 			{
-				button.Value.text = _localization.Get(_isBusy ? "life.recovery.action.busy" : _buttonLocalizationKeys[button.Key]);
-				button.Value.SetEnabled(!_isBusy && _buttonAvailability[button.Key]);
+				bool isBusy = _busyOperationIdsByAction.ContainsKey(button.Key);
+				button.Value.text = _localization.Get(isBusy ? "life.recovery.action.busy" : _buttonLocalizationKeys[button.Key]);
+				button.Value.SetEnabled(!isBusy && _buttonAvailability[button.Key]);
 			}
 		}
 

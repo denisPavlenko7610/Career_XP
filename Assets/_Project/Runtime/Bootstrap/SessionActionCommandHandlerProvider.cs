@@ -33,7 +33,11 @@ namespace CareerXP.Bootstrap
 					state,
 					_catalogProvider.Catalog.Actions,
 					new IActionStep[] { new RankWorkActionStep(_catalogProvider.Catalog.Ranks) },
-					presets: _catalogProvider.Catalog.Presets);
+					presets: _catalogProvider.Catalog.Presets,
+					rest: _catalogProvider.Catalog.Rest,
+					housing: _catalogProvider.Catalog.Housing,
+					transports: _catalogProvider.Catalog.Transports,
+					businesses: _catalogProvider.Catalog.Businesses);
 			}
 
 			handler = _handler;

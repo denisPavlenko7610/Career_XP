@@ -52,7 +52,13 @@ namespace CareerXP.Infrastructure.Content
 				softwareSnapshot,
 				courseSnapshot,
 				data.Bank,
-				data.FinancialJournal));
+				data.FinancialJournal,
+				data.Housing,
+				data.Transport,
+				data.Businesses,
+				data.Corporation,
+				data.ProcessedOperationIds));
+			state.AdRewards.Restore(data.AdRewards);
 
 			if (equipmentSnapshot != null && state.PcRating != data.PcRating)
 			{

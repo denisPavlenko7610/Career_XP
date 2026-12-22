@@ -28,8 +28,17 @@ namespace CareerXP.Bootstrap
 			builder.Register<SessionSoftwarePurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionSoftwarePurchaseCommandHandlerProvider>();
 			builder.Register<SessionCoursePurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionCoursePurchaseCommandHandlerProvider>();
 			builder.Register<SessionCourseStudyCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionCourseStudyCommandHandlerProvider>();
+			builder.Register<SessionHousingChangeCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionHousingChangeCommandHandlerProvider>();
+			builder.Register<SessionHousingPurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionHousingPurchaseCommandHandlerProvider>();
+			builder.Register<SessionHousingSaleCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionHousingSaleCommandHandlerProvider>();
+			builder.Register<SessionTransportTradeCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionTransportTradeCommandHandlerProvider>();
+			builder.Register<SessionBusinessPurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionBusinessPurchaseCommandHandlerProvider>();
+			builder.Register<SessionBusinessUpgradeCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionBusinessUpgradeCommandHandlerProvider>();
+			builder.Register<SessionCorporationCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionCorporationCommandHandlerProvider>();
 			builder.Register<SessionTournamentPlayCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionTournamentPlayCommandHandlerProvider>();
 			builder.Register<SessionBankTransferCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionBankTransferCommandHandlerProvider>();
+			builder.Register<SessionAdRewardCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionAdRewardCommandHandlerProvider>();
+			builder.Register<RewardedAdService>(Lifetime.Scoped);
 			builder.Register<GameSessionSavePortAdapter>(Lifetime.Scoped).As<IGameSessionSavePort>();
 			builder.Register<AutoSaveCommandService>(Lifetime.Scoped);
 			builder.RegisterFactory<NotificationCenter>(resolver => new NotificationCenter(), Lifetime.Scoped);

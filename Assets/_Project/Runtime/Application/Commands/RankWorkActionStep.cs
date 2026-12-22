@@ -35,18 +35,7 @@ namespace CareerXP
 				throw new InvalidOperationException("The active career rank is missing from the catalog");
 			}
 
-			if (action.DurationMinutes % GameCalendar.MinutesPerHour != 0)
-			{
-				throw new InvalidOperationException("Rank work duration must use whole hours");
-			}
-
-			int hours = action.DurationMinutes / GameCalendar.MinutesPerHour;
-			long basePayMinor = checked(rank.PayMinorPerHour * hours);
-			Money income = RewardCalculator.Income(
-				Money.FromCents(basePayMinor),
-				PcRatingCalculator.EquipmentMultiplierBps(state.PcRating),
-				RewardCalculator.NeutralMultiplierBps,
-				RewardCalculator.NeutralMultiplierBps);
+			Money income = RewardCalculator.RankWorkIncome(rank, action.DurationMinutes, state.PcRating);
 
 			if (!state.Character.Wallet.TryDeposit(income))
 			{

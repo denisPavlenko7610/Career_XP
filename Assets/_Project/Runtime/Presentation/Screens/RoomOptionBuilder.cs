@@ -1,0 +1,639 @@
+using System;
+using System.Collections.Generic;
+
+namespace CareerXP.Presentation
+{
+	public static class RoomOptionBuilder
+	{
+		public const string ProgramPicturePrefix = "program-";
+
+		private const string WorkActionPrefix = "classic.action.work_";
+		private const string FoodAidActionId = "classic.action.food_aid";
+		private const string HumorActionId = "classic.action.humor";
+		private const int VisibleLockedGigs = 2;
+		private const int CourseCovers = 4;
+		private const long SmallDepositMinor = 10_000;
+		private const long LargeDepositMinor = 100_000;
+
+		private static readonly Dictionary<string, string> GigPictures = new Dictionary<string, string>
+		{
+			{ "classic.gig.01", "gig-doc" },
+			{ "classic.gig.02", "gig-tool" },
+			{ "classic.gig.03", "gig-tool" },
+			{ "classic.gig.04", "gig-tool" },
+			{ "classic.gig.05", "gig-tool" },
+			{ "classic.gig.06", "gig-doc" },
+			{ "classic.gig.09", "gig-web" },
+			{ "classic.gig.10", "gig-web" },
+			{ "classic.gig.11", "gig-test" },
+			{ "classic.gig.12", "gig-server" },
+			{ "classic.gig.14", "gig-server" },
+			{ "classic.gig.15", "gig-server" },
+			{ "classic.gig.17", "gig-server" },
+			{ "classic.gig.18", "gig-test" },
+			{ "classic.gig.19", "gig-server" },
+			{ "classic.gig.20", "gig-game" },
+			{ "classic.gig.21", "gig-doc" }
+		};
+
+		public static IReadOnlyList<RoomOption> GetBank(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			long wallet = projection.Bank.WalletBalance.Cents;
+			long deposit = projection.Bank.DepositBalance.Cents;
+
+			return new List<RoomOption>
+			{
+				CreateTransfer("classic.bank.put_small", RoomOptionKind.Deposit, "room.bank.put", SmallDepositMinor, wallet >= SmallDepositMinor),
+				CreateTransfer("classic.bank.put_large", RoomOptionKind.Deposit, "room.bank.put", LargeDepositMinor, wallet >= LargeDepositMinor),
+				CreateTransfer("classic.bank.put_all", RoomOptionKind.Deposit, "room.bank.put_all", wallet, wallet > 0),
+				CreateTransfer("classic.bank.take_all", RoomOptionKind.Withdraw, "room.bank.take_all", deposit, deposit > 0)
+			};
+		}
+
+		public static IReadOnlyList<RoomOption> GetHousing(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+
+			if (projection.Property == null)
+			{
+				return options;
+			}
+
+			foreach (HousingOptionProjection option in projection.Property.Housing)
+			{
+				HousingDefinition definition = option.Definition;
+				bool isPurchase = definition.OwnershipType == HousingOwnershipType.Purchase && !option.IsOwned;
+				bool isAvailable = !option.IsActive && (isPurchase ? option.CanPurchase : option.CanActivate);
+				string actionKey = isPurchase
+					? "room.buy"
+					: definition.OwnershipType == HousingOwnershipType.Rental
+						? "finance.property.action.move_in"
+						: "finance.property.action.activate";
+				options.Add(new RoomOption(
+					definition.Id,
+					RoomOptionKind.Housing,
+					definition.NameKey,
+					"city-house",
+					0,
+					isPurchase ? -definition.PurchaseMinor : 0L,
+					0,
+					0,
+					0,
+					isAvailable,
+					RequirementFailure.NotEnoughMoney,
+					reasonKey: option.IsActive ? "finance.property.here" : null,
+					monthlyMinor: -option.MonthlyCostMinor,
+					effectBps: option.EffectBps,
+					actionKey: actionKey));
+
+				if (option.CanSell)
+				{
+					options.Add(new RoomOption(
+						definition.Id,
+						RoomOptionKind.HousingSale,
+						definition.NameKey,
+						"city-house",
+						0,
+						definition.GetResaleValueMinor(),
+						0,
+						0,
+						0,
+						true,
+						RequirementFailure.None,
+						actionKey: "room.sell"));
+				}
+			}
+
+			return options;
+		}
+
+		public static IReadOnlyList<RoomOption> GetTransport(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+
+			if (projection.Property == null)
+			{
+				return options;
+			}
+
+			foreach (TransportOptionProjection option in projection.Property.Transport)
+			{
+				TransportDefinition definition = option.Definition;
+
+				if (option.CanSell)
+				{
+					options.Add(new RoomOption(
+						definition.Id,
+						RoomOptionKind.TransportSale,
+						definition.NameKey,
+						"city-garage",
+						0,
+						definition.GetResaleValueMinor(),
+						0,
+						0,
+						0,
+						true,
+						RequirementFailure.None,
+						monthlyMinor: -definition.MaintenanceMinorMonthly,
+						effectBps: definition.TravelTimeReductionBps,
+						actionKey: "room.sell"));
+
+					continue;
+				}
+
+				bool hasOther = !option.IsActive && projection.Property.CurrentTransportEffectBps > 0;
+				options.Add(new RoomOption(
+					definition.Id,
+					RoomOptionKind.Transport,
+					definition.NameKey,
+					"city-garage",
+					0,
+					-definition.PriceMinor,
+					0,
+					0,
+					0,
+					!option.IsActive && !hasOther && option.CanPurchase,
+					RequirementFailure.NotEnoughMoney,
+					reasonKey: option.IsActive
+						? "finance.property.status.active"
+						: hasOther ? "finance.property.action.sell_transport_first" : null,
+					monthlyMinor: -definition.MaintenanceMinorMonthly,
+					effectBps: definition.TravelTimeReductionBps,
+					actionKey: "room.buy"));
+			}
+
+			return options;
+		}
+
+		public static IReadOnlyList<RoomOption> GetBusinesses(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+
+			if (projection.Business == null)
+			{
+				return options;
+			}
+
+			foreach (BusinessOptionProjection option in projection.Business.Businesses)
+			{
+				BusinessDefinition definition = option.Definition;
+				bool isOwned = option.IsOwnedByPlayer;
+				bool isMaximum = isOwned && option.CurrentLevel >= definition.MaxLevel;
+				string reasonKey = isMaximum
+					? "finance.business.action.maximum_level"
+					: !isOwned && option.IsUnavailable ? "finance.business.action.unavailable" : null;
+				options.Add(new RoomOption(
+					definition.Id,
+					isOwned ? RoomOptionKind.BusinessUpgrade : RoomOptionKind.Business,
+					definition.NameKey,
+					"city-shop",
+					0,
+					isOwned ? -option.NextUpgradeCostMinor : -definition.SetupCostMinor,
+					0,
+					0,
+					0,
+					!isMaximum && (isOwned ? option.CanUpgrade : option.CanPurchase),
+					!isOwned && !option.RankRequirementMet ? RequirementFailure.RankTooLow : RequirementFailure.NotEnoughMoney,
+					reasonKey: reasonKey,
+					monthlyMinor: option.NetMonthlyMinor,
+					level: isOwned ? option.CurrentLevel : 0,
+					maxLevel: definition.MaxLevel,
+					actionKey: isOwned ? "room.upgrade" : "room.buy"));
+			}
+
+			return options;
+		}
+
+		private static RoomOption CreateTransfer(string id, RoomOptionKind kind, string nameKey, long amountMinor, bool isAvailable)
+		{
+			bool isDeposit = kind == RoomOptionKind.Deposit;
+
+			return new RoomOption(
+				ContentId.Create(id),
+				kind,
+				nameKey,
+				"city-bank",
+				0,
+				isDeposit ? -amountMinor : amountMinor,
+				0,
+				0,
+				0,
+				isAvailable,
+				RequirementFailure.NotEnoughMoney,
+				actionKey: isDeposit ? "room.bank.put" : "room.bank.take");
+		}
+
+		public static IReadOnlyList<RoomOption> GetWork(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> available = new List<RoomOption>();
+			List<RoomOption> locked = new List<RoomOption>();
+			RequirementFailure needFailure = RequirementFailure.None;
+
+			foreach (ActionQueryResult action in projection.Actions)
+			{
+				if (!action.ActionId.Value.StartsWith(WorkActionPrefix, StringComparison.Ordinal))
+				{
+					continue;
+				}
+
+				(action.IsAvailable ? available : locked).Add(CreateAction(action, RoomOptionKind.Work, "work"));
+
+				if (!action.IsAvailable && IsNeedFailure(action.Failure))
+				{
+					needFailure = action.Failure;
+				}
+			}
+
+			int lockedGigs = 0;
+
+			if (projection.CareerWork != null)
+			{
+				foreach (CareerGigProjection gig in projection.CareerWork.Gigs)
+				{
+					bool isAvailable = gig.IsAvailable && needFailure == RequirementFailure.None;
+
+					if (!gig.IsAvailable && ++lockedGigs > VisibleLockedGigs)
+					{
+						continue;
+					}
+
+					(isAvailable ? available : locked).Add(new RoomOption(
+						gig.Id,
+						RoomOptionKind.Gig,
+						gig.NameKey,
+						GigPictures.TryGetValue(gig.Id.Value, out string picture) ? picture : "gig-code",
+						gig.DurationMinutes,
+						gig.RewardMinor,
+						gig.RewardXp,
+						-gig.EnergyCost,
+						0,
+						isAvailable,
+						gig.IsAvailable ? needFailure : gig.Failure));
+				}
+			}
+
+			available.Sort(CompareWork);
+			available.AddRange(locked);
+
+			return available.AsReadOnly();
+		}
+
+		public static IReadOnlyList<RoomOption> GetFood(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+
+			if (projection.FoodRest != null)
+			{
+				foreach (FoodRestOptionProjection food in projection.FoodRest.Food)
+				{
+					options.Add(CreateFoodRest(food, RoomOptionKind.Food));
+				}
+			}
+
+			AddAction(options, projection, FoodAidActionId, RoomOptionKind.Food, "food-aid");
+
+			return MoveLockedToEnd(options);
+		}
+
+		public static IReadOnlyList<RoomOption> GetRest(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+
+			if (projection.FoodRest != null)
+			{
+				foreach (FoodRestOptionProjection rest in projection.FoodRest.Rest)
+				{
+					options.Add(CreateFoodRest(rest, RoomOptionKind.Rest));
+				}
+			}
+
+			options.Sort(CompareRest);
+			AddAction(options, projection, HumorActionId, RoomOptionKind.Rest, "rest-humor");
+
+			return MoveLockedToEnd(options);
+		}
+
+		public static IReadOnlyList<RoomOption> GetStudy(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> inProgress = new List<RoomOption>();
+			List<RoomOption> offered = new List<RoomOption>();
+			List<RoomOption> completed = new List<RoomOption>();
+
+			if (projection.Learning != null)
+			{
+				int index = 0;
+
+				foreach (LearningCourseProjection course in projection.Learning.Courses)
+				{
+					string picture = "course-" + (index++ % CourseCovers);
+
+					if (course.IsCompleted)
+					{
+						completed.Add(CreateCourse(course, RoomOptionKind.Course, picture, false, "room.done"));
+					}
+					else if (course.IsPurchased)
+					{
+						inProgress.Add(CreateCourse(course, RoomOptionKind.Course, picture, course.CanStudy, null));
+					}
+					else
+					{
+						offered.Add(CreateCourse(
+							course,
+							RoomOptionKind.CourseBuy,
+							picture,
+							course.CanPurchase,
+							course.CanPurchase ? null : "room.need.money"));
+					}
+				}
+			}
+
+			inProgress.AddRange(MoveLockedToEnd(offered));
+			inProgress.AddRange(completed);
+
+			return inProgress.AsReadOnly();
+		}
+
+		public static IReadOnlyList<RoomOption> GetParts(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+
+			if (projection.PcEquipment == null)
+			{
+				return options.AsReadOnly();
+			}
+
+			foreach (PcEquipmentSlotProjection slot in projection.PcEquipment.Slots)
+			{
+				PcEquipmentItemProjection next = null;
+
+				foreach (PcEquipmentItemProjection item in slot.Items)
+				{
+					if (!item.IsOwned
+						&& item.ItemRatingPoints > slot.CurrentRatingPoints
+						&& (next == null || item.ItemRatingPoints < next.ItemRatingPoints))
+					{
+						next = item;
+					}
+				}
+
+				string picture = "part-" + slot.Slot.ToString().ToLowerInvariant();
+
+				if (next == null)
+				{
+					if (slot.CurrentItemId.HasValue)
+					{
+						options.Add(new RoomOption(
+							slot.CurrentItemId.Value,
+							RoomOptionKind.Part,
+							slot.CurrentItemNameKey,
+							picture,
+							0,
+							0,
+							0,
+							0,
+							0,
+							false,
+							RequirementFailure.None,
+							reasonKey: "room.best"));
+					}
+
+					continue;
+				}
+
+				options.Add(new RoomOption(
+					next.Id,
+					RoomOptionKind.Part,
+					next.NameKey,
+					picture,
+					0,
+					-next.NetCostMinor,
+					0,
+					0,
+					0,
+					next.CanPurchase,
+					RequirementFailure.None,
+					reasonKey: next.CanPurchase ? null : "room.need.money",
+					ratingBefore: next.CurrentPcRating,
+					ratingAfter: next.ProjectedPcRating));
+			}
+
+			return MoveLockedToEnd(options);
+		}
+
+		public static IReadOnlyList<RoomOption> GetSoftware(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+
+			if (projection.Software != null)
+			{
+				int index = 0;
+
+				foreach (SoftwareLicenseProjection license in projection.Software.Licenses)
+				{
+					options.Add(new RoomOption(
+						license.Id,
+						RoomOptionKind.Software,
+						license.NameKey,
+						ProgramPicturePrefix + index++,
+						0,
+						-license.PriceMinor,
+						0,
+						0,
+						0,
+						!license.IsOwned && license.CanPurchase,
+						RequirementFailure.None,
+						reasonKey: license.IsOwned ? "room.installed" : license.CanPurchase ? null : "room.need.money"));
+				}
+			}
+
+			return MoveLockedToEnd(options);
+		}
+
+		private static RoomOption CreateCourse(
+			LearningCourseProjection course,
+			RoomOptionKind kind,
+			string picture,
+			bool isAvailable,
+			string reasonKey)
+		{
+			bool isStudy = kind == RoomOptionKind.Course;
+
+			return new RoomOption(
+				course.Id,
+				kind,
+				course.NameKey,
+				picture,
+				isStudy ? course.NextBlockMinutes : course.DurationMinutes,
+				isStudy ? 0 : -course.CostMinor,
+				course.RewardXp,
+				0,
+				0,
+				isAvailable,
+				RequirementFailure.None,
+				isStudy && course.DurationMinutes > 0 ? 1f - (float)course.RemainingMinutes / course.DurationMinutes : -1f,
+				reasonKey);
+		}
+
+		public static RoomOption GetRecommended(GameSessionProjection projection)
+		{
+			IReadOnlyList<RoomOption> work = GetWork(projection);
+
+			if (work.Count > 0 && work[0].IsAvailable)
+			{
+				return work[0];
+			}
+
+			bool isHungry = false;
+
+			foreach (RoomOption option in work)
+			{
+				isHungry |= option.Failure == RequirementFailure.SatietyTooLow;
+			}
+
+			return GetFirstAvailable(isHungry ? GetFood(projection) : GetRest(projection));
+		}
+
+		private static RoomOption GetFirstAvailable(IReadOnlyList<RoomOption> options)
+		{
+			return options.Count > 0 && options[0].IsAvailable ? options[0] : null;
+		}
+
+		private static IReadOnlyList<RoomOption> MoveLockedToEnd(List<RoomOption> options)
+		{
+			List<RoomOption> result = options.FindAll(option => option.IsAvailable);
+			result.AddRange(options.FindAll(option => !option.IsAvailable));
+
+			return result.AsReadOnly();
+		}
+
+		private static void AddAction(
+			List<RoomOption> options,
+			GameSessionProjection projection,
+			string actionId,
+			RoomOptionKind kind,
+			string picture)
+		{
+			foreach (ActionQueryResult action in projection.Actions)
+			{
+				if (action.ActionId.Value == actionId)
+				{
+					options.Add(CreateAction(action, kind, picture));
+
+					return;
+				}
+			}
+		}
+
+		private static RoomOption CreateAction(ActionQueryResult action, RoomOptionKind kind, string picture)
+		{
+			return new RoomOption(
+				action.ActionId,
+				kind,
+				action.NameKey,
+				picture,
+				action.DurationMinutes,
+				action.RewardMinor - action.CostMinor,
+				action.RewardXp,
+				action.EnergyDelta,
+				action.SatietyDelta,
+				action.IsAvailable,
+				action.Failure);
+		}
+
+		private static RoomOption CreateFoodRest(FoodRestOptionProjection option, RoomOptionKind kind)
+		{
+			string number = option.Id.Value.Substring(option.Id.Value.LastIndexOf('.') + 1);
+
+			return new RoomOption(
+				option.Id,
+				kind,
+				option.NameKey,
+				(kind == RoomOptionKind.Food ? "food-" : "rest-") + number,
+				option.DurationMinutes,
+				-option.CostMinor,
+				0,
+				kind == RoomOptionKind.Rest ? option.EnergyAfter - option.EnergyBefore : 0,
+				kind == RoomOptionKind.Food ? option.SatietyAfter - option.SatietyBefore : 0,
+				option.IsAvailable,
+				option.Failure);
+		}
+
+		private static bool IsNeedFailure(RequirementFailure failure)
+		{
+			return failure == RequirementFailure.EnergyTooLow || failure == RequirementFailure.SatietyTooLow;
+		}
+
+		private static int CompareRest(RoomOption left, RoomOption right)
+		{
+			int byEnergy = right.EnergyDelta.CompareTo(left.EnergyDelta);
+
+			return byEnergy != 0 ? byEnergy : left.DurationMinutes.CompareTo(right.DurationMinutes);
+		}
+
+		private static int CompareWork(RoomOption left, RoomOption right)
+		{
+			long leftRate = left.MoneyDeltaMinor * right.DurationMinutes;
+			long rightRate = right.MoneyDeltaMinor * left.DurationMinutes;
+			int byRate = rightRate.CompareTo(leftRate);
+
+			if (byRate != 0)
+			{
+				return byRate;
+			}
+
+			int byXp = ((long)right.Xp * left.DurationMinutes).CompareTo((long)left.Xp * right.DurationMinutes);
+
+			return byXp != 0 ? byXp : left.DurationMinutes.CompareTo(right.DurationMinutes);
+		}
+	}
+}

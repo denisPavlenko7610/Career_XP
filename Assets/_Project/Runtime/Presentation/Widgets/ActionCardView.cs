@@ -128,7 +128,12 @@ namespace CareerXP.Presentation
 				throw new ArgumentException("A localized action name is required", nameof(localizedName));
 			}
 
-			if (_sessionId != sessionId || _revision != revision)
+			if (_sessionId != sessionId)
+			{
+				_operationId = Guid.Empty;
+				_isBusy = false;
+			}
+			else if (_revision != revision && !_isBusy)
 			{
 				_operationId = Guid.Empty;
 			}
@@ -168,6 +173,21 @@ namespace CareerXP.Presentation
 			_isBusy = busy;
 			_performButton.text = _localization.Get(_isBusy ? "action.card.busy" : "action.card.perform");
 			_performButton.SetEnabled(!_isBusy && _result.IsAvailable);
+		}
+
+		public void SetBusy(Guid operationId, bool busy)
+		{
+			if (_disposed || operationId == Guid.Empty || _operationId != operationId)
+			{
+				return;
+			}
+
+			SetBusy(busy);
+
+			if (!busy)
+			{
+				_operationId = Guid.Empty;
+			}
 		}
 
 		public void Dispose()
@@ -249,6 +269,7 @@ namespace CareerXP.Presentation
 				_result.ActionId,
 				_result.DurationMinutes,
 				_operationId);
+			Guid operationId = _operationId;
 			SetBusy(true);
 
 			try
@@ -257,7 +278,7 @@ namespace CareerXP.Presentation
 			}
 			catch
 			{
-				SetBusy(false);
+				SetBusy(operationId, false);
 
 				throw;
 			}

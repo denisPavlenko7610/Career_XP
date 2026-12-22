@@ -132,24 +132,24 @@ namespace CareerXP.Tests
 			busy.text = "Busy";
 
 			Assert.AreEqual(48f, primary.resolvedStyle.minHeight.value);
-			Assert.AreEqual(new Color(94f / 255f, 234f / 255f, 212f / 255f), primary.resolvedStyle.backgroundColor);
-			Assert.AreEqual(new Color(36f / 255f, 52f / 255f, 73f / 255f), secondary.resolvedStyle.backgroundColor);
-			Assert.AreEqual(new Color(252f / 255f, 165f / 255f, 165f / 255f), destructive.resolvedStyle.color);
+			Assert.AreEqual(new Color(243f / 255f, 189f / 255f, 118f / 255f), primary.resolvedStyle.backgroundColor);
+			Assert.AreEqual(new Color(43f / 255f, 56f / 255f, 100f / 255f), secondary.resolvedStyle.backgroundColor);
+			Assert.AreEqual(new Color(240f / 255f, 164f / 255f, 154f / 255f), destructive.resolvedStyle.color);
 
 			primary.Focus();
 			yield return null;
 
-			Assert.AreEqual(new Color(147f / 255f, 197f / 255f, 253f / 255f), primary.resolvedStyle.borderTopColor);
+			Assert.AreEqual(new Color(168f / 255f, 200f / 255f, 245f / 255f), primary.resolvedStyle.borderTopColor);
 			PointerDown(primary);
 			yield return null;
 
-			Assert.AreEqual(new Color(36f / 255f, 52f / 255f, 73f / 255f), primary.resolvedStyle.backgroundColor);
+			Assert.AreEqual(new Color(43f / 255f, 56f / 255f, 100f / 255f), primary.resolvedStyle.backgroundColor);
 			PointerUp(primary);
 			busy.SetEnabled(false);
 			busy.AddToClassList("button-busy");
 			yield return null;
 
-			Assert.AreEqual(new Color(94f / 255f, 234f / 255f, 212f / 255f), busy.resolvedStyle.borderTopColor);
+			Assert.AreEqual(new Color(243f / 255f, 189f / 255f, 118f / 255f), busy.resolvedStyle.borderTopColor);
 		}
 
 		[UnityTest]
@@ -168,7 +168,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(WhiteSpace.Normal, message.resolvedStyle.whiteSpace);
 			Assert.Greater(message.worldBound.width, 0f);
 			Assert.Greater(icon.worldBound.width, 0f);
-			Assert.AreEqual(252f / 255f, icon.resolvedStyle.color.r, 0.01f);
+			Assert.AreEqual(242f / 255f, icon.resolvedStyle.color.r, 0.01f);
 		}
 
 		[UnityTest]
