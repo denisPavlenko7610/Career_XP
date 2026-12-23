@@ -41,6 +41,32 @@ namespace CareerXP.Tests
 			return GameState.StartNew(new StartingConfig(money, 0, karma, satiety, energy, 480), NeedsConfigLoader.Load(Read), GameCalendarLoader.Load(Read), 1, equipment);
 		}
 
+		private static CharacterState CreateCharacter()
+		{
+			return CharacterState.StartNew(new StartingConfig(15000, 0, 0, 80, 85, 480));
+		}
+
+		private static GameClock CreateClock()
+		{
+			return new GameClock(new GameCalendar(30), 480);
+		}
+
+		private static GameState CreateGameState(int pcRating)
+		{
+			return new GameState(CreateCharacter(), CreateClock(), GameRandom.FromSeed(1), new CommandLog(), new NeedsConfig(3), pcRating);
+		}
+
+		private static GameState CreateGameStateWithNullArgument(int nullArgumentIndex)
+		{
+			CharacterState character = nullArgumentIndex == 0 ? null : CreateCharacter();
+			GameClock clock = nullArgumentIndex == 1 ? null : CreateClock();
+			GameRandom random = nullArgumentIndex == 2 ? null : GameRandom.FromSeed(1);
+			CommandLog log = nullArgumentIndex == 3 ? null : new CommandLog();
+			NeedsConfig needs = nullArgumentIndex == 4 ? null : new NeedsConfig(3);
+
+			return new GameState(character, clock, random, log, needs);
+		}
+
 		private static PcEquipmentState EquipmentLoadout(int tier)
 		{
 			PcEquipmentState equipment = new PcEquipmentState();
@@ -536,6 +562,64 @@ namespace CareerXP.Tests
 			Assert.Throws<ArgumentNullException>(() => new ActionCommandHandler(null, Catalog.Actions));
 			Assert.Throws<ArgumentNullException>(() => new ActionCommandHandler(state, null));
 			Assert.Throws<ArgumentNullException>(() => GameState.StartNew(null, new NeedsConfig(3), new GameCalendar(30), 1));
+		}
+
+		[TestCase(0, "character")]
+		[TestCase(1, "clock")]
+		[TestCase(2, "random")]
+		[TestCase(3, "log")]
+		[TestCase(4, "needs")]
+		public void GameStateConstructor_NullRequiredArgument_ThrowsArgumentNullException(int nullArgumentIndex, string expectedParameterName)
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => CreateGameStateWithNullArgument(nullArgumentIndex));
+
+			Assert.AreEqual(expectedParameterName, exception.ParamName);
+		}
+
+		[TestCase(-1)]
+		[TestCase(StartingConfig.MaximumPcRating + 1)]
+		public void GameStateConstructor_PcRatingOutsideSupportedRange_ThrowsArgumentOutOfRangeException(int pcRating)
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => CreateGameState(pcRating));
+
+			Assert.AreEqual("pcRating", exception.ParamName);
+		}
+
+		[TestCase(0)]
+		[TestCase(StartingConfig.MaximumPcRating)]
+		public void GameStateConstructor_PcRatingAtSupportedBoundary_CreatesState(int pcRating)
+		{
+			GameState state = CreateGameState(pcRating);
+
+			Assert.AreEqual(pcRating, state.PcRating);
+		}
+
+		[Test]
+		public void ProcessedOperations_RecordAndQueryOperationId()
+		{
+			GameState state = NewGame();
+			Guid operationId = Guid.NewGuid();
+
+			Assert.IsFalse(state.HasProcessedOperation(operationId));
+
+			state.RecordProcessedOperation(operationId);
+
+			Assert.IsTrue(state.HasProcessedOperation(operationId));
+		}
+
+		[Test]
+		public void RecordProcessedOperation_EmptyId_ThrowsArgumentExceptionWithoutChangingState()
+		{
+			GameState state = NewGame();
+
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => state.RecordProcessedOperation(Guid.Empty));
+
+			Assert.AreEqual("operationId", exception.ParamName);
+			StringAssert.StartsWith("operationId must not be empty", exception.Message);
+			Assert.IsFalse(state.HasProcessedOperation(Guid.Empty));
 		}
 
 		[TestCase("classic.action.work_1", 60, 800L, 10L)]

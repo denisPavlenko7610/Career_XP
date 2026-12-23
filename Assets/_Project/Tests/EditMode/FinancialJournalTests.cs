@@ -5,6 +5,159 @@ namespace CareerXP.Tests
 {
 	public sealed class FinancialJournalTests
 	{
+		private static FinancialTransactionSnapshot CreateSnapshot(
+			string operationId = "operation-1",
+			FinancialTransactionType type = FinancialTransactionType.Income,
+			string sourceKey = "test.source",
+			long minute = 0,
+			long amountCents = 100,
+			long walletDeltaCents = 100,
+			long depositDeltaCents = 0)
+		{
+			return new FinancialTransactionSnapshot(
+				operationId,
+				type,
+				sourceKey,
+				minute,
+				amountCents,
+				walletDeltaCents,
+				depositDeltaCents);
+		}
+
+		[TestCase(null)]
+		[TestCase("")]
+		[TestCase(" \t")]
+		public void FinancialTransactionSnapshot_InvalidOperationId_ThrowsArgumentException(string operationId)
+		{
+			ArgumentException exception = Assert.Throws<ArgumentException>(() => CreateSnapshot(operationId: operationId));
+
+			Assert.AreEqual("operationId", exception.ParamName);
+		}
+
+		[Test]
+		public void FinancialTransactionSnapshot_OperationIdAboveMaximumLength_ThrowsArgumentException()
+		{
+			string operationId = new string('o', 129);
+			ArgumentException exception = Assert.Throws<ArgumentException>(() => CreateSnapshot(operationId: operationId));
+
+			Assert.AreEqual("operationId", exception.ParamName);
+		}
+
+		[Test]
+		public void FinancialTransactionSnapshot_UndefinedType_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => CreateSnapshot(type: (FinancialTransactionType)999));
+
+			Assert.AreEqual("type", exception.ParamName);
+		}
+
+		[TestCase(null)]
+		[TestCase("")]
+		[TestCase(" \t")]
+		public void FinancialTransactionSnapshot_InvalidSourceKey_ThrowsArgumentException(string sourceKey)
+		{
+			ArgumentException exception = Assert.Throws<ArgumentException>(() => CreateSnapshot(sourceKey: sourceKey));
+
+			Assert.AreEqual("sourceKey", exception.ParamName);
+		}
+
+		[Test]
+		public void FinancialTransactionSnapshot_SourceKeyAboveMaximumLength_ThrowsArgumentException()
+		{
+			string sourceKey = new string('s', 257);
+			ArgumentException exception = Assert.Throws<ArgumentException>(() => CreateSnapshot(sourceKey: sourceKey));
+
+			Assert.AreEqual("sourceKey", exception.ParamName);
+		}
+
+		[Test]
+		public void FinancialTransactionSnapshot_NegativeMinute_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(() => CreateSnapshot(minute: -1));
+
+			Assert.AreEqual("minute", exception.ParamName);
+		}
+
+		[TestCase(0)]
+		[TestCase(-1)]
+		public void FinancialTransactionSnapshot_NonPositiveAmount_ThrowsArgumentOutOfRangeException(long amountCents)
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => CreateSnapshot(amountCents: amountCents));
+
+			Assert.AreEqual("amountCents", exception.ParamName);
+		}
+
+		[Test]
+		public void FinancialTransactionSnapshot_ZeroBalanceChanges_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => CreateSnapshot(walletDeltaCents: 0, depositDeltaCents: 0));
+
+			Assert.AreEqual("amountCents", exception.ParamName);
+		}
+
+		[TestCase(long.MinValue, 0L)]
+		[TestCase(0L, long.MinValue)]
+		public void FinancialTransactionSnapshot_MinimumBalanceDelta_ThrowsArgumentOutOfRangeException(
+			long walletDeltaCents,
+			long depositDeltaCents)
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => CreateSnapshot(walletDeltaCents: walletDeltaCents, depositDeltaCents: depositDeltaCents));
+
+			Assert.AreEqual("amountCents", exception.ParamName);
+		}
+
+		[TestCase(99L)]
+		[TestCase(101L)]
+		public void FinancialTransactionSnapshot_AmountDoesNotMatchLargestBalanceChange_ThrowsArgumentException(long amountCents)
+		{
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => CreateSnapshot(amountCents: amountCents, walletDeltaCents: 100));
+
+			Assert.AreEqual("amountCents", exception.ParamName);
+		}
+
+		[Test]
+		public void FinancialTransactionSnapshot_ValidValues_CreatesSnapshot()
+		{
+			FinancialTransactionSnapshot snapshot = CreateSnapshot(
+				operationId: "o",
+				type: FinancialTransactionType.Income,
+				sourceKey: "s",
+				minute: 0,
+				amountCents: 1,
+				walletDeltaCents: 1);
+
+			Assert.AreEqual("o", snapshot.OperationId);
+			Assert.AreEqual(FinancialTransactionType.Income, snapshot.Type);
+			Assert.AreEqual("s", snapshot.SourceKey);
+			Assert.AreEqual(0, snapshot.Minute);
+			Assert.AreEqual(1, snapshot.AmountCents);
+			Assert.AreEqual(1, snapshot.WalletDeltaCents);
+			Assert.AreEqual(0, snapshot.DepositDeltaCents);
+		}
+
+		[Test]
+		public void FinancialTransactionSnapshot_MaximumIdentifierLengths_AreAccepted()
+		{
+			string operationId = new string('o', 128);
+			string sourceKey = new string('s', 256);
+			FinancialTransactionSnapshot snapshot = CreateSnapshot(
+				operationId: operationId,
+				type: FinancialTransactionType.BankDeposit,
+				sourceKey: sourceKey,
+				minute: 0,
+				amountCents: 1,
+				walletDeltaCents: -1,
+				depositDeltaCents: 1);
+
+			Assert.AreEqual(operationId, snapshot.OperationId);
+			Assert.AreEqual(sourceKey, snapshot.SourceKey);
+		}
+
 		[Test]
 		public void Record_RepeatedOperationId_DoesNotAppendDuplicateEntry()
 		{

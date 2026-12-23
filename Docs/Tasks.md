@@ -54,13 +54,6 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 ### Задачи по аудиту 23.12.2026
 
 - [x] `Junie Lite / Luna` **X01 — Убрать неиспользуемые строки**
-  - Файл: `Assets/_Project/Localization/UIStrings.csv`. Больше ничего не менять.
-  - Шаг 1. Для каждого ключа выполнить `git grep -n "КЛЮЧ" -- Assets/_Project`: `profile.rank.novice`, `finance.property.action.confirm`,
-    `finance.property.action.cancel`, `finance.business.action.confirm`, `finance.business.action.cancel`, `learning.education.cost`,
-    `learning.education.duration`, `learning.education.reward`.
-  - Шаг 2. Если ключ найден только в `UIStrings.csv`, удалить его строку целиком. Если найден ещё где-то, оставить и назвать в ответе.
-  - Проверка: повторить поиск — удалённых ключей нет; `git diff --stat` показывает один файл, до 8 удалённых строк и ни одной добавленной.
-  - **Приёмка:** в Unity проходят EditMode `LocalizationCoverageTests`, `CsvLocalizationProviderTests` и PlayMode `SessionShellSceneTests`.
 
 - [ ] `Junie Lite / Luna` **X02 — Удалить старые иллюстрации**
   - Файлы: `Assets/_Project/Art/Illustrations/banner-*.jpg` и `education-*.jpg` (14 штук) с их `.meta`; строки про них в `Docs/ASSET_REGISTRY.md`.
@@ -98,146 +91,49 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 #### Список
 
-- [x] `Junie Lite / Luna` **JL-001 — Тесты `BusinessMonthlyPeriodProcessor`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Business/BusinessMonthlyPeriodProcessor.cs`. Тесты: `BusinessMonthlyPeriodProcessorTests.cs` (создать).
-  Отказы: `TryProcess(calendar, monthCloseMinute, businesses, catalog, wallet, report)`: `wallet == null` → `ArgumentNullException`.
-- [x] `Junie Lite / Luna` **JL-002 — Тесты `BusinessMonthlyReport`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Business/BusinessMonthlyReport.cs`. Тесты: `BusinessMonthlyReportTests.cs`.
-  Отказы: конструктор `BusinessMonthlyReport(monthStartMinute, monthCloseMinute, businessCount, grossIncomeMinor, operatingExpensesMinor)`: `monthStartMinute < 0` → `ArgumentOutOfRangeException`; `monthCloseMinute <= monthStartMinute` → `ArgumentOutOfRangeException`; `businessCount < 0` → `ArgumentOutOfRangeException`; `grossIncomeMinor < 0` → `ArgumentOutOfRangeException`; `operatingExpensesMinor < 0` → `ArgumentOutOfRangeException`.
-- [ ] `Junie Lite / Luna` **JL-003 — Тесты `BusinessState`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Business/BusinessState.cs`. Тесты: `BusinessStateTests.cs` (создать).
-  Отказы: `TryUpgrade(ContentId businessId, int maxLevel)`: `maxLevel <= 0` → `ArgumentOutOfRangeException`.
-  Ни один тест не вызывает: `TryUpgrade(ContentId businessId, int maxLevel)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-004 — Тесты `CorporationRequirements`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Business/CorporationRequirements.cs`. Тесты: `CorporationRequirementsTests.cs` (создать).
-  Отказы: конструктор `CorporationRequirements(int minimumBusinessCount, long minimumCapitalMinor)`: `minimumBusinessCount <= 0` → `ArgumentOutOfRangeException`; `minimumCapitalMinor <= 0` → `ArgumentOutOfRangeException`.
-- [ ] `Junie Lite / Luna` **JL-005 — Тесты `CorporationSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Business/CorporationSnapshot.cs`. Тесты: `CorporationSnapshotTests.cs` (создать).
-  Отказы: конструктор `CorporationSnapshot(bool isCreated, long createdAtMinute)`: `isCreated && createdAtMinute < 0` → `ArgumentOutOfRangeException`; `!isCreated && createdAtMinute != -1` → `ArgumentOutOfRangeException`.
-- [ ] `Junie Lite / Luna` **JL-006 — Тесты `CorporationState`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Business/CorporationState.cs`. Тесты: `CorporationStateTests.cs` (создать).
-  Отказы: `TryCreate(long minute)`: `minute < 0` → `ArgumentOutOfRangeException`.
-  Ни один тест не вызывает: `TryCreate(long minute)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-007 — Тесты `CareerProgression`, часть 1.**
-  Код: `Assets/_Project/Runtime/Gameplay/Careers/CareerProgression.cs`. Тесты: `CareerProgressionTests.cs` (создать).
-  Отказы: `RecordCourseCompletion(ContentId courseId)`: `!courseId.IsValid` → `ArgumentException` ("courseId must be valid"). `RecordTournamentWin()`: `TournamentWins == int.MaxValue` → `InvalidOperationException` ("Tournament wins cannot exceed Int32.MaxValue"). `RecordTournamentWin(ContentId tournamentId, long minute)`: `!tournamentId.IsValid` → `ArgumentException` ("tournamentId must be valid"); `minute < 0` → `ArgumentOutOfRangeException`. `RecordTournamentWin(ContentId tournamentId, long minute, Guid operationId)`: `operationId == Guid.Empty` → `ArgumentException` ("operationId must not be empty"); `_tournamentRewardOperationIds.Contains(operationKey)` → `InvalidOperationException` ("The tournament operation has already been awarded").
-- [ ] `Junie Lite / Luna` **JL-008 — Тесты `CareerProgression`, часть 2.**
-  Код: `Assets/_Project/Runtime/Gameplay/Careers/CareerProgression.cs`. Тесты: `CareerProgressionTests.cs`.
-  Отказы: `TryPromote(CareerRankDefinition currentRank, CareerRankDefinition nextRank)`: `currentRank == null` → `ArgumentNullException`; `nextRank == null` → `ArgumentNullException`.
-  Ни один тест не вызывает: `TryGetLastTournamentWinMinute(ContentId tournamentId, out long minute)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-009 — Тесты `TournamentCooldownSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Careers/CareerProgressionSnapshot.cs`. Тесты: `TournamentCooldownSnapshotTests.cs` (создать).
-  Отказы: конструктор `TournamentCooldownSnapshot(ContentId tournamentId, long lastWinMinute)`: `!tournamentId.IsValid` → `ArgumentException` ("tournamentId must be valid"); `lastWinMinute < 0` → `ArgumentOutOfRangeException`.
-- [ ] `Junie Lite / Luna` **JL-010 — Тесты `KarmaScale`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Characters/KarmaScale.cs`. Тесты: `KarmaTests.cs`.
-  Отказы: конструктор `KarmaScale(IEnumerable<KarmaRankDefinition> ranks)`: `ranks == null` → `ArgumentNullException`; `sorted.Count == 0` → `ArgumentException` ("The karma scale needs at least one status"); `expected != StartingConfig.MaximumKarma + 1` → `ArgumentException` ("The karma scale must end at ").
-- [ ] `Junie Lite / Luna` **JL-011 — Тесты `ClassicCatalog`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Content/ClassicCatalog.cs`. Тесты: `ClassicCatalogTests.cs`.
-  Отказы: конструктор `ClassicCatalog(actions, food, rest, housing, ranks, gigs, equipment, presets, software, education, courses, quizQuestions, tournaments, transports, businesses, corporationRequirements)`: `actions == null` → `ArgumentNullException`; `food == null` → `ArgumentNullException`; `rest == null` → `ArgumentNullException`; `housing == null` → `ArgumentNullException`; `ranks == null` → `ArgumentNullException`; `gigs == null` → `ArgumentNullException`; `equipment == null` → `ArgumentNullException`; `presets == null` → `ArgumentNullException`; `software == null` → `ArgumentNullException`; `education == null` → `ArgumentNullException`; `courses == null` → `ArgumentNullException`; `quizQuestions == null` → `ArgumentNullException`; `tournaments == null` → `ArgumentNullException`; `transports == null` → `ArgumentNullException`; `businesses == null` → `ArgumentNullException`; `corporationRequirements == null` → `ArgumentNullException`.
-- [ ] `Junie Lite / Luna` **JL-012 — Тесты `ContentCatalog`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Content/ContentCatalog.cs`. Тесты: `GameSessionProjectionQueryTests.cs`.
-  Отказы: конструктор `ContentCatalog(IEnumerable<T> items)`: `items == null` → `ArgumentNullException`; `item == null` → `ArgumentException` ("Catalog contains a null definition"); `!item.Id.IsValid` → `ArgumentException` ("Catalog contains a definition with an invalid id"); `!_byId.TryAdd(item.Id, item)` → `ArgumentException` ("Duplicate id ").
-- [ ] `Junie Lite / Luna` **JL-013 — Тесты `ContentId`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Content/ContentId.cs`. Тесты: `ContentIdTests.cs`.
-  Ни один тест не вызывает: `TryCreate(string value, out ContentId id)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-014 — Тесты `BankAccount`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Economy/BankAccount.cs`. Тесты: `BankAccountTests.cs`.
-  Отказы: конструктор `BankAccount(Wallet wallet, Money openingDeposit)`: `wallet == null` → `ArgumentNullException`.
-  Ни один тест не вызывает: `TryDepositAll()`, `TryWithdrawAll()`, `CalculateMonthlyInterest(Money minimumBalance)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-015 — Тесты `BankAccountSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Economy/BankAccountSnapshot.cs`. Тесты: `PeriodSchedulerTests.cs`.
-  Отказы: конструктор `BankAccountSnapshot(Money depositBalance, Money minimumBalanceThisMonth, long lastInterestMonth)`: `lastInterestMonth < 0` → `ArgumentOutOfRangeException`; `minimumBalanceThisMonth > depositBalance` → `ArgumentOutOfRangeException`.
-- [ ] `Junie Lite / Luna` **JL-016 — Тесты `FinancialTransactionSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Economy/FinancialJournal.cs`. Тесты: `FinancialJournalTests.cs`.
-  Отказы: конструктор `FinancialTransactionSnapshot(operationId, type, sourceKey, minute, amountCents, walletDeltaCents, depositDeltaCents)`: `string.IsNullOrWhiteSpace(operationId) || operationId.Length > 128` → `ArgumentException` ("Operation id must contain between 1 and 128 characters"); `!Enum.IsDefined(typeof(FinancialTransactionType), type)` → `ArgumentOutOfRangeException`; `string.IsNullOrWhiteSpace(sourceKey) || sourceKey.Length > 256` → `ArgumentException` ("Source key must contain between 1 and 256 characters"); `minute < 0` → `ArgumentOutOfRangeException`; `amountCents <= 0 || walletDeltaCents == 0 && depositDeltaCents == 0 || walletDeltaCents == long.MinValue || depositDeltaCents == long.MinValue` → `ArgumentOutOfRangeException`; `amountCents != Math.Max(walletMagnitude, depositMagnitude)` → `ArgumentException` ("Amount must match the largest account balance change").
-- [ ] `Junie Lite / Luna` **JL-017 — Тесты `RewardCalculator`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Economy/RewardCalculator.cs`. Тесты: `ExperienceTests.cs`.
-  Отказы: `RankWorkIncome(CareerRankDefinition rank, int durationMinutes, int pcRating)`: `rank == null` → `ArgumentNullException`; `durationMinutes <= 0 || durationMinutes % GameCalendar.MinutesPerHour != 0` → `ArgumentOutOfRangeException`.
-  Ни один тест не вызывает: `RankWorkIncome(CareerRankDefinition rank, int durationMinutes, int pcRating)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-018 — Тесты `CourseProgressSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Education/CourseProgressSnapshot.cs`. Тесты: `CourseProgressSnapshotTests.cs` (создать).
-  Отказы: конструктор `CourseProgressSnapshot(ContentId courseId, int remainingMinutes)`: `!courseId.IsValid` → `ArgumentException` ("Course id must be valid"); `remainingMinutes < 0` → `ArgumentOutOfRangeException`.
-- [ ] `Junie Lite / Luna` **JL-019 — Тесты `CourseSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Education/CourseSnapshot.cs`. Тесты: `CourseStudyTests.cs`.
-  Отказы: конструктор `CourseSnapshot(IEnumerable<ContentId> ownedCourseIds, IEnumerable<CourseProgressSnapshot> studyProgress)`: `ownedCourseIds == null` → `ArgumentNullException`; `!courseId.IsValid || !ownedSet.Add(courseId)` → `ArgumentException` ("Owned course ids must be unique valid ids"); `courseProgress == null || !ownedSet.Contains(courseProgress.CourseId) || !progressSet.Add(courseProgress.CourseId)` → `ArgumentException` ("Study progress must contain unique entries for owned courses"); `progressSet.Count != ownedSet.Count` → `ArgumentException` ("Study progress must contain an entry for every owned course").
-- [ ] `Junie Lite / Luna` **JL-020 — Тесты `CourseState`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Education/CourseState.cs`. Тесты: `CourseStateTests.cs` (создать).
-  Отказы: конструктор `CourseState(ContentCatalog<CourseDefinition> catalog)`: `catalog == null` → `ArgumentNullException`. `ConsumeStudyMinutes(ContentId courseId, int minutes)`: `!_remainingMinutesByCourseId.TryGetValue(courseId, out int remainingMinutes)` → `InvalidOperationException` ("The course is not owned"); `minutes <= 0 || minutes > remainingMinutes` → `ArgumentOutOfRangeException`. `Purchase(ContentId courseId, Wallet wallet, out long moneyDeltaMinor)`: `wallet == null` → `ArgumentNullException`.
-- [ ] `Junie Lite / Luna` **JL-021 — Тесты `PcEquipmentSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Equipment/PcEquipmentSnapshot.cs`. Тесты: `PcEquipmentSnapshotTests.cs` (создать).
-  Отказы: конструктор `PcEquipmentSnapshot(IEnumerable<ContentId> ownedItemIds, IEnumerable<ContentId> equippedItemIds)`: `ownedItemIds == null` → `ArgumentNullException`; `equippedItemIds == null` → `ArgumentNullException`; `!itemId.IsValid || !ownedSet.Add(itemId)` → `ArgumentException` ("Owned equipment ids must be unique valid ids"); `!itemId.IsValid || !ownedSet.Contains(itemId) || !equippedSet.Add(itemId)` → `ArgumentException` ("Equipped equipment ids must be unique owned ids").
-- [ ] `Junie Lite / Luna` **JL-022 — Тесты `PcEquipmentState`, часть 1.**
-  Код: `Assets/_Project/Runtime/Gameplay/Equipment/PcEquipmentState.cs`. Тесты: `PcEquipmentStateTests.cs`.
-  Отказы: конструктор `PcEquipmentState(IEnumerable<PcEquipmentDefinition> availableItems)`: `availableItems == null` → `ArgumentNullException`; `item == null` → `ArgumentException` ("Available equipment contains a null definition"). `TryAddOwnedItem(PcEquipmentDefinition item)`: `item == null` → `ArgumentNullException`. `Purchase(PcEquipmentDefinition item, Wallet wallet, out long moneyDeltaMinor)`: `item == null` → `ArgumentNullException`; `wallet == null` → `ArgumentNullException`. `Sell(ContentId itemId, Wallet wallet, out long moneyDeltaMinor)`: `wallet == null` → `ArgumentNullException`.
-- [ ] `Junie Lite / Luna` **JL-023 — Тесты `PcEquipmentState`, часть 2.**
-  Код: `Assets/_Project/Runtime/Gameplay/Equipment/PcEquipmentState.cs`. Тесты: `PcEquipmentStateTests.cs`.
-  Отказы: `PurchasePreset(PcPresetDefinition preset, Wallet wallet, out long moneyDeltaMinor)`: `preset == null` → `ArgumentNullException`; `wallet == null` → `ArgumentNullException`. `ApplyPreset(PcPresetDefinition preset)`: `preset == null` → `ArgumentNullException`.
-  Ни один тест не вызывает: `PurchasePreset(PcPresetDefinition preset, Wallet wallet, out long moneyDeltaMinor)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-024 — Тесты `HousingSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Inventory/HousingSnapshot.cs`. Тесты: `PeriodSchedulerTests.cs`.
-  Отказы: конструктор `HousingSnapshot(ContentId activeHousingId, long monthlyRentMinor, long nextRentPaymentMinute, IEnumerable<ContentId> ownedHousingIds)`: `!activeHousingId.IsValid` → `ArgumentException` ("The active housing id is invalid"); `monthlyRentMinor < 0` → `ArgumentOutOfRangeException`; `nextRentPaymentMinute < 0` → `ArgumentOutOfRangeException`; `monthlyRentMinor == 0 && nextRentPaymentMinute != 0` → `ArgumentException` ("A housing without rent cannot have a next payment date"); `monthlyRentMinor > 0 && (nextRentPaymentMinute == 0 || activeHousingId.Value == BasicHousingIdValue)` → `ArgumentException` ("A rental must have a payment date and cannot be the basic housing"); `!housingId.IsValid || !ownedSet.Add(housingId)` → `ArgumentException` ("Owned housing ids must be unique valid ids").
-- [ ] `Junie Lite / Luna` **JL-025 — Тесты `SoftwareState`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Inventory/SoftwareState.cs`. Тесты: `SoftwareStateTests.cs` (создать).
-  Отказы: конструктор `SoftwareState(ContentCatalog<SoftwareDefinition> catalog)`: `catalog == null` → `ArgumentNullException`. `Purchase(ContentId softwareId, Wallet wallet, out long moneyDeltaMinor)`: `wallet == null` → `ArgumentNullException`.
-- [ ] `Junie Lite / Luna` **JL-026 — Тесты `TransportDefinition`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Inventory/TransportDefinition.cs`. Тесты: `TransportCatalogTests.cs`.
-  Отказы: `GetEffectiveTravelDurationMinutes(int durationMinutes)`: `durationMinutes <= 0` → `ArgumentOutOfRangeException`.
-  Ни один тест не вызывает: `GetEffectiveTravelDurationMinutes(int durationMinutes)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-027 — Тесты `TransportSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Inventory/TransportSnapshot.cs`. Тесты: `TransportSnapshotTests.cs` (создать).
-  Отказы: конструктор `TransportSnapshot(ContentId? activeTransportId)`: `activeTransportId.HasValue && !activeTransportId.Value.IsValid` → `ArgumentException` ("The active transport id is invalid").
-- [ ] `Junie Lite / Luna` **JL-028 — Тесты `TransportState`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Inventory/TransportState.cs`. Тесты: `TransportStateTests.cs` (создать).
-  Отказы: `SetActiveTransport(ContentId? transportId, ContentCatalog<TransportDefinition> catalog)`: `catalog == null` → `ArgumentNullException`.
-- [ ] `Junie Lite / Luna` **JL-029 — Тесты `RequirementContext`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Requirements/RequirementContext.cs`. Тесты: `RequirementContextTests.cs` (создать).
-  Отказы: конструктор `RequirementContext(character, ranks, currentRankId, completedCourses, ownedSoftware, pcRating, tournamentWins)`: `character == null` → `ArgumentNullException`; `ranks == null` → `ArgumentNullException`; `!ranks.Contains(currentRankId)` → `ArgumentException` ("Unknown current rank "); `pcRating < 0` → `ArgumentOutOfRangeException`; `tournamentWins < 0` → `ArgumentOutOfRangeException`.
-  Ни один тест не вызывает: `HasReachedRank(ContentId required)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-030 — Тесты `RequirementEvaluator`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Requirements/RequirementEvaluator.cs`. Тесты: `RequirementEvaluatorTests.cs`.
-  Отказы: `ForGig(GigDefinition gig)`: `gig == null` → `ArgumentNullException`. `ForPromotion(CareerRankDefinition rank)`: `rank == null` → `ArgumentNullException`.
-- [ ] `Junie Lite / Luna` **JL-031 — Тесты `GameState`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Simulation/GameState.cs`. Тесты: `ActionCommandHandlerTests.cs`.
-  Отказы: конструктор `GameState(character, clock, random, log, needs, pcRating, equipment, software, courses, financialJournal, housing, transport, businesses, corporation)`: `character == null` → `ArgumentNullException`; `clock == null` → `ArgumentNullException`; `random == null` → `ArgumentNullException`; `log == null` → `ArgumentNullException`; `needs == null` → `ArgumentNullException`; `pcRating < 0 || pcRating > StartingConfig.MaximumPcRating` → `ArgumentOutOfRangeException`. `RecordProcessedOperation(Guid operationId)`: `operationId == Guid.Empty` → `ArgumentException` ("operationId must not be empty").
-  Ни один тест не вызывает: `HasProcessedOperation(Guid operationId)`, `RecordProcessedOperation(Guid operationId)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-032 — Тесты `GameStateSnapshot`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Simulation/GameStateSnapshot.cs`. Тесты: `GameStateSnapshotTests.cs` (создать).
-  Отказы: конструктор `GameStateSnapshot(character, minute, randomState, pcRating, career, equipment, software, courses, bank, financialJournal, housing, transport, businesses, corporation, processedOperationIds)`: `operationId == Guid.Empty || !uniqueOperationIds.Add(operationId)` → `ArgumentException` ("Processed operation ids must be unique and non-empty").
-- [ ] `Junie Lite / Luna` **JL-033 — Тесты `GameCalendar`.**
-  Код: `Assets/_Project/Runtime/Gameplay/Time/GameCalendar.cs`. Тесты: `PeriodSchedulerTests.cs`.
-  Отказы: `MinutesUntilNext(ClockPeriod period, long totalMinutes)`: `totalMinutes < 0` → `ArgumentOutOfRangeException`.
-- [ ] `Junie Lite / Luna` **JL-034 — Тесты `AdRewardCommandHandler`.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AdRewardCommandHandler.cs`. Тесты: `RewardedAdServiceTests.cs`.
-  Отказы: конструктор `AdRewardCommandHandler(GameState state, ContentCatalog<GigDefinition> gigs, ContentCatalog<CareerRankDefinition> ranks)`: `state == null` → `ArgumentNullException`; `gigs == null` → `ArgumentNullException`; `ranks == null` → `ArgumentNullException`.
-  Ни один тест не вызывает: `CanOfferEnergy(long utcDay)`, `GetShiftBonus(Guid shiftOperationId, long utcDay)`, `TryGrantEnergy(Guid claimId, long utcDay)`, `TryGrantShiftBonus(Guid shiftOperationId, long utcDay)`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-035 — Тесты `AutoSaveCommandService`, часть 1.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AutoSaveCommandService.cs`. Тесты: `AutoSaveCommandServiceTests.cs`.
-  Отказы: конструктор `AutoSaveCommandService(IGameSessionSavePort savePort)`: `savePort == null` → `ArgumentNullException`. `SaveChangeAsync(GameSession session, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`. `Begin(GameSession session, ActionCommandHandler handler, PerformActionCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state").
-- [ ] `Junie Lite / Luna` **JL-036 — Тесты `AutoSaveCommandService`, часть 2.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AutoSaveCommandService.cs`. Тесты: `AutoSaveCommandServiceTests.cs`.
-  Отказы: `Begin(GameSession session, PromotionCommandHandler handler, PromoteCareerCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state"). `Begin(GameSession session, GigWorkCommandHandler handler, PerformGigCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state").
-- [ ] `Junie Lite / Luna` **JL-037 — Тесты `AutoSaveCommandService`, часть 3.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AutoSaveCommandService.cs`. Тесты: `AutoSaveCommandServiceTests.cs`.
-  Отказы: `Begin(GameSession session, PcEquipmentTradeCommandHandler handler, PcEquipmentTradeCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state"). `Begin(GameSession session, SoftwarePurchaseCommandHandler handler, SoftwarePurchaseCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state").
-- [ ] `Junie Lite / Luna` **JL-038 — Тесты `AutoSaveCommandService`, часть 4.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AutoSaveCommandService.cs`. Тесты: `AutoSaveCommandServiceTests.cs`.
-  Отказы: `Begin(GameSession session, CoursePurchaseCommandHandler handler, CoursePurchaseCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state"). `Begin(GameSession session, HousingChangeCommandHandler handler, ChangeHousingCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state").
-- [ ] `Junie Lite / Luna` **JL-039 — Тесты `AutoSaveCommandService`, часть 5.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AutoSaveCommandService.cs`. Тесты: `AutoSaveCommandServiceTests.cs`.
-  Отказы: `Begin(GameSession session, HousingPurchaseCommandHandler handler, PurchaseHousingCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state"). `Begin(GameSession session, BusinessPurchaseCommandHandler handler, PurchaseBusinessCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state").
-- [ ] `Junie Lite / Luna` **JL-040 — Тесты `AutoSaveCommandService`, часть 6.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AutoSaveCommandService.cs`. Тесты: `AutoSaveCommandServiceTests.cs`.
-  Отказы: `Begin(GameSession session, BusinessUpgradeCommandHandler handler, UpgradeBusinessCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state"). `Begin(GameSession session, OpenCorporationCommandHandler handler, OpenCorporationCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state").
-- [ ] `Junie Lite / Luna` **JL-041 — Тесты `AutoSaveCommandService`, часть 7.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AutoSaveCommandService.cs`. Тесты: `AutoSaveCommandServiceTests.cs`.
-  Отказы: `Begin(GameSession session, HousingSaleCommandHandler handler, SellHousingCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state"). `Begin(GameSession session, TransportTradeCommandHandler handler, TransportTradeCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state").
-- [ ] `Junie Lite / Luna` **JL-042 — Тесты `AutoSaveCommandService`, часть 8.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AutoSaveCommandService.cs`. Тесты: `AutoSaveCommandServiceTests.cs`.
-  Отказы: `Begin(GameSession session, CourseStudyCommandHandler handler, CourseStudyCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state"). `Begin(GameSession session, BankTransferCommandHandler handler, BankTransferCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state").
-- [ ] `Junie Lite / Luna` **JL-043 — Тесты `AutoSaveCommandService`, часть 9.**
-  Код: `Assets/_Project/Runtime/Application/Commands/AutoSaveCommandService.cs`. Тесты: `AutoSaveCommandServiceTests.cs`.
-  Отказы: `Begin(GameSession session, TournamentPlayCommandHandler handler, TournamentPlayCommand command, CancellationToken cancellationToken)`: `session == null` → `ArgumentNullException`; `handler == null` → `ArgumentNullException`; `!session.HasState || !ReferenceEquals(session.State, handler.State)` → `InvalidOperationException` ("The command handler must use the active session state").
-  Ни один тест не вызывает: `SaveChangeAsync(GameSession session, CancellationToken cancellationToken)`. Проверить обычный результат и границу.
+- [x] **JL-001 — Тесты `BusinessMonthlyPeriodProcessor`.**
+- [x] **JL-002 — Тесты `BusinessMonthlyReport`.**
+- [x] **JL-003 — Тесты `BusinessState`.**
+- [x] **JL-004 — Тесты `CorporationRequirements`.**
+- [x] **JL-005 — Тесты `CorporationSnapshot`.**
+- [x] **JL-006 — Тесты `CorporationState`.**
+- [x] **JL-007 — Тесты `CareerProgression`, часть 1.**
+- [x] **JL-008 — Тесты `CareerProgression`, часть 2.**
+- [x] **JL-009 — Тесты `TournamentCooldownSnapshot`.**
+- [x] **JL-010 — Тесты `KarmaScale`.**
+- [x] **JL-011 — Тесты `ClassicCatalog`.**
+- [x] **JL-012 — Тесты `ContentCatalog`.**
+- [x] **JL-013 — Тесты `ContentId`.**
+- [x] **JL-014 — Тесты `BankAccount`.**
+- [x] **JL-015 — Тесты `BankAccountSnapshot`.**
+- [x] **JL-016 — Тесты `FinancialTransactionSnapshot`.**
+- [x] **JL-017 — Тесты `RewardCalculator`.**
+- [x] **JL-018 — Тесты `CourseProgressSnapshot`.**
+- [x] **JL-019 — Тесты `CourseSnapshot`.**
+- [x] **JL-020 — Тесты `CourseState`.**
+- [x] **JL-021 — Тесты `PcEquipmentSnapshot`.**
+- [x] **JL-022 — Тесты `PcEquipmentState`, часть 1.**
+- [x] **JL-023 — Тесты `PcEquipmentState`, часть 2.**
+- [x] **JL-024 — Тесты `HousingSnapshot`.**
+- [x] **JL-025 — Тесты `SoftwareState`.**
+- [x] **JL-026 — Тесты `TransportDefinition`.**
+- [x] **JL-027 — Тесты `TransportSnapshot`.**
+- [x] **JL-028 — Тесты `TransportState`.**
+- [x] **JL-029 — Тесты `RequirementContext`.**
+- [x] **JL-030 — Тесты `RequirementEvaluator`.**
+- [x] **JL-031 — Тесты `GameState`.**
+- [x] **JL-032 — Тесты `GameStateSnapshot`.**
+- [x] **JL-033 — Тесты `GameCalendar`.**
+- [x] **JL-034 — Тесты `AdRewardCommandHandler`.**
+- [x] **JL-035 — Тесты `AutoSaveCommandService`, часть 1.**
+- [x] **JL-036 — Тесты `AutoSaveCommandService`, часть 2.**
+- [x] **JL-037 — Тесты `AutoSaveCommandService`, часть 3.**
+- [x] **JL-038 — Тесты `AutoSaveCommandService`, часть 4.**
+- [x] **JL-039 — Тесты `AutoSaveCommandService`, часть 5.**
+- [x] **JL-040 — Тесты `AutoSaveCommandService`, часть 6.**
+- [x] **JL-041 — Тесты `AutoSaveCommandService`, часть 7.**
+- [x] **JL-042 — Тесты `AutoSaveCommandService`, часть 8.**
+- [x] **JL-043 — Тесты `AutoSaveCommandService`, часть 9.**
 - [ ] `Junie Lite / Luna` **JL-044 — Тесты `BankTransferCommandHandler`.**
   Код: `Assets/_Project/Runtime/Application/Commands/BankTransferCommandHandler.cs`. Тесты: `BankTransferTests.cs`.
   Отказы: конструктор `BankTransferCommandHandler(GameState state, OperationLedger ledger)`: `state == null` → `ArgumentNullException`.
@@ -509,10 +405,6 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - После тасок «Тесты» собрать названные Junie Lite недостижимые проверки. Лишнюю удалить, если то же условие уже проверяет вызывающий тип.
   - **Приёмка:** EditMode проходит, каждая удалённая проверка названа в ответе.
 - [x] **X07 — Подсказка ведёт к новому рангу**
-  - Главная кнопка советует работу, еду и отдых, но не нужный для ранга курс или деталь, поэтому новичок упирается в «нужен курс». Решить вместе с A15.03, сначала GDD §2.
-  - **Приёмка:** тест проходит от старта до второго ранга, нажимая только главную кнопку.
-  - **Сделано 23.12.2026:** рекомендация ведёт к курсу и деталям, выбирает длинную смену при равной оплате и не предлагает учёбу без энергии. Тесты
-    `RoomRecommendationPathTests` и `Room_PrimaryButtonAloneReachesJunior` добавлены; EditMode 903/903, PlayMode 96/96.
 - [ ] `Opus / Astra` **X08 — Подсказка к рангу 10**
   - Для ранга 10 нужна победа в турнире, но главная кнопка бесконечно советует работу. Решить, когда вести игрока к турниру, сначала GDD §11.
   - **Приёмка:** `RoomRecommendationPathTests` доходит до ранга 10 с настоящим турниром, без отказов и выданных наград.
@@ -621,28 +513,16 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Зафиксирован объём аналога; неизвестные параметры не выдаются за оригинальные.
 
 - [x] **A00.01 — Инвентаризация референса**
-  - Сопоставить скриншот и архивные описания с перечнем функций GDD §1; отметить источник каждой механики.
-  - **Приёмка:** REFERENCE.md содержит матрицу «подтверждено / предположение / неизвестно» по всем шести вкладкам.
 
 - [x] **A00.02 — Проверка доступной версии**
-  - При наличии законно доступной копии записать переходы, требования и результаты действий; иначе отметить недоступность.
-  - **Приёмка:** Есть таблица наблюдений либо явно указан блокер; никаких чужих ассетов или кода в проекте.
 
 - [x] **A00.03 — Фиксация отличий**
-  - Описать свои валюту, шкалы сытости/энергии и пошаговое время; согласовать расхождения с наблюдениями.
-  - **Приёмка:** Каждое отличие имеет причину и ссылку на раздел GDD.
 
 - [x] **A00.04 — Матрица полноты Classic**
-  - Перечислить 10 рангов, 21 заказ, 9 бизнесов, 10 машин, 10 жилья, 4 образования, банк, ПК, ПО, турнир.
-  - **Приёмка:** Для каждой функции указан будущий эпик и способ проверки.
 
 - [x] **A00.05 — Правила использования контента**
-  - Задать собственные тексты, названия, иконки и лицензии.
-  - **Приёмка:** В реестре ассетов записаны происхождение и условия использования; чужой APK не включён.
 
 - [x] **A00.06 — Зафиксировать порядок реализации**
-  - Создать план A0–A4 с блокировкой расширений B до приёмки A4.
-  - **Приёмка:** AGENTS.md запрещает начинать B при незакрытом A4 и D до завершения C6 и требует проверяемый результат каждой задачи.
 
 
 ## A01 — Каркас Unity и архитектура
@@ -654,28 +534,16 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Пустой проект собирается, направление зависимостей проверено.
 
 - [x] **A01.01 — Настройка репозитория**
-  - Выбрать поддерживаемую версию Unity по текущим проектам, закрепить Editor и пакеты; настроить Git и ignore.
-  - **Приёмка:** После чистого clone проект открывается без ошибок; Library и сборки не отслеживаются.
 
 - [x] **A01.02 — Структура Assets**
-  - Создать Gameplay, Application, Infrastructure, Presentation, Bootstrap, Content, Art, Audio, UI, Scenes, Settings, Editor, Tests согласно GDD §12.
-  - **Приёмка:** Нет отдельного Domain; скелет и назначение папок записаны в PROJECT_STRUCTURE.md.
 
 - [x] **A01.03 — Ассембли слоёв**
-  - Создать asmdef на уровне основных слоёв и тестов; Gameplay без UnityEngine.
-  - **Приёмка:** Компиляция проходит, тест зависимостей запрещает ссылки Gameplay на SDK/UI.
 
 - [x] **A01.04 — Аудит UnityTemplates**
-  - Проверить доступные версии CSV, Localization, Save/Load, Tutorial, Tween, Input, Pause и Web/Android совместимость.
-  - **Приёмка:** Таблица модулей с решением reuse/adapt/omit, версиями и причинами; нет выдуманных API.
 
 - [x] **A01.05 — Composition Root**
-  - Настроить RD.DependencyInjection в Bootstrap; зарегистрировать сервисы сессионного состояния и порты.
-  - **Приёмка:** Запуск Main сцены создаёт одну сессию; повторный запуск не дублирует подписки.
 
 - [x] **A01.06 — Документация кода**
-  - Создать ARCHITECTURE.md, CODING_GUIDELINES.md, SIMULATION.md; уточнить правила AGENTS.md.
-  - **Приёмка:** Описаны зависимости, владение состоянием, обработка ошибок, тесты и команды сборки.
 
 - [ ] `Sonnet / Sol` **A01.07 — Проверка UI Toolkit**
   - Сделать минимальный экран с кнопкой, списком и текстом для Android, Web и Windows.
@@ -696,36 +564,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Каталоги загружаются и проходят проверку до запуска игры.
 
 - [x] **A02.01 — Стабильные идентификаторы**
-  - Определить соглашение ID для actions, careers, items, courses, businesses, localization.
-  - **Приёмка:** Переименование отображаемой строки не меняет ID и сохранение.
 
 - [x] **A02.02 — Типизированные определения**
-  - Создать определения действий, требований, эффектов и каталогов A с неизменяемыми runtime-данными.
-  - **Приёмка:** Некорректные ссылки не попадают в runtime; UI не изменяет определения.
 
 - [x] **A02.03 — Импорт плоских таблиц**
-  - Подключить подходящий CSV-модуль; создать шаблоны и примеры строк.
-  - **Приёмка:** Импорт корректно читает UTF-8, кавычки, разделители и числовые поля независимо от локали.
 
 - [x] **A02.04 — Вложенные данные**
-  - Выбрать JSON или ScriptableObject для составных требований и пресетов ПК.
-  - **Приёмка:** Экспорт/импорт сохраняет все вложенные значения; ошибочная структура даёт понятный отчёт.
 
 - [x] **A02.05 — Валидатор каталогов**
-  - Проверять дубликаты ID, ссылки, отрицательные цены, длительности и диапазоны.
-  - **Приёмка:** Тестовые повреждённые записи отклоняются с ID и именем поля.
 
 - [x] **A02.06 — Валидатор графа прогрессии**
-  - Проверять недостижимые требования и циклы курсов, рангов, оборудования.
-  - **Приёмка:** Намеренно созданная циклическая блокировка обнаружена до запуска.
 
 - [x] **A02.07 — Версии контента**
-  - Ввести contentVersion и отчёт изменений ID; отделить баланс от исходников.
-  - **Приёмка:** Изменение цены не требует изменения кода; удалённый ID отмечается как миграция.
 
 - [x] **A02.08 — Editor-инструмент**
-  - Добавить команду импорта и общей валидации перед сборкой.
-  - **Приёмка:** Ошибка каталога останавливает сборку, отчёт показывает путь и строку.
 
 
 ## A03 — Состояние персонажа и время
@@ -737,36 +589,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Чистая модель воспроизводима без сцены Unity.
 
 - [x] **A03.01 — Начальное состояние**
-  - Создать CharacterState: $150, 0 XP, карма 0, сытость 80, энергия 85; день 1 08:00.
-  - **Приёмка:** Новая игра получает значения GDD §3 из конфигурации, а не из UI.
 
 - [x] **A03.02 — Игровые часы**
-  - Хранить целые минуты, вычислять день, час и игровые месяцы; зафиксировать календарь.
-  - **Приёмка:** Переход через полночь и несколько месяцев выдаёт корректные границы периода.
 
 - [x] **A03.03 — Сытость**
-  - Уменьшать на 3 пункта/час с дробным остатком и ограничением 0–100.
-  - **Приёмка:** Два действия по 30 мин эквивалентны одному часу; дробный остаток сохраняется.
 
 - [x] **A03.04 — Энергия**
-  - Применять стоимость работы/учёбы и восстановление; ограничить 0–100.
-  - **Приёмка:** Отдых не переполняет шкалу; действие с недостаточной энергией не выполняется.
 
 - [x] **A03.05 — IT-опыт**
-  - Хранить неотрицательный накопительный XP, единый расчёт наград.
-  - **Приёмка:** Отрицательная награда отвергается; большие значения не переполняют тип.
 
 - [x] **A03.06 — Карма и статус**
-  - Реализовать диапазон −100…100 и пять статусов GDD.
-  - **Приёмка:** Тесты проверяют границы −30, −1, 0, 29, 30, 69, 70.
 
 - [x] **A03.07 — Требования к состоянию**
-  - Блокировать тяжёлую работу при сытости ниже 20 или энергии ниже 15.
-  - **Приёмка:** На граничных значениях поведение однозначно; базовая помощь остаётся доступной.
 
 - [x] **A03.08 — Случайность и журнал**
-  - Создать seed/RNG state и простой журнал результатов команд.
-  - **Приёмка:** Одинаковые seed и команды дают одинаковые результаты; UI не потребляет игровой RNG.
 
 
 ## A04 — Действия и кошелёк
@@ -778,36 +614,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Один цикл работа → еда → сон → обучение выполняется атомарно.
 
 - [x] **A04.01 — Денежный тип**
-  - Хранить деньги целыми центами, определить округление и безопасную арифметику.
-  - **Приёмка:** Нельзя создать отрицательный остаток или потерять цент при серии покупок.
 
 - [x] **A04.02 — Проверка требований**
-  - Реализовать проверки XP, денег, состояния, предметов, курсов и ранга с причиной отказа.
-  - **Приёмка:** Недоступная команда возвращает код причины без изменения состояния.
 
 - [x] **A04.03 — Обработчик действий**
-  - Определить команду по actionId и длительности; применять эффекты в порядке GDD §7.
-  - **Приёмка:** Успешная команда меняет время и ресурсы один раз; отрицательное время отвергается.
 
 - [x] **A04.04 — Атомарность**
-  - Подготовить изменения до commit, откатывать неуспешную команду.
-  - **Приёмка:** Искусственная ошибка в эффекте не списывает деньги и не продвигает часы.
 
 - [x] **A04.05 — Защита от повторов**
-  - Добавить идентификатор операции и блокировку повторного запуска из UI.
-  - **Приёмка:** Двойной tap или повтор команды не начисляет двойную награду.
 
 - [x] **A04.06 — Формула дохода**
-  - Вынести множители ПК, навыков и состояния; ограничить суммарный множитель 2,0.
-  - **Приёмка:** Тесты на минимум/максимум и округление совпадают с GDD; в A навык — базовый модификатор.
 
 - [x] **A04.07 — Первые шесть действий**
-  - Наполнить заказ $12, учёбу, еду $5, отдых, сон, развлечение значениями GDD §3.
-  - **Приёмка:** Вертикальный тест подтверждает стоимость, XP, время и изменение потребностей.
 
 - [x] **A04.08 — Запросы для UI**
-  - Возвращать read-only snapshot, список действий и прогноз результата.
-  - **Приёмка:** UI не вычисляет деньги/XP самостоятельно; прогноз совпадает с commit без случайного эффекта.
 
 
 ## A05 — Сохранения и сессия
@@ -819,36 +639,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Игровой прогресс переживает перезапуск, сбой записи и обновление.
 
 - [x] **A05.01 — DTO сохранения**
-  - Описать SaveData с schemaVersion, contentVersion, seed/RNG, clock, character, wallet и данными A.
-  - **Приёмка:** Round-trip сохраняет все поля, включая остаток сытости; формат не зависит от MonoBehaviour.
 
 - [x] **A05.02 — Порт сохранений**
-  - Определить операции load/save/backup/delete и результат ошибки.
-  - **Приёмка:** In-memory адаптер тестируется отдельно от платформенных файлов.
 
 - [x] **A05.03 — Атомарная запись**
-  - Реализовать запись во временное место и замену основного файла на поддерживаемых платформах.
-  - **Приёмка:** Прерванная запись оставляет последний целый сейв; резерв не уничтожается.
 
 - [x] **A05.04 — Восстановление**
-  - Проверять схему и данные при чтении; предложить резерв при повреждении.
-  - **Приёмка:** Повреждённый JSON не вызывает бесконечного старта и не стирается без подтверждения.
 
 - [x] **A05.05 — Автосохранение**
-  - Сохранять после успешной команды; определить поведение при ошибке записи.
-  - **Приёмка:** Игрок видит предупреждение, повтор save не дублирует награду; неуспешная команда не записана.
 
 - [x] **A05.06 — Web-адаптер**
-  - Подключить браузерное хранилище и проверяемое подтверждение записи.
-  - **Приёмка:** Reload после подтверждённой записи восстанавливает состояние; quota/error отображается.
 
 - [x] **A05.07 — Миграции**
-  - Ввести цепочку schemaVersion N→N+1, тестовые фикстуры старых сейвов.
-  - **Приёмка:** Миграция идемпотентна на актуальной версии, неизвестная новая версия не перезаписывается.
 
 - [x] **A05.08 — Управление сессией**
-  - Создать New/Continue/Reset с подтверждением сброса и корректной выгрузкой подписок.
-  - **Приёмка:** Новая игра начинается с заданных параметров; Continue не повторяет месячные начисления.
 
 
 ## A06 — Оболочка и профиль
@@ -860,36 +664,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Шесть вкладок и рабочий вертикальный срез доступны игроку.
 
 - [x] **A06.01 — UI-токены**
-  - Определить графитово-синюю палитру, акценты, типографику, отступы и состояния элементов.
-  - **Приёмка:** Общие USS-токены применяются на всех экранах; предупреждения имеют текст/иконку.
 
 - [x] **A06.02 — Корневой layout**
-  - Создать верхнюю панель денег/времени, область контента и шесть вкладок из GDD.
-  - **Приёмка:** Переходы не меняют игровое время; активная вкладка выделена.
 
 - [x] **A06.03 — Адаптивная навигация**
-  - На телефоне компактная горизонтальная навигация под фиксированной верхней панелью, на широком экране боковая; выбрать breakpoint тестами.
-  - **Приёмка:** При изменении размера активный экран и состояние сохраняются.
 
 - [x] **A06.04 — Профиль**
-  - Показать XP, ранг, карму/статус, деньги, сытость и энергию.
-  - **Приёмка:** После команды все значения обновляются из одного snapshot; шкалы не выходят за пределы.
 
 - [x] **A06.05 — Карточка действия**
-  - Создать общую карточку с временем, ценой/доходом, эффектами, требованиями и причиной блокировки.
-  - **Приёмка:** Недоступная кнопка объясняет условие; доступная выполняет одну команду.
 
 - [x] **A06.06 — Обратная связь**
-  - Отображать изменения денег/XP, toast ошибок и короткую анимацию.
-  - **Приёмка:** Быстрые последовательные действия не оставляют устаревшие значения и не блокируют ввод.
 
 - [x] **A06.07 — Меню и настройки**
-  - Добавить Continue/New Game, язык, звук, вибрацию и подтверждение сброса.
-  - **Приёмка:** Настройки сохраняются отдельно; сброс игры не сбрасывает язык.
 
 - [x] **A06.08 — Вертикальный срез**
-  - Связать профиль с работой, учёбой, едой, сном, разовым апгрейдом ПК и сохранением.
-  - **Приёмка:** Новый игрок зарабатывает и покупает `classic.preset.2` за 25 000 центов, повторная/недоступная покупка не меняет состояние, выполняет учёбу, еду и сон, затем после закрытия и Continue получает тот же снимок, включая рейтинг ПК.
 
 
 ## A07 — Карьера и подработки Classic
@@ -901,36 +689,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Десять рангов и 21 подработка доступны по условиям.
 
 - [x] **A07.01 — Каталог рангов**
-  - Внести десять ступеней от Новичка до IT Expert, XP 0…12 000 и оплату $8…200/ч.
-  - **Приёмка:** Все пороги и требования сверены с GDD §4, включая ПК 4 и турнир для Expert.
 
 - [x] **A07.02 — Повышение**
-  - Реализовать отдельную команду повышения с требованиями XP, ПК, образования, кармы.
-  - **Приёмка:** Нельзя перескочить закрытый ранг; неуспешное повышение не расходует ресурсы.
 
 - [x] **A07.03 — Рабочие блоки**
-  - Добавить 1/2/4 часа работы с оплатой сразу, расходом состояния и XP.
-  - **Приёмка:** Выплата зависит от выбранного ранга и длительности; блок с недостатком ресурсов отказан до commit.
 
 - [x] **A07.04 — Каталог заказов I**
-  - Создать семь ранних заказов GDD §4: ввод данных, настройка ПК, установка ПО, файлы, обновление, таблица, скрипт.
-  - **Приёмка:** Все 7 доступны по достижимым условиям; заданы деньги, XP, время и энергия.
 
 - [x] **A07.05 — Каталог заказов II**
-  - Создать семь средних заказов: багфикс, сайт, бот, тестирование, БД, модуль, сервер.
-  - **Приёмка:** Нужные ПО/курсы/ПК реально открывают заказы; все 7 выполняются тестовым персонажем.
 
 - [x] **A07.06 — Каталог заказов III**
-  - Создать семь поздних заказов: API, оптимизация, интеграция, аудит, миграция, прототип, консультация.
-  - **Приёмка:** Все 21 ID уникальны; задания описаны как игровая абстракция.
 
 - [x] **A07.07 — Экран работы**
-  - Показать текущий ранг, следующее повышение и список заказов; добавить фильтр доступности.
-  - **Приёмка:** Карьера доступна за 1–2 нажатия с профиля; требования видны до выполнения.
 
 - [x] **A07.08 — Тест прогрессии**
-  - Проверить путь от ранга 1 до 10 с реальными курсами, покупками и турниром.
-  - **Приёмка:** Нет недостижимых условий; тест не выдаёт XP или деньги через debug-команды.
 
 
 ## A08 — ПК, программы и покупки
@@ -942,36 +714,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Апгрейды дают измеримый эффект и открывают задания.
 
 - [x] **A08.01 — Модель слотов**
-  - Добавить CPU, GPU, RAM, SSD, монитор и интернет; один активный предмет на слот.
-  - **Приёмка:** Предмет другого слота не экипируется; повторная покупка не дублирует бонус.
 
 - [x] **A08.02 — Каталог компонентов**
-  - Заполнить 4–6 уровней каждого из шести слотов с ценами и рейтингом.
-  - **Приёмка:** 24–36 записей валидны; последовательность апгрейдов достижима.
 
 - [x] **A08.03 — Рейтинг ПК**
-  - Задать веса слотов и расчёт рейтинга; привязать к требованиям и множителю дохода.
-  - **Приёмка:** Замена компонента меняет рейтинг предсказуемо, множитель не выше 1,5.
 
 - [x] **A08.04 — Комплекты ПК**
-  - Внести Старый, Офисный, Рабочий, Workstation, Pro Workstation с целевыми рейтингами 10/25/50/85/120.
-  - **Приёмка:** Пресет заменяет слоты атомарно и не добавляет бонус поверх них.
 
 - [x] **A08.05 — Покупка и продажа**
-  - Списывать стоимость, заменять предмет; продажа старого — 40% исходной цены.
-  - **Приёмка:** Покупка при недостатке денег не меняет инвентарь; цикл купил/продал убыточен.
 
 - [x] **A08.06 — Каталог ПО**
-  - Добавить IDE, редактор, тестирование, графику и серверный набор; однократная лицензия.
-  - **Приёмка:** Каждая категория открывает минимум одно действие; повторная покупка заблокирована.
 
 - [x] **A08.07 — Экран компьютера**
-  - Показать слоты, рейтинг, сравнение текущего и нового предмета, цену и чистую стоимость.
-  - **Приёмка:** Прогноз покупки совпадает с изменением рейтинга и кошелька.
 
 - [x] **A08.08 — Экран программ**
-  - Показать купленное ПО, доступность и связанные заказы.
-  - **Приёмка:** После покупки карточка обновляется; сохранение восстанавливает лицензии.
 
 
 ## A09 — Курсы и образование
@@ -983,32 +739,18 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Четыре образования и минимум десять курсов участвуют в рангах.
 
 - [x] **A09.01 — Каталог образования**
-  - Добавить самоучку, техникум, бакалавриат, магистратуру с ценой и длительностью.
-  - **Приёмка:** Уровни не пропускаются в обход требований; стартовое образование явно определено.
 
 - [x] **A09.02 — Каталог курсов**
-  - Внести основы, C#, C++, Python, JS, SQL, алгоритмы, сети, тестирование, управление.
-  - **Приёмка:** Минимум 10 записей; требования рангов используют существующие ID.
 
 - [x] **A09.03 — Покупка курса**
-  - Хранить купленные курсы отдельно от завершённых; списать оплату единожды.
-  - **Приёмка:** Двойной tap и перезагрузка не списывают цену повторно.
 
 - [x] **A09.04 — Учебные блоки**
-  - Хранить остаток минут, расход энергии, начислять обычный XP по правилам.
-  - **Приёмка:** Последний блок не превышает остаток; прогресс переживает reload.
 
 - [x] **A09.05 — Завершение курса**
-  - Выдать разовую награду и флаг квалификации; открыть связанные ранги/заказы.
-  - **Приёмка:** Повторное завершение не выдаёт награду; повышение становится доступно.
 
 - [x] **A09.06 — Экран обучения**
-  - Показать образование, курсы, фильтры купленных/доступных, прогресс и требования.
-  - **Приёмка:** Из карточки можно продолжить обучение; игрок видит, зачем нужен курс.
 
 - [x] **A09.07 — Связь с карьерой**
-  - Проверить соответствие «основы», «язык 1/2», «курс 2», «управление» конкретным ID.
-  - **Приёмка:** Все 10 рангов проходимы; неоднозначные требования описаны в баланс-файле.
 
 
 ## A10 — Банк и периодические расчёты
@@ -1020,32 +762,18 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Депозит и месячные начисления не допускают повторной выплаты.
 
 - [x] **A10.01 — Модель счёта**
-  - Создать отдельный кошелёк и депозит, хранить минимальный остаток текущего месяца.
-  - **Приёмка:** Оба счёта неотрицательны; снятие уменьшает зафиксированный минимум.
 
 - [x] **A10.02 — Переводы**
-  - Реализовать внесение/снятие суммы и «всё», валидацию ввода в центах.
-  - **Приёмка:** Сумма двух счетов при переводе неизменна; неверный ввод отвергается.
 
 - [x] **A10.03 — Месячный процент**
-  - Начислять 0,5% минимального остатка, максимум $1000 за месяц.
-  - **Приёмка:** Повтор перевода и повторная загрузка не увеличивают выплату; нулевой минимум даёт ноль.
 
 - [x] **A10.04 — Планировщик периодов**
-  - Обрабатывать границы суток/месяцев при длинных действиях в хронологическом порядке.
-  - **Приёмка:** При пересечении 3 месяцев каждое начисление происходит ровно один раз.
 
 - [x] **A10.05 — Журнал финансов**
-  - Записывать тип, сумму, время и ID операции; отображать движение денег.
-  - **Приёмка:** Изменение баланса объяснимо по записям; старый журнал ограничен по размеру.
 
 - [x] **A10.06 — Экран банка**
-  - Показать баланс, депозит, текущий минимум, прогноз процента, дату начисления.
-  - **Приёмка:** Прогноз учитывает лимит и корректно меняется после снятия.
 
 - [x] **A10.07 — Тесты периодов**
-  - Проверить сохранение на границе месяца, перенос нескольких периодов, пустой и крупный депозит.
-  - **Приёмка:** Фикстуры подтверждают отсутствие удвоенных начислений и переполнений.
 
 
 ## A11 — Еда, отдых, развлечения
@@ -1057,32 +785,18 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Восстановление доступно всегда, даже при нулевом кошельке.
 
 - [x] **A11.01 — Каталог еды**
-  - Создать 8 блюд с ценой, временем и восстановлением сытости.
-  - **Приёмка:** Дешёвая еда доступна в ранней игре; все значения находятся в каталоге.
 
 - [x] **A11.02 — Каталог отдыха**
-  - Создать 6 способов отдыха, включая бесплатные отдых и сон.
-  - **Приёмка:** Минимум один способ доступен при энергии 0 и деньгах 0.
 
 - [x] **A11.03 — Развлечения**
-  - Добавить игры, прогулку, кино, юмор как отдельные действия; в A только эффекты энергии.
-  - **Приёмка:** Нет скрытого настроения до B; тексты оригинальные и локализованы.
 
 - [x] **A11.04 — Аварийная помощь**
-  - При нужде разрешить бесплатную еду +15 за 60 минут.
-  - **Приёмка:** Из состояния 0 денег/0 сытости/0 энергии можно вернуться к работе без рекламы.
 
 - [x] **A11.05 — Экраны отдыха**
-  - Список еды и отдыха с ценой, временем и ожидаемым восстановлением.
-  - **Приёмка:** Игрок видит реальный эффект с учётом расхода времени; недоступные покупки объяснены.
 
 - [x] **A11.06 — Быстрые действия профиля**
-  - Добавить доступ к еде и сну без перехода по нескольким меню.
-  - **Приёмка:** Из профиля восстановление выполняется максимум за два нажатия.
 
 - [x] **A11.07 — Проверка потребностей**
-  - Прогнать действия на границах 0, 15, 20, 100 и длинный сон.
-  - **Приёмка:** Нет отрицательных значений, неожиданного переполнения или необратимого тупика.
 
 
 ## A12 — Турниры и правовая репутация
@@ -1094,36 +808,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Турнирная победа открывает Expert; карма имеет понятные последствия.
 
 - [x] **A12.01 — Банк вопросов**
-  - Создать минимум 30 оригинальных IT-вопросов с 3 сложностями и объяснениями.
-  - **Приёмка:** У каждого ровно один правильный ответ, стабильный ID и локализация EN/UK/RU.
 
 - [x] **A12.02 — Генератор турнира**
-  - Выбирать 5 разных вопросов нужной сложности по seed.
-  - **Приёмка:** Одинаковый seed воспроизводит набор; отсутствуют дубликаты.
 
 - [x] **A12.03 — Прохождение турнира**
-  - Реализовать ответы, результат 4/5 для победы, награду XP/деньги.
-  - **Приёмка:** 3/5 не даёт победу; 4/5 фиксирует требование ранга Expert.
 
 - [x] **A12.04 — Cooldown**
-  - Наградной повтор раз в 7 игровых дней; тренировка без выплат.
-  - **Приёмка:** Перезагрузка и тренировка не сбрасывают ограничение; награда выдаётся один раз.
 
 - [x] **A12.05 — Репутационные эффекты**
-  - Добавить конфигурируемые изменения кармы через честные/сомнительные игровые решения.
-  - **Приёмка:** Карма влияет на заданные требования; реальные инструкции нарушения закона отсутствуют.
 
 - [x] **A12.06 — Интерфейс турнира**
-  - Показать вопрос, прогресс, результат, награду и время до следующего турнира.
-  - **Приёмка:** Выход или возврат не даёт повторной выплаты; причина блокировки видна.
 
 - [x] **A12.07 — Сохранение турнира**
-  - Сохранять результат, cooldown и активную попытку либо явно отменять её без выплаты.
-  - **Приёмка:** Закрытие игры во время турнира не выдаёт награду и не ломает следующий запуск.
 
 - [x] **A12.08 — Долговечность идемпотентности наград**
-  - Не связывать защиту повторной выдачи награды с ограниченной длиной финансового журнала.
-  - **Приёмка:** Повтор успешной команды с тем же `operationId` после перезапуска и более 256 последующих финансовых операций не выдаёт награду повторно; старые сохранения мигрируют.
 
 
 ## A13 — Жильё и транспорт
@@ -1135,36 +833,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Десять видов жилья и десять машин/транспорта включены в цикл.
 
 - [x] **A13.01 — Каталог жилья**
-  - Внести все 10 позиций GDD §6 от комнаты у семьи до особняка; отделить аренду от покупки.
-  - **Приёмка:** Цены/тип владения соответствуют стартовому балансу GDD; бесплатный вариант доступен.
 
 - [x] **A13.02 — Аренда**
-  - Хранить активное жильё, дату оплаты, месячные обязательства и смену адреса.
-  - **Приёмка:** Неоплата переводит в базовое жильё; кошелёк не уходит в минус.
 
 - [x] **A13.03 — Покупка недвижимости**
-  - Владение и активное жильё хранить отдельно; подтверждать крупную покупку.
-  - **Приёмка:** Нельзя купить дважды один уникальный объект; отмена не списывает деньги.
 
 - [x] **A13.04 — Комфорт**
-  - Задать влияние жилья на отдых, ограничить бонусы.
-  - **Приёмка:** Улучшение жилья сокращает рутину; бонус не применяется дважды.
 
 - [x] **A13.05 — Каталог транспорта**
-  - Добавить 10 позиций от велосипеда до коллекционного автомобиля с ценой и эффектом.
-  - **Приёмка:** Все 10 имеют уникальные ID; активен один транспорт.
 
 - [x] **A13.06 — Эффект транспорта**
-  - Сокращать время только действий с поездкой, задать минимальную длительность.
-  - **Приёмка:** Сон и удалённая работа не ускоряются транспортом; время положительно.
 
 - [x] **A13.07 — Продажа и обслуживание**
-  - Реализовать собственные коэффициенты продажи и расходы в конфиге.
-  - **Приёмка:** Цикл покупки/продажи не прибыльный; месячные расходы начисляются один раз.
 
 - [x] **A13.08 — Интерфейс имущества**
-  - Показать владение, активный предмет, ежемесячные расходы и сравнение.
-  - **Приёмка:** После смены жилья/транспорта эффект и финансовый прогноз обновлены.
 
 
 ## A14 — Пассивный бизнес и корпорация
@@ -1176,36 +858,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Девять бизнесов, улучшения и цель корпорации доступны без серверов.
 
 - [x] **A14.01 — Каталог бизнеса**
-  - Внести ремонт ПК, интернет-магазин, веб-студию, хостинг, агентство, игровую студию, SaaS, техфирму, дата-центр.
-  - **Приёмка:** 9 записей, цены $1k…$500k и условия открытия по GDD §6.
 
 - [x] **A14.02 — Приобретение**
-  - Создать BusinessState с ID, уровнем, владельцем и моментом приобретения.
-  - **Приёмка:** Покупка списывает цену один раз; владение сохраняется.
 
 - [x] **A14.03 — Доход и расходы**
-  - Настроить периодические начисления с целевой чистой доходностью 3–7% в месяц.
-  - **Приёмка:** Прогон периода совпадает с отчётом; до покупки доход не начисляется.
 
 - [x] **A14.04 — Апгрейды бизнеса**
-  - Добавить ограниченные уровни и стоимость улучшения; описать риск.
-  - **Приёмка:** Максимальный уровень блокирует покупку; прибыль ограничена конфигом.
 
 - [x] **A14.05 — Корпорация**
-  - Проверять наличие 3 бизнесов и капитал $1 млн; определить состав капитала в SIMULATION.md.
-  - **Приёмка:** Команда открытия работает на точной границе; повтор не выдаёт награду.
 
 - [x] **A14.06 — Экран бизнеса**
-  - Показать входную цену, доход, расходы, уровень, окупаемость и требования.
-  - **Приёмка:** Прогноз учитывает обслуживание; не обещает доход в закрытой игре.
 
 - [x] **A14.07 — Пассивные начисления**
-  - Интегрировать бизнес в игровой планировщик; определить порядок банка, аренды и бизнеса.
-  - **Приёмка:** Один длинный и несколько коротких периодов дают эквивалентный результат при равных условиях.
 
 - [x] **A14.08 — Проверка поздней игры**
-  - Пройти путь до первого бизнеса и корпорации ускоренным тестом без ручного добавления денег.
-  - **Приёмка:** Есть отчёт о времени, кликах и доходе; при недостижимости открыт блокирующий балансный дефект.
 
 
 ## A15 — Баланс и наполнение Classic
@@ -1217,29 +883,16 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  Контент полон; цель 2–4 часа проверена, а не объявлена достигнутой.
 
 - [x] **A15.01 — Аудит количества**
-  - Сверить каталоги с матрицей A00: ранги, заказы, бизнесы, машины, жильё, образование, курсы, вопросы, слоты.
-  - **Приёмка:** Отчёт показывает фактические числа и отсутствующие записи; нулевые заглушки запрещены.
 
 - [x] **A15.02 — Симулятор стратегий**
-  - Реализовать headless runner для работы/курсов/апгрейдов/бизнеса с фиксированными seed.
-  - **Приёмка:** Минимум 3 стратегии: работа, подработки, инвестиции; одинаковый seed воспроизводим.
 
 - [x] **A15.03 — Темп первых минут**
-  - Измерить первый заказ, еду, ранг и покупку оборудования по GDD §2.
-  - **Приёмка:** Ручной тест фиксирует реальные минуты и число нажатий; отклонения заведены задачами.
-  - **Решение (23.12.2026):** агент проходит первые минуты сам и записывает нажатия и время; отклонения от GDD §2 заводит задачами. Замер на живом игроке — вместе с отзывами закрытого теста.
-  - **Замер 23.12.2026, только главная кнопка:** первый заказ — нажатие 1, курс — 5, ранг 2 — 8, ранг 3 — 14, еда — 18, оборудование — 22,
-    Junior — 56, ранг 9 — 433. Отклонения: X08–X10.
-  - **Время в игре, автоматические нажатия без пауз на чтение:** первый заказ — 0,5 с, курс — 2,7 с, ранг 2 — 5,3 с, ранг 3 — 9,1 с, еда — 11,5 с,
-    оборудование — 14 с, Junior — 35,4 с. Это нижняя граница, а не время живого игрока: до 15 минут из GDD §7 не хватает около 15 с раздумий на каждое нажатие.
 
 - [ ] `Opus / Astra` **A15.04 — Темп поздней игры**
   - Измерить достижение Expert, первого бизнеса и корпорации.
   - **Приёмка:** Цель полного цикла 2–4 часа активной игры проверена; капитал $1 млн не предполагается достижимым без теста.
 
 - [x] **A15.05 — Проверка эксплойтов**
-  - Прогнать банк, перепродажу, повтор команд, курсов, турниров и перезапуск.
-  - **Приёмка:** Ни один тест не создаёт деньги или XP из повторной операции.
 
 - [ ] `Opus / Astra` **A15.06 — Перебалансировка**
   - Менять XP/цены/доходы пакетно в Content/Balance, вести журнал до/после.
@@ -1260,8 +913,6 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 Результат эпика:  A4 завершён только после сборок и прохождения полного чек-листа.
 
 - [x] **A16.01 — Таблицы локализации**
-  - Вынести UI и контент в EN/UK/RU, подключить существующий модуль после аудита.
-  - **Приёмка:** Нет отсутствующих ключей; переключение языка не меняет идентификаторы.
 
 - [ ] `Sonnet / Sol` **A16.02 — Форматирование**
   - Проверить числа, валюту, время, множественные формы и длинные строки.
@@ -3302,12 +2953,8 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Вход UI:** —
 
 - [x] **UI-A01.01 — Сверить референс**
-  - Реализация: Зафиксировать шесть вкладок, порядок и доступные действия по скриншоту и REFERENCE.md; отметить предположения.
-  - **Приёмка:** Матрица вкладок с подтверждёнными и неизвестными деталями, согласованная с A00.
 
 - [x] **UI-A01.02 — Аудит UnityTemplates**
-  - Реализация: Проверить UI, Localization, Input, Tween, Tutorial, Pause и Save/Load; указать реальные API и версии.
-  - **Приёмка:** Отчёт о переиспользовании; нет дублирования существующих модулей.
 
 - [ ] `Sonnet / Sol` **UI-A01.03 — Проверка UI Toolkit**
   - Реализация: Собрать минимальный UXML/USS экран с кнопкой, кириллицей, списком и resize для трёх платформ.
@@ -3315,12 +2962,8 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Решение (23.12.2026):** закрывается той же проверкой, что A01.07.
 
 - [x] **UI-A01.04 — Wireframe Classic**
-  - Реализация: Разложить профиль, работу, ПК и банк на 320/390/1280 логических единицах.
-  - **Приёмка:** Есть схемы, читаемые суммы и 6 вкладок; работа достижима за 1–2 нажатия.
 
 - [x] **UI-A01.05 — Утвердить визуальные токены**
-  - Реализация: Сверить базовую палитру, размеры и шрифт со спецификацией; проверить контраст.
-  - **Приёмка:** Токены, лицензия шрифта, контраст и принятые изменения записаны.
 
 
 ## UI-A02 — Общие стили и компоненты
@@ -3329,28 +2972,16 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Вход UI:** UI-A01
 
 - [x] **UI-A02.01 — Структура UI-ассетов**
-  - Реализация: Создать только нужные Layouts/Components/Styles/PanelSettings в UI и код в Presentation.
-  - **Приёмка:** Пути согласованы с GDD; зависимости не идут из Gameplay в Unity.
 
 - [x] **UI-A02.02 — Базовый USS**
-  - Реализация: Реализовать семантические классы текста, цвета, spacing, surface и layout.
-  - **Приёмка:** Два тестовых экрана используют общие стили; нет копий palette в контроллерах.
 
 - [x] **UI-A02.03 — Кнопки и фокус**
-  - Реализация: Primary/secondary/destructive, disabled/busy, focus/pressed, touch targets.
-  - **Приёмка:** Один Enter или tap вызывает один обработчик; disabled не активируется.
 
 - [x] **UI-A02.04 — Карточки и заголовки**
-  - Реализация: Создать базовую карточку, StatTile, секцию, separator, значок статуса.
-  - **Приёмка:** Длинные EN/UK/RU строки и большие значения не обрезаны.
 
 - [x] **UI-A02.05 — Иконки и fallback**
-  - Реализация: Создать реестр иконок, fallback, единый размер и лицензионные сведения.
-  - **Приёмка:** Отсутствующий asset не ломает карточку; ошибка диагностируется.
 
 - [x] **UI-A02.06 — Шкалы потребностей**
-  - Реализация: W04, label, value/max, статус и направление хорошего значения.
-  - **Приёмка:** 0/100 и невалидное входное значение корректно отображаются; не менять доменные данные.
 
 
 ## UI-A03 — Binding, транзакции и жизненный цикл
@@ -3359,36 +2990,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Вход UI:** UI-A02
 
 - [x] **UI-A03.01 — UI projection contract**
-  - Реализация: Согласовать snapshot/revision, sessionId и DTO для header/профиля/действий.
-  - **Приёмка:** Нет прямой записи Gameplay или SaveData из Presentation.
 
 - [x] **UI-A03.02 — Lifecycle экрана**
-  - Реализация: Attach/Bind/Detach, освобождение обработчиков и запросов.
-  - **Приёмка:** После 50 переходов нет лишних подписок; поздний ответ другой жизни игнорируется.
 
 - [x] **UI-A03.03 — Карточка действия W05**
-  - Реализация: Вывести duration, reward, cost, effects и доступность из Query.
-  - **Приёмка:** Все поля соответствуют данным и обновляются после commit.
 
 - [x] **UI-A03.04 — Требования W06**
-  - Реализация: Текущее/необходимое, причина и ссылка на доступное решение.
-  - **Приёмка:** Заблокированная подработка показывает конкретный недостающий курс/ПК/состояние.
 
 - [x] **UI-A03.05 — Командный busy**
-  - Реализация: Уникальный requestId, блокировка конфликтующего повторного ввода, применение результата.
-  - **Приёмка:** Двойной tap и Enter не дублируют выплату; UI возвращается к ready.
 
 - [x] **UI-A03.06 — Результаты W14**
-  - Реализация: Delta денег/XP, предупреждение, ошибка, очередность toast.
-  - **Приёмка:** Отказ не рисует доход; header и профиль согласованы по revision.
 
 - [x] **UI-A03.07 — Диалоги W15**
-  - Реализация: Confirm/cancel, закрытие Back, восстановление фокуса, блокировка фона.
-  - **Приёмка:** Отмена не продвигает время; повтор confirm не исполняет команду дважды.
 
 - [x] **UI-A03.08 — Состояния W16/W23**
-  - Реализация: Busy, empty, retry, stale, error, locked и пояснение.
-  - **Приёмка:** Пустой каталог отличим от ошибки; retry не повторяет покупку автоматически.
 
 
 ## UI-A04 — Shell и навигация
@@ -3397,24 +3012,14 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Вход UI:** UI-A02,UI-A03
 
 - [x] **UI-A04.01 — Корневой layout**
-  - Реализация: Header, контентный scroll, шесть вкладок, modal host.
-  - **Приёмка:** На 390×844 вкладки и header остаются видимыми.
 
 - [x] **UI-A04.02 — Header W01**
-  - Реализация: Деньги и время из snapshot; длинная сумма с доступным полным значением.
-  - **Приёмка:** Время не меняется при навигации, значения совпадают с профилем.
 
 - [x] **UI-A04.03 — Route registry Classic**
-  - Реализация: Шесть устойчивых ID и дочерние страницы, NavItem active.
-  - **Приёмка:** Все вкладки доступны, без заглушек будущих режимов.
 
 - [x] **UI-A04.04 — История переходов**
-  - Реализация: Back/Esc/Android Back, возврат к корню, закрытие диалога первым.
-  - **Приёмка:** Нет циклического перехода, повторной команды и потери состояния.
 
 - [x] **UI-A04.05 — Compact/medium/wide**
-  - Реализация: Классы layout по доступной ширине, на wide вкладки сверху и контекстная панель справа вне профиля.
-  - **Приёмка:** Resize сохраняет активный route и scroll, не пересоздаёт сессию.
 
 - [ ] `Sonnet / Sol` **UI-A04.06 — Safe area и клавиатура**
   - Реализация: Учесть вырезы, системные панели и экранную клавиатуру.
@@ -3422,8 +3027,6 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - Блокер: поле перевода и подтверждение появятся в UI-A08.02; повторить мобильную приёмку после реализации формы.
 
 - [x] **UI-A04.07 — Состояние вкладок**
-  - Реализация: Фильтр/scroll/selection по route и sessionId.
-  - **Приёмка:** Переход туда-обратно сохраняет позицию, новая жизнь очищает её.
 
 
 ## UI-A05 — Меню, профиль, настройки и восстановление
@@ -3432,28 +3035,16 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Вход UI:** UI-A04
 
 - [x] **UI-A05.01 — A-S01 главное меню**
-  - Реализация: Continue, New Game, Settings, доступный выход платформы.
-  - **Приёмка:** Без сейва Continue отключена; нет выбора эпохи в A.
 
 - [x] **UI-A05.02 — A-S02 настройки**
-  - Реализация: Язык, звук, вибрация, отдельный reset игры, масштаб текста по согласованию.
-  - **Приёмка:** Настройки сохраняются, смена языка не сбрасывает игру.
 
 - [x] **UI-A05.03 — A-S03 профиль**
-  - Реализация: Ранг, IT XP, карма/статус, деньги, сытость и энергия.
-  - **Приёмка:** Шкалы направлены 100=хорошо, значения из snapshot.
 
 - [x] **UI-A05.04 — Быстрые действия профиля**
-  - Реализация: Работа, обучение, еда, отдых и переход к требованиям.
-  - **Приёмка:** Каждое основное действие доступно за 1–2 нажатия, отказ объясняется.
 
 - [x] **UI-A05.05 — A-S19 восстановление**
-  - Реализация: Показать повреждённый сейв, доступный резерв, retry, меню.
-  - **Приёмка:** Оригинал не перезаписывается без подтверждённого решения.
 
 - [x] **UI-A05.06 — Вертикальный срез**
-  - Реализация: Пройти старт→работа→учёба→еда→сон→сохранение→Continue.
-  - **Приёмка:** Итоговые ресурсы и время совпадают после перезапуска.
 
 
 ## UI-A06 — Карьера и подработки Classic
@@ -3462,24 +3053,14 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Вход UI:** UI-A05
 
 - [x] **UI-A06.01 — A-S04 лестница рангов**
-  - Реализация: Отобразить 10 ступеней, текущий/следующий, пороги и условия.
-  - **Приёмка:** Следующий ранг виден с причинами запрета; список из каталога.
 
 - [x] **UI-A06.02 — Повышение ранга**
-  - Реализация: Связать кнопку повышения с command и feedback.
-  - **Приёмка:** Ранг меняется только после результата; отказ не тратит ресурсы.
 
 - [x] **UI-A06.03 — Рабочие блоки**
-  - Реализация: Выбор 1/2/4 ч, оценка оплаты и эффектов из Query.
-  - **Приёмка:** Получение денег происходит сразу по правилам A, не месячная зарплата.
 
 - [x] **UI-A06.04 — A-S05 каталог подработок**
-  - Реализация: 21 запись, поиск/доступность, время, XP, деньги, требования.
-  - **Приёмка:** Все 21 видны при снятых фильтрах; фильтр не ограничивает progression.
 
 - [x] **UI-A06.05 — Переходы из требований**
-  - Реализация: ПК, ПО, курс, восстановление; Back к исходной карточке.
-  - **Приёмка:** После покупки/курса доступность обновляется без перезапуска.
 
 
 ## UI-A07 — Компьютер, ПО и образование
@@ -3488,8 +3069,6 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Вход UI:** UI-A06
 
 - [x] **UI-A07.01 — A-S06 конфигурация ПК**
-  - Реализация: Рейтинг, текущие слоты, пресеты, интернет, уровни.
-  - **Приёмка:** Отображаются реальные значения без двойного бонуса пресета.
 
 - [ ] `Sonnet / Sol` **UI-A07.02 — A-S07 сравнение апгрейда**
   - Реализация: Текущий/новый слот, цена, продажа, рейтинг, confirm.
@@ -3577,8 +3156,6 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Нет правок поверх правок в одном файле; compact/medium/wide без перекрытий; PlayMode и EditMode проходят.
 
 - [x] **UI-R02 — Профиль и Учёба / Работа**
-  - Реализация: Сцена с одним главным действием; уровни образования крупными картинками; заказы строками.
-  - **Приёмка:** Действия и отказы как раньше; скриншоты 390 и 1280 одобрены.
 
 - [ ] `Opus / Astra` **UI-R03 — Отдых / Жизнь и Компьютер**
   - Реализация: Подразделы, строка на товар, шесть деталей ПК на одном экране.
@@ -3589,20 +3166,12 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Все экраны используют общие элементы; скриншоты одобрены.
 
 - [x] **UI-R07 — Комната: работа, еда, сон**
-  - Реализация: Главный экран-комната, предметы вместо вкладок, выезжающая панель, рекомендуемое действие, выполнение отдельных заказов из панели, масштаб для низкого разрешения.
-  - **Приёмка:** Действие выполняется не больше чем за два нажатия; отказ виден с причиной; старые вкладки доступны; 390×844, 360×640 и 1280×720 без перекрытий; тесты на рекомендацию и отказ; скриншоты одобрены.
 
 - [x] **UI-R08 — Комната: учёба, ПК, программы**
-  - Реализация: Панели со стола по одобренным макетам.
-  - **Приёмка:** Все действия старых вкладок доступны; скриншоты одобрены.
 
 - [x] **UI-R09 — Город: жильё, банк, бизнесы, транспорт**
-  - Реализация: Улица со зданиями вместо вкладки «Финансы» по одобренным макетам.
-  - **Приёмка:** Все действия старой вкладки доступны; скриншоты одобрены.
 
 - [x] **UI-R10 — Меню и комната растут с карьерой**
-  - Реализация: Три этапа комнаты и сцены меню по рангу (GDD «Визуальное направление»), кнопки меню в стиле комнаты.
-  - **Приёмка:** Этап выбирается по рангу и не влияет на симуляцию; тест на границы; скриншоты одобрены.
 
 - [ ] `Opus / Astra` **UI-R05 — Меняющиеся картинки**
   - Реализация: Выбор кадра по прогрессу, выбору, времени суток и игровому дню; fallback на имеющиеся.

@@ -110,6 +110,29 @@ namespace CareerXP.Tests
 			});
 		}
 
+		private static ClassicCatalog CreateCatalogWithNullArgument(int nullArgumentIndex)
+		{
+			ClassicCatalog catalog = Loader().Load();
+
+			return new ClassicCatalog(
+				nullArgumentIndex == 0 ? null : catalog.Actions,
+				nullArgumentIndex == 1 ? null : catalog.Food,
+				nullArgumentIndex == 2 ? null : catalog.Rest,
+				nullArgumentIndex == 3 ? null : catalog.Housing,
+				nullArgumentIndex == 4 ? null : catalog.Ranks,
+				nullArgumentIndex == 5 ? null : catalog.Gigs,
+				nullArgumentIndex == 6 ? null : catalog.Equipment,
+				nullArgumentIndex == 7 ? null : catalog.Presets,
+				nullArgumentIndex == 8 ? null : catalog.Software,
+				nullArgumentIndex == 9 ? null : catalog.Education,
+				nullArgumentIndex == 10 ? null : catalog.Courses,
+				nullArgumentIndex == 11 ? null : catalog.QuizQuestions,
+				nullArgumentIndex == 12 ? null : catalog.Tournaments,
+				nullArgumentIndex == 13 ? null : catalog.Transports,
+				nullArgumentIndex == 14 ? null : catalog.Businesses,
+				nullArgumentIndex == 15 ? null : catalog.CorporationRequirements);
+		}
+
 		private static string ReadGameDataEquipment()
 		{
 			string path = ClassicCatalogLoader.EquipmentPath.Replace('/', Path.DirectorySeparatorChar);
@@ -227,6 +250,29 @@ namespace CareerXP.Tests
 			}
 
 			return DefinitionJson.WritePcPresets(new ContentCatalog<PcPresetDefinition>(presets));
+		}
+
+		[TestCase(0, "actions")]
+		[TestCase(1, "food")]
+		[TestCase(2, "rest")]
+		[TestCase(3, "housing")]
+		[TestCase(4, "ranks")]
+		[TestCase(5, "gigs")]
+		[TestCase(6, "equipment")]
+		[TestCase(7, "presets")]
+		[TestCase(8, "software")]
+		[TestCase(9, "education")]
+		[TestCase(10, "courses")]
+		[TestCase(11, "quizQuestions")]
+		[TestCase(12, "tournaments")]
+		[TestCase(13, "transports")]
+		[TestCase(14, "businesses")]
+		[TestCase(15, "corporationRequirements")]
+		public void ClassicCatalog_NullConstructorArgument_ThrowsArgumentNullException(int nullArgumentIndex, string expectedParameterName)
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() => CreateCatalogWithNullArgument(nullArgumentIndex));
+
+			Assert.AreEqual(expectedParameterName, exception.ParamName);
 		}
 
 		[Test]

@@ -47,6 +47,110 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void CourseSnapshot_NullOwnedCourseIds_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new CourseSnapshot(null, null));
+
+			Assert.AreEqual("ownedCourseIds", exception.ParamName);
+		}
+
+		[Test]
+		public void CourseSnapshot_InvalidOwnedCourseId_ThrowsArgumentException()
+		{
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new CourseSnapshot(new[] { default(ContentId) }, null));
+
+			Assert.AreEqual("ownedCourseIds", exception.ParamName);
+		}
+
+		[Test]
+		public void CourseSnapshot_DuplicateOwnedCourseId_ThrowsArgumentException()
+		{
+			ContentId courseId = ContentId.Create("course.test");
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new CourseSnapshot(new[] { courseId, courseId }, null));
+
+			Assert.AreEqual("ownedCourseIds", exception.ParamName);
+		}
+
+		[Test]
+		public void CourseSnapshot_NullStudyProgressEntry_ThrowsArgumentException()
+		{
+			ContentId courseId = ContentId.Create("course.test");
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new CourseSnapshot(new[] { courseId }, new CourseProgressSnapshot[] { null }));
+
+			Assert.AreEqual("studyProgress", exception.ParamName);
+		}
+
+		[Test]
+		public void CourseSnapshot_StudyProgressForUnownedCourse_ThrowsArgumentException()
+		{
+			ContentId ownedCourseId = ContentId.Create("course.owned");
+			ContentId unownedCourseId = ContentId.Create("course.unowned");
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new CourseSnapshot(
+					new[] { ownedCourseId },
+					new[] { new CourseProgressSnapshot(unownedCourseId, 30) }));
+
+			Assert.AreEqual("studyProgress", exception.ParamName);
+		}
+
+		[Test]
+		public void CourseSnapshot_DuplicateStudyProgressEntry_ThrowsArgumentException()
+		{
+			ContentId courseId = ContentId.Create("course.test");
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new CourseSnapshot(
+					new[] { courseId },
+					new[]
+					{
+						new CourseProgressSnapshot(courseId, 30),
+						new CourseProgressSnapshot(courseId, 60)
+					}));
+
+			Assert.AreEqual("studyProgress", exception.ParamName);
+		}
+
+		[Test]
+		public void CourseSnapshot_MissingStudyProgressEntry_ThrowsArgumentException()
+		{
+			ContentId firstCourseId = ContentId.Create("course.first");
+			ContentId secondCourseId = ContentId.Create("course.second");
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new CourseSnapshot(
+					new[] { firstCourseId, secondCourseId },
+					new[] { new CourseProgressSnapshot(firstCourseId, 30) }));
+
+			Assert.AreEqual("studyProgress", exception.ParamName);
+		}
+
+		[Test]
+		public void CourseSnapshot_EmptyOwnedCoursesWithoutStudyProgress_CreatesSnapshot()
+		{
+			CourseSnapshot snapshot = new CourseSnapshot(Array.Empty<ContentId>(), null);
+
+			Assert.IsEmpty(snapshot.OwnedCourseIds);
+			Assert.IsFalse(snapshot.HasStudyProgress);
+			Assert.IsEmpty(snapshot.StudyProgress);
+		}
+
+		[Test]
+		public void CourseSnapshot_CompleteStudyProgressAtZeroMinutes_CreatesSnapshot()
+		{
+			ContentId courseId = ContentId.Create("course.test");
+			CourseProgressSnapshot progress = new CourseProgressSnapshot(courseId, 0);
+
+			CourseSnapshot snapshot = new CourseSnapshot(new[] { courseId }, new[] { progress });
+
+			Assert.AreEqual(1, snapshot.OwnedCourseIds.Count);
+			Assert.IsTrue(snapshot.HasStudyProgress);
+			Assert.AreSame(progress, snapshot.StudyProgress[0]);
+			Assert.AreEqual(0, snapshot.StudyProgress[0].RemainingMinutes);
+		}
+
+		[Test]
 		public void Handle_StudyBlockConsumesTimeEnergyAndAwardsOrdinaryXp()
 		{
 			ClassicCatalog catalog = LoadCatalog();

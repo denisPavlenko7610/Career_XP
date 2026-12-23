@@ -83,6 +83,44 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void GetEffectiveTravelDurationMinutes_AppliesReductionAndRoundsUp()
+		{
+			TransportDefinition definition = Catalog.Transports.Get(ContentId.Create("classic.transport.01"));
+
+			int effectiveDurationMinutes = definition.GetEffectiveTravelDurationMinutes(60);
+
+			Assert.AreEqual(58, effectiveDurationMinutes);
+		}
+
+		[Test]
+		public void GetEffectiveTravelDurationMinutes_MinimumPositiveDuration_ReturnsOne()
+		{
+			TransportDefinition definition = new TransportDefinition(
+				ContentId.Create("test.transport.maximum"),
+				"test.transport.maximum",
+				1,
+				TransportDefinition.MaximumTravelTimeReductionBps,
+				4000,
+				1);
+
+			int effectiveDurationMinutes = definition.GetEffectiveTravelDurationMinutes(1);
+
+			Assert.AreEqual(1, effectiveDurationMinutes);
+		}
+
+		[TestCase(0)]
+		[TestCase(-1)]
+		public void GetEffectiveTravelDurationMinutes_NonPositiveDuration_ThrowsArgumentOutOfRangeException(int durationMinutes)
+		{
+			TransportDefinition definition = Catalog.Transports.Get(ContentId.Create("classic.transport.01"));
+
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => definition.GetEffectiveTravelDurationMinutes(durationMinutes));
+
+			Assert.AreEqual("durationMinutes", exception.ParamName);
+		}
+
+		[Test]
 		public void State_AllowsOneActiveTransportAndRefusesUnknownIdsAtomically()
 		{
 			TransportState state = new TransportState();

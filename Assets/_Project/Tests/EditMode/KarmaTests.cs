@@ -11,6 +11,13 @@ namespace CareerXP.Tests
 	{
 		private const string Header = "id,nameKey,minKarma,maxKarma\n";
 
+		private static KarmaRankDefinition Rank(string id, int minKarma, int maxKarma)
+		{
+			ContentId rankId = ContentId.Create(id);
+
+			return new KarmaRankDefinition(rankId, "test.karma.name", minKarma, maxKarma);
+		}
+
 		private static KarmaScale RealScale()
 		{
 			string root = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "_Project", "Content", "GameData"));
@@ -26,6 +33,30 @@ namespace CareerXP.Tests
 		private static CharacterState NewState(int karma = 0)
 		{
 			return CharacterState.StartNew(new StartingConfig(0, 0, karma, 80, 85, 480));
+		}
+
+		[Test]
+		public void KarmaScale_NullRanks_ThrowsArgumentNullException()
+		{
+			Assert.Throws<ArgumentNullException>(() => new KarmaScale(null));
+		}
+
+		[Test]
+		public void KarmaScale_EmptyRanks_ThrowsArgumentException()
+		{
+			ArgumentException exception = Assert.Throws<ArgumentException>(() => new KarmaScale(new KarmaRankDefinition[0]));
+
+			StringAssert.Contains("The karma scale needs at least one status", exception.Message);
+		}
+
+		[Test]
+		public void KarmaScale_NotEndingAtMaximumKarma_ThrowsArgumentException()
+		{
+			KarmaRankDefinition[] ranks = { Rank("test.karma.1", -100, 99) };
+
+			ArgumentException exception = Assert.Throws<ArgumentException>(() => new KarmaScale(ranks));
+
+			StringAssert.Contains("The karma scale must end at ", exception.Message);
 		}
 
 		[TestCase(-100, "classic.karma.1")]

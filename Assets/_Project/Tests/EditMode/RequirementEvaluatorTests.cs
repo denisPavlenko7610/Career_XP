@@ -185,6 +185,15 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void ForGig_NullGig_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => RequirementEvaluator.ForGig(null));
+
+			Assert.AreEqual("gig", exception.ParamName);
+		}
+
+		[Test]
 		public void All_ReportsFirstFailingPart()
 		{
 			RequirementNode node = RequirementNode.All(Id("test.owner"), new[]
@@ -236,6 +245,15 @@ namespace CareerXP.Tests
 				Context(State(), rank: currentRankId, software: new[] { "classic.software.editor" }, pcRating: 10));
 
 			Assert.AreEqual(RequirementFailure.RankTooLow, result.Reason, gigId);
+		}
+
+		[Test]
+		public void ForPromotion_NullRank_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => RequirementEvaluator.ForPromotion(null));
+
+			Assert.AreEqual("rank", exception.ParamName);
 		}
 
 		[Test]

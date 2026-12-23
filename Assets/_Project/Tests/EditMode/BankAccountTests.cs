@@ -1,9 +1,16 @@
+using System;
 using NUnit.Framework;
 
 namespace CareerXP.Tests
 {
 	public sealed class BankAccountTests
 	{
+		[Test]
+		public void Constructor_NullWallet_ThrowsArgumentNullException()
+		{
+			Assert.Throws<ArgumentNullException>(() => new BankAccount(null));
+		}
+
 		private static GameState NewGame()
 		{
 			return GameState.StartNew(
@@ -36,6 +43,71 @@ namespace CareerXP.Tests
 			Assert.AreEqual(700, wallet.Balance.Cents);
 			Assert.AreEqual(300, bank.DepositBalance.Cents);
 			Assert.AreEqual(0, bank.MinimumBalanceThisMonth.Cents);
+		}
+
+		[Test]
+		public void TryDepositAll_WithWalletBalance_TransfersEntireBalance()
+		{
+			Wallet wallet = new Wallet(Money.FromCents(1000));
+			BankAccount bank = new BankAccount(wallet);
+
+			bool deposited = bank.TryDepositAll();
+
+			Assert.IsTrue(deposited);
+			Assert.AreEqual(0, wallet.Balance.Cents);
+			Assert.AreEqual(1000, bank.DepositBalance.Cents);
+			Assert.AreEqual(0, bank.MinimumBalanceThisMonth.Cents);
+		}
+
+		[Test]
+		public void TryDepositAll_EmptyWallet_ReturnsFalseWithoutChangingBalances()
+		{
+			Wallet wallet = new Wallet(Money.Zero);
+			BankAccount bank = new BankAccount(wallet);
+
+			bool deposited = bank.TryDepositAll();
+
+			Assert.IsFalse(deposited);
+			Assert.AreEqual(0, wallet.Balance.Cents);
+			Assert.AreEqual(0, bank.DepositBalance.Cents);
+		}
+
+		[Test]
+		public void TryWithdrawAll_WithDepositBalance_TransfersEntireDeposit()
+		{
+			Wallet wallet = new Wallet(Money.FromCents(1000));
+			BankAccount bank = new BankAccount(wallet, Money.FromCents(400));
+
+			bool withdrawn = bank.TryWithdrawAll();
+
+			Assert.IsTrue(withdrawn);
+			Assert.AreEqual(1400, wallet.Balance.Cents);
+			Assert.AreEqual(0, bank.DepositBalance.Cents);
+			Assert.AreEqual(0, bank.MinimumBalanceThisMonth.Cents);
+		}
+
+		[Test]
+		public void TryWithdrawAll_EmptyDeposit_ReturnsFalseWithoutChangingBalances()
+		{
+			Wallet wallet = new Wallet(Money.FromCents(1000));
+			BankAccount bank = new BankAccount(wallet);
+
+			bool withdrawn = bank.TryWithdrawAll();
+
+			Assert.IsFalse(withdrawn);
+			Assert.AreEqual(1000, wallet.Balance.Cents);
+			Assert.AreEqual(0, bank.DepositBalance.Cents);
+		}
+
+		[TestCase(99, 0)]
+		[TestCase(100, 1)]
+		[TestCase(100000, 500)]
+		[TestCase(long.MaxValue, 100000)]
+		public void CalculateMonthlyInterest_AtRoundingAndPayoutBoundaries_ReturnsExpectedInterest(long minimumBalanceCents, long expectedInterestCents)
+		{
+			Money interest = BankAccount.CalculateMonthlyInterest(Money.FromCents(minimumBalanceCents));
+
+			Assert.AreEqual(expectedInterestCents, interest.Cents);
 		}
 
 		[Test]

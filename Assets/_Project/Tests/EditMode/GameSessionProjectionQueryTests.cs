@@ -11,6 +11,16 @@ namespace CareerXP.Tests
 		private const string ActionId = "test.action.projection";
 		private static readonly Guid OperationId = new Guid("11111111-1111-1111-1111-111111111111");
 
+		private sealed class TestContentDefinition : IContentDefinition
+		{
+			public TestContentDefinition(ContentId id)
+			{
+				Id = id;
+			}
+
+			public ContentId Id { get; }
+		}
+
 		private sealed class FakeSavePort : IGameSessionSavePort
 		{
 			public int SaveCalls { get; private set; }
@@ -52,6 +62,54 @@ namespace CareerXP.Tests
 				"test.handler");
 
 			return new ContentCatalog<ActionDefinition>(new ActionDefinition[] { action });
+		}
+
+		[Test]
+		public void ContentCatalog_NullItems_ThrowsArgumentNullException()
+		{
+			Assert.Throws<ArgumentNullException>(() => new ContentCatalog<IContentDefinition>(null));
+		}
+
+		[Test]
+		public void ContentCatalog_NullItem_ThrowsArgumentException()
+		{
+			IContentDefinition[] items = { null };
+
+			ArgumentException exception = Assert.Throws<ArgumentException>(() => new ContentCatalog<IContentDefinition>(items));
+
+			StringAssert.Contains("Catalog contains a null definition", exception.Message);
+		}
+
+		[Test]
+		public void ContentCatalog_InvalidItemId_ThrowsArgumentException()
+		{
+			IContentDefinition[] items = { new TestContentDefinition(default(ContentId)) };
+
+			ArgumentException exception = Assert.Throws<ArgumentException>(() => new ContentCatalog<IContentDefinition>(items));
+
+			StringAssert.Contains("Catalog contains a definition with an invalid id", exception.Message);
+		}
+
+		[Test]
+		public void ContentCatalog_DuplicateId_ThrowsArgumentException()
+		{
+			ContentId id = ContentId.Create("test.catalog.duplicate");
+			IContentDefinition[] items = { new TestContentDefinition(id), new TestContentDefinition(id) };
+
+			ArgumentException exception = Assert.Throws<ArgumentException>(() => new ContentCatalog<IContentDefinition>(items));
+
+			StringAssert.Contains("Duplicate id " + id.Value, exception.Message);
+		}
+
+		[Test]
+		public void ContentCatalog_ValidItems_CreatesCatalog()
+		{
+			ContentId id = ContentId.Create("test.catalog.valid");
+			IContentDefinition item = new TestContentDefinition(id);
+			ContentCatalog<IContentDefinition> catalog = new ContentCatalog<IContentDefinition>(new[] { item });
+
+			Assert.AreEqual(1, catalog.Count);
+			Assert.AreSame(item, catalog.Get(id));
 		}
 
 		private static GameState CreateState(int energy = 85)

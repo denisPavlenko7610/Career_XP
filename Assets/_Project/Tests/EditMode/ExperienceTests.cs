@@ -10,6 +10,20 @@ namespace CareerXP.Tests
 			return CharacterState.StartNew(new StartingConfig(15000, xp, 0, 80, 85, 480));
 		}
 
+		private static CareerRankDefinition NewRank(long payMinorPerHour = 800)
+		{
+			return new CareerRankDefinition(
+				ContentId.Create("test.rank.work"),
+				"test.rank.work.name",
+				1,
+				0,
+				payMinorPerHour,
+				0,
+				null,
+				-100,
+				0);
+		}
+
 		[Test]
 		public void AddXp_Rewards_Accumulate()
 		{
@@ -135,6 +149,48 @@ namespace CareerXP.Tests
 			Money basePay = Money.FromCents(long.MaxValue);
 
 			Assert.Throws<OverflowException>(() => RewardCalculator.Income(basePay, 15000, 10000));
+		}
+
+		[Test]
+		public void RankWorkIncome_NullRank_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => RewardCalculator.RankWorkIncome(null, GameCalendar.MinutesPerHour, StartingConfig.DefaultPcRating));
+
+			Assert.AreEqual("rank", exception.ParamName);
+		}
+
+		[TestCase(0)]
+		[TestCase(-60)]
+		[TestCase(30)]
+		public void RankWorkIncome_InvalidDuration_ThrowsArgumentOutOfRangeException(int durationMinutes)
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => RewardCalculator.RankWorkIncome(NewRank(), durationMinutes, StartingConfig.DefaultPcRating));
+
+			Assert.AreEqual("durationMinutes", exception.ParamName);
+		}
+
+		[Test]
+		public void RankWorkIncome_TwoHoursAtDefaultPcRating_ReturnsTwoHourlyPayments()
+		{
+			Money income = RewardCalculator.RankWorkIncome(
+				NewRank(),
+				GameCalendar.MinutesPerHour * 2,
+				StartingConfig.DefaultPcRating);
+
+			Assert.AreEqual(1600, income.Cents);
+		}
+
+		[Test]
+		public void RankWorkIncome_OneHourAtMaximumPcRating_AppliesEquipmentMultiplier()
+		{
+			Money income = RewardCalculator.RankWorkIncome(
+				NewRank(),
+				GameCalendar.MinutesPerHour,
+				StartingConfig.MaximumPcRating);
+
+			Assert.AreEqual(1200, income.Cents);
 		}
 
 		[Test]

@@ -1,12 +1,177 @@
+using System;
 using NUnit.Framework;
 
 namespace CareerXP.Tests
 {
 	public sealed class PeriodSchedulerTests
 	{
+		[Test]
+		public void Constructor_NegativeLastInterestMonth_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => new BankAccountSnapshot(Money.FromCents(100), Money.FromCents(50), -1));
+
+			Assert.AreEqual("lastInterestMonth", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_MinimumBalanceAboveDeposit_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => new BankAccountSnapshot(Money.FromCents(100), Money.FromCents(101), 1));
+
+			Assert.AreEqual("minimumBalanceThisMonth", exception.ParamName);
+		}
+
+		[TestCase(0L, 0L, 0L)]
+		[TestCase(100L, 100L, 0L)]
+		[TestCase(500L, 200L, 3L)]
+		public void Constructor_ValidBalancesAndMonth_CreatesSnapshot(long depositCents, long minimumBalanceCents, long lastInterestMonth)
+		{
+			BankAccountSnapshot snapshot = new BankAccountSnapshot(
+				Money.FromCents(depositCents),
+				Money.FromCents(minimumBalanceCents),
+				lastInterestMonth);
+
+			Assert.AreEqual(depositCents, snapshot.DepositBalance.Cents);
+			Assert.AreEqual(minimumBalanceCents, snapshot.MinimumBalanceThisMonth.Cents);
+			Assert.AreEqual(lastInterestMonth, snapshot.LastInterestMonth);
+		}
+
+		[Test]
+		public void Constructor_InvalidActiveHousingId_ThrowsArgumentException()
+		{
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new HousingSnapshot(default(ContentId), 0, 0));
+
+			Assert.AreEqual("activeHousingId", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NegativeMonthlyRent_ThrowsArgumentOutOfRangeException()
+		{
+			ContentId activeHousingId = ContentId.Create(HousingSnapshot.BasicHousingIdValue);
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => new HousingSnapshot(activeHousingId, -1, 0));
+
+			Assert.AreEqual("monthlyRentMinor", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NegativeNextRentPaymentMinute_ThrowsArgumentOutOfRangeException()
+		{
+			ContentId activeHousingId = ContentId.Create("classic.housing.02");
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => new HousingSnapshot(activeHousingId, 1, -1));
+
+			Assert.AreEqual("nextRentPaymentMinute", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_ZeroRentWithPaymentDate_ThrowsArgumentException()
+		{
+			ContentId activeHousingId = ContentId.Create(HousingSnapshot.BasicHousingIdValue);
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new HousingSnapshot(activeHousingId, 0, 1));
+
+			Assert.AreEqual("nextRentPaymentMinute", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_RentalWithoutPaymentDate_ThrowsArgumentException()
+		{
+			ContentId activeHousingId = ContentId.Create("classic.housing.02");
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new HousingSnapshot(activeHousingId, 1, 0));
+
+			Assert.AreEqual("nextRentPaymentMinute", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_BasicHousingWithRent_ThrowsArgumentException()
+		{
+			ContentId activeHousingId = ContentId.Create(HousingSnapshot.BasicHousingIdValue);
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new HousingSnapshot(activeHousingId, 1, 1));
+
+			Assert.AreEqual("nextRentPaymentMinute", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_InvalidOwnedHousingId_ThrowsArgumentException()
+		{
+			ContentId activeHousingId = ContentId.Create(HousingSnapshot.BasicHousingIdValue);
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new HousingSnapshot(activeHousingId, 0, 0, new[] { default(ContentId) }));
+
+			Assert.AreEqual("ownedHousingIds", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_DuplicateOwnedHousingId_ThrowsArgumentException()
+		{
+			ContentId activeHousingId = ContentId.Create(HousingSnapshot.BasicHousingIdValue);
+			ContentId ownedHousingId = ContentId.Create("classic.housing.02");
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new HousingSnapshot(activeHousingId, 0, 0, new[] { ownedHousingId, ownedHousingId }));
+
+			Assert.AreEqual("ownedHousingIds", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_ZeroRentAndZeroPaymentDate_CreatesSnapshot()
+		{
+			ContentId activeHousingId = ContentId.Create(HousingSnapshot.BasicHousingIdValue);
+
+			HousingSnapshot snapshot = new HousingSnapshot(activeHousingId, 0, 0, null);
+
+			Assert.AreEqual(activeHousingId, snapshot.ActiveHousingId);
+			Assert.AreEqual(0, snapshot.MonthlyRentMinor);
+			Assert.AreEqual(0, snapshot.NextRentPaymentMinute);
+			Assert.IsFalse(snapshot.HasRental);
+			Assert.IsEmpty(snapshot.OwnedHousingIds);
+		}
+
+		[Test]
+		public void Constructor_MinimumPositiveRentAndPaymentDate_CreatesRentalSnapshot()
+		{
+			ContentId activeHousingId = ContentId.Create("classic.housing.02");
+
+			HousingSnapshot snapshot = new HousingSnapshot(activeHousingId, 1, 1, new[] { activeHousingId });
+
+			Assert.AreEqual(activeHousingId, snapshot.ActiveHousingId);
+			Assert.AreEqual(1, snapshot.MonthlyRentMinor);
+			Assert.AreEqual(1, snapshot.NextRentPaymentMinute);
+			Assert.IsTrue(snapshot.HasRental);
+			CollectionAssert.AreEqual(new[] { activeHousingId }, snapshot.OwnedHousingIds);
+		}
+
 		private static GameCalendar Calendar
 		{
 			get { return new GameCalendar(30); }
+		}
+
+		[TestCase(ClockPeriod.Hour, 479L, 1L)]
+		[TestCase(ClockPeriod.Hour, 480L, 60L)]
+		[TestCase(ClockPeriod.Day, 480L, 960L)]
+		[TestCase(ClockPeriod.Day, 1440L, 1440L)]
+		[TestCase(ClockPeriod.Month, 480L, 30L * GameCalendar.MinutesPerDay - 480L)]
+		[TestCase(ClockPeriod.Month, 30L * GameCalendar.MinutesPerDay, 30L * GameCalendar.MinutesPerDay)]
+		public void MinutesUntilNext_ValidTime_ReturnsDistanceToPeriodBoundary(ClockPeriod period, long totalMinutes, long expectedMinutes)
+		{
+			long minutesUntilNext = Calendar.MinutesUntilNext(period, totalMinutes);
+
+			Assert.AreEqual(expectedMinutes, minutesUntilNext);
+		}
+
+		[TestCase(-1L)]
+		[TestCase(long.MinValue)]
+		public void MinutesUntilNext_NegativeTime_ThrowsArgumentOutOfRangeException(long totalMinutes)
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => Calendar.MinutesUntilNext(ClockPeriod.Hour, totalMinutes));
+
+			Assert.AreEqual("totalMinutes", exception.ParamName);
 		}
 
 		private static BankAccountSnapshot Bank(long depositCents, long minimumBalanceCents, long lastInterestMonth = 0)

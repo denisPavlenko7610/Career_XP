@@ -113,6 +113,991 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullSavePort_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new AutoSaveCommandService(null));
+
+			Assert.AreEqual("savePort", exception.ParamName);
+		}
+
+		[Test]
+		public void SaveChangeAsync_NullSession_ThrowsArgumentNullException()
+		{
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.SaveChangeAsync(null));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public async Task SaveChangeAsync_ActiveSession_SavesSnapshotAndNotifiesStateChanged()
+		{
+			GameState state = NewGame();
+			GameSession session = CreateSession(state);
+			FakeSavePort savePort = new FakeSavePort();
+			AutoSaveCommandService service = new AutoSaveCommandService(savePort);
+			int stateChangedCount = 0;
+			session.StateChanged += () => stateChangedCount++;
+
+			SaveStatus? saveStatus = await service.SaveChangeAsync(session);
+
+			Assert.AreEqual(SaveStatus.Succeeded, saveStatus);
+			Assert.AreEqual(1, session.Revision);
+			Assert.AreEqual(1, stateChangedCount);
+			Assert.AreEqual(1, savePort.SaveCalls);
+			Assert.AreEqual(15000, savePort.LastData.Character.Money.Cents);
+		}
+
+		[Test]
+		public async Task SaveChangeAsync_FailedSave_ReturnsFailedStatus()
+		{
+			GameState state = NewGame();
+			GameSession session = CreateSession(state);
+			FakeSavePort savePort = new FakeSavePort();
+			savePort.SaveResults.Enqueue(SaveResult<GameSessionSaveData>.Failure(SaveStatus.Failed));
+			AutoSaveCommandService service = new AutoSaveCommandService(savePort);
+
+			SaveStatus? saveStatus = await service.SaveChangeAsync(session);
+
+			Assert.AreEqual(SaveStatus.Failed, saveStatus);
+			Assert.AreEqual(1, session.Revision);
+			Assert.AreEqual(1, savePort.SaveCalls);
+			Assert.AreEqual(15000, savePort.LastData.Character.Money.Cents);
+		}
+
+		[Test]
+		public void Begin_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, CreateCommand("classic.action.simple_order", Guid.NewGuid())));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void Begin_NullHandler_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			GameSession session = CreateSession(state);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, CreateCommand("classic.action.simple_order", Guid.NewGuid())));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void Begin_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			GameState state = NewGame();
+			GameSession session = new GameSession();
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, CreateCommand("classic.action.simple_order", Guid.NewGuid())));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void Begin_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			ActionCommandHandler handler = new ActionCommandHandler(NewGame(), Catalog.Actions);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, CreateCommand("classic.action.simple_order", Guid.NewGuid())));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginPromotion_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			PromotionCommandHandler handler = new PromotionCommandHandler(state, Catalog.Ranks);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, new PromoteCareerCommand(ContentId.Create("classic.rank.02"), Guid.NewGuid())));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginPromotion_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, new PromoteCareerCommand(ContentId.Create("classic.rank.02"), Guid.NewGuid())));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginPromotion_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			GameState state = NewGame();
+			GameSession session = new GameSession();
+			PromotionCommandHandler handler = new PromotionCommandHandler(state, Catalog.Ranks);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, new PromoteCareerCommand(ContentId.Create("classic.rank.02"), Guid.NewGuid())));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginPromotion_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			PromotionCommandHandler handler = new PromotionCommandHandler(NewGame(), Catalog.Ranks);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, new PromoteCareerCommand(ContentId.Create("classic.rank.02"), Guid.NewGuid())));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginGigWork_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			GigWorkCommandHandler handler = new GigWorkCommandHandler(state, Catalog.Gigs, Catalog.Ranks);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, new PerformGigCommand(ContentId.Create("classic.gig.01"), Guid.NewGuid())));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginGigWork_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, new PerformGigCommand(ContentId.Create("classic.gig.01"), Guid.NewGuid())));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginGigWork_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			GameState state = NewGame();
+			GameSession session = new GameSession();
+			GigWorkCommandHandler handler = new GigWorkCommandHandler(state, Catalog.Gigs, Catalog.Ranks);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, new PerformGigCommand(ContentId.Create("classic.gig.01"), Guid.NewGuid())));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginGigWork_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			GigWorkCommandHandler handler = new GigWorkCommandHandler(NewGame(), Catalog.Gigs, Catalog.Ranks);
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, new PerformGigCommand(ContentId.Create("classic.gig.01"), Guid.NewGuid())));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginPcEquipmentTrade_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			PcEquipmentTradeCommandHandler handler = new PcEquipmentTradeCommandHandler(state, Catalog.Equipment);
+			PcEquipmentTradeCommand command = new PcEquipmentTradeCommand(
+				PcEquipmentTradeKind.Purchase,
+				ContentId.Create("classic.pc.cpu.2"),
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginPcEquipmentTrade_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			PcEquipmentTradeCommand command = new PcEquipmentTradeCommand(
+				PcEquipmentTradeKind.Purchase,
+				ContentId.Create("classic.pc.cpu.2"),
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginPcEquipmentTrade_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			PcEquipmentTradeCommandHandler handler = new PcEquipmentTradeCommandHandler(NewGame(), Catalog.Equipment);
+			PcEquipmentTradeCommand command = new PcEquipmentTradeCommand(
+				PcEquipmentTradeKind.Purchase,
+				ContentId.Create("classic.pc.cpu.2"),
+				Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginPcEquipmentTrade_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			PcEquipmentTradeCommandHandler handler = new PcEquipmentTradeCommandHandler(NewGame(), Catalog.Equipment);
+			PcEquipmentTradeCommand command = new PcEquipmentTradeCommand(
+				PcEquipmentTradeKind.Purchase,
+				ContentId.Create("classic.pc.cpu.2"),
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginSoftwarePurchase_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			SoftwarePurchaseCommandHandler handler = new SoftwarePurchaseCommandHandler(state, Catalog.Software);
+			SoftwarePurchaseCommand command = new SoftwarePurchaseCommand(
+				ContentId.Create("classic.software.editor"),
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginSoftwarePurchase_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			SoftwarePurchaseCommand command = new SoftwarePurchaseCommand(
+				ContentId.Create("classic.software.editor"),
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginSoftwarePurchase_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			SoftwarePurchaseCommandHandler handler = new SoftwarePurchaseCommandHandler(NewGame(), Catalog.Software);
+			SoftwarePurchaseCommand command = new SoftwarePurchaseCommand(
+				ContentId.Create("classic.software.editor"),
+				Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginSoftwarePurchase_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			SoftwarePurchaseCommandHandler handler = new SoftwarePurchaseCommandHandler(NewGame(), Catalog.Software);
+			SoftwarePurchaseCommand command = new SoftwarePurchaseCommand(
+				ContentId.Create("classic.software.editor"),
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginCoursePurchase_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			CoursePurchaseCommandHandler handler = new CoursePurchaseCommandHandler(state, Catalog.Courses);
+			CoursePurchaseCommand command = new CoursePurchaseCommand(ContentId.Create("classic.course.csharp"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginCoursePurchase_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			CoursePurchaseCommand command = new CoursePurchaseCommand(ContentId.Create("classic.course.csharp"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginCoursePurchase_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			CoursePurchaseCommandHandler handler = new CoursePurchaseCommandHandler(NewGame(), Catalog.Courses);
+			CoursePurchaseCommand command = new CoursePurchaseCommand(ContentId.Create("classic.course.csharp"), Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginCoursePurchase_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			CoursePurchaseCommandHandler handler = new CoursePurchaseCommandHandler(NewGame(), Catalog.Courses);
+			CoursePurchaseCommand command = new CoursePurchaseCommand(ContentId.Create("classic.course.csharp"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginHousingChange_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			HousingChangeCommandHandler handler = new HousingChangeCommandHandler(state, Catalog.Housing);
+			ChangeHousingCommand command = new ChangeHousingCommand(ContentId.Create("classic.housing.06"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginHousingChange_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			ChangeHousingCommand command = new ChangeHousingCommand(ContentId.Create("classic.housing.06"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginHousingChange_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			HousingChangeCommandHandler handler = new HousingChangeCommandHandler(NewGame(), Catalog.Housing);
+			ChangeHousingCommand command = new ChangeHousingCommand(ContentId.Create("classic.housing.06"), Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginHousingChange_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			HousingChangeCommandHandler handler = new HousingChangeCommandHandler(NewGame(), Catalog.Housing);
+			ChangeHousingCommand command = new ChangeHousingCommand(ContentId.Create("classic.housing.06"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginHousingPurchase_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			HousingPurchaseCommandHandler handler = new HousingPurchaseCommandHandler(state, Catalog.Housing);
+			PurchaseHousingCommand command = new PurchaseHousingCommand(ContentId.Create("classic.housing.06"), true, Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginHousingPurchase_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			PurchaseHousingCommand command = new PurchaseHousingCommand(ContentId.Create("classic.housing.06"), true, Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginHousingPurchase_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			HousingPurchaseCommandHandler handler = new HousingPurchaseCommandHandler(NewGame(), Catalog.Housing);
+			PurchaseHousingCommand command = new PurchaseHousingCommand(ContentId.Create("classic.housing.06"), true, Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginHousingPurchase_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			HousingPurchaseCommandHandler handler = new HousingPurchaseCommandHandler(NewGame(), Catalog.Housing);
+			PurchaseHousingCommand command = new PurchaseHousingCommand(ContentId.Create("classic.housing.06"), true, Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginBusinessPurchase_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			BusinessPurchaseCommandHandler handler = new BusinessPurchaseCommandHandler(state, Catalog.Businesses, Catalog.Ranks);
+			PurchaseBusinessCommand command = new PurchaseBusinessCommand(ContentId.Create("classic.business.01"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginBusinessPurchase_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			PurchaseBusinessCommand command = new PurchaseBusinessCommand(ContentId.Create("classic.business.01"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginBusinessPurchase_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			BusinessPurchaseCommandHandler handler = new BusinessPurchaseCommandHandler(NewGame(), Catalog.Businesses, Catalog.Ranks);
+			PurchaseBusinessCommand command = new PurchaseBusinessCommand(ContentId.Create("classic.business.01"), Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginBusinessPurchase_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			BusinessPurchaseCommandHandler handler = new BusinessPurchaseCommandHandler(NewGame(), Catalog.Businesses, Catalog.Ranks);
+			PurchaseBusinessCommand command = new PurchaseBusinessCommand(ContentId.Create("classic.business.01"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginBusinessUpgrade_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			BusinessUpgradeCommandHandler handler = new BusinessUpgradeCommandHandler(state, Catalog.Businesses);
+			UpgradeBusinessCommand command = new UpgradeBusinessCommand(ContentId.Create("classic.business.01"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginBusinessUpgrade_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			UpgradeBusinessCommand command = new UpgradeBusinessCommand(ContentId.Create("classic.business.01"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginBusinessUpgrade_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			BusinessUpgradeCommandHandler handler = new BusinessUpgradeCommandHandler(NewGame(), Catalog.Businesses);
+			UpgradeBusinessCommand command = new UpgradeBusinessCommand(ContentId.Create("classic.business.01"), Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginBusinessUpgrade_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			BusinessUpgradeCommandHandler handler = new BusinessUpgradeCommandHandler(NewGame(), Catalog.Businesses);
+			UpgradeBusinessCommand command = new UpgradeBusinessCommand(ContentId.Create("classic.business.01"), Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginOpenCorporation_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			OpenCorporationCommandHandler handler = new OpenCorporationCommandHandler(state, Catalog.CorporationRequirements);
+			OpenCorporationCommand command = new OpenCorporationCommand(Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginOpenCorporation_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			OpenCorporationCommand command = new OpenCorporationCommand(Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginOpenCorporation_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			OpenCorporationCommandHandler handler = new OpenCorporationCommandHandler(NewGame(), Catalog.CorporationRequirements);
+			OpenCorporationCommand command = new OpenCorporationCommand(Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginOpenCorporation_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			OpenCorporationCommandHandler handler = new OpenCorporationCommandHandler(NewGame(), Catalog.CorporationRequirements);
+			OpenCorporationCommand command = new OpenCorporationCommand(Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginHousingSale_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			HousingSaleCommandHandler handler = new HousingSaleCommandHandler(state, Catalog.Housing);
+			SellHousingCommand command = new SellHousingCommand(ContentId.Create("classic.housing.06"), true, Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginHousingSale_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			SellHousingCommand command = new SellHousingCommand(ContentId.Create("classic.housing.06"), true, Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginHousingSale_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			HousingSaleCommandHandler handler = new HousingSaleCommandHandler(NewGame(), Catalog.Housing);
+			SellHousingCommand command = new SellHousingCommand(ContentId.Create("classic.housing.06"), true, Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginHousingSale_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			HousingSaleCommandHandler handler = new HousingSaleCommandHandler(NewGame(), Catalog.Housing);
+			SellHousingCommand command = new SellHousingCommand(ContentId.Create("classic.housing.06"), true, Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginTransportTrade_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			TransportTradeCommandHandler handler = new TransportTradeCommandHandler(state, Catalog.Transports);
+			TransportTradeCommand command = new TransportTradeCommand(
+				ContentId.Create("classic.transport.01"),
+				TransportTradeAction.Purchase,
+				true,
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginTransportTrade_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			TransportTradeCommand command = new TransportTradeCommand(
+				ContentId.Create("classic.transport.01"),
+				TransportTradeAction.Purchase,
+				true,
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginTransportTrade_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			TransportTradeCommandHandler handler = new TransportTradeCommandHandler(NewGame(), Catalog.Transports);
+			TransportTradeCommand command = new TransportTradeCommand(
+				ContentId.Create("classic.transport.01"),
+				TransportTradeAction.Purchase,
+				true,
+				Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginTransportTrade_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			TransportTradeCommandHandler handler = new TransportTradeCommandHandler(NewGame(), Catalog.Transports);
+			TransportTradeCommand command = new TransportTradeCommand(
+				ContentId.Create("classic.transport.01"),
+				TransportTradeAction.Purchase,
+				true,
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginCourseStudy_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			CourseStudyCommandHandler handler = new CourseStudyCommandHandler(state, Catalog.Courses);
+			CourseStudyCommand command = new CourseStudyCommand(default, Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginCourseStudy_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			CourseStudyCommand command = new CourseStudyCommand(default, Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginCourseStudy_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			CourseStudyCommandHandler handler = new CourseStudyCommandHandler(NewGame(), Catalog.Courses);
+			CourseStudyCommand command = new CourseStudyCommand(default, Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginCourseStudy_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			CourseStudyCommandHandler handler = new CourseStudyCommandHandler(NewGame(), Catalog.Courses);
+			CourseStudyCommand command = new CourseStudyCommand(default, Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginBankTransfer_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			BankTransferCommandHandler handler = new BankTransferCommandHandler(state);
+			BankTransferCommand command = new BankTransferCommand(BankTransferDirection.Deposit, "100", Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginBankTransfer_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			BankTransferCommand command = new BankTransferCommand(BankTransferDirection.Deposit, "100", Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginBankTransfer_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			BankTransferCommandHandler handler = new BankTransferCommandHandler(NewGame());
+			BankTransferCommand command = new BankTransferCommand(BankTransferDirection.Deposit, "100", Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginBankTransfer_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			BankTransferCommandHandler handler = new BankTransferCommandHandler(NewGame());
+			BankTransferCommand command = new BankTransferCommand(BankTransferDirection.Deposit, "100", Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginTournamentPlay_NullSession_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+			TournamentPlayCommandHandler handler = new TournamentPlayCommandHandler(
+				state,
+				Catalog.Tournaments,
+				Catalog.QuizQuestions);
+			TournamentPlayCommand command = new TournamentPlayCommand(
+				ContentId.Create("classic.tournament.1"),
+				new TournamentAnswer[0],
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(null, handler, command));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginTournamentPlay_NullHandler_ThrowsArgumentNullException()
+		{
+			GameSession session = CreateSession(NewGame());
+			TournamentPlayCommand command = new TournamentPlayCommand(
+				ContentId.Create("classic.tournament.1"),
+				new TournamentAnswer[0],
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => service.Begin(session, null, command));
+
+			Assert.AreEqual("handler", exception.ParamName);
+		}
+
+		[Test]
+		public void BeginTournamentPlay_SessionHasNoState_ThrowsInvalidOperationException()
+		{
+			TournamentPlayCommandHandler handler = new TournamentPlayCommandHandler(
+				NewGame(),
+				Catalog.Tournaments,
+				Catalog.QuizQuestions);
+			TournamentPlayCommand command = new TournamentPlayCommand(
+				ContentId.Create("classic.tournament.1"),
+				new TournamentAnswer[0],
+				Guid.NewGuid());
+			GameSession session = new GameSession();
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
+		public void BeginTournamentPlay_HandlerUsesDifferentState_ThrowsInvalidOperationException()
+		{
+			GameSession session = CreateSession(NewGame());
+			TournamentPlayCommandHandler handler = new TournamentPlayCommandHandler(
+				NewGame(),
+				Catalog.Tournaments,
+				Catalog.QuizQuestions);
+			TournamentPlayCommand command = new TournamentPlayCommand(
+				ContentId.Create("classic.tournament.1"),
+				new TournamentAnswer[0],
+				Guid.NewGuid());
+			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
+
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => service.Begin(session, handler, command));
+
+			Assert.AreEqual("The command handler must use the active session state", exception.Message);
+		}
+
+		[Test]
 		public async Task SuccessfulCommand_SavesCommittedState()
 		{
 			GameState state = NewGame();

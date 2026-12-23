@@ -104,6 +104,166 @@ namespace CareerXP.Tests
 				new AutoSaveCommandService(new GameSessionSavePortAdapter(new InMemorySavePort())));
 		}
 
+		private static void RecordShiftIncome(GameState state, Guid operationId, long payoutCents)
+		{
+			state.FinancialJournal.Record(new FinancialTransactionSnapshot(
+				operationId.ToString("N"),
+				FinancialTransactionType.Income,
+				"test.shift",
+				state.Clock.TotalMinutes,
+				payoutCents,
+				payoutCents,
+				0));
+		}
+
+		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new AdRewardCommandHandler(null, catalog.Gigs, catalog.Ranks));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullGigs_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+			GameState state = CreateState(catalog, 10);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new AdRewardCommandHandler(state, null, catalog.Ranks));
+
+			Assert.AreEqual("gigs", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullRanks_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+			GameState state = CreateState(catalog, 10);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new AdRewardCommandHandler(state, catalog.Gigs, null));
+
+			Assert.AreEqual("ranks", exception.ParamName);
+		}
+
+		[TestCase(29, true)]
+		[TestCase(30, false)]
+		public void CanOfferEnergy_EnergyNearThreshold_ReturnsExpected(int energy, bool expected)
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+			GameState state = CreateState(catalog, energy);
+			AdRewardCommandHandler handler = new AdRewardCommandHandler(state, catalog.Gigs, catalog.Ranks);
+
+			bool canOffer = handler.CanOfferEnergy(1);
+
+			Assert.AreEqual(expected, canOffer);
+		}
+
+		[TestCase(1200L, 600L)]
+		[TestCase(10000L, 1600L)]
+		[TestCase(1L, 0L)]
+		public void GetShiftBonus_EligibleIncome_ReturnsHalfPayoutLimitedByBestHourlyRate(long payoutCents, long expectedBonusCents)
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+			GameState state = CreateState(catalog, 10);
+			Guid shiftOperationId = Guid.NewGuid();
+			RecordShiftIncome(state, shiftOperationId, payoutCents);
+			AdRewardCommandHandler handler = new AdRewardCommandHandler(state, catalog.Gigs, catalog.Ranks);
+
+			long bonusCents = handler.GetShiftBonus(shiftOperationId, 1);
+
+			Assert.AreEqual(expectedBonusCents, bonusCents);
+		}
+
+		[Test]
+		public void TryGrantEnergy_EligibleClaim_GrantsOnce()
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+			GameState state = CreateState(catalog, 10);
+			Guid claimId = Guid.NewGuid();
+			AdRewardCommandHandler handler = new AdRewardCommandHandler(state, catalog.Gigs, catalog.Ranks);
+
+			bool granted = handler.TryGrantEnergy(claimId, 1);
+
+			Assert.IsTrue(granted);
+			Assert.AreEqual(10 + AdRewardCommandHandler.EnergyReward, state.Character.Energy);
+			Assert.IsTrue(state.AdRewards.HasClaimed(claimId));
+			Assert.IsFalse(handler.TryGrantEnergy(claimId, 1));
+			Assert.AreEqual(10 + AdRewardCommandHandler.EnergyReward, state.Character.Energy);
+		}
+
+		[Test]
+		public void TryGrantEnergy_AtOfferThreshold_RefusesWithoutChangingState()
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+			GameState state = CreateState(catalog, AdRewardCommandHandler.EnergyOfferThreshold);
+			Guid claimId = Guid.NewGuid();
+			AdRewardCommandHandler handler = new AdRewardCommandHandler(state, catalog.Gigs, catalog.Ranks);
+
+			bool granted = handler.TryGrantEnergy(claimId, 1);
+
+			Assert.IsFalse(granted);
+			Assert.AreEqual(AdRewardCommandHandler.EnergyOfferThreshold, state.Character.Energy);
+			Assert.IsFalse(state.AdRewards.HasClaimed(claimId));
+		}
+
+		[Test]
+		public void TryGrantEnergy_EmptyClaimId_RefusesWithoutChangingState()
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+			GameState state = CreateState(catalog, 10);
+			AdRewardCommandHandler handler = new AdRewardCommandHandler(state, catalog.Gigs, catalog.Ranks);
+
+			bool granted = handler.TryGrantEnergy(Guid.Empty, 1);
+
+			Assert.IsFalse(granted);
+			Assert.AreEqual(10, state.Character.Energy);
+			Assert.AreEqual(0, state.AdRewards.Capture().Count);
+		}
+
+		[Test]
+		public void TryGrantShiftBonus_EligibleShift_DepositsAndRecordsBonusOnce()
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+			GameState state = CreateState(catalog, 10);
+			Guid shiftOperationId = Guid.NewGuid();
+			RecordShiftIncome(state, shiftOperationId, 1200);
+			long balanceBefore = state.Character.Wallet.Balance.Cents;
+			AdRewardCommandHandler handler = new AdRewardCommandHandler(state, catalog.Gigs, catalog.Ranks);
+
+			bool granted = handler.TryGrantShiftBonus(shiftOperationId, 1);
+
+			Assert.IsTrue(granted);
+			Assert.AreEqual(balanceBefore + 600, state.Character.Wallet.Balance.Cents);
+			Assert.IsTrue(state.AdRewards.HasClaimed(shiftOperationId));
+			Assert.IsTrue(state.FinancialJournal.ContainsOperationId("ad-" + shiftOperationId.ToString("N")));
+			Assert.IsFalse(handler.TryGrantShiftBonus(shiftOperationId, 1));
+			Assert.AreEqual(balanceBefore + 600, state.Character.Wallet.Balance.Cents);
+		}
+
+		[Test]
+		public void TryGrantShiftBonus_OneCentPayout_RefusesWithoutChangingState()
+		{
+			ClassicCatalog catalog = new ClassicCatalogLoader(Read).Load();
+			GameState state = CreateState(catalog, 10);
+			Guid shiftOperationId = Guid.NewGuid();
+			RecordShiftIncome(state, shiftOperationId, 1);
+			long balanceBefore = state.Character.Wallet.Balance.Cents;
+			AdRewardCommandHandler handler = new AdRewardCommandHandler(state, catalog.Gigs, catalog.Ranks);
+
+			bool granted = handler.TryGrantShiftBonus(shiftOperationId, 1);
+
+			Assert.IsFalse(granted);
+			Assert.AreEqual(balanceBefore, state.Character.Wallet.Balance.Cents);
+			Assert.IsFalse(state.AdRewards.HasClaimed(shiftOperationId));
+			Assert.IsFalse(state.FinancialJournal.ContainsOperationId("ad-" + shiftOperationId.ToString("N")));
+		}
+
 		[TestCase(RewardedAdResult.Dismissed)]
 		[TestCase(RewardedAdResult.Failed)]
 		[TestCase(RewardedAdResult.Unavailable)]

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 
@@ -5,6 +6,76 @@ namespace CareerXP.Tests
 {
 	public sealed class PcEquipmentStateTests
 	{
+		[Test]
+		public void Constructor_NullAvailableItems_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new PcEquipmentState(null));
+
+			Assert.AreEqual("availableItems", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullAvailableItem_ThrowsArgumentException()
+		{
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => new PcEquipmentState(new PcEquipmentDefinition[] { null }));
+
+			Assert.AreEqual("availableItems", exception.ParamName);
+			Assert.IsTrue(exception.Message.StartsWith("Available equipment contains a null definition", StringComparison.Ordinal));
+		}
+
+		[Test]
+		public void TryAddOwnedItem_NullItem_ThrowsArgumentNullException()
+		{
+			PcEquipmentState state = new PcEquipmentState();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() => state.TryAddOwnedItem(null));
+
+			Assert.AreEqual("item", exception.ParamName);
+			Assert.AreEqual(0, state.OwnedItemCount);
+		}
+
+		[Test]
+		public void Purchase_NullItem_ThrowsArgumentNullException()
+		{
+			PcEquipmentState state = new PcEquipmentState();
+			Wallet wallet = new Wallet(Money.FromCents(1000));
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => state.Purchase(null, wallet, out long moneyDeltaMinor));
+
+			Assert.AreEqual("item", exception.ParamName);
+			Assert.AreEqual(1000, wallet.Balance.Cents);
+			Assert.AreEqual(0, state.OwnedItemCount);
+		}
+
+		[Test]
+		public void Purchase_NullWallet_ThrowsArgumentNullException()
+		{
+			PcEquipmentState state = new PcEquipmentState();
+			PcEquipmentDefinition item = Equipment(PcEquipmentSlot.Cpu, 1);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => state.Purchase(item, null, out long moneyDeltaMinor));
+
+			Assert.AreEqual("wallet", exception.ParamName);
+			Assert.AreEqual(0, state.OwnedItemCount);
+		}
+
+		[Test]
+		public void Sell_NullWallet_ThrowsArgumentNullException()
+		{
+			PcEquipmentState state = new PcEquipmentState();
+			ContentId itemId = ContentId.Create("classic.pc.cpu.1");
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => state.Sell(itemId, null, out long moneyDeltaMinor));
+
+			Assert.AreEqual("wallet", exception.ParamName);
+			Assert.AreEqual(0, state.OwnedItemCount);
+		}
+
 		[TestCase(PcEquipmentSlot.Cpu)]
 		[TestCase(PcEquipmentSlot.Gpu)]
 		[TestCase(PcEquipmentSlot.Ram)]
@@ -197,6 +268,88 @@ namespace CareerXP.Tests
 			}
 		}
 
+		[Test]
+		public void PurchasePreset_NullPreset_ThrowsArgumentNullException()
+		{
+			PcEquipmentState state = new PcEquipmentState();
+			Wallet wallet = new Wallet(Money.FromCents(1000));
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => state.PurchasePreset(null, wallet, out long moneyDeltaMinor));
+
+			Assert.AreEqual("preset", exception.ParamName);
+			Assert.AreEqual(1000, wallet.Balance.Cents);
+			Assert.AreEqual(0, state.OwnedItemCount);
+			Assert.AreEqual(0, state.EquippedItemCount);
+		}
+
+		[Test]
+		public void PurchasePreset_NullWallet_ThrowsArgumentNullException()
+		{
+			PcEquipmentDefinition[] items = EquipmentSet(1, 100);
+			PcEquipmentState state = new PcEquipmentState(items);
+			PcPresetDefinition preset = Preset(items, 6, 600);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => state.PurchasePreset(preset, null, out long moneyDeltaMinor));
+
+			Assert.AreEqual("wallet", exception.ParamName);
+			Assert.AreEqual(0, state.OwnedItemCount);
+			Assert.AreEqual(0, state.EquippedItemCount);
+		}
+
+		[Test]
+		public void PurchasePreset_ExactFunds_PurchasesAndEquipsAllPresetItems()
+		{
+			PcEquipmentDefinition[] items = EquipmentSet(1, 100);
+			PcEquipmentState state = new PcEquipmentState(items);
+			PcPresetDefinition preset = Preset(items, 6, 600);
+			Wallet wallet = new Wallet(Money.FromCents(600));
+
+			PcEquipmentTradeResult result = state.PurchasePreset(preset, wallet, out long moneyDeltaMinor);
+
+			Assert.AreEqual(PcEquipmentTradeResult.Purchased, result);
+			Assert.AreEqual(-600, moneyDeltaMinor);
+			Assert.AreEqual(0, wallet.Balance.Cents);
+			Assert.AreEqual(6, state.OwnedItemCount);
+			Assert.AreEqual(6, state.EquippedItemCount);
+			Assert.AreEqual(6, state.Rating);
+
+			foreach (PcEquipmentDefinition item in items)
+			{
+				Assert.IsTrue(state.TryGetEquippedItem(item.Slot, out ContentId equippedItemId));
+				Assert.AreEqual(item.Id, equippedItemId);
+			}
+		}
+
+		[Test]
+		public void PurchasePreset_OneCentShort_RefusesWithoutChangingState()
+		{
+			PcEquipmentDefinition[] items = EquipmentSet(1, 100);
+			PcEquipmentState state = new PcEquipmentState(items);
+			PcPresetDefinition preset = Preset(items, 6, 600);
+			Wallet wallet = new Wallet(Money.FromCents(599));
+
+			PcEquipmentTradeResult result = state.PurchasePreset(preset, wallet, out long moneyDeltaMinor);
+
+			Assert.AreEqual(PcEquipmentTradeResult.InsufficientFunds, result);
+			Assert.AreEqual(0, moneyDeltaMinor);
+			Assert.AreEqual(599, wallet.Balance.Cents);
+			Assert.AreEqual(0, state.OwnedItemCount);
+			Assert.AreEqual(0, state.EquippedItemCount);
+		}
+
+		[Test]
+		public void ApplyPreset_NullPreset_ThrowsArgumentNullException()
+		{
+			PcEquipmentState state = new PcEquipmentState();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() => state.ApplyPreset(null));
+
+			Assert.AreEqual("preset", exception.ParamName);
+			Assert.AreEqual(0, state.EquippedItemCount);
+		}
+
 		[TestCase(0, 10000)]
 		[TestCase(10, 10000)]
 		[TestCase(25, 10682)]
@@ -355,6 +508,11 @@ namespace CareerXP.Tests
 
 		private static PcEquipmentDefinition Equipment(PcEquipmentSlot slot, int tier, decimal ratingPoints)
 		{
+			return Equipment(slot, tier, ratingPoints, 0);
+		}
+
+		private static PcEquipmentDefinition Equipment(PcEquipmentSlot slot, int tier, decimal ratingPoints, long priceMinor)
+		{
 			string slotId = slot.ToString().ToLowerInvariant();
 
 			return new PcEquipmentDefinition(
@@ -362,11 +520,16 @@ namespace CareerXP.Tests
 				"classic.pc." + slotId + "." + tier + ".name",
 				slot,
 				tier,
-				0,
+				priceMinor,
 				ratingPoints);
 		}
 
 		private static PcEquipmentDefinition[] EquipmentSet(int tier)
+		{
+			return EquipmentSet(tier, 0);
+		}
+
+		private static PcEquipmentDefinition[] EquipmentSet(int tier, long priceMinor)
 		{
 			PcEquipmentSlot[] slots =
 			{
@@ -381,13 +544,18 @@ namespace CareerXP.Tests
 
 			for (int index = 0; index < slots.Length; index++)
 			{
-				items[index] = Equipment(slots[index], tier, tier);
+				items[index] = Equipment(slots[index], tier, tier, priceMinor);
 			}
 
 			return items;
 		}
 
 		private static PcPresetDefinition Preset(PcEquipmentDefinition[] items, int expectedRating)
+		{
+			return Preset(items, expectedRating, 0);
+		}
+
+		private static PcPresetDefinition Preset(PcEquipmentDefinition[] items, int expectedRating, long expectedPriceMinor)
 		{
 			List<ContentId> equipmentIds = new List<ContentId>();
 
@@ -400,7 +568,7 @@ namespace CareerXP.Tests
 				ContentId.Create("test.preset." + items[0].Tier),
 				"test.preset." + items[0].Tier + ".name",
 				items[0].Tier,
-				0,
+				expectedPriceMinor,
 				expectedRating,
 				equipmentIds);
 		}

@@ -118,6 +118,7 @@ Localization: EN, UK, RU.
 
 ## Task difficulty labels
 
+- After a task is accepted, keep only its `[x]` status, stable ID and short title in `Docs/Tasks.md`. Remove implementation steps, file lists, acceptance criteria and completion notes from the task card. Leave separate design, validation and history records untouched.
 - Every open task in [Docs/Tasks.md](Docs/Tasks.md) carries one label: `Junie Lite / Luna`, `Sonnet / Sol`, `Opus / Astra` or `Владелец`. The table and rules are in that file.
 - The name after the slash is the GPT counterpart (Luna, Sol, Astra). Always write the full label.
 - Add the label in the same edit that adds a task. When unsure, pick the stronger label.

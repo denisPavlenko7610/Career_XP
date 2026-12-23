@@ -48,6 +48,40 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void TryCreate_ValidValue_ReturnsTrueAndId()
+		{
+			string value = "classic.food.1";
+
+			bool created = ContentId.TryCreate(value, out ContentId id);
+
+			Assert.IsTrue(created);
+			Assert.AreEqual(value, id.Value);
+			Assert.IsTrue(id.IsValid);
+		}
+
+		[Test]
+		public void TryCreate_MaxLengthValue_ReturnsTrue()
+		{
+			string value = new string('a', ContentId.MaxLength);
+
+			bool created = ContentId.TryCreate(value, out ContentId id);
+
+			Assert.IsTrue(created);
+			Assert.AreEqual(value, id.Value);
+		}
+
+		[Test]
+		public void TryCreate_OverMaxLengthValue_ReturnsFalseAndDefaultId()
+		{
+			ContentId id = ContentId.Create("classic.food.1");
+
+			bool created = ContentId.TryCreate(new string('a', ContentId.MaxLength + 1), out id);
+
+			Assert.IsFalse(created);
+			Assert.AreEqual(default(ContentId), id);
+		}
+
+		[Test]
 		public void Equals_SameValue_AreEqualAndHashEqual()
 		{
 			ContentId a = ContentId.Create("classic.food.1");
