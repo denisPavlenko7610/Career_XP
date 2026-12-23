@@ -12,6 +12,8 @@ namespace CareerXP.Bootstrap
 {
 	public static class ApplicationInstaller
 	{
+		public const string SaveDirectoryVariable = "CAREER_XP_SAVE_DIRECTORY";
+
 		public static void Install(ContainerBuilder builder)
 		{
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -29,7 +31,7 @@ namespace CareerXP.Bootstrap
 			builder.Register<WebBrowserSaveStorage>(Lifetime.Singleton).As<IWebSaveStorage>();
 			builder.Register<WebSavePort>(Lifetime.Singleton).As<ISavePort<SaveData>>();
 #else
-			builder.RegisterInstance<ISavePort<SaveData>>(new FileSavePort(UnityEngine.Application.persistentDataPath));
+			builder.RegisterInstance<ISavePort<SaveData>>(new FileSavePort(GetSaveDirectory()));
 #endif
 			builder.Register<ClassicGameSessionFactory>(Lifetime.Singleton).As<IGameSessionFactory>();
 			builder.Register<ClassicCatalogProvider>(Lifetime.Singleton);
@@ -39,5 +41,21 @@ namespace CareerXP.Bootstrap
 			), Lifetime.Singleton);
 			builder.RegisterEntryPoint<ApplicationStartupEntryPoint>();
 		}
+
+#if !UNITY_WEBGL || UNITY_EDITOR
+		private static string GetSaveDirectory()
+		{
+#if UNITY_EDITOR
+			string testDirectory = System.Environment.GetEnvironmentVariable(SaveDirectoryVariable);
+
+			if (!string.IsNullOrEmpty(testDirectory))
+			{
+				return testDirectory;
+			}
+#endif
+
+			return UnityEngine.Application.persistentDataPath;
+		}
+#endif
 	}
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using CareerXP.Bootstrap;
 using CareerXP.Infrastructure.Content;
 using CareerXP.Presentation;
@@ -109,6 +110,49 @@ namespace CareerXP.Tests
 			yield return null;
 
 			Assert.Greater(_session.State.Character.Wallet.Balance.Cents, 15000);
+		}
+
+		[UnityTest]
+		[Timeout(300000)]
+		public IEnumerator Room_PrimaryButtonAloneReachesJunior()
+		{
+			const int JuniorRank = 5;
+			const int MaximumPresses = 160;
+
+			yield return OpenMain();
+			yield return StartSession(2000, 80, 85);
+
+			int rank = 1;
+			float startedAt = Time.realtimeSinceStartup;
+			List<string> steps = new List<string>();
+
+			while (rank < JuniorRank && steps.Count < MaximumPresses)
+			{
+				Assert.IsTrue(_projectionQuery.TryGetProjection(out GameSessionProjection before));
+				string label = _root.Q<Button>(RoomView.PrimaryButtonName).text;
+
+				Submit(RoomView.PrimaryButtonName);
+				GameSessionProjection after = before;
+				yield return WaitUntil(() =>
+					_projectionQuery.TryGetProjection(out after)
+					&& after.Revision > before.Revision
+					&& _root.Q<Button>(RoomView.PrimaryButtonName).enabledSelf);
+
+				Assert.Greater(after.Revision, before.Revision, "The main button did nothing: " + label);
+				rank = after.CareerWork.CurrentRank.Rank;
+				steps.Add(string.Format(
+					"{0}. {1} | rank {2}, XP {3}, {4} cents, minute {5}, real {6:F1} s",
+					steps.Count + 1,
+					label,
+					rank,
+					after.CareerWork.CurrentXp,
+					after.Bank.WalletBalance.Cents,
+					_session.State.Clock.TotalMinutes,
+					Time.realtimeSinceStartup - startedAt));
+			}
+
+			TestContext.WriteLine(string.Join("\n", steps));
+			Assert.AreEqual(JuniorRank, rank, string.Join("\n", steps));
 		}
 
 		[UnityTest]
@@ -297,6 +341,78 @@ namespace CareerXP.Tests
 			}
 		}
 
+		[UnityTest]
+		public IEnumerator LocaleSwitch_TranslatesEveryVisibleTextAndKeepsIdsAndSession()
+		{
+			yield return OpenMain();
+			yield return StartSession(5000000, 60, 70);
+
+			ILocalizationService localization = Object.FindObjectsByType<SessionLifetimeScope>()[0].Container.Resolve<ILocalizationService>();
+			List<string> issues = new List<string>();
+			System.Action<LocalizationIssue> onIssue = issue => issues.Add(issue.Locale + " " + issue.Key);
+			localization.IssueDetected += onIssue;
+
+			string[][] paths =
+			{
+				new string[0],
+				new[] { RoomView.WorkButtonName, RoomView.WorkTabName },
+				new[] { RoomView.WorkButtonName, RoomView.StudyTabName },
+				new[] { RoomView.WorkButtonName, RoomView.PcTabName },
+				new[] { RoomView.WorkButtonName, RoomView.SoftwareTabName },
+				new[] { RoomView.FoodButtonName },
+				new[] { RoomView.RestButtonName },
+				new[] { RoomView.CityButtonName, RoomView.BankButtonName },
+				new[] { RoomView.CityButtonName, RoomView.HouseButtonName },
+				new[] { RoomView.CityButtonName, RoomView.ShopButtonName },
+				new[] { RoomView.CityButtonName, RoomView.GarageButtonName }
+			};
+
+			long money = _session.State.Character.Wallet.Balance.Cents;
+			long minutes = _session.State.Clock.TotalMinutes;
+
+			try
+			{
+				foreach (string[] path in paths)
+				{
+					foreach (string button in path)
+					{
+						Submit(button);
+						yield return null;
+					}
+
+					yield return localization.SetLocaleAsync("en");
+					yield return null;
+					List<string> ids = CollectIds();
+
+					foreach (string locale in new[] { "uk", "ru", "en" })
+					{
+						string previous = localization.CurrentLocale;
+						yield return localization.SetLocaleAsync(locale);
+						yield return null;
+
+						List<string> missingIds = new List<string>(ids);
+						CollectIds().ForEach(id => missingIds.Remove(id));
+						CollectionAssert.IsEmpty(missingIds, string.Join(" > ", path) + " lost element ids in " + locale);
+						CollectionAssert.IsEmpty(CollectStaleTexts(previous, locale), string.Join(" > ", path) + " " + previous + " to " + locale);
+					}
+
+					while (_shell.View.TryNavigateBack())
+					{
+						yield return null;
+					}
+				}
+
+				CollectionAssert.IsEmpty(issues);
+				Assert.AreEqual(money, _session.State.Character.Wallet.Balance.Cents);
+				Assert.AreEqual(minutes, _session.State.Clock.TotalMinutes);
+			}
+			finally
+			{
+				localization.IssueDetected -= onIssue;
+				_ = localization.SetLocaleAsync("en");
+			}
+		}
+
 		[Test]
 		public void RoomScene_GrowsAtInternAndSenior()
 		{
@@ -364,6 +480,57 @@ namespace CareerXP.Tests
 			_session.ReplaceState(new GameSessionState(state, 17, 1));
 			_shell.Menu.Hide();
 			yield return null;
+		}
+
+		private List<string> CollectIds()
+		{
+			List<string> ids = new List<string>();
+			_root.Query<VisualElement>().ForEach(element =>
+			{
+				if (!string.IsNullOrEmpty(element.name))
+				{
+					ids.Add(element.name);
+				}
+			});
+
+			return ids;
+		}
+
+		private List<string> CollectStaleTexts(string previousLocale, string locale)
+		{
+			HashSet<string> previousTexts = LoadTexts(previousLocale);
+			previousTexts.ExceptWith(LoadTexts(locale));
+			List<string> stale = new List<string>();
+			_root.Query<TextElement>().ForEach(element =>
+			{
+				if (element.resolvedStyle.display != DisplayStyle.None && previousTexts.Contains(element.text))
+				{
+					stale.Add(element.name + "=" + element.text);
+				}
+			});
+
+			return stale;
+		}
+
+		private static HashSet<string> LoadTexts(string locale)
+		{
+			string projectRoot = Path.Combine(UnityEngine.Application.dataPath, "_Project");
+			string[] paths =
+			{
+				Path.Combine(projectRoot, "Localization", "UIStrings.csv"),
+				Path.Combine(projectRoot, "Content", "GameData", "Localization", "Strings.csv")
+			};
+			HashSet<string> texts = new HashSet<string>();
+
+			foreach (string path in paths)
+			{
+				foreach (CatalogRow row in CatalogTable.Parse(Path.GetFileName(path), File.ReadAllText(path), "key", "en", "uk", "ru").Rows)
+				{
+					texts.Add(row.GetString(locale));
+				}
+			}
+
+			return texts;
 		}
 
 		private void Submit(string buttonName)

@@ -155,7 +155,7 @@ namespace CareerXP.Tests
 			Assert.IsNotNull(lockedRewardButton);
 			Assert.IsNotNull(lockedReason);
 			Assert.IsFalse(lockedRewardButton.enabledSelf);
-			StringAssert.Contains("350", lockedReason.text);
+			StringAssert.Contains("800", lockedReason.text);
 
 			Submit(root.Q<Button>(TournamentPanelView.RewardButtonPrefix + "classic.tournament.1"));
 			yield return null;

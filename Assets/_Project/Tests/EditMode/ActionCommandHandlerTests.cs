@@ -576,7 +576,7 @@ namespace CareerXP.Tests
 		public void WorkBlock_AfterPromotion_UsesPromotedRankPay()
 		{
 			GameState state = NewGame();
-			state.Character.AddXp(50);
+			state.Character.AddXp(80);
 			state.Career.RecordCourseCompletion(ContentId.Create("classic.course.basics"));
 			PromotionCommandHandler promotionHandler = new PromotionCommandHandler(state, Catalog.Ranks);
 			CommandResult promotion = promotionHandler.Handle(new PromoteCareerCommand(ContentId.Create("classic.rank.02"), Guid.NewGuid()));
@@ -733,7 +733,7 @@ namespace CareerXP.Tests
 		public void AccurateProjectReport_MeetsSeniorKarmaRequirement()
 		{
 			GameState state = GameState.StartNew(
-				new StartingConfig(15000, 3000, -5, 80, 85, 480, 50),
+				new StartingConfig(15000, 4500, -5, 80, 85, 480, 50),
 				NeedsConfigLoader.Load(Read),
 				GameCalendarLoader.Load(Read),
 				1);

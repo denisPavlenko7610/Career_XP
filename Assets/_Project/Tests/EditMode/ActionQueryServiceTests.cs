@@ -204,7 +204,7 @@ namespace CareerXP.Tests
 		public void GetActions_RankWorkIncomeUsesCurrentPromotedRank()
 		{
 			GameState state = NewGame();
-			state.Character.AddXp(50);
+			state.Character.AddXp(80);
 			state.Career.RecordCourseCompletion(ContentId.Create("classic.course.basics"));
 			PromotionCommandHandler promotionHandler = new PromotionCommandHandler(state, Catalog.Ranks);
 			CommandResult promotion = promotionHandler.Handle(new PromoteCareerCommand(

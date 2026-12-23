@@ -373,7 +373,13 @@ namespace CareerXP.Presentation
 					}
 					else if (course.IsPurchased)
 					{
-						inProgress.Add(CreateCourse(course, RoomOptionKind.Course, picture, course.CanStudy, null));
+						bool hasEnergy = projection.Snapshot.Energy >= course.NextBlockEnergyCost;
+						inProgress.Add(CreateCourse(
+							course,
+							RoomOptionKind.Course,
+							picture,
+							course.CanStudy && hasEnergy,
+							hasEnergy ? null : "room.need.energy"));
 					}
 					else
 					{
@@ -516,7 +522,7 @@ namespace CareerXP.Presentation
 				isStudy ? course.NextBlockMinutes : course.DurationMinutes,
 				isStudy ? 0 : -course.CostMinor,
 				course.RewardXp,
-				0,
+				isStudy ? -course.NextBlockEnergyCost : 0,
 				0,
 				isAvailable,
 				RequirementFailure.None,
@@ -527,10 +533,19 @@ namespace CareerXP.Presentation
 		public static RoomOption GetRecommended(GameSessionProjection projection)
 		{
 			IReadOnlyList<RoomOption> work = GetWork(projection);
+			RoomOption goalStep = GetGoalStep(projection);
 
-			if (work.Count > 0 && work[0].IsAvailable)
+			if (goalStep != null)
 			{
-				return work[0];
+				return goalStep;
+			}
+
+			foreach (RoomOption option in work)
+			{
+				if (option.IsAvailable && projection.Snapshot.Energy + option.EnergyDelta >= 0)
+				{
+					return option;
+				}
 			}
 
 			bool isHungry = false;
@@ -541,6 +556,95 @@ namespace CareerXP.Presentation
 			}
 
 			return GetFirstAvailable(isHungry ? GetFood(projection) : GetRest(projection));
+		}
+
+		private static RoomOption GetGoalStep(GameSessionProjection projection)
+		{
+			CareerRankProjection next = projection.CareerWork?.NextRank;
+
+			if (next == null || !next.XpRequirementMet)
+			{
+				return null;
+			}
+
+			if (!next.RequiredCourseCompleted && next.RequiredCourseId.HasValue)
+			{
+				RoomOption course = GetCourseStep(projection, next.RequiredCourseId.Value);
+
+				if (course != null)
+				{
+					return course;
+				}
+			}
+
+			return next.PcRatingRequirementMet ? null : GetPartStep(projection);
+		}
+
+		private static RoomOption GetCourseStep(GameSessionProjection projection, ContentId requiredCourseId)
+		{
+			LearningCourseProjection target = FindCourse(projection, course => course.Id == requiredCourseId);
+			LearningCourseProjection prerequisite = target;
+
+			while (prerequisite != null && !prerequisite.IsCompleted)
+			{
+				target = prerequisite;
+				string nameKey = target.PrerequisiteNameKey;
+				prerequisite = nameKey == null ? null : FindCourse(projection, course => course.NameKey == nameKey);
+			}
+
+			if (target == null || target.IsCompleted)
+			{
+				return null;
+			}
+
+			foreach (RoomOption option in GetStudy(projection))
+			{
+				if (option.Id == target.Id && option.IsAvailable)
+				{
+					return option;
+				}
+			}
+
+			return null;
+		}
+
+		private static LearningCourseProjection FindCourse(GameSessionProjection projection, Predicate<LearningCourseProjection> match)
+		{
+			if (projection.Learning != null)
+			{
+				foreach (LearningCourseProjection course in projection.Learning.Courses)
+				{
+					if (match(course))
+					{
+						return course;
+					}
+				}
+			}
+
+			return null;
+		}
+
+		private static RoomOption GetPartStep(GameSessionProjection projection)
+		{
+			RoomOption best = null;
+
+			foreach (RoomOption part in GetParts(projection))
+			{
+				if (part.IsAvailable && (best == null || IsBetterPart(part, best)))
+				{
+					best = part;
+				}
+			}
+
+			return best;
+		}
+
+		private static bool IsBetterPart(RoomOption left, RoomOption right)
+		{
+			decimal leftValue = (decimal)(left.RatingAfter - left.RatingBefore) * -right.MoneyDeltaMinor;
+			decimal rightValue = (decimal)(right.RatingAfter - right.RatingBefore) * -left.MoneyDeltaMinor;
+
+			return leftValue > rightValue;
 		}
 
 		private static RoomOption GetFirstAvailable(IReadOnlyList<RoomOption> options)
@@ -620,11 +724,18 @@ namespace CareerXP.Presentation
 			return byEnergy != 0 ? byEnergy : left.DurationMinutes.CompareTo(right.DurationMinutes);
 		}
 
+		private static long GetHourlyRate(RoomOption option)
+		{
+			const long RoundingMinor = 10;
+
+			return option.DurationMinutes == 0
+				? option.MoneyDeltaMinor
+				: option.MoneyDeltaMinor * 60 / option.DurationMinutes / RoundingMinor;
+		}
+
 		private static int CompareWork(RoomOption left, RoomOption right)
 		{
-			long leftRate = left.MoneyDeltaMinor * right.DurationMinutes;
-			long rightRate = right.MoneyDeltaMinor * left.DurationMinutes;
-			int byRate = rightRate.CompareTo(leftRate);
+			int byRate = GetHourlyRate(right).CompareTo(GetHourlyRate(left));
 
 			if (byRate != 0)
 			{
@@ -633,7 +744,7 @@ namespace CareerXP.Presentation
 
 			int byXp = ((long)right.Xp * left.DurationMinutes).CompareTo((long)left.Xp * right.DurationMinutes);
 
-			return byXp != 0 ? byXp : left.DurationMinutes.CompareTo(right.DurationMinutes);
+			return byXp != 0 ? byXp : right.DurationMinutes.CompareTo(left.DurationMinutes);
 		}
 	}
 }

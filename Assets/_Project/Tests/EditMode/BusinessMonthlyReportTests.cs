@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Reflection;
+using System.Runtime.ExceptionServices;
 using System.Text;
 using CareerXP.Infrastructure.Content;
 using NUnit.Framework;
@@ -73,6 +75,38 @@ namespace CareerXP.Tests
 			return state;
 		}
 
+		private static void ConstructReport(
+			long monthStartMinute,
+			long monthCloseMinute,
+			int businessCount,
+			long grossIncomeMinor,
+			long operatingExpensesMinor)
+		{
+			ConstructorInfo constructor = typeof(BusinessMonthlyReport).GetConstructor(
+				BindingFlags.Instance | BindingFlags.NonPublic,
+				null,
+				new[] { typeof(long), typeof(long), typeof(int), typeof(long), typeof(long) },
+				null);
+			Assert.IsNotNull(constructor);
+
+			try
+			{
+				constructor.Invoke(new object[]
+				{
+					monthStartMinute,
+					monthCloseMinute,
+					businessCount,
+					grossIncomeMinor,
+					operatingExpensesMinor
+				});
+			}
+			catch (TargetInvocationException exception)
+			{
+				ExceptionDispatchInfo.Capture(exception.InnerException).Throw();
+				throw;
+			}
+		}
+
 		private static ActionDefinition CreateMonthlyAction(ContentId actionId, int durationMinutes)
 		{
 			return new ActionDefinition(
@@ -115,6 +149,36 @@ namespace CareerXP.Tests
 			}
 
 			return state;
+		}
+
+		[Test]
+		public void BusinessMonthlyReport_NegativeMonthStart_ThrowsArgumentOutOfRangeException()
+		{
+			Assert.Throws<ArgumentOutOfRangeException>(() => ConstructReport(-1, 60, 0, 0, 0));
+		}
+
+		[Test]
+		public void BusinessMonthlyReport_CloseAtMonthStart_ThrowsArgumentOutOfRangeException()
+		{
+			Assert.Throws<ArgumentOutOfRangeException>(() => ConstructReport(0, 0, 0, 0, 0));
+		}
+
+		[Test]
+		public void BusinessMonthlyReport_NegativeBusinessCount_ThrowsArgumentOutOfRangeException()
+		{
+			Assert.Throws<ArgumentOutOfRangeException>(() => ConstructReport(0, 60, -1, 0, 0));
+		}
+
+		[Test]
+		public void BusinessMonthlyReport_NegativeGrossIncome_ThrowsArgumentOutOfRangeException()
+		{
+			Assert.Throws<ArgumentOutOfRangeException>(() => ConstructReport(0, 60, 0, -1, 0));
+		}
+
+		[Test]
+		public void BusinessMonthlyReport_NegativeOperatingExpenses_ThrowsArgumentOutOfRangeException()
+		{
+			Assert.Throws<ArgumentOutOfRangeException>(() => ConstructReport(0, 60, 0, 0, -1));
 		}
 
 		[Test]

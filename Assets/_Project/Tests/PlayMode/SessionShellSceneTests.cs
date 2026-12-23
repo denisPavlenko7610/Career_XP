@@ -953,7 +953,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Rank 1: Beginner", root.Q<Label>("career-work-rank-classic.rank.01-title").text);
 			Assert.AreEqual("Current", root.Q<Label>("career-work-rank-classic.rank.01-status").text);
 			Assert.AreEqual("Next", root.Q<Label>("career-work-rank-classic.rank.02-status").text);
-			Assert.AreEqual("XP: 0 / 50 (Not met)", root.Q<Label>("career-work-rank-classic.rank.02-xp").text);
+			Assert.AreEqual("XP: 0 / 80 (Not met)", root.Q<Label>("career-work-rank-classic.rank.02-xp").text);
 			StringAssert.Contains("Not completed", root.Q<Label>("career-work-rank-classic.rank.02-course").text);
 			Assert.AreEqual("Rank 10: IT Expert", root.Q<Label>("career-work-rank-classic.rank.10-title").text);
 			Assert.AreEqual(7, root.Q<VisualElement>(CareerWorkPanelView.NextRequirementsName).childCount);
@@ -1265,7 +1265,7 @@ namespace CareerXP.Tests
 			Assert.IsTrue(catalogProvider.IsLoaded, "The classic catalog must load before testing career promotion");
 			GameSession session = scope.Container.Resolve<GameSession>();
 			GameState state = CreateProfileState(80, 85);
-			state.Character.AddXp(50);
+			state.Character.AddXp(80);
 			state.Career.RecordCourseCompletion(ContentId.Create("classic.course.basics"));
 			session.ReplaceState(new GameSessionState(state, 17, 1));
 			shell.View.RefreshProjection();
@@ -1314,7 +1314,7 @@ namespace CareerXP.Tests
 			Assert.IsTrue(catalogProvider.IsLoaded, "The classic catalog must load before testing a refused promotion");
 			GameSession session = scope.Container.Resolve<GameSession>();
 			GameState state = CreateProfileState(80, 85);
-			state.Character.AddXp(50);
+			state.Character.AddXp(80);
 			state.Career.RecordCourseCompletion(ContentId.Create("classic.course.basics"));
 			session.ReplaceState(new GameSessionState(state, 17, 1));
 			shell.View.RefreshProjection();

@@ -70,7 +70,7 @@ namespace CareerXP.Tests
 			SoftwareState software = new SoftwareState(catalog.Software);
 			CourseState courses = new CourseState(catalog.Courses);
 			GameState state = GameState.StartNew(
-				new StartingConfig(200000, 1500, 0, satiety, energy, 480, pcRating),
+				new StartingConfig(200000, 2800, 0, satiety, energy, 480, pcRating),
 				new NeedsConfig(3),
 				new GameCalendar(30),
 				1,

@@ -13,9 +13,10 @@ namespace CareerXP.Editor.Build
 	public static class GooglePlayBuild
 	{
 		private const string ApplicationIdentifier = "com.rd.careerxp";
-		private const string KeystorePath = "Keystore/careerxp-upload.keystore";
-		private const string KeyAlias = "careerxp-upload";
+		private const string KeystorePath = "Keystore/user.keystore";
+		private const string KeyAlias = "key";
 		private const string BundleName = "CareerXP";
+		private const string ProbeScenePath = "Assets/_Project/Scenes/UiProbe.unity";
 		private const string PasswordVariable = "CAREERXP_KEYSTORE_PASS";
 		private const string PasswordKey = "CareerXP.Android.KeystorePass";
 		private const string LastVersionCodeKey = "CareerXP.Android.LastBuiltVersionCode";
@@ -26,7 +27,10 @@ namespace CareerXP.Editor.Build
 			CheckAdvertisingIds();
 			ApplyReleaseSettings();
 			ApplySigning();
-			string[] scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
+			string[] scenes = EditorBuildSettings.scenes
+				.Where(scene => scene.enabled && scene.path != ProbeScenePath)
+				.Select(scene => scene.path)
+				.ToArray();
 			if (scenes.Length == 0)
 			{
 				throw new BuildFailedException("No enabled scenes in Build Settings.");

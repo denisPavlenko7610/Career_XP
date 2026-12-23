@@ -39,7 +39,7 @@ namespace CareerXP.Tests
 
 			CharacterState state = CharacterState.StartNew(config);
 
-			Assert.AreEqual(15000, state.MoneyMinor);
+			Assert.AreEqual(2000, state.MoneyMinor);
 			Assert.AreEqual(0, state.Xp);
 			Assert.AreEqual(0, state.Karma);
 			Assert.AreEqual(80, state.Satiety);

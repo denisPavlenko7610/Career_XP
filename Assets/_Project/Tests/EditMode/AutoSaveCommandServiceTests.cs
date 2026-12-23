@@ -280,7 +280,7 @@ namespace CareerXP.Tests
 		public async Task SuccessfulPromotion_SavesCommittedCareerRank()
 		{
 			GameState state = NewGame();
-			state.Character.AddXp(50);
+			state.Character.AddXp(80);
 			state.Career.RecordCourseCompletion(ContentId.Create("classic.course.basics"));
 			GameSession session = CreateSession(state);
 			PromotionCommandHandler handler = new PromotionCommandHandler(state, Catalog.Ranks);

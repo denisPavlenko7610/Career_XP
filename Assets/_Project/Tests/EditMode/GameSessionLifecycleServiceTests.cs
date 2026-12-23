@@ -179,7 +179,8 @@ namespace CareerXP.Tests
 				ActionDefinition study = catalog.Actions.Get(ContentId.Create("classic.action.study"));
 				ActionDefinition upgrade = catalog.Actions.Get(ContentId.Create("classic.action.pc_upgrade_office"));
 
-				AssertProfileProjection(projectionQuery, 15000, 0, 80, 85, 480, 10);
+				AssertProfileProjection(projectionQuery, 2000, 0, 80, 85, 480, 10);
+				Assert.IsTrue(session.State.Character.Wallet.TryDeposit(Money.FromCents(13000)));
 				AssertUpgradeAvailability(projectionQuery, false, RequirementFailure.NotEnoughMoney);
 
 				for (int index = 0; index < 8; index++)

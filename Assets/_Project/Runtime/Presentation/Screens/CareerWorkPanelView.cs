@@ -786,7 +786,7 @@ namespace CareerXP.Presentation
 
 		private void OnSearchChanged(ChangeEvent<string> change)
 		{
-			if (_disposed || _projection == null)
+			if (_disposed || _projection == null || change.target != _search)
 			{
 				return;
 			}

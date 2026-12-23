@@ -224,3 +224,5 @@ CLAUDE.local.md
 
 # Android signing
 /Keystore/
+
+/.utmp/

@@ -77,6 +77,12 @@ Author: juicy_fish ([profile](https://www.flaticon.com/authors/juicy-fish)), sty
 option pictures and the `scene-*` pictures of the tabs, menu and dialogs), exported at three times the design size. No third-party material is used and no attribution is
 required.
 
+## App icon and store graphics
+
+`Assets/_Project/Art/Icon/*.png` and `Docs/Store/Graphics/icon-512.png` are original vector artwork drawn for this project with Claude.
+`feature-1024x500.png` combines the room art with Noto Sans. The screenshots are unedited captures of the game with a demo save.
+No attribution is required for the icon and the feature graphic.
+
 ## Candidate sources, not yet used
 
 | Source | Intended use | License status |

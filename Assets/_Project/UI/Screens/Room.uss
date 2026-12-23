@@ -410,7 +410,8 @@
 
 .room .room-tab {
 	flex-grow: 1;
-	flex-basis: 0;
+	flex-basis: auto;
+	white-space: nowrap;
 	min-height: 44px;
 	padding: 2px;
 	font-size: 14px;

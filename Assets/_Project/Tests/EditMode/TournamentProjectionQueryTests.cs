@@ -114,7 +114,7 @@ namespace CareerXP.Tests
 		public void GetProjection_RequiredXpThresholdUnlocksAtExactValue()
 		{
 			ClassicCatalog catalog = LoadCatalog();
-			GameState state = CreateState(349);
+			GameState state = CreateState(799);
 			TournamentProjectionQueryService query = new TournamentProjectionQueryService(
 				state,
 				catalog.Tournaments,

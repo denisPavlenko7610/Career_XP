@@ -1,6 +1,6 @@
 # Career XP Privacy Policy
 
-Effective date: [date]. Developer: [developer name as shown on Google Play]. Contact: [public support email].
+Effective date: 23 December 2026. Developer: Denis Pavlenko. Contact: denispavlenko7610new@gmail.com.
 
 ## Data stored on your device
 
@@ -23,4 +23,4 @@ The game is not directed to children under 13.
 
 ## Changes and contact
 
-Updates are published on this page. Questions and data requests: [public support email].
+Updates are published on this page. Questions and data requests: denispavlenko7610new@gmail.com.

@@ -301,7 +301,7 @@ namespace CareerXP.Tests
 			}
 
 			Assert.AreEqual(200L, minimumPriceMinor);
-			Assert.LessOrEqual(minimumPriceMinor, 15000L);
+			Assert.LessOrEqual(minimumPriceMinor, 2000L);
 		}
 
 		[Test]
@@ -706,7 +706,7 @@ namespace CareerXP.Tests
 			ClassicCatalogLoader loader = new ClassicCatalogLoader(path => File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8));
 			ClassicCatalog catalog = loader.Load();
 			string[] rankIds = { "classic.rank.01", "classic.rank.02", "classic.rank.03", "classic.rank.04", "classic.rank.05", "classic.rank.06", "classic.rank.07", "classic.rank.08", "classic.rank.09", "classic.rank.10" };
-			int[] expectedXp = { 0, 50, 150, 350, 750, 1500, 3000, 5000, 8000, 12000 };
+			int[] expectedXp = { 0, 80, 300, 800, 1600, 2800, 4500, 7000, 10500, 15000 };
 			long[] expectedPayMinorPerHour = { 800, 1200, 1800, 2500, 3500, 5000, 7500, 10000, 14000, 20000 };
 			int[] expectedMinPcRating = { 10, 10, 10, 25, 25, 50, 50, 50, 50, 85 };
 			string[] expectedCourseIds = { null, "classic.course.basics", "classic.course.python", null, "classic.course.csharp", "classic.course.sql", "classic.course.cpp", "classic.course.management", "classic.course.algorithms", null };
@@ -772,7 +772,7 @@ namespace CareerXP.Tests
 			ClassicCatalogLoader loader = new ClassicCatalogLoader(path => File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8));
 			ClassicCatalog catalog = loader.Load();
 			string[] tournamentIds = { "classic.tournament.1", "classic.tournament.2", "classic.tournament.3" };
-			long[] requiredXp = { 0, 350, 1500 };
+			long[] requiredXp = { 0, 800, 2800 };
 			long[] rewardMinor = { 4000, 12000, 35000 };
 			int[] rewardXp = { 40, 100, 250 };
 

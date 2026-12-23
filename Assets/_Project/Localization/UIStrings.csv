@@ -18,7 +18,6 @@ shell.header.time.value,"Time: Day {0}, {1:D2}:{2:D2}","Час: день {0}, {1
 profile.value.unavailable,—,—,—
 profile.value,{0},{0},{0}
 profile.rank,Rank: {0},Ранг: {0},Ранг: {0}
-profile.rank.novice,Novice,Новачок,Новичок
 profile.xp,IT XP: {0},Досвід IT: {0},Опыт IT: {0}
 profile.karma,Karma: {0} — {1},Карма: {0} — {1},Карма: {0} — {1}
 profile.karma.lawbreaker,Lawbreaker,Порушник,Нарушитель
@@ -77,8 +76,6 @@ finance.property.action.move_in,Move in,Переїхати,Переехать
 finance.property.action.sell,Sell,Продати,Продать
 finance.property.action.insufficient_funds,Not enough money,Недостатньо грошей,Недостаточно денег
 finance.property.action.sell_transport_first,Sell current transport first,Спочатку продайте поточний транспорт,Сначала продайте текущий транспорт
-finance.property.action.confirm,Confirm,Підтвердити,Подтвердить
-finance.property.action.cancel,Cancel,Скасувати,Отменить
 finance.property.confirm.purchase_housing,Buy {0}? Confirm to purchase.,Купити {0}? Підтвердьте покупку.,Купить {0}? Подтвердите покупку.
 finance.property.confirm.sell_housing,Sell {0}? Confirm to sell.,Продати {0}? Підтвердьте продаж.,Продать {0}? Подтвердите продажу.
 finance.property.confirm.purchase_transport,Buy {0}? Confirm to purchase.,Купити {0}? Підтвердьте покупку.,Купить {0}? Подтвердите покупку.
@@ -110,8 +107,6 @@ finance.business.action.rank_locked,Rank locked,Закрито за рангом
 finance.business.action.insufficient_funds,Insufficient funds,Недостатньо коштів,Недостаточно средств
 finance.business.action.unavailable,Unavailable,Недоступний,Недоступен
 finance.business.action.maximum_level,Maximum level,Максимальний рівень,Максимальный уровень
-finance.business.action.confirm,Confirm,Підтвердити,Подтвердить
-finance.business.action.cancel,Cancel,Скасувати,Отмена
 finance.business.confirm.purchase,Buy {0} for {1}?,Купити «{0}» за {1}?,Купить «{0}» за {1}?
 finance.business.confirm.upgrade,Upgrade {0} for {1}?,Покращити «{0}» за {1}?,Улучшить «{0}» за {1}?
 finance.business.status.completed,Business updated.,Бізнес оновлено.,Бизнес обновлён.
@@ -223,48 +218,6 @@ career.work.solution.course,Open required course,Відкрити потрібн
 career.work.solution.pc,Upgrade your computer,Оновити комп'ютер,Улучшить компьютер
 career.work.solution.software,Browse programs,Переглянути програми,Посмотреть программы
 career.work.solution.needs,Restore energy and satiety,Відновити енергію та ситість,Восстановить энергию и сытость
-classic.gig.01.name,Data entry,Введення даних,Ввод данных
-classic.gig.02.name,PC setup,Налаштування ПК,Настройка ПК
-classic.gig.03.name,Install software,Встановлення ПЗ,Установка ПО
-classic.gig.04.name,Clean files,Очищення файлів,Очистка файлов
-classic.gig.05.name,System update,Оновлення системи,Обновление системы
-classic.gig.06.name,Spreadsheet,Електронна таблиця,Электронная таблица
-classic.gig.07.name,Simple script,Простий скрипт,Простой скрипт
-classic.gig.08.name,Bug fix,Виправлення помилки,Исправление ошибки
-classic.gig.09.name,Landing page,Сайт-візитка,Сайт-визитка
-classic.gig.10.name,Chat bot,Чат-бот,Чат-бот
-classic.gig.11.name,Testing,Тестування,Тестирование
-classic.gig.12.name,Database,База даних,База данных
-classic.gig.13.name,Software module,Програмний модуль,Программный модуль
-classic.gig.14.name,Server setup,Налаштування сервера,Настройка сервера
-classic.gig.15.name,API development,Розробка API,Разработка API
-classic.gig.16.name,Optimization,Оптимізація,Оптимизация
-classic.gig.17.name,Integration,Інтеграція,Интеграция
-classic.gig.18.name,Security audit,Аудит безпеки,Аудит безопасности
-classic.gig.19.name,Data migration,Міграція даних,Миграция данных
-classic.gig.20.name,Game prototype,Ігровий прототип,Игровой прототип
-classic.gig.21.name,Architecture consulting,Консультація з архітектури,Консультация по архитектуре
-classic.rank.01.name,Beginner,Новачок,Новичок
-classic.rank.02.name,Self-taught,Самоук,Самоучка
-classic.rank.03.name,Scripter,Скриптер,Скриптер
-classic.rank.04.name,Intern,Стажер,Стажёр
-classic.rank.05.name,Junior,Молодший розробник,Младший разработчик
-classic.rank.06.name,Middle,Розробник,Разработчик
-classic.rank.07.name,Senior,Старший розробник,Старший разработчик
-classic.rank.08.name,Lead,Керівник команди,Руководитель команды
-classic.rank.09.name,Architect,Архітектор,Архитектор
-classic.rank.10.name,IT Expert,ІТ-експерт,IT-эксперт
-classic.course.algorithms.name,Algorithms,Алгоритми,Алгоритмы
-classic.course.basics.name,Programming basics,Основи програмування,Основы программирования
-classic.course.cpp.name,C++ course,Курс C++,Курс C++
-classic.course.csharp.name,C# course,Курс C#,Курс C#
-classic.course.management.name,Team management,Керування командою,Управление командой
-classic.course.sql.name,SQL course,Курс SQL,Курс SQL
-classic.software.editor.name,Code editor,Редактор коду,Редактор кода
-classic.software.graphics.name,Graphics tools,Графічні засоби,Графические инструменты
-classic.software.ide.name,IDE,IDE,IDE
-classic.software.server.name,Server tools,Серверні засоби,Серверные инструменты
-classic.software.testing.name,Testing tools,Засоби тестування,Инструменты тестирования
 software.panel.title,Programs,Програми,Программы
 software.panel.balance,Wallet balance: {0},Баланс гаманця: {0},Баланс кошелька: {0}
 software.panel.unavailable,Start or load a game to manage software,Почніть гру або завантажте збереження щоб керувати програмами,Начните или загрузите игру чтобы управлять программами
@@ -316,9 +269,6 @@ learning.education.description.3,Study computer science and design software in a
 learning.education.description.4,Specialize in a field and carry out an independent research project.,Оберіть спеціалізацію та проведіть власне дослідження.,Выберите специализацию и проведите собственное исследование.
 shell.goal.xp,{0} / {1} XP,{0} / {1} XP,{0} / {1} XP
 learning.education.starting,Starting level,Стартовий рівень,Стартовый уровень
-learning.education.cost,Price: {0},Ціна: {0},Цена: {0}
-learning.education.duration,Study time: {0} min,Тривалість навчання: {0} хв,Длительность обучения: {0} мин
-learning.education.reward,Completion reward: {0} XP,Нагорода за завершення: {0} XP,Награда за завершение: {0} XP
 learning.education.prerequisite,Previous level: {0},Попередній рівень: {0},Предыдущий уровень: {0}
 learning.course.price,Price: {0},Ціна: {0},Цена: {0}
 learning.course.duration,Duration: {0} min,Тривалість: {0} хв,Длительность: {0} мин
@@ -373,7 +323,6 @@ action.card.requirement.energy,Requires energy at least {0},Потрібна е�
 action.card.requirement.satiety.minimum,Requires satiety at least {0},Потрібна ситість щонайменше {0},Требуется сытость не ниже {0}
 action.card.requirement.satiety.maximum,Requires satiety at most {0},Потрібна ситість не вище {0},Требуется сытость не выше {0}
 action.card.perform,Perform,Виконати,Выполнить
-classic.action.pc_upgrade_office.name,Upgrade to office PC,Оновити до офісного ПК,Улучшить ПК до офисного
 action.card.locked.pc-upgrade-owned,Unavailable: this PC level is already owned.,Недоступно: цей рівень ПК уже придбано.,Недоступно: этот уровень ПК уже приобретён.
 action.card.busy,Working...,Виконується...,Выполняется...
 action.result.success,Money: {0}; XP: {1},Гроші: {0}; досвід: {1},Деньги: {0}; опыт: {1}

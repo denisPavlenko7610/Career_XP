@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Career XP is a 2D, UI-driven career and economy simulator (Programmer Simulator, later Life Simulator) for Android, Web
-and Windows / Microsoft Store. Unity 7000.0.0b1, URP 2D, UI Toolkit, RD.DependencyInjection. No 3D world, no mandatory server.
+and Windows / Microsoft Store. Unity 7000.0.0b2, URP 2D, UI Toolkit, RD.DependencyInjection. No 3D world, no mandatory server.
 Localization: EN, UK, RU.
 
 ## Language
@@ -115,6 +115,23 @@ Localization: EN, UK, RU.
 - First search the project for existing assets and use suitable ones. Only if none fits should you download free assets
   that match the project's needs and visual direction; verify from the authoritative source that the license permits
   commercial use, and retain required attribution and license records.
+
+## Task difficulty labels
+
+- Every open task in [Docs/Tasks.md](Docs/Tasks.md) carries one label: `Junie Lite / Luna`, `Sonnet / Sol`, `Opus / Astra` or `Владелец`. The table and rules are in that file.
+- The name after the slash is the GPT counterpart (Luna, Sol, Astra). Always write the full label.
+- Add the label in the same edit that adds a task. When unsure, pick the stronger label.
+- `Junie Lite / Luna` (JetBrains Junie, free Lite model): a complete task with named files (up to 5), exact steps, what not to touch and a
+  console check. No decisions and no Unity Editor work. Anything less complete is `Sonnet / Sol`.
+- `Sonnet / Sol`: a feature that follows an existing pattern, with tests; content with clear criteria. `Opus / Astra`: architecture, saves and migrations,
+  simulation, economy and balance, large refactoring, visual design, gates.
+- `Владелец`: only what an agent may not do: money, accounts and secrets, the final publish button, inviting live testers. Opus makes every
+  other decision, including removing unused files that are in Git, and records it in the task as "Решение:".
+- Split mixed tasks: the decision goes to `Opus / Astra`, the mechanical part becomes a `Junie Lite / Luna` task.
+- Take the first open, unblocked task with your own label. A label never overrides task order between stages, dependencies or gates.
+- After two failed checks, or when the task needs a decision or files it does not name, a weaker model stops, reverts its own edits,
+  raises the label by one level and records why. If only a Unity check is left, Junie Lite keeps its edits and sets the label to `Sonnet / Sol`.
+- Never present a check without live testers or a real device as feedback from people or a device run.
 
 ## Folder guides
 

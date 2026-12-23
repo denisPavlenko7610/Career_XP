@@ -12,8 +12,10 @@
 | App or game | Game |
 | Free or paid | Free |
 | Category | Simulation |
-| Contact email | [public support email] |
-| Privacy policy URL | [public URL of the published PrivacyPolicy.md] |
+| Contact email | denispavlenko7610new@gmail.com |
+| Developer name | Denis Pavlenko |
+| Website | https://denispavlenko7610.github.io/ (app-ads.txt already lists the AdMob publisher) |
+| Privacy policy URL | https://docs.google.com/document/d/1uuxRiV3zyIt2yEM5WYhugGRe40dTN9BinOrxWyxolWw/mobilebasic |
 
 ## Store listing
 
@@ -78,9 +80,9 @@ Short: Работай, учись, улучшай ПК и пройди путь 
 
 | Asset | Requirement | State |
 | --- | --- | --- |
-| App icon | 512x512 PNG | missing |
-| Feature graphic | 1024x500 PNG/JPG | missing |
-| Phone screenshots | 2-8, side ratio at most 2:1 | missing |
+| App icon | 512x512 PNG | `Graphics/icon-512.png` |
+| Feature graphic | 1024x500 PNG/JPG | `Graphics/feature-1024x500.png` |
+| Phone screenshots | 2-8, side ratio at most 2:1 | `Graphics/en-US`, `Graphics/ru-RU`, `Graphics/uk`: 7 each, 1080x1920 |
 
 ## App content
 
@@ -108,12 +110,12 @@ Encrypted in transit: yes. The game has no accounts and keeps saves only on the 
 
 ## Before the first upload
 
-1. Create the upload keystore: `Tools/New-UploadKeystore.ps1`, then back it up outside the repository.
+1. The upload keystore is `Keystore/user.keystore`, alias `key` (not in Git). Back it up outside the repository.
 2. Unity menu `Career XP/Android/Set signing password`.
-3. Set the icon in Player Settings and remove `UiProbe` from the build scenes.
-4. Replace the Google test AdMob App ID (B10.11) and create the rewarded unit, or ship without ads.
-   The release build is refused until both ids are real. Publish the UMP consent message in AdMob (Privacy &
-   messaging) and verify rewarded ads and consent on a device.
+3. The icon is set in Player Settings; the release build skips the `UiProbe` test scene.
+4. AdMob app, rewarded unit and the European consent message `Career XP GDPR` (en, ru, uk) are created and published;
+   the real ids are in the project. Remaining: link the Play listing in AdMob after release, and
+   verify rewarded ads and consent on a device.
 5. Unity menu `Career XP/Android/Build release AAB`; the file lands in `Builds/Android`.
 6. Upload to Internal testing, then Closed testing. New personal developer accounts need at least 12 testers for
    14 days in a row before production access.

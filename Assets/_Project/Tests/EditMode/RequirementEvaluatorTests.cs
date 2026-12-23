@@ -256,9 +256,9 @@ namespace CareerXP.Tests
 			CareerRankDefinition rank = Catalog.Ranks.Get(Id("classic.rank.10"));
 			RequirementNode node = RequirementEvaluator.ForPromotion(rank);
 
-			Assert.AreEqual(RequirementFailure.XpTooLow, RequirementEvaluator.Evaluate(node, Context(State(xp: 11999, karma: 70), pcRating: 85, wins: 1)).Reason);
-			Assert.AreEqual(RequirementFailure.TournamentWinsTooLow, RequirementEvaluator.Evaluate(node, Context(State(xp: 12000, karma: 70), pcRating: 85)).Reason);
-			Assert.IsTrue(RequirementEvaluator.Evaluate(node, Context(State(xp: 12000, karma: 70), pcRating: 85, wins: 1)).IsMet);
+			Assert.AreEqual(RequirementFailure.XpTooLow, RequirementEvaluator.Evaluate(node, Context(State(xp: 14999, karma: 70), pcRating: 85, wins: 1)).Reason);
+			Assert.AreEqual(RequirementFailure.TournamentWinsTooLow, RequirementEvaluator.Evaluate(node, Context(State(xp: 15000, karma: 70), pcRating: 85)).Reason);
+			Assert.IsTrue(RequirementEvaluator.Evaluate(node, Context(State(xp: 15000, karma: 70), pcRating: 85, wins: 1)).IsMet);
 		}
 
 		[Test]

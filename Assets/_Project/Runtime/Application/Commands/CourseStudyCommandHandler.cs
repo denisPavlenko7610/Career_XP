@@ -161,7 +161,7 @@ namespace CareerXP
 			return (int)xp;
 		}
 
-		private static int CalculateEnergyCost(int minutes)
+		internal static int CalculateEnergyCost(int minutes)
 		{
 			long energy = ((long)minutes * 5 + GameCalendar.MinutesPerHour - 1) / GameCalendar.MinutesPerHour;
 

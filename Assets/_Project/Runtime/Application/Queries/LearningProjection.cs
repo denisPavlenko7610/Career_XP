@@ -113,6 +113,7 @@ namespace CareerXP
 			IsCompleted = isCompleted;
 			RemainingMinutes = remainingMinutes;
 			NextBlockMinutes = Math.Min(course.BlockMinutes, remainingMinutes);
+			NextBlockEnergyCost = CourseStudyCommandHandler.CalculateEnergyCost(NextBlockMinutes);
 			CanPurchase = canPurchase;
 			List<string> rankNameKeys = new List<string>(requiredRankNameKeys);
 			_requiredRankNameKeys = rankNameKeys.AsReadOnly();
@@ -139,6 +140,8 @@ namespace CareerXP
 		public bool CanPurchase { get; }
 
 		public int NextBlockMinutes { get; }
+
+		public int NextBlockEnergyCost { get; }
 
 		public bool CanStudy
 		{

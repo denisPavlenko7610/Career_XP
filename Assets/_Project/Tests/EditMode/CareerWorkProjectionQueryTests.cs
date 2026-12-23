@@ -81,8 +81,8 @@ namespace CareerXP.Tests
 			}
 		}
 
-		[TestCase(49, false, RequirementFailure.XpTooLow)]
-		[TestCase(50, true, RequirementFailure.None)]
+		[TestCase(79, false, RequirementFailure.XpTooLow)]
+		[TestCase(80, true, RequirementFailure.None)]
 		public void GetProjection_PromotionAtXpBoundary_UsesSavedCourseAndXp(long xp, bool expectedAvailable, RequirementFailure expectedFailure)
 		{
 			ClassicCatalog catalog = LoadCatalog();
@@ -95,14 +95,14 @@ namespace CareerXP.Tests
 			Assert.AreEqual(expectedAvailable, projection.NextRank.IsAvailable);
 			Assert.AreEqual(expectedFailure, projection.NextRank.Failure);
 			Assert.IsTrue(projection.NextRank.RequiredCourseCompleted);
-			Assert.AreEqual(xp >= 50, projection.NextRank.XpRequirementMet);
+			Assert.AreEqual(xp >= 80, projection.NextRank.XpRequirementMet);
 		}
 
 		[Test]
 		public void GetProjection_MaximumRank_HasNoNextRankAndMarksPriorRanksReached()
 		{
 			ClassicCatalog catalog = LoadCatalog();
-			GameState state = CreateState(12000, pcRating: 85);
+			GameState state = CreateState(15000, pcRating: 85);
 			state.Career.Restore(new CareerProgressionSnapshot(ContentId.Create("classic.rank.10"), new ContentId[0], 1));
 			CareerWorkProjection projection = new CareerWorkProjectionQueryService(state, catalog.Ranks, catalog.Gigs).GetProjection();
 

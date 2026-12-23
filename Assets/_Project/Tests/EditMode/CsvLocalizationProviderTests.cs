@@ -17,6 +17,11 @@ namespace CareerXP.Tests
 			return File.ReadAllText(Path.Combine(UnityEngine.Application.dataPath, "_Project", "Localization", "UIStrings.csv"));
 		}
 
+		private static string RealContentCsv()
+		{
+			return File.ReadAllText(Path.Combine(UnityEngine.Application.dataPath, "_Project", "Content", "GameData", "Localization", "Strings.csv"));
+		}
+
 		[Test]
 		public void TryGet_DefaultLocale_ReturnsEnglish()
 		{
@@ -150,7 +155,7 @@ namespace CareerXP.Tests
 		[Test]
 		public void RealStrings_CareerWorkScreenKeysHaveTextInAllLocales()
 		{
-			CsvLocalizationProvider provider = new CsvLocalizationProvider(RealCsv());
+			CsvLocalizationProvider provider = new CsvLocalizationProvider(RealCsv(), RealContentCsv());
 			List<string> keys = new List<string>
 			{
 				"career.work.title",
