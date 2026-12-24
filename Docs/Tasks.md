@@ -1,5 +1,7 @@
 # Career XP — Development Backlog
 
+<!-- stage-order: этап A = A, X, JL, UI-A, UI-R → gate A4 = A4: → этап B = B, UI-B → gate B3 = B3: → этап C = C, UI-C → gate C6 = C6: → этап D0 = D01–D07, UI-D01–UI-D03 → пилот D1 = D08, UI-D04 → gate D1 = D1: → пакеты D2–D4 = D09–D19, UI-D05–UI-D15 → этап D5 = D20, UI-D16 → gate D5 = D5:, #Итоговый чек-лист -->
+
 **Версия 2.1 · Classic → Programmer → Life → Ages**  
 **518 задач · 56 эпиков · 4 этапа**\
 Дата: 16.12.2026 · Статус всех задач по умолчанию: TODO (`[ ]`).

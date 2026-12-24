@@ -30,11 +30,10 @@ Localization: EN, UK, RU.
   stays `[ ]` until the acceptance criterion is met. Work on one id at a time: check its inputs and the existing code, name
   the files you will change, implement the task with tests for the normal path, refusal and boundaries, and report the id,
   changes, commands and results. Do not mark `[x]` before the acceptance criterion holds.
-- Both files are large (GDD about 108 KB, Tasks.md about 320 KB): search for the heading or task id and read only that section. Re-read
+- Both files are large (GDD about 200 KB, Tasks.md about 360 KB): search for the heading or task id and read only that section. Re-read
   the exact section before editing it, and never cite a file you only searched.
-- Stages: A Classic, B Programmer, C Life, D Ages. Finish A (gate A4) before B, and C (gate C6) before D. Start with one
-  small vertical slice: one job, food, sleep, XP, one upgrade, save and load. Do not generate hundreds of files before the
-  loop works, and do not create empty folders for later stages.
+- Stages: A Classic, B Programmer, C Life, D Ages. Finish A (gate A4) before B, B (gate B3) before C, and C (gate C6) before D. Do not
+  create empty folders for later stages.
 - Every number in the GDD is an initial design value, not data from the reference game. Rebalance prices, XP
   thresholds and payout speed in batches based on measured playtests, never with ads.
 - Never copy the reference game's APK, source, texts, art, name or exact layout. All content is created from scratch.
@@ -49,9 +48,8 @@ Localization: EN, UK, RU.
   `Lifetime.Singleton` for application-wide services and `Lifetime.Scoped` for per-session state, and take dependencies
   through the constructor. `[Inject]` methods only on MonoBehaviours composed by a scope. Never call `Resolve`, build
   a container, `new` a service or use a static `Instance` outside Bootstrap and tests. No service locator.
-- No global event bus, no heavy singletons, no ECS, no network server.
-- Few large assemblies per layer, not one asmdef per mechanic. No Domain layer, ECS, global event bus or server without
-  an ADR.
+- Few large assemblies per layer, not one asmdef per mechanic. No heavy singletons. No Domain layer, ECS, global event bus
+  or network server without an ADR.
 - Stage D adds `World`, `Eras`, `Technology` and `Legacy` inside Gameplay and `Content/Eras/<era_id>` inside Content
   (GDD section 12). It extends the existing tree and never replaces a layer.
 
@@ -130,6 +128,10 @@ Localization: EN, UK, RU.
   other decision, including removing unused files that are in Git, and records it in the task as "Решение:".
 - Split mixed tasks: the decision goes to `Opus / Astra`, the mechanical part becomes a `Junie Lite / Luna` task.
 - Take the first open, unblocked task with your own label. A label never overrides task order between stages, dependencies or gates.
+- Name what a task waits for by ID inside its card, one sentence: `Зависит от A04.02, A05.01–A05.03.` Use exact IDs or ranges. The task counter reads only this form
+  (dependency tables with an `ID` column work too), so a blocker described only in prose counts as free.
+- `Docs/Tasks.md` starts with hidden `<!-- stage-order: ... -->` lines: `этап A = A, UI-A → gate A4 = A4:` means that the next stage waits until every open task of the
+  previous one is closed. Update them in the same edit that adds an ID prefix, a stage or a gate, or changes their order.
 - After two failed checks, or when the task needs a decision or files it does not name, a weaker model stops, reverts its own edits,
   raises the label by one level and records why. If only a Unity check is left, Junie Lite keeps its edits and sets the label to `Sonnet / Sol`.
 - Never present a check without live testers or a real device as feedback from people or a device run.

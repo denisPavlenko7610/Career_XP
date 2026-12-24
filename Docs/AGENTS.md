@@ -11,13 +11,10 @@
 - [CODING_GUIDELINES.md](CODING_GUIDELINES.md) holds the naming, class, async and lifetime rules.
 - [SIMULATION.md](SIMULATION.md) holds the clock, command order, state ownership, errors and formulas.
 - `Tools/Invoke-Check.ps1` runs the EditMode, PlayMode and build checks; see the Commands section of SIMULATION.md.
-- [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) lists the folders. [UNITYTEMPLATES_AUDIT.md](UNITYTEMPLATES_AUDIT.md) records the module decisions.
+- [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) lists the folders.
 - Write new documents in English, in Markdown, and keep each one focused on a single topic.
-- Planned companions named in the GDD (section 12) and the backlog (A00, A01): `REFERENCE.md` (what is confirmed about
-  the reference game and what is a hypothesis), `PROJECT_STRUCTURE.md`, `SIMULATION.md` (clock, command order and
-  formulas) and, for stage D, `ERAS.md` and `CONTENT_PIPELINE.md`. Create each when its backlog task starts and update it
+- [REFERENCE.md](REFERENCE.md) separates what is confirmed about the reference game from hypotheses.
+- Stage D adds `ERAS.md` and `CONTENT_PIPELINE.md` (GDD section 12). Create each when its backlog task starts and update it
   together with the GDD.
 - Record every deliberate departure from the GDD in the GDD itself, next to the affected mechanic.
-- After completing a task, mark it as done in the backlog or tasks list.
 - Get GameData from `Assets/_Project/Content/GameData` (CSV addressed through Addressables, group `GameData`).
-- First, get the assets from this project. If you don't find what you're looking for, then try downloading a free asset with a compatible license.
