@@ -19,6 +19,7 @@ namespace CareerXP.Presentation
 		public const string LanguageFieldName = "session-menu-language";
 		public const string VolumeSliderName = "session-menu-volume";
 		public const string VibrationToggleName = "session-menu-vibration";
+		public const string AnimationsToggleName = "session-menu-animations";
 		public const string ResetButtonName = "session-menu-reset";
 		public const string ConfirmResetButtonName = "session-menu-reset-confirm";
 		public const string CancelResetButtonName = "session-menu-reset-cancel";
@@ -36,6 +37,11 @@ namespace CareerXP.Presentation
 		public const string CareerPathName = "session-menu-career";
 		public const string TaglineName = "session-menu-tagline";
 		public const string PrivacyOptionsButtonName = "session-menu-ad-privacy";
+
+		private const int SceneHour = 18;
+		private const float SceneMargin = 12f;
+		private const float MainPanelBottomPadding = 84f;
+		private const float CareerBottomPadding = 12f;
 
 		private readonly ILocalizationService _localization;
 		private readonly ISettingsService _settings;
@@ -57,6 +63,9 @@ namespace CareerXP.Presentation
 		private readonly Label _volumeLabel;
 		private readonly Toggle _vibrationToggle;
 		private readonly Label _vibrationLabel;
+		private readonly Toggle _animationsToggle;
+		private readonly Label _animationsLabel;
+		private readonly RoomSceneView _scene;
 		private readonly Label _creditsLabel;
 		private readonly Label _mainTitle;
 		private readonly Label _settingsTitle;
@@ -79,6 +88,7 @@ namespace CareerXP.Presentation
 		private bool _isRecoveryVisible;
 		private bool _isResetConfirmationVisible;
 		private bool _disposed;
+		private float _safeTop;
 		private string _mainStatusKey;
 		private string _settingsStatusKey;
 		private string _recoveryStatusKey;
@@ -177,6 +187,16 @@ namespace CareerXP.Presentation
 			_vibrationToggle.RegisterValueChangedCallback(OnVibrationChanged);
 			vibrationRow.Add(_vibrationLabel);
 			vibrationRow.Add(_vibrationToggle);
+			VisualElement animationsRow = new VisualElement();
+			animationsRow.AddToClassList("layout-row");
+			animationsRow.AddToClassList("session-menu-vibration-row");
+			_animationsLabel = CreateLabel("session-menu-animations-label", "text-body");
+			_animationsToggle = new Toggle();
+			_animationsToggle.name = AnimationsToggleName;
+			_animationsToggle.AddToClassList("session-menu-control");
+			_animationsToggle.RegisterValueChangedCallback(OnAnimationsChanged);
+			animationsRow.Add(_animationsLabel);
+			animationsRow.Add(_animationsToggle);
 			_backButton = CreateButton("session-menu-back", "button-secondary");
 			_resetButton = CreateButton(ResetButtonName, "button-destructive");
 			_privacyButton = CreateButton(PrivacyOptionsButtonName, "button-secondary");
@@ -190,6 +210,7 @@ namespace CareerXP.Presentation
 			_settingsPanel.Add(_volumeLabel);
 			_settingsPanel.Add(_volumeSlider);
 			_settingsPanel.Add(vibrationRow);
+			_settingsPanel.Add(animationsRow);
 			_creditsLabel = CreateLabel(CreditsLabelName, "text-caption");
 			_creditsLabel.AddToClassList("session-menu-credits");
 			_settingsPanel.Add(_settingsStatus);
@@ -198,11 +219,16 @@ namespace CareerXP.Presentation
 			_settingsPanel.Add(_backButton);
 			_settingsPanel.Add(_creditsLabel);
 
+			_mainPanel.RegisterCallback<GeometryChangedEvent>(change => UpdateSceneInsets());
 			_careerPath = new VisualElement();
 			_careerPath.name = CareerPathName;
 			_careerPath.AddToClassList("session-menu-career");
 			_careerPath.pickingMode = PickingMode.Ignore;
 			_careerPath.style.display = DisplayStyle.None;
+			_scene = new RoomSceneView();
+			_scene.SetHour(SceneHour);
+			_scene.SetMotionEnabled(AnimationsEnabled);
+			Root.Add(_scene);
 			Root.Add(_mainPanel);
 			Root.Add(_careerPath);
 			Root.Add(_settingsPanel);
@@ -269,6 +295,11 @@ namespace CareerXP.Presentation
 
 		public bool IsVisible { get; private set; }
 
+		public bool AnimationsEnabled
+		{
+			get { return _settings.Get(UserPreferenceKeys.AnimationsEnabled); }
+		}
+
 		public bool IsSettingsVisible
 		{
 			get { return _isSettingsVisible; }
@@ -325,13 +356,7 @@ namespace CareerXP.Presentation
 			}
 
 			_currentRankIndex = currentRankIndex;
-			int stage = RoomSceneView.GetStage(currentRankIndex);
-
-			for (int index = 1; index <= 2; index++)
-			{
-				Root.EnableInClassList("session-menu-overlay--stage" + index, index == stage);
-			}
-
+			_scene.SetStage(RoomSceneView.GetStage(currentRankIndex));
 			RefreshCareerPath();
 		}
 
@@ -500,6 +525,23 @@ namespace CareerXP.Presentation
 			RefreshLocalizedText();
 		}
 
+		public void SetAnimationsEnabled(bool enabled)
+		{
+			ThrowIfDisposed();
+			_settings.Set(UserPreferenceKeys.AnimationsEnabled, enabled);
+			_settings.Flush();
+			_animationsToggle.SetValueWithoutNotify(AnimationsEnabled);
+			_scene.SetMotionEnabled(AnimationsEnabled);
+		}
+
+		public void SetSafeArea(RectOffset insets)
+		{
+			_safeTop = insets.top;
+			_mainPanel.style.paddingBottom = MainPanelBottomPadding + insets.bottom;
+			_careerPath.style.paddingBottom = CareerBottomPadding + insets.bottom;
+			UpdateSceneInsets();
+		}
+
 		public void SetVibrationEnabled(bool enabled)
 		{
 			ThrowIfDisposed();
@@ -535,6 +577,7 @@ namespace CareerXP.Presentation
 			_languageField.UnregisterValueChangedCallback(OnLanguageChanged);
 			_volumeSlider.UnregisterValueChangedCallback(OnVolumeChanged);
 			_vibrationToggle.UnregisterValueChangedCallback(OnVibrationChanged);
+			_animationsToggle.UnregisterValueChangedCallback(OnAnimationsChanged);
 			_resetDialog.Dispose();
 			_backupRecoveryDialog.Dispose();
 			_menuButton.RemoveFromHierarchy();
@@ -680,6 +723,21 @@ namespace CareerXP.Presentation
 			SetVibrationEnabled(change.newValue);
 		}
 
+		private void OnAnimationsChanged(ChangeEvent<bool> change)
+		{
+			SetAnimationsEnabled(change.newValue);
+		}
+
+		private void UpdateSceneInsets()
+		{
+			float height = Root.resolvedStyle.height;
+
+			if (_mainPanel.layout.height > 0f && height > 0f)
+			{
+				_scene.SetInsets(_safeTop + SceneMargin, height - _mainPanel.layout.yMin + SceneMargin);
+			}
+		}
+
 		private void OnLocaleChanged(LocaleChanged change)
 		{
 			RefreshLocalizedText();
@@ -717,6 +775,8 @@ namespace CareerXP.Presentation
 				Mathf.RoundToInt(_settings.Get(UserPreferenceKeys.AudioVolume) * 100f).ToString(CultureInfo.InvariantCulture));
 			_vibrationLabel.text = _localization.Get("settings.vibration");
 			_vibrationToggle.SetValueWithoutNotify(_settings.Get(UserPreferenceKeys.VibrationEnabled));
+			_animationsLabel.text = _localization.Get("settings.animations");
+			_animationsToggle.SetValueWithoutNotify(AnimationsEnabled);
 			_backButton.text = _localization.Get("settings.back");
 			_resetButton.text = _localization.Get("settings.reset");
 			_privacyButton.text = _localization.Get("settings.ad-privacy");
@@ -777,6 +837,7 @@ namespace CareerXP.Presentation
 			_languageField.SetEnabled(!_busy);
 			_volumeSlider.SetEnabled(!_busy);
 			_vibrationToggle.SetEnabled(!_busy);
+			_animationsToggle.SetEnabled(!_busy);
 		}
 
 		private void ThrowIfDisposed()

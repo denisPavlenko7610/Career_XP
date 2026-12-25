@@ -79,13 +79,13 @@ class ValidateGameDataTests(unittest.TestCase):
 		rows = []
 
 		for index, setup_cost_minor in enumerate(setup_costs[:business_count], start=1):
-			gross_monthly_minor = setup_cost_minor * 8 // 100
-			upkeep_monthly_minor = setup_cost_minor * 3 // 100
+			gross_per_minute_minor = setup_cost_minor * 8 // 100
+			upkeep_per_minute_minor = setup_cost_minor * 3 // 100
 			rows.append(
-				f"classic.business.{index:02},classic.business.{index:02}.name,{setup_cost_minor},{gross_monthly_minor},{upkeep_monthly_minor},classic.rank.02,5,{setup_cost_minor // 10},1000,700"
+				f"classic.business.{index:02},classic.business.{index:02}.name,{setup_cost_minor},{gross_per_minute_minor},{upkeep_per_minute_minor},classic.rank.02,5,{setup_cost_minor // 10},1000,700"
 			)
 
-		return "id,nameKey,setupCostMinor,grossMonthlyMinor,upkeepMonthlyMinor,requiredRankId,maxLevel,upgradeBaseCostMinor,incomeGrowthBpsPerLevel,maxNetReturnBps\n" + "\n".join(rows) + "\n"
+		return "id,nameKey,setupCostMinor,grossPerMinuteMinor,upkeepPerMinuteMinor,requiredRankId,maxLevel,upgradeBaseCostMinor,incomeGrowthBpsPerLevel,maxNetReturnBps\n" + "\n".join(rows) + "\n"
 
 	@staticmethod
 	def _business_test_ranks() -> str:
@@ -177,8 +177,8 @@ class ValidateGameDataTests(unittest.TestCase):
 
 		def assert_issues(issues) -> None:
 			messages = "\n".join(str(issue) for issue in issues)
-			self.assertIn("classic.business.01.upkeepMonthlyMinor", messages)
-			self.assertIn("net monthly return must be between 3% and 7% of setup cost", messages)
+			self.assertIn("classic.business.01.upkeepPerMinuteMinor", messages)
+			self.assertIn("net return per minute must be between 3% and 7% of setup cost", messages)
 			self.assertIn("classic.business.01.maxLevel: must be 5", messages)
 
 		self._with_temporary_game_data(files, assert_issues)

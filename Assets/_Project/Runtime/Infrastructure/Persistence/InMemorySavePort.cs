@@ -243,7 +243,24 @@ namespace CareerXP.Infrastructure.Persistence
 				transport = transport,
 				ownedBusinesses = ownedBusinesses,
 				corporationCreated = data.corporationCreated,
-				corporationCreatedAtMinute = data.corporationCreatedAtMinute
+				corporationCreatedAtMinute = data.corporationCreatedAtMinute,
+				adRewards = data.adRewards == null
+					? null
+					: new SaveAdRewardData
+					{
+						utcDay = data.adRewards.utcDay,
+						count = data.adRewards.count,
+						claimIds = data.adRewards.claimIds == null ? null : (string[])data.adRewards.claimIds.Clone()
+					},
+				businessIncome = data.businessIncome == null
+					? null
+					: new SaveBusinessIncomeData
+					{
+						closedPeriods = data.businessIncome.closedPeriods,
+						elapsedMilliseconds = data.businessIncome.elapsedMilliseconds,
+						grossUnits = data.businessIncome.grossUnits,
+						upkeepUnits = data.businessIncome.upkeepUnits
+					}
 			};
 		}
 	}

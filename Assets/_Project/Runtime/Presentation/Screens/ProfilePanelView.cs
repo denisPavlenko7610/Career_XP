@@ -270,6 +270,14 @@ namespace CareerXP.Presentation
 			RefreshText();
 		}
 
+		public void ShowBalance(long moneyMinor)
+		{
+			if (_hasSnapshot)
+			{
+				_money.text = _localization.Get("profile.money", FormatMoney(moneyMinor));
+			}
+		}
+
 		public void SetLocale(string locale)
 		{
 			_locale = string.IsNullOrWhiteSpace(locale) ? "en" : locale;

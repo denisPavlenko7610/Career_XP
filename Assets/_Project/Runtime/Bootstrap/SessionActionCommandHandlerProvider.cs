@@ -36,8 +36,7 @@ namespace CareerXP.Bootstrap
 					presets: _catalogProvider.Catalog.Presets,
 					rest: _catalogProvider.Catalog.Rest,
 					housing: _catalogProvider.Catalog.Housing,
-					transports: _catalogProvider.Catalog.Transports,
-					businesses: _catalogProvider.Catalog.Businesses);
+					transports: _catalogProvider.Catalog.Transports);
 			}
 
 			handler = _handler;

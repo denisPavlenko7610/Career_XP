@@ -18,7 +18,7 @@
 - Namespaces: `CareerXP` for Gameplay and Application; `CareerXP.Infrastructure.*`, `CareerXP.Presentation.*` and
   `CareerXP.Bootstrap` per layer.
 - Content ids are lowercase `snake_case` segments and never change after release. From stage D they carry an era
-  prefix and a dot, for example `modern.prof.programmer` or `stone_age.tool.flint_knife`.
+  prefix and a dot, for example `modern.prof.programmer` or `mainframe.tool.card_punch`.
 - `ContentId` (Gameplay) is the typed form: one or more dot-separated segments of `a-z`, `0-9` and `_`, at most 128
   characters, no empty segment. Stage A ids carry the `classic.` prefix and may end in a number (`classic.food.1`).
   `RD.Foundation.StringId` is not used in Gameplay because it references UnityEngine.

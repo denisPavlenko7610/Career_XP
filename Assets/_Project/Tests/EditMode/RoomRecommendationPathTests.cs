@@ -86,22 +86,19 @@ namespace CareerXP.Tests
 				presets: catalog.Presets,
 				rest: catalog.Rest,
 				housing: catalog.Housing,
-				transports: catalog.Transports,
-				businesses: catalog.Businesses);
+				transports: catalog.Transports);
 			GigWorkCommandHandler gigs = new GigWorkCommandHandler(
 				state,
 				catalog.Gigs,
 				catalog.Ranks,
 				transports: catalog.Transports,
-				housing: catalog.Housing,
-				businesses: catalog.Businesses);
+				housing: catalog.Housing);
 			CoursePurchaseCommandHandler coursePurchase = new CoursePurchaseCommandHandler(state, catalog.Courses);
 			CourseStudyCommandHandler courseStudy = new CourseStudyCommandHandler(
 				state,
 				catalog.Courses,
 				housing: catalog.Housing,
-				transports: catalog.Transports,
-				businesses: catalog.Businesses);
+				transports: catalog.Transports);
 			PcEquipmentTradeCommandHandler parts = new PcEquipmentTradeCommandHandler(state, catalog.Equipment);
 
 			return option =>

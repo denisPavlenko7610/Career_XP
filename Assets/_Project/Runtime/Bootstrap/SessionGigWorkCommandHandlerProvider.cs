@@ -34,8 +34,7 @@ namespace CareerXP.Bootstrap
 					_catalogProvider.Catalog.Gigs,
 					_catalogProvider.Catalog.Ranks,
 					transports: _catalogProvider.Catalog.Transports,
-					housing: _catalogProvider.Catalog.Housing,
-					businesses: _catalogProvider.Catalog.Businesses);
+					housing: _catalogProvider.Catalog.Housing);
 			}
 
 			handler = _handler;

@@ -61,25 +61,7 @@
 	border-top-width: 2px;
 }
 
-.shell-root--medium .bank-summary-panel,
-.shell-root--wide .bank-summary-panel {
-	flex-direction: row;
-	flex-wrap: wrap;
-}
-
 .bank-summary-title,
 .bank-summary-interest-rule {
 	width: 100%;
-}
-
-.shell-root--medium .bank-summary-value,
-.shell-root--wide .bank-summary-value {
-	border-color: rgba(255, 255, 255, 0.06);
-	border-width: 1px;
-	font-size: var(--font-size-card-title);
-	margin-right: 1%;
-	min-height: 64px;
-	-unity-text-align: middle-left;
-	width: 32.3%;
-	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }

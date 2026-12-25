@@ -33,8 +33,7 @@ namespace CareerXP.Bootstrap
 					state,
 					_catalogProvider.Catalog.Courses,
 					housing: _catalogProvider.Catalog.Housing,
-					transports: _catalogProvider.Catalog.Transports,
-					businesses: _catalogProvider.Catalog.Businesses);
+					transports: _catalogProvider.Catalog.Transports);
 			}
 
 			handler = _handler;

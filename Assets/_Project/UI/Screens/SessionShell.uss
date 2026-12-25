@@ -26,10 +26,6 @@
 	width: 100%;
 }
 
-.shell-root--medium .shell-page {
-	padding: var(--page-padding-medium);
-}
-
 .shell-action-cards {
 	align-self: center;
 	flex-direction: column;
@@ -66,23 +62,8 @@
 	white-space: normal;
 }
 
-.shell-root--compact .shell-body {
+.shell-root .shell-body {
 	flex-direction: column;
-}
-
-.shell-root--medium .shell-body,
-.shell-root--wide .shell-body {
-	flex-direction: row;
-}
-
-.shell-root--medium .shell-pages,
-.shell-root--wide .shell-pages {
-	min-width: 0;
-	width: 0;
-}
-
-.shell-root--wide .shell-page > .text-title {
-	max-width: 960px;
 }
 
 .shell-page > .text-title {
@@ -108,7 +89,7 @@
 	border-left-color: var(--color-warning);
 }
 
-.shell-root--compact .shell-page > .text-title {
+.shell-root .shell-page > .text-title {
 	font-size: var(--font-size-title);
 	background-size: 24px 24px;
 	padding-left: 34px;
@@ -121,13 +102,6 @@
 	flex-direction: column;
 	background-image: none;
 	background-size: 100% 100%;
-}
-
-.shell-root--wide .shell-page {
-	padding: var(--page-padding-wide);
-	min-height: 0;
-	padding-top: var(--space-2);
-	padding-bottom: var(--space-2);
 }
 
 .session-menu-panel .button-primary {
@@ -188,11 +162,11 @@
 	-unity-background-image-tint-color: rgb(255, 255, 255);
 }
 
-.shell-root--compact .shell-header {
+.shell-root .shell-header {
 	flex-wrap: wrap;
 }
 
-.shell-root--compact .shell-header .shell-chip--money {
+.shell-root .shell-header .shell-chip--money {
 	max-width: 100%;
 	white-space: normal;
 }

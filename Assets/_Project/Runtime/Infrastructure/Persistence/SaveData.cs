@@ -6,7 +6,7 @@ namespace CareerXP.Infrastructure.Persistence
 	[Serializable]
 	public sealed class SaveData
 	{
-		public const int CurrentSchemaVersion = 19;
+		public const int CurrentSchemaVersion = 20;
 
 		public int schemaVersion = CurrentSchemaVersion;
 		public int contentVersion;
@@ -36,6 +36,16 @@ namespace CareerXP.Infrastructure.Persistence
 		public bool corporationCreated;
 		public long corporationCreatedAtMinute = -1;
 		public SaveAdRewardData adRewards = new SaveAdRewardData();
+		public SaveBusinessIncomeData businessIncome = new SaveBusinessIncomeData();
+	}
+
+	[Serializable]
+	public sealed class SaveBusinessIncomeData
+	{
+		public long closedPeriods;
+		public int elapsedMilliseconds;
+		public long grossUnits;
+		public long upkeepUnits;
 	}
 
 	[Serializable]

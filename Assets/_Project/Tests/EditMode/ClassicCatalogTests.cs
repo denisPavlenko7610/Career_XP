@@ -27,7 +27,7 @@ namespace CareerXP.Tests
 		private const string SoftwareHeader = "id,nameKey,category,priceMinor\n";
 		private const string EducationHeader = "id,nameKey,level,costMinor,durationMinutes,rewardXp,prerequisiteId,isStarting\n";
 		private const string TransportHeader = "id,nameKey,priceMinor,travelTimeReductionBps,resaleBps,maintenanceMinorMonthly\n";
-		private const string BusinessHeader = "id,nameKey,setupCostMinor,grossMonthlyMinor,upkeepMonthlyMinor,requiredRankId,maxLevel,upgradeBaseCostMinor,incomeGrowthBpsPerLevel,maxNetReturnBps\n";
+		private const string BusinessHeader = "id,nameKey,setupCostMinor,grossPerMinuteMinor,upkeepPerMinuteMinor,requiredRankId,maxLevel,upgradeBaseCostMinor,incomeGrowthBpsPerLevel,maxNetReturnBps\n";
 		private const string BusinessData = BusinessHeader
 			+ "classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.01,5,10000,1000,700\n"
 			+ "classic.business.02,classic.business.02.name,300000,24000,9000,classic.rank.01,5,30000,1000,700\n"
@@ -1256,8 +1256,8 @@ namespace CareerXP.Tests
 				path => File.ReadAllText(Path.Combine(GameDataRoot, path.Replace('/', Path.DirectorySeparatorChar)), Encoding.UTF8));
 			ClassicCatalog catalog = loader.Load();
 			long[] expectedSetupCostsMinor = { 100000, 300000, 800000, 1500000, 3000000, 6000000, 12000000, 25000000, 50000000 };
-			long[] expectedGrossMonthlyMinor = { 8000, 24000, 64000, 120000, 240000, 480000, 960000, 2000000, 4000000 };
-			long[] expectedUpkeepMonthlyMinor = { 3000, 9000, 24000, 45000, 90000, 180000, 360000, 750000, 1500000 };
+			long[] expectedGrossPerMinuteMinor = { 8000, 24000, 64000, 120000, 240000, 480000, 960000, 2000000, 4000000 };
+			long[] expectedUpkeepPerMinuteMinor = { 3000, 9000, 24000, 45000, 90000, 180000, 360000, 750000, 1500000 };
 			long[] expectedUpgradeBaseCostsMinor = { 10000, 30000, 80000, 150000, 300000, 600000, 1200000, 2500000, 5000000 };
 
 			Assert.AreEqual(9, catalog.Businesses.Count);
@@ -1267,8 +1267,8 @@ namespace CareerXP.Tests
 				BusinessDefinition business = catalog.Businesses.Get(ContentId.Create("classic.business." + (index + 1).ToString("00")));
 
 				Assert.AreEqual(expectedSetupCostsMinor[index], business.SetupCostMinor);
-				Assert.AreEqual(expectedGrossMonthlyMinor[index], business.GrossMonthlyMinor);
-				Assert.AreEqual(expectedUpkeepMonthlyMinor[index], business.UpkeepMonthlyMinor);
+				Assert.AreEqual(expectedGrossPerMinuteMinor[index], business.GrossPerMinuteMinor);
+				Assert.AreEqual(expectedUpkeepPerMinuteMinor[index], business.UpkeepPerMinuteMinor);
 				Assert.AreEqual(expectedUpgradeBaseCostsMinor[index], business.UpgradeBaseCostMinor);
 				Assert.AreEqual(1000, business.IncomeGrowthBpsPerLevel);
 				Assert.AreEqual(700, business.MaxNetReturnBps);

@@ -1,22 +1,22 @@
 # Career XP — Development Backlog
 
-<!-- stage-order: этап A = A, X, JL, UI-A, UI-R → gate A4 = A4: → этап B = B, UI-B → gate B3 = B3: → этап C = C, UI-C → gate C6 = C6: → этап D0 = D01–D07, UI-D01–UI-D03 → пилот D1 = D08, UI-D04 → gate D1 = D1: → пакеты D2–D4 = D09–D19, UI-D05–UI-D15 → этап D5 = D20, UI-D16 → gate D5 = D5:, #Итоговый чек-лист -->
+<!-- stage-order: этап A = A, X, JL, UI-A, UI-R → gate A4 = A4: → этап B = B, UI-B → gate B3 = B3: → этап C = C, UI-C → gate C6 = C6: → этап D0 = D01–D07, UI-D01–UI-D03 → пилот D1 = D08, UI-D04 → gate D1 = D1: → пакеты D2–D4 = D09–D12, D17–D19, UI-D05–UI-D08, UI-D13–UI-D15 → этап D5 = D20, UI-D16 → gate D5 = D5:, #Итоговый чек-лист -->
 
-**Версия 2.1 · Classic → Programmer → Life → Ages**  
-**518 задач · 56 эпиков · 4 этапа**\
-Дата: 16.12.2026 · Статус всех задач по умолчанию: TODO (`[ ]`).
+**Версия 3.0 · Classic → Programmer → Life → Ages**  
+**446 задач · 49 эпиков · 4 этапа**\
+Дата: 25.12.2026 · Статус всех задач по умолчанию: TODO (`[ ]`).
 
 также иконки можно брать отсюда https://www.flaticon.com/packs и нужно где-то указать лицензию под них по идее.
 https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй это для генерации разных изображений персонажей если понадобится и если лицензия позволяет.
 
-Источник требований: [Career_XP_GDD.md](Career_XP_GDD.md), §1–24. Этот файл заменяет DOCX. Все ID версии 2.0 сохранены; расширены критерии найма и старта эпохи, добавлены новые задачи. A/B не расширяются историческими системами. Порядок внутри каждого эпика — сверху вниз, если независимость явно не следует из задачи. Новые ID добавлены без перенумерации старых; задачи перед gate выполняются до него, даже если их номер выше.
+Источник требований: [Career_XP_GDD.md](Career_XP_GDD.md), §1–24. Этот файл заменяет DOCX. **Решение владельца (25.12.2026):** герой — только компьютерщик, эпохи — история компьютеров с 1970 года до будущего, игра — для телефонов и планшетов Android в портрете. Поэтому сняты C02, C03, C05, D13–D16, UI-D09–UI-D12, а D08–D12, D17, D18 и их UI-эпики получили новое содержание: к прежнему не приступали. Номера снятых задач не занимать. A/B не расширяются историческими системами. Порядок внутри каждого эпика — сверху вниз, если независимость явно не следует из задачи. Новые ID добавлены без перенумерации старых; задачи перед gate выполняются до него, даже если их номер выше.
 
 | Этап | Задач | Цель | Приоритет |
 | --- | ---: | --- | --- |
 | A / Classic | 130 | Функциональный аналог референса, сначала завершить A4 | P0 |
-| B / Programmer | 88 | Полноценный IT-симулятор | P1 |
-| C / Life | 66 | Общая модель профессий, новая жизнь и социальная экономика | P2 |
-| D / Ages | 234 | 12 эпох, технологические рубежи, мир, новости и хроника | P3 |
+| B / Programmer | 83 | Полноценный IT-симулятор | P1 |
+| C / Life | 43 | Направления QA, DevOps и AI, новая жизнь и социальная экономика | P2 |
+| D / Ages | 190 | 8 эпох истории компьютеров, технологические рубежи, мир, новости и хроника | P3 |
 
 ## Кому какая задача
 
@@ -51,13 +51,13 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 |---|---|
 | `Junie Lite / Luna` | X01, X02, JL-001–JL-124 |
 | `Sonnet / Sol` | X03, A01.07, A16.02, A16.03, A16.04, A16.05, A16.06, A16.07, UI-A01.03, UI-A04.06, UI-A07.02, UI-A07.03, UI-A07.04, UI-A07.05, UI-A07.06, UI-A08.01, UI-A08.02, UI-A08.03, UI-A08.04, UI-A08.05, UI-A09.01, UI-A09.02, UI-A09.03, UI-A09.04, UI-A09.05, UI-A09.06, UI-A10.04, UI-A10.05, UI-A10.06, UI-A11.01, UI-A11.02, UI-A11.03, UI-A11.04, UI-A11.05, UI-A11.06, X05, X06 |
-| `Opus / Astra` | X04, A15.04, A15.06, A15.07, A16.08, UI-R01, UI-R03, UI-R04, UI-R05, UI-R06, UI-A10.01, UI-A10.02, UI-A10.03, UI-A11.07, X08, X09, X10 |
+| `Opus / Astra` | A15.04, A15.06, A15.07, A16.08, UI-R01, UI-R03, UI-R04, UI-R05, UI-R06, UI-R14, UI-R15, UI-R16, UI-A10.01, UI-A10.02, UI-A10.03, UI-A11.07, X08, X09, X10 |
 
 ### Задачи по аудиту 23.12.2026
 
 - [x] `Junie Lite / Luna` **X01 — Убрать неиспользуемые строки**
 
-- [ ] `Junie Lite / Luna` **X02 — Удалить старые иллюстрации**
+- [ ] `Junie Lite / Luna` `Low` **X02 — Удалить старые иллюстрации**
   - Файлы: `Assets/_Project/Art/Illustrations/banner-*.jpg` и `education-*.jpg` (14 штук) с их `.meta`; строки про них в `Docs/ASSET_REGISTRY.md`.
     `scrim-bottom.png`, `scrim-left.png` и саму папку не трогать.
   - Шаг 1. Unity закрыт. Если открыт — остановиться и сообщить.
@@ -66,14 +66,9 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Решение (23.12.2026):** удаление разрешено, файлы есть в истории Git. Удалять только отслеживаемые файлы.
   - **Приёмка:** `git status` показывает только эти файлы и `ASSET_REGISTRY.md`; проект в Unity компилируется, картинки меню и карточек на месте.
 
-- [ ] `Sonnet / Sol` **X03 — Разделить SessionShellSceneTests**
-  - Файл `Tests/PlayMode/SessionShellSceneTests.cs` — 3088 строк. Разнести по классам вкладок, общую подготовку вынести в один вспомогательный класс.
-  - **Приёмка:** число и имена тестов не изменились, все проходят, ни один файл не длиннее 800 строк.
+- [x] **X03 — Разделить SessionShellSceneTests**
 
-- [ ] `Opus / Astra` **X04 — Разгрузить оболочку сессии**
-  - `SessionShellView` (1495 строк), `SessionShellScreen` (1097) и `RoomView` (1102) совмещают навигацию, команды и отрисовку. Выделить обработку команд
-    и комнату с городом без смены поведения и без `partial`.
-  - **Приёмка:** каждый из трёх файлов короче 700 строк; EditMode и PlayMode проходят без правок ожиданий.
+- [x] **X04 — Разгрузить оболочку сессии**
 
 ### Таски для Junie Lite (23.12.2026)
 
@@ -136,24 +131,17 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 - [x] **JL-041 — Тесты `AutoSaveCommandService`, часть 7.**
 - [x] **JL-042 — Тесты `AutoSaveCommandService`, часть 8.**
 - [x] **JL-043 — Тесты `AutoSaveCommandService`, часть 9.**
-- [ ] `Junie Lite / Luna` **JL-044 — Тесты `BankTransferCommandHandler`.**
-  Код: `Assets/_Project/Runtime/Application/Commands/BankTransferCommandHandler.cs`. Тесты: `BankTransferTests.cs`.
-  Отказы: конструктор `BankTransferCommandHandler(GameState state, OperationLedger ledger)`: `state == null` → `ArgumentNullException`.
-- [ ] `Junie Lite / Luna` **JL-045 — Тесты `BusinessPurchaseCommandHandler`.**
-  Код: `Assets/_Project/Runtime/Application/Commands/BusinessPurchaseCommandHandler.cs`. Тесты: `BusinessPurchaseCommandHandlerTests.cs` (создать).
-  Отказы: конструктор `BusinessPurchaseCommandHandler(GameState state, ContentCatalog<BusinessDefinition> businesses, ContentCatalog<CareerRankDefinition> ranks, OperationLedger ledger)`: `state == null` → `ArgumentNullException`; `businesses == null` → `ArgumentNullException`; `ranks == null` → `ArgumentNullException`.
-- [ ] `Junie Lite / Luna` **JL-046 — Тесты `BusinessUpgradeCommandHandler`.**
-  Код: `Assets/_Project/Runtime/Application/Commands/BusinessUpgradeCommandHandler.cs`. Тесты: `BusinessUpgradeTests.cs`.
-  Отказы: конструктор `BusinessUpgradeCommandHandler(GameState state, ContentCatalog<BusinessDefinition> businesses, OperationLedger ledger)`: `state == null` → `ArgumentNullException`; `businesses == null` → `ArgumentNullException`.
-- [ ] `Junie Lite / Luna` **JL-047 — Тесты `CommandResult`.**
-  Код: `Assets/_Project/Runtime/Application/Commands/CommandResult.cs`. Тесты: `ActionCommandHandlerTests.cs`.
-  Ни один тест не вызывает: `AsReplay()`. Проверить обычный результат и границу.
-- [ ] `Junie Lite / Luna` **JL-048 — Тесты `CoursePurchaseCommandHandler`.**
+- [x] **JL-044 — Тесты `BankTransferCommandHandler`.**
+- [x] **JL-045 — Тесты `BusinessPurchaseCommandHandler`.**
+- [x] **JL-046 — Тесты `BusinessUpgradeCommandHandler`.**
+- [x] **JL-047 — Тесты `CommandResult`.**
+- [ ] `Sonnet / Sol` `Medium` **JL-048 — Тесты `CoursePurchaseCommandHandler`.**
   Код: `Assets/_Project/Runtime/Application/Commands/CoursePurchaseCommandHandler.cs`. Тесты: `CoursePurchaseTests.cs`.
   Отказы: конструктор `CoursePurchaseCommandHandler(GameState state, ContentCatalog<CourseDefinition> courses, OperationLedger ledger)`: `state == null` → `ArgumentNullException`; `courses == null` → `ArgumentNullException`.
+  Причина повышения: два запуска EditMode-проверок попали на переименование столбцов `Businesses.csv` (теперь `grossPerMinuteMinor`, `upkeepPerMinuteMinor`). Каталог исправен; осталось запустить `CoursePurchaseTests`.
 - [ ] `Junie Lite / Luna` **JL-049 — Тесты `CourseStudyCommandHandler`.**
   Код: `Assets/_Project/Runtime/Application/Commands/CourseStudyCommandHandler.cs`. Тесты: `CourseStudyTests.cs`.
-  Отказы: конструктор `CourseStudyCommandHandler(state, courses, ledger, housing, transports, businesses)`: `state == null` → `ArgumentNullException`; `courses == null` → `ArgumentNullException`.
+  Отказы: конструктор `CourseStudyCommandHandler(state, courses, ledger, housing, transports)`: `state == null` → `ArgumentNullException`; `courses == null` → `ArgumentNullException`.
 - [ ] `Junie Lite / Luna` **JL-050 — Тесты `GigWorkCommandHandler`.**
   Код: `Assets/_Project/Runtime/Application/Commands/GigWorkCommandHandler.cs`. Тесты: `GigWorkCommandHandlerTests.cs`.
   Отказы: конструктор `GigWorkCommandHandler(state, gigs, ranks, ledger, transports, housing, businesses)`: `state == null` → `ArgumentNullException`; `gigs == null` → `ArgumentNullException`; `ranks == null` → `ArgumentNullException`.
@@ -195,17 +183,17 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   Отказы: `Failure(SaveStatus status)`: `status == SaveStatus.Succeeded` → `ArgumentOutOfRangeException`.
 - [ ] `Junie Lite / Luna` **JL-063 — Тесты `ActionQueryService`.**
   Код: `Assets/_Project/Runtime/Application/Queries/ActionQueryService.cs`. Тесты: `ActionQueryServiceTests.cs`.
-  Отказы: конструктор `ActionQueryService(state, actions, rest, housing, transports, businesses, ranks)`: `state == null` → `ArgumentNullException`; `actions == null` → `ArgumentNullException`.
+  Отказы: конструктор `ActionQueryService(state, actions, rest, housing, transports, ranks)`: `state == null` → `ArgumentNullException`; `actions == null` → `ArgumentNullException`.
   Ни один тест не вызывает: `GetEffectiveAction(ContentId actionId)`. Проверить обычный результат и границу.
 - [ ] `Junie Lite / Luna` **JL-064 — Тесты `BankProjection`.**
   Код: `Assets/_Project/Runtime/Application/Queries/BankProjection.cs`. Тесты: `BankProjectionTests.cs` (создать).
   Отказы: конструктор `BankProjection(walletBalance, depositBalance, minimumBalanceThisMonth, projectedInterest, nextInterestMonth)`: `minimumBalanceThisMonth > depositBalance` → `ArgumentOutOfRangeException`; `nextInterestMonth < 1` → `ArgumentOutOfRangeException`.
 - [ ] `Junie Lite / Luna` **JL-065 — Тесты `BusinessProjection`.**
   Код: `Assets/_Project/Runtime/Application/Queries/BusinessProjection.cs`. Тесты: `BusinessProjectionTests.cs`.
-  Отказы: конструктор `BusinessProjection(currentRankNameKey, currentRank, ownedCount, ownedGrossMonthlyMinor, ownedUpkeepMonthlyMinor, businesses)`: `string.IsNullOrWhiteSpace(currentRankNameKey)` → `ArgumentException` ("currentRankNameKey is required"); `currentRank <= 0` → `ArgumentOutOfRangeException`; `ownedCount < 0` → `ArgumentOutOfRangeException`; `ownedGrossMonthlyMinor < 0` → `ArgumentOutOfRangeException`; `ownedUpkeepMonthlyMinor < 0` → `ArgumentOutOfRangeException`; `businesses == null` → `ArgumentNullException`.
+  Отказы: конструктор `BusinessProjection(currentRankNameKey, currentRank, ownedCount, ownedGrossPerMinuteMinor, ownedUpkeepPerMinuteMinor, businesses)`: `string.IsNullOrWhiteSpace(currentRankNameKey)` → `ArgumentException` ("currentRankNameKey is required"); `currentRank <= 0` → `ArgumentOutOfRangeException`; `ownedCount < 0` → `ArgumentOutOfRangeException`; `ownedGrossPerMinuteMinor < 0` → `ArgumentOutOfRangeException`; `ownedUpkeepPerMinuteMinor < 0` → `ArgumentOutOfRangeException`; `businesses == null` → `ArgumentNullException`.
 - [ ] `Junie Lite / Luna` **JL-066 — Тесты `BusinessOptionProjection`.**
   Код: `Assets/_Project/Runtime/Application/Queries/BusinessProjection.cs`. Тесты: `BusinessProjectionTests.cs`.
-  Отказы: конструктор `BusinessOptionProjection(definition, isOwnedByPlayer, isUnavailable, currentLevel, forecastLevel, requiredRankNameKey, requiredRank, rankRequirementMet, canPurchase, canUpgrade, grossMonthlyMinor, upkeepMonthlyMinor, investmentMinor, nextUpgradeCostMinor, paybackMonths)`: `definition == null` → `ArgumentNullException`; `currentLevel < 0 || currentLevel > definition.MaxLevel` → `ArgumentOutOfRangeException`; `forecastLevel < 1 || forecastLevel > definition.MaxLevel` → `ArgumentOutOfRangeException`; `string.IsNullOrWhiteSpace(requiredRankNameKey)` → `ArgumentException` ("requiredRankNameKey is required"); `requiredRank <= 0` → `ArgumentOutOfRangeException`; `grossMonthlyMinor < 0 || upkeepMonthlyMinor < 0 || investmentMinor < 0 || nextUpgradeCostMinor < 0 || paybackMonths < 0` → `ArgumentOutOfRangeException`.
+  Отказы: конструктор `BusinessOptionProjection(definition, isOwnedByPlayer, isUnavailable, currentLevel, forecastLevel, requiredRankNameKey, requiredRank, rankRequirementMet, canPurchase, canUpgrade, grossPerMinuteMinor, upkeepPerMinuteMinor, investmentMinor, nextUpgradeCostMinor, paybackMinutes)`: `definition == null` → `ArgumentNullException`; `currentLevel < 0 || currentLevel > definition.MaxLevel` → `ArgumentOutOfRangeException`; `forecastLevel < 1 || forecastLevel > definition.MaxLevel` → `ArgumentOutOfRangeException`; `string.IsNullOrWhiteSpace(requiredRankNameKey)` → `ArgumentException` ("requiredRankNameKey is required"); `requiredRank <= 0` → `ArgumentOutOfRangeException`; `grossPerMinuteMinor < 0 || upkeepPerMinuteMinor < 0 || investmentMinor < 0 || nextUpgradeCostMinor < 0 || paybackMinutes < 0` → `ArgumentOutOfRangeException`.
 - [ ] `Junie Lite / Luna` **JL-067 — Тесты `BusinessProjectionQueryService`.**
   Код: `Assets/_Project/Runtime/Application/Queries/BusinessProjectionQueryService.cs`. Тесты: `BusinessProjectionTests.cs`.
   Отказы: конструктор `BusinessProjectionQueryService(GameState state, ContentCatalog<BusinessDefinition> businesses, ContentCatalog<CareerRankDefinition> ranks)`: `state == null` → `ArgumentNullException`; `businesses == null` → `ArgumentNullException`; `ranks == null` → `ArgumentNullException`. `GetProjection()`: `!_ranks.TryGet(definition.RequiredRankId, out CareerRankDefinition requiredRank)` → `InvalidOperationException` ("Business ").
@@ -389,9 +377,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   Папка `Assets/_Project/UI/Icons`: `art-accent`, `art-avatar`, `art-background`, `art-button`, `art-glass`, `art-hero`, все `banner-*`, `icon-check`, `icon-code`, `icon-gig`, `icon-lock`, `icon-study`, `icon-work` (`.svg` и `.meta`). Однотипное удаление, поэтому файлов больше пяти.
   Unity закрыт. Для каждого файла взять `guid` из `.meta`, выполнить `git grep -n "GUID" -- Assets ProjectSettings` и `git grep -n "ИМЯ.svg" -- Assets Docs`. Ссылок в `Assets` нет — `git rm` файла и `.meta`, строку в `Docs/ASSET_REGISTRY.md` убрать. **Решение:** удаление разрешено, файлы остаются в истории Git.
   Проверка: `git status` показывает только эти файлы и `ASSET_REGISTRY.md`.
-- [ ] `Junie Lite / Luna` **JL-123 — Буква ё в журнале финансов.**
-  Файл `Assets/_Project/Localization/UIStrings.csv`, ключ `finance.journal.source.bank_withdrawal`: «Снятие со счета» → «Снятие со счёта».
-  Проверка: `git diff` показывает одно изменённое слово.
+- [x] **JL-123 — Буква ё в журнале финансов.**
 - [ ] `Junie Lite / Luna` **JL-124 — Пустые строки между блоками.**
   Файлы: `ApplicationLifetimeScope.cs`, `BusinessSnapshot.cs`, `WebBrowserSaveStorage.cs`, `GameSessionSavePortAdapter.cs`, `InMemorySavePort.cs`.
   Вставить пустую строку перед `return` и после закрывающей `}` блока, если её нет и дальше идёт код. Больше ничего не менять.
@@ -426,7 +412,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 2. Выбрать один ID, проверить входные эпики и существующий код; сформулировать изменяемые файлы и минимальный результат. Не реализовывать соседние задачи без необходимости.
 3. Реализовать задачу и тесты обычного пути, отказа и границ. Новые контентные данные валидировать; не добавлять чужие ассеты или неутверждённые SDK.
 4. Запустить релевантные проверки; в отчёте указать ID, изменения, команды и результаты тестов, блокеры. `[x]` только после выполнения критерия приёмки. Для исследования результатом является проверяемый отчёт, а не обязательный код.
-5. Дефекты P0/P1 в релизных gates — критичность дефекта, а не приоритет roadmap. Не начинать B до A4, D до C6. В D не создавать все эпохи до готовности пилота D1. В C реализовать найм и смену профессии внутри одной жизни; в D адаптировать рынок к каждой эпохе. Случайная эпоха при обычной новой игре — default, ручной выбор только при отключении настройки; продолжение жизни не рандомизируется.
+5. Дефекты P0/P1 в релизных gates — критичность дефекта, а не приоритет roadmap. Не начинать B до A4, D до C6. В D не создавать все эпохи до готовности пилота D1. В C реализовать найм и смену роли внутри одной жизни; в D адаптировать рынок к каждой эпохе. Случайная эпоха при обычной новой игре — default, ручной выбор только при отключении настройки; продолжение жизни не рандомизируется.
 
 **Definition of Done:** проект компилируется, тесты проходят, лог не содержит новых ошибок, UI локализован, сейвы читаются или мигрируют, данные валидны, зависимости документированы. Релизные задачи требуют реально собранный и проверенный артефакт. Фактические сроки и размер задач оцениваются после осмотра репозитория.
 
@@ -436,8 +422,8 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 ### Зависимости и gates
 
-- A00–A16: A4 завершается после A15/A16. A07.08 и A09.07 окончательно проверяются после A12 и A08/A09; каркасы тестов допустимы раньше. B11 завершает B; C6 после C4/C5; C5 может идти параллельно C3/C4.
-- D0: D01–D07 после C6. Новые задачи C01 выполняются до выпуска C2–C8; новые D05/D07 до D08, задачи занятости каждого пакета до его gate. D1: D08, каменный век + уже существующий modern. D2: D09–D12; D3: D13–D16; D4: D17–D18. После D08 пакеты технически независимы, выпускать по одному; рекомендуемый порядок D2→D3→D4 можно изменить по обратной связи. D19 можно прототипировать после D08, но полная приёмка D5 требует всех заявленных пакетов. D20 завершает D5.
+- A00–A16: A4 завершается после A15/A16. A07.08 и A09.07 окончательно проверяются после A12 и A08/A09; каркасы тестов допустимы раньше. B11 завершает B; C6 после C2/C5; C5 может идти параллельно C2.
+- D0: D01–D07 после C6. Задачи C01 выполняются до остальных эпиков C; новые D05/D07 до D08, задачи занятости каждого пакета до его gate. D1: D08, 1970-е + уже существующий modern. D2: D09–D10; D3: D11–D12; D4: D17–D18. После D08 пакеты технически независимы, выпускать по одному; рекомендуемый порядок D2→D3→D4 можно изменить по обратной связи. D19 можно прототипировать после D08, но полная приёмка D5 требует всех заявленных пакетов. D20 завершает D5.
 - Зависимость означает готовность используемого API и данных, не обязательно всех сквозных тестов. Gate проверяет весь этап. Исторические пакеты не изменяют Classic и не требуют их реализации для первой публикации.
 - Неизвестные точные механики оригинала изучаются в A00; формулы и исторические рамки — проектные предложения. Версия Unity, точные reusable модули, расположение Docs, название и условия площадок проверяются отдельно.
 
@@ -471,36 +457,29 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 | B07 / B2 | События и цепочки решений | 7 |
 | B08 / B2 | Студия и сотрудники | 8 |
 | B09 / B3 | Контент, достижения и релизный UX | 8 |
-| B10 / B3 | Монетизация и аналитика | 11 |
-| B11 / B3 | Публикация и решение по Steam | 8 |
-| C01 / C1 | Общая модель профессий и миграция | 15 |
-| C02 / C1 | Creator Update | 7 |
-| C03 / C2 | Design Update | 7 |
-| C04 / C3 | Смежные IT и AI | 7 |
-| C05 / C4 | Профессии вне IT | 9 |
+| B10 / B3 | Монетизация и аналитика | 9 |
+| B11 / B3 | Публикация | 5 |
+| C01 / C1 | Общая модель ролей и миграция | 15 |
+| C04 / C2 | Смежные IT и AI | 7 |
 | C06 / C5 | Новая жизнь и метапрогрессия | 7 |
 | C07 / C5 | Социальные связи и мир | 7 |
 | C08 / C6 | Расширенная экономика и долгосрочная поддержка | 7 |
 | D01 / D0 | Контракт эпох и режимов | 10 |
-| D02 / D0 | Контент-пакеты и валидаторы | 10 |
+| D02 / D0 | Контент-пакеты и валидаторы | 11 |
 | D03 / D0 | Календарь, мир и ресурсы | 10 |
 | D04 / D0 | Экономические модели и быт | 10 |
-| D05 / D0 | Технологии и эволюция профессий | 14 |
+| D05 / D0 | Технологии и эволюция ролей | 14 |
 | D06 / D0 | Мировые события и новости эпох | 12 |
 | D07 / D0 | Сохранения, выбор эпохи и UI | 20 |
-| D08 / D1 | Каменный век — пилот Ages | 12 |
-| D09 / D2 | Раннее земледелие | 11 |
-| D10 / D2 | Ранние металлы и города | 11 |
-| D11 / D2 | Античный городской мир | 11 |
-| D12 / D2 | Средневековый мир | 11 |
-| D13 / D3 | Раннее Новое время | 11 |
-| D14 / D3 | Индустриальная эпоха | 11 |
-| D15 / D3 | Ранний XX век | 11 |
-| D16 / D3 | Ранняя цифровая эпоха | 11 |
+| D08 / D1 | Большие машины 1970-х — пилот Ages | 12 |
+| D09 / D2 | Домашние компьютеры, 1977–1989 | 11 |
+| D10 / D2 | ПК и первый Интернет, 1990–1999 | 11 |
+| D11 / D3 | Веб и открытый код, 2000–2009 | 11 |
+| D12 / D3 | Смартфоны и облака, 2010–2021 | 11 |
 | D17 / D4 | Ближнее будущее | 11 |
 | D18 / D4 | Далёкое будущее | 11 |
 | D19 / D5 | Хроника, наследие и переход эпох | 12 |
-| D20 / D5 | Интеграция, баланс и выпуск Ages | 14 |
+| D20 / D5 | Интеграция, баланс и выпуск Ages | 13 |
 
 ---
 
@@ -891,7 +870,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 - [x] **A15.03 — Темп первых минут**
 
 - [ ] `Opus / Astra` **A15.04 — Темп поздней игры**
-  - Измерить достижение Expert, первого бизнеса и корпорации.
+  - Измерить достижение Expert, первого бизнеса и корпорации. Учесть шкалу действий и капающий доход (GDD §02, §06, §07): по симулятору корпорация достигается за 164–222 мин при 8–16 с на команду; осталось подтвердить темп активной игрой и решить, не рано ли открывается первый бизнес (8–17 мин при цели 30–60).
   - **Приёмка:** Цель полного цикла 2–4 часа активной игры проверена; капитал $1 млн не предполагается достижимым без теста.
 
 - [x] **A15.05 — Проверка эксплойтов**
@@ -921,11 +900,11 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Суммы и длительности читаемы во всех языках, не обрезаются.
 
 - [ ] `Sonnet / Sol` **A16.03 — Адаптивность**
-  - Проверить portrait, узкий браузер, широкий desktop, safe areas, scroll и масштаб текста.
-  - **Приёмка:** Нет перекрытий вкладок, кнопок и диалогов на выбранной матрице разрешений.
+  - Проверить портретный телефон и планшет Android, safe areas, scroll и масштаб текста.
+  - **Приёмка:** Нет перекрытий меню, кнопок и диалогов на выбранной матрице разрешений.
 
 - [ ] `Sonnet / Sol` **A16.04 — Ввод и доступность**
-  - Настроить keyboard focus, мышь, touch, подписи и различимые состояния.
+  - Настроить touch, Android Back, подписи и различимые состояния; клавиатура и мышь остаются рабочими.
   - **Приёмка:** Все ключевые действия доступны без распознавания одного только цвета.
 
 - [ ] `Sonnet / Sol` **A16.05 — Обучение игрока**
@@ -936,9 +915,9 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - Проверить шесть вкладок, покупки, отказ, сохранение, перезапуск, паузу и двойной tap.
   - **Приёмка:** Все критические сценарии проходят; открытых P0/P1 дефектов нет.
 
-- [ ] `Sonnet / Sol` **A16.07 — Сборки платформ**
-  - Собрать Android, Web и Windows; проверить запуск, сохранение и полный цикл.
-  - **Приёмка:** Три артефакта имеют одинаковую версию контента; результаты smoke-теста записаны.
+- [ ] `Sonnet / Sol` **A16.07 — Сборка Android**
+  - Собрать Android; проверить запуск, сохранение и полный цикл на телефоне и планшете.
+  - **Приёмка:** Версия контента и результаты smoke-теста записаны; проверка без устройства названа проверкой в эмуляторе.
 
 - [ ] `Opus / Astra` **A16.08 — Приёмка A4**
   - Сверить матрицу референса, контент, баланс, локализацию, тесты и права ассетов.
@@ -1322,17 +1301,9 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - Подключить выбранный SDK в Android edition и тестовые объявления; проверить consent.
   - **Приёмка:** Тестовый показ/отказ/отсутствие сети работают; релиз не использует тестовые ID.
 
-- [ ] `Sonnet / Sol` **B10.04 — Web-реклама**
-  - Подключить адаптер портала только после проверки SDK и условий доступа.
-  - **Приёмка:** Локальная Web-сборка без SDK запускается; ошибка рекламы не замораживает игру.
-
 - [ ] `Opus / Astra` **B10.05 — Покупки**
   - Подготовить Remove Ads и Supporter; разделить entitlement и игровые деньги.
   - **Приёмка:** Restore purchase восстанавливает право; покупка не меняет баланс персонажа произвольно.
-
-- [ ] `Sonnet / Sol` **B10.06 — Windows edition**
-  - Собрать бесплатную/премиальную конфигурацию без рекламных зависимостей.
-  - **Приёмка:** Premium не инициализирует рекламный SDK, сохраняет общий игровой контент.
 
 - [ ] `Sonnet / Sol` **B10.07 — Аналитика**
   - События first_action, first_upgrade, rank_up, product_release, session и ошибки; минимизация данных.
@@ -1370,20 +1341,6 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Подписанная тестовая сборка устанавливается; ключи не попали в репозиторий.
   - **Решение (23.12.2026):** агент готовит и проверяет сборку и материалы; отправка в магазин — B11.09.
 
-- [ ] `Opus / Astra` **B11.02 — Web-релиз**
-  - Настроить загрузку, сжатие, размер билда, фокус, браузерное сохранение и интеграцию портала.
-  - **Приёмка:** Запуск на целевых браузерах и reload работают; требования площадки сверены.
-  - **Решение (23.12.2026):** агент готовит и проверяет сборку и материалы; отправка в магазин — B11.09.
-
-- [ ] `Opus / Astra` **B11.03 — Microsoft Store**
-  - Подготовить подходящий формат пакета, подпись, иконки, политику приватности и описания.
-  - **Приёмка:** Пройдена локальная проверка пакета и запуск на чистой Windows; правила аккаунта подтверждены.
-  - **Решение (23.12.2026):** агент готовит и проверяет сборку и материалы; отправка в магазин — B11.09.
-
-- [ ] `Sonnet / Sol` **B11.04 — Проверка itch.io**
-  - При необходимости подготовить zip/Web и проверить способ получения выплат.
-  - **Приёмка:** Страница тестируется до публикации; неизвестные условия не считаются подтверждёнными.
-
 - [ ] `Sonnet / Sol` **B11.05 — Релизный комплект**
   - Подготовить EN/UK/RU тексты, скриншоты, трейлер при необходимости, privacy policy, changelog.
   - **Приёмка:** Материалы соответствуют фактическим функциям и используемым SDK.
@@ -1397,67 +1354,66 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Отчёт различает активных пользователей, возвраты и малую выборку.
   - **Решение (23.12.2026):** собирать только данные консолей магазинов и отзывы; при малой выборке писать «данных мало» и выводов не делать.
 
-- [ ] `Opus / Astra` **B11.08 — Steam go/no-go**
-  - Проверить ориентиры GDD: 100 отзывов/ответов, D1 ≥25%, D7 ≥8%, 5+ ч разнообразного контента; актуальную цену и правила.
-  - **Приёмка:** Зафиксировано решение с данными и бюджетом; взнос только после отдельного согласования.
-  - **Решение (23.12.2026):** по умолчанию «нет», пока ориентиры не выполнены. Агент готовит расчёт; взнос платит только владелец.
-
 - [ ] `Владелец` **B11.09 — Публикация**
   - Отправить готовую сборку в магазин, подтвердить выплаты и налоги, оплатить взносы, пригласить 3–5 тестеров в закрытый тест.
   - **Приёмка:** Агент заранее дал сборку, тексты и список шагов; владелец нажал кнопки сам; отзывы тестеров заведены задачами.
 
 
-## C01 — Общая модель профессий и миграция
+## Отложенные платформы
+
+**Решение (25.12.2026):** игра делается для Android. Задачи Web, Windows, itch.io и Steam сняты с этапов и gate: B10.04, B10.06, B11.02, B11.03, B11.04, B11.08, D20.11, UI-B06.04. Они вернутся отдельными задачами, если владелец решит выпускать игру на этих платформах; тогда же понадобится широкая компоновка. Уже написанный код Web-сохранений и заглушки рекламы остаётся в проекте.
+
+## C01 — Общая модель ролей и миграция
 
 *C1   /   C01   /   LIFE • P2*
 
 Вход:  B11  |  Область: Gameplay/Careers; Skills; Projects; Content
 
-Результат эпика:  Вторая профессия подключается без переписывания ядра.
+Результат эпика:  Второе направление IT подключается без переписывания ядра.
 
-- [ ] `Opus / Astra` **C01.01 — ProfessionDefinition**
-  - Описать навыки, специализации, действия, ранги, продукты и уникальный обработчик профессии.
-  - **Приёмка:** Programmer использует общую модель, нет проверок на IT во всех слоях.
+- [ ] `Opus / Astra` **C01.01 — RoleDefinition**
+  - Описать роль компьютерщика: навыки, специализации, действия, ранги, продукты и уникальный обработчик.
+  - **Приёмка:** Разработчик использует общую модель; проверок на конкретную роль во всех слоях нет.
 
-- [ ] `Opus / Astra` **C01.02 — Смена профессии**
+- [ ] `Opus / Astra` **C01.02 — Смена роли**
   - Разделить общие навыки и специфические, хранить историю карьер.
   - **Приёмка:** При смене сохраняются деньги, имущество, общие навыки и продукты.
 
 - [ ] `Sonnet / Sol` **C01.03 — Контентные пакеты**
-  - Разделить базовые и профессиональные каталоги; стабильные ID с namespace.
+  - Разделить базовые и ролевые каталоги; стабильные ID с namespace.
   - **Приёмка:** Добавление пакета не конфликтует со старыми ID; отключение имеет явную политику.
 
-- [ ] `Sonnet / Sol` **C01.04 — Выбор профессии**
-  - Добавить общий экран работы и профессий внутри жизни при наличии двух направлений; требования, свободные предложения и прогноз перехода. Не делать профессию необратимым классом.
-  - **Приёмка:** Игрок может искать работу другой профессии без перезапуска; смена не ломает активные контракты.
+- [ ] `Sonnet / Sol` **C01.04 — Выбор направления**
+  - Добавить общий экран работы и направлений IT внутри жизни: требования, свободные предложения и прогноз перехода. Не делать направление необратимым классом.
+  - **Приёмка:** Игрок ищет работу в другом направлении без перезапуска; смена не ломает активные контракты.
 
 - [ ] `Sonnet / Sol` **C01.05 — Общие интерфейсы**
   - Переиспользовать работу, магазин, проекты, расписание, события, репутацию и финансы.
-  - **Приёмка:** Тестовая профессия использует общие механики без изменения существующих обработчиков.
+  - **Приёмка:** Тестовая роль использует общие механики без изменения существующих обработчиков.
 
 - [ ] `Opus / Astra` **C01.06 — Миграция B → C**
-  - Перенести старые поля карьеры в историю профессий, проверить сейвы разных версий.
+  - Перенести старые поля карьеры в историю ролей, проверить сейвы разных версий.
   - **Приёмка:** Сейвы A и B проходят цепочку миграций с сохранением ключевых ресурсов.
 
-- [ ] `Sonnet / Sol` **C01.07 — Критерий профессии**
-  - Создать шаблон добавления профессии: уникальный цикл, контент, UI, тесты, баланс.
+- [ ] `Sonnet / Sol` **C01.07 — Критерий роли**
+  - Создать шаблон добавления роли: уникальный цикл, контент, UI, тесты, баланс.
   - **Приёмка:** Каждый новый пакет имеет измеримый отличительный цикл, а не только новые названия.
 
 
-- [ ] `Opus / Astra` **C01.08 — Разделить профессию, квалификацию и занятость**
-  - Ввести CareerHistory и EngagementState отдельно от ProfessionDefinition; хранить несколько квалификаций и один основной договор.
-  - **Приёмка:** Увольнение не удаляет навыки; смена работодателя не создаёт новую профессию.
+- [ ] `Opus / Astra` **C01.08 — Разделить роль, квалификацию и занятость**
+  - Ввести CareerHistory и EngagementState отдельно от RoleDefinition; хранить несколько квалификаций и один основной договор.
+  - **Приёмка:** Увольнение не удаляет навыки; смена работодателя не создаёт новую роль.
 
 - [ ] `Sonnet / Sol` **C01.09 — Поставщики работы**
-  - Определить WorkProviderDefinition и WorkOfferDefinition с professionId, требованиями, типом занятости, оплатой, сроком действия и графиком. Переиспользовать B02.
-  - **Приёмка:** Один работодатель предлагает разные профессии; старая IT-вакансия мигрирует без потери условий.
+  - Определить WorkProviderDefinition и WorkOfferDefinition с roleId, требованиями, типом занятости, оплатой, сроком действия и графиком. Переиспользовать B02.
+  - **Приёмка:** Один работодатель предлагает разные роли; старая IT-вакансия мигрирует без потери условий.
 
-- [ ] `Opus / Astra` **C01.10 — Общий рынок труда**
-  - Генерировать и обновлять предложения всех выпущенных профессий по спросу, региону и seed, а не по текущей профессии.
-  - **Приёмка:** Программист видит работу повара и курьера; безработный видит доступные предложения и недостающие требования.
+- [ ] `Opus / Astra` **C01.10 — Общий рынок IT-вакансий**
+  - Генерировать и обновлять предложения всех выпущенных направлений по спросу, региону и seed, а не по текущей роли.
+  - **Приёмка:** Разработчик видит вакансии тестировщика и DevOps; безработный видит доступные предложения и недостающие требования.
 
-- [ ] `Sonnet / Sol` **C01.11 — Отклик и оценка по профессии**
-  - Ввести общую команду отклика и оценку релевантных навыков, без обязательного IT XP.
+- [ ] `Sonnet / Sol` **C01.11 — Отклик и оценка по роли**
+  - Ввести общую команду отклика и оценку навыков, нужных именно этой роли.
   - **Приёмка:** Отказ содержит причину и путь обучения; повтор загрузки не меняет результат.
 
 - [ ] `Opus / Astra` **C01.12 — Приём, увольнение и смена работодателя**
@@ -1465,97 +1421,23 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Можно откликнуться без увольнения, принять новый договор, отменить без изменений; нет двойной выплаты.
 
 - [ ] `Sonnet / Sol` **C01.13 — Переобучение и возврат**
-  - Разрешить учиться и подавать заявки в другие профессии, сохранять ранги и историю всех направлений, не выдавать повторный бонус.
-  - **Приёмка:** IT → не-IT → IT работает в одном сейве, с сохранёнными активами и квалификацией.
+  - Разрешить учиться и подавать заявки в другие направления, сохранять ранги и историю, не выдавать повторный бонус.
+  - **Приёмка:** Разработка → QA → разработка работает в одном сейве, с сохранёнными активами и квалификацией.
 
-- [ ] `Sonnet / Sol` **C01.14 — UI всех профессий**
+- [ ] `Sonnet / Sol` **C01.14 — UI всех ролей**
   - Экран работы с текущей должностью, фильтрами, условиями, причинами отказа, обучением, увольнением и историей.
-  - **Приёмка:** Игрок может сменить профессию без меню новой жизни и debug-команд; локализованы все состояния.
+  - **Приёмка:** Игрок может сменить роль без меню новой жизни и debug-команд; локализованы все состояния.
 
 - [ ] `Opus / Astra` **C01.15 — Сквозные проверки занятости**
-  - Пройти безработица → работа → подработка → переобучение → работа другой профессии → возврат; проверить миграцию B и reload.
+  - Пройти безработица → работа → подработка → переобучение → работа другой роли → возврат; проверить миграцию B и reload.
   - **Приёмка:** Сейв, сроки, выплаты, навыки и рабочие часы согласованы, Classic не изменён.
-
-
-## C02 — Creator Update
-
-*C1   /   C02   /   LIFE • P2*
-
-Вход:  C01  |  Область: Gameplay/Projects; Events; Content
-
-Результат эпика:  Создатель контента имеет собственную аудиторию и экономику.
-
-- [ ] `Sonnet / Sol` **C02.01 — Навыки Creator**
-  - Добавить съёмку, монтаж, сценарий, коммуникацию и продвижение; собственные ранги.
-  - **Приёмка:** Каждый навык меняет качество, время или охват; общие навыки переиспользуются.
-
-- [ ] `Sonnet / Sol` **C02.02 — Создание видео**
-  - Идея, формат, сценарий, производство, публикация; расход времени и бюджета.
-  - **Приёмка:** Выпуск требует прогресса; видеоролик не получает повторный релизный бонус.
-
-- [ ] `Sonnet / Sol` **C02.03 — Аудитория**
-  - Моделировать просмотры, подписчиков, удержание и изменения интереса.
-  - **Приёмка:** Рост зависит от контента и рынка, числа ограничены и не отрицательны.
-
-- [ ] `Sonnet / Sol` **C02.04 — Спонсоры**
-  - Добавить предложения, требования к аудитории, обязательства и репутацию.
-  - **Приёмка:** Контракт оплачивается за выполненную интеграцию; просрочка имеет последствия.
-
-- [ ] `Sonnet / Sol` **C02.05 — Стримы и реклама**
-  - Добавить эфиры как действия, игровые рекламные доходы и расходы на оборудование.
-  - **Приёмка:** Игровая реклама не вызывает реальный рекламный SDK; доход по периоду один раз.
-
-- [ ] `Sonnet / Sol` **C02.06 — Каталог Creator**
-  - Создать форматы видео, оборудование, контракты и события с оригинальным текстом.
-  - **Приёмка:** В новой жизни доступен путь от первого ролика до устойчивого дохода.
-
-- [ ] `Opus / Astra` **C02.07 — Экран Creator и баланс**
-  - Показать аудиторию, контент, спонсоров, показатели и прогноз.
-  - **Приёмка:** Профессия проходится с нуля и при смене из IT; измерены темп и доход.
-
-
-## C03 — Design Update
-
-*C2   /   C03   /   LIFE • P2*
-
-Вход:  C02  |  Область: Gameplay/Projects; Careers; Content
-
-Результат эпика:  Дизайнер зарабатывает портфолио, брифами и продажей ассетов.
-
-- [ ] `Sonnet / Sol` **C03.01 — Навыки и ранги**
-  - Добавить типографику, композицию, UI/UX, иллюстрацию и работу с клиентом.
-  - **Приёмка:** Уровни влияют на конкретные типы заказов и оценку качества.
-
-- [ ] `Sonnet / Sol` **C03.02 — Портфолио**
-  - Хранить завершённые работы с качеством, специализацией и репутацией.
-  - **Приёмка:** Портфолио открывает заказы; повторный просмотр не добавляет опыт.
-
-- [ ] `Sonnet / Sol` **C03.03 — Клиентский бриф**
-  - Реализовать требования стиля, сроки, бюджет, правки и согласование.
-  - **Приёмка:** Несоответствие брифу влияет на оплату/правки; сдача идемпотентна.
-
-- [ ] `Sonnet / Sol` **C03.04 — Продажа ассетов**
-  - Добавить наборы иконок, UI, иллюстрации, шаблоны; публикацию и продажи.
-  - **Приёмка:** Активы имеют качество, поддержку и периодические доходы.
-
-- [ ] `Sonnet / Sol` **C03.05 — Оборудование и ПО**
-  - Добавить игровые инструменты, планшеты, мониторы; связать с задачами.
-  - **Приёмка:** Бонусы не дублируют общие ПК-слоты и лицензии.
-
-- [ ] `Sonnet / Sol` **C03.06 — Контент и UI**
-  - Наполнить заказы, навыки, предметы и события; экран портфолио и правок.
-  - **Приёмка:** Игрок выполняет первый бриф, публикует ассет и получает повторный заказ.
-
-- [ ] `Opus / Astra` **C03.07 — Проверка профессии**
-  - Сравнить развитие дизайнера и IT по времени, затратам, рутине и доходу.
-  - **Приёмка:** Уникальный цикл не сводится к переименованию программных заказов.
 
 
 ## C04 — Смежные IT и AI
 
-*C3   /   C04   /   LIFE • P2*
+*C2   /   C04   /   LIFE • P2*
 
-Вход:  C03  |  Область: Gameplay/Careers; Projects; Content
+Вход:  C01  |  Область: Gameplay/Careers; Projects; Content
 
 Результат эпика:  QA, DevOps и AI получают различимые карьерные циклы.
 
@@ -1588,57 +1470,11 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Смена роли не уничтожает компанию; каждый новый цикл имеет тест end-to-end.
 
 
-## C05 — Профессии вне IT
-
-*C4   /   C05   /   LIFE • P2*
-
-Вход:  C04  |  Область: Gameplay; Content; Presentation
-
-Результат эпика:  Каждая профессия поставляется отдельным вертикальным срезом.
-
-- [ ] `Sonnet / Sol` **C05.01 — Писатель — рукописи**
-  - Добавить написание, редактуру, издателя, публикацию и роялти; свои навыки и контент.
-  - **Приёмка:** Игрок заканчивает книгу, выбирает издание, получает доход и отзыв.
-
-- [ ] `Sonnet / Sol` **C05.02 — Музыкант — музыка и выступления**
-  - Добавить создание записей, репетиции, аудиторию, концерты, расходы и стриминг.
-  - **Приёмка:** Запись и выступление имеют разные требования и источники дохода.
-
-- [ ] `Sonnet / Sol` **C05.03 — Инженер — проектирование**
-  - Добавить требования к проекту, расчёт качества, испытания и производство в абстрактной форме.
-  - **Приёмка:** Качество и затраты определяют сдачу, ошибки требуют доработки.
-
-- [ ] `Sonnet / Sol` **C05.04 — Повар — рецепты**
-  - Добавить ингредиенты, рецепты, приготовление, качество, клиентов и расход ресурсов.
-  - **Приёмка:** Серия заказов уменьшает запас; доход зависит от качества и затрат.
-
-- [ ] `Sonnet / Sol` **C05.05 — Ресторанный бизнес**
-  - Связать повара с поставщиками, меню, сотрудниками, спросом и расходами.
-  - **Приёмка:** Ресторан имеет прибыль/убыток; найм и закупки не генерируют бесплатные ресурсы.
-
-- [ ] `Sonnet / Sol` **C05.06 — Предприниматель — портфель**
-  - Добавить оценку бизнеса, партнёров, капитал и делегирование управления.
-  - **Приёмка:** Портфель имеет отдельную отчётность и измеримые риски; деньги не дублируются.
-
-- [ ] `Sonnet / Sol` **C05.07 — Контентные пакеты**
-  - Для каждого направления создать уникальные ранги, навыки, вакансии/занятия, работодателей, заказы, продукты, предметы и события.
-  - **Приёмка:** Каждый пакет проходит критерий C01 и отдельное тестирование до выпуска.
-
-
-- [ ] `Sonnet / Sol` **C05.08 — Массовые профессии вне IT**
-  - Добавить продавца/логиста, водителя/курьера, администратора услуг: действия, навыки, найм, рабочие смены, инструменты и рост.
-  - **Приёмка:** Не менее трёх новых направлений доступны без IT XP; каждая имеет начальную и продвинутую работу.
-
-- [ ] `Sonnet / Sol` **C05.09 — Найм во всех современных направлениях**
-  - Создать работодателей и предложения для каждого выпущенного направления C, включая повара, инженера, творческие и сервисные профессии. Для самозанятых добавить заказы или долгосрочные соглашения.
-  - **Приёмка:** В каждой профессии есть доступный путь к оплате, в нескольких не-IT сферах — полноценный найм; переход IT ↔ не-IT проходит общий UI.
-
-
 ## C06 — Новая жизнь и метапрогрессия
 
 *C5   /   C06   /   LIFE • P2*
 
-Вход:  C01; C02  |  Область: Gameplay/Simulation; Application/Sessions; Persistence
+Вход:  C01  |  Область: Gameplay/Simulation; Application/Sessions; Persistence
 
 Результат эпика:  Новые прохождения отличаются условиями, но не ломают баланс.
 
@@ -1647,7 +1483,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Все стартовые сценарии валидируются и не начинают игру в тупике.
 
 - [ ] `Sonnet / Sol` **C06.02 — Шесть сценариев**
-  - Создать студента, безработного специалиста, самоучку, выпускника, смену профессии, разорившегося бизнесмена.
+  - Создать студента, безработного специалиста, самоучку, выпускника, смену направления, разорившегося основателя студии.
   - **Приёмка:** Каждый сценарий имеет отличимый старт и проверенный путь к устойчивому доходу.
 
 - [ ] `Sonnet / Sol` **C06.03 — Несколько слотов**
@@ -1712,7 +1548,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 *C6   /   C08   /   LIFE • P2*
 
-Вход:  C05; C07  |  Область: Gameplay/Economy; Business; Infrastructure
+Вход:  C04; C07  |  Область: Gameplay/Economy; Business; Infrastructure
 
 Результат эпика:  Поздняя игра даёт новые решения, а обновления не разрушают сейвы.
 
@@ -1736,13 +1572,13 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - Создать процесс версионирования, миграций, регрессионных фикстур и отката релизов.
   - **Приёмка:** Старые сейвы читаются; удалённые ID имеют явную замену или поддержку.
 
-- [ ] `Sonnet / Sol` **C08.06 — Проверка новых профессий**
+- [ ] `Sonnet / Sol` **C08.06 — Проверка новых ролей**
   - Автоматизировать smoke-тест каждого пакета, ссылки, локализацию и основные циклы.
-  - **Приёмка:** Добавление профессии не ломает предыдущие; сборка отклоняет битый контент.
+  - **Приёмка:** Добавление роли не ломает предыдущие; сборка отклоняет битый контент.
 
 - [ ] `Opus / Astra` **C08.07 — Цикл улучшений**
-  - По данным тестирования выбирать следующие профессии, события и UX; проверить релизные показатели.
-  - **Приёмка:** Приоритеты опираются на измерения, а не на обещание всех профессий в одном обновлении.
+  - По данным тестирования выбирать следующие направления IT, события и UX; проверить релизные показатели.
+  - **Приёмка:** Приоритеты опираются на измерения.
 
 
 ---
@@ -1781,10 +1617,10 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [ ] `Sonnet / Sol` **D01.06 — Проверка доступности**
   - Проверять эпоху, регион, технологии и режим в обработчике команд, а не только UI.
-  - **Приёмка:** Прямой вызов команды покупки ПК в каменном веке не меняет состояние.
+  - **Приёмка:** Прямой вызов команды подключения интернета в 1970-х не меняет состояние.
 
 - [ ] `Opus / Astra` **D01.07 — Сценарий новой жизни**
-  - Расширить ScenarioDefinition эпохой, регионом, датой, стартовыми активами, целями и eligibleForRandomStart; обычный старт не фиксирует профессию навсегда.
+  - Расширить ScenarioDefinition эпохой, регионом, датой, стартовыми активами, целями и eligibleForRandomStart; обычный старт не фиксирует роль навсегда.
   - **Приёмка:** Стартовая жизнь создаётся по одному сценарию; повтор с тем же seed воспроизводим.
 
 - [ ] `Sonnet / Sol` **D01.08 — Современный пакет**
@@ -1825,19 +1661,19 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Модификация внешнего файла не меняет уже загруженные runtime-объекты.
 
 - [ ] `Sonnet / Sol` **D02.05 — Проверка ссылок**
-  - Проверять профессии, ресурсы, инструменты, эффекты, сценарии, локализацию и темы.
+  - Проверять роли, ресурсы, инструменты, эффекты, сценарии, локализацию и темы.
   - **Приёмка:** Ошибка содержит файл, строку/ID и отсутствующую ссылку.
 
 - [ ] `Opus / Astra` **D02.06 — Проверка графа**
   - Найти циклы prerequisites, отсутствующие корни и недостижимые цели.
-  - **Приёмка:** Фикстура с циклом и недостижимой профессией отклоняется до сборки.
+  - **Приёмка:** Фикстура с циклом и недостижимой ролью отклоняется до сборки.
 
 - [ ] `Sonnet / Sol` **D02.07 — Проверка анахронизмов**
   - Проверять пересечения тегов эпохи, региона и технологий для требований и наград.
   - **Приёмка:** Предмет будущего в обычном раннем сценарии отклоняется; явно фантастический сценарий допустим.
 
 - [ ] `Sonnet / Sol` **D02.08 — Локализация**
-  - Добавить шаблоны названий единиц, профессий, календарей и каналов EN/UK/RU.
+  - Добавить шаблоны названий единиц, ролей, календарей и каналов EN/UK/RU.
   - **Приёмка:** Все обязательные ключи разрешаются; параметры шаблонов согласованы.
 
 - [ ] `Sonnet / Sol` **D02.09 — Пакетный CLI**
@@ -1848,6 +1684,9 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - Поддержать явное сопоставление удалённых и переименованных ID.
   - **Приёмка:** Старый тестовый слот загружается либо получает диагностируемый статус без потери данных.
 
+- [ ] `Opus / Astra` `Medium` **D02.11 — Заменить старые каталоги эпох**
+  - `Content/GameData/Eras` содержит заготовки 12 прежних эпох. Оставить `modern`, переписать `near_future`, `far_future` и `digital_dawn` под GDD §18, остальные удалить вместе со строками `CatalogManifest.csv`, `Strings.csv` и проверками `Tools/validate_gamedata.py`.
+  - **Приёмка:** В каталогах только восемь эпох GDD §18; валидатор и тесты каталогов проходят; Classic не изменился.
 
 ## D03 — Календарь, мир и ресурсы
 
@@ -1862,12 +1701,12 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Формат эпохи не меняет порядок расчётных границ.
 
 - [ ] `Opus / Astra` **D03.02 — WorldState**
-  - Хранить сезон, ресурсы региона, спрос, технологии, инфраструктуру и активные модификаторы.
+  - Хранить дату эпохи, особые ресурсы, спрос, технологии, инфраструктуру и активные модификаторы.
   - **Приёмка:** Round-trip сохраняет состояние и не применяет модификаторы второй раз.
 
-- [ ] `Sonnet / Sol` **D03.03 — Ресурсные профили**
-  - Задать минимумы, максимумы, восполнение и сезонные коэффициенты запасов.
-  - **Приёмка:** Запас не уходит ниже нуля при одновременных действиях.
+- [ ] `Sonnet / Sol` **D03.03 — Профили особых ресурсов**
+  - Задать минимумы, максимумы и восполнение особого ресурса эпохи: машинное время, время в сети, облачный бюджет, квота вычислений.
+  - **Приёмка:** Остаток не уходит ниже нуля при одновременных действиях.
 
 - [ ] `Opus / Astra` **D03.04 — Порядок тиков**
   - Зафиксировать порядок календарных границ, обновлений ресурсов, рынка и событий.
@@ -1877,13 +1716,13 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - Ввести пропуск игровых дней с остановкой на блокирующих событиях и завершением частичного прогресса.
   - **Приёмка:** После решения действие продолжимо; время и ресурсы не списаны дважды.
 
-- [ ] `Sonnet / Sol` **D03.06 — Сезонность**
-  - Добавить применение сезонных множителей к доступности и урожаю.
-  - **Приёмка:** Переход сезона меняет только предназначенные параметры, не базовый XP.
+- [ ] `Sonnet / Sol` **D03.06 — Календарь спроса**
+  - Добавить множители спроса по времени года: праздничные продажи, конец бюджетного года, учебный сезон.
+  - **Приёмка:** Смена периода меняет только предназначенные параметры, не базовый XP.
 
 - [ ] `Sonnet / Sol` **D03.07 — Региональные ограничения**
-  - Фильтровать доступность сырья, технологий и рынков по региону.
-  - **Приёмка:** Сценарий без руды не генерирует обычную добычу руды.
+  - Фильтровать доступность техники, связи, технологий и рынков по региону.
+  - **Приёмка:** В регионе без сети предложения с модемом не генерируются.
 
 - [ ] `Sonnet / Sol` **D03.08 — Мировые модификаторы**
   - Ввести длительность, приоритет, правила суммирования и восстановление после окончания.
@@ -1904,35 +1743,35 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 **Вход:** D02, D03  
 **Область:** `Gameplay/Economy; Inventory; Equipment; Characters`  
-**Результат эпика:** Ресурсный обмен, локальные деньги и современные расчёты работают на общем ядре.
+**Результат эпика:** Деньги и особый ресурс каждой эпохи работают на общем ядре.
 
 - [ ] `Opus / Astra` **D04.01 — Типизированные количества**
   - Определить AssetId, UnitId, целочисленное количество и безопасную арифметику.
-  - **Приёмка:** Нельзя сложить пищу с кредитами или получить отрицательное количество при переполнении.
+  - **Приёмка:** Нельзя сложить машинное время с деньгами или получить отрицательное количество при переполнении.
 
 - [ ] `Opus / Astra` **D04.02 — EconomyModel**
-  - Ввести capabilities для обмена, кошелька, зарплаты, банка и квот.
-  - **Приёмка:** Classic сохраняет исходный Wallet; ранняя эпоха может не иметь банка.
+  - Ввести capabilities для кошелька, зарплаты, банка, продаж носителей, подписки и квот.
+  - **Приёмка:** Classic сохраняет исходный Wallet; эпоха может не иметь интернета и магазина приложений.
 
-- [ ] `Sonnet / Sol` **D04.03 — Ресурсный инвентарь**
-  - Хранить стеки ресурсов, единицы, доступные и зарезервированные количества.
-  - **Приёмка:** Нельзя потратить зарезервированные или отсутствующие ресурсы.
+- [ ] `Sonnet / Sol` **D04.03 — Учёт особого ресурса**
+  - Хранить остаток, единицы и зарезервированное количество особого ресурса эпохи.
+  - **Приёмка:** Нельзя потратить зарезервированный или отсутствующий ресурс.
 
-- [ ] `Opus / Astra` **D04.04 — Атомарный обмен**
-  - Реализовать двустороннюю сделку с проверкой, списанием и зачислением в одной транзакции.
-  - **Приёмка:** Нехватка ресурса любой стороны не меняет остатки; повтор команды не создаёт товары.
+- [ ] `Opus / Astra` **D04.04 — Атомарная покупка ресурса**
+  - Реализовать покупку и продажу машинного времени, трафика и вычислений с проверкой, списанием и зачислением в одной транзакции.
+  - **Приёмка:** Нехватка денег или ресурса не меняет остатки; повтор команды не создаёт ресурс.
 
-- [ ] `Sonnet / Sol` **D04.05 — Производственный рецепт**
-  - Ввести входные ресурсы, выход, время, инструмент, требования и качество.
-  - **Приёмка:** Недостаточные материалы не расходуются; выход соответствует рецепту и ограничениям.
+- [ ] `Sonnet / Sol` **D04.05 — Выпуск программы по эпохам**
+  - Ввести входы (время, навыки, особый ресурс, носители), выход (тираж, версия или сервис) и качество.
+  - **Приёмка:** Недостаточные ресурсы не расходуются; выход соответствует правилам эпохи.
 
-- [ ] `Sonnet / Sol` **D04.06 — Износ инструментов**
-  - Добавить настройку ресурса инструмента, ремонта и замены по эпохам.
-  - **Приёмка:** При износе действие останавливается предсказуемо; бесплатный базовый путь не блокируется.
+- [ ] `Sonnet / Sol` **D04.06 — Поломка и ремонт техники**
+  - Добавить износ, ремонт и замену техники по эпохам.
+  - **Приёмка:** При поломке действие останавливается предсказуемо; бесплатный базовый путь не блокируется.
 
-- [ ] `Sonnet / Sol` **D04.07 — Хранение и порча**
-  - Включать сроки хранения ресурсов только для нужных эпох, обрабатывать границы дней.
-  - **Приёмка:** Одинаковая партия портится один раз, не после каждой загрузки.
+- [ ] `Sonnet / Sol` **D04.07 — Устаревание техники и носителей**
+  - Ввести совместимость форматов и платформ и постепенное падение их цены и спроса на границах периодов.
+  - **Приёмка:** Одна техника дешевеет один раз за период, не после каждой загрузки; старый код остаётся рабочим.
 
 - [ ] `Sonnet / Sol` **D04.08 — Потребности эпохи**
   - Конфигурировать максимум две дополнительные потребности в первой версии пакета.
@@ -1940,20 +1779,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [ ] `Sonnet / Sol` **D04.09 — Базовое восстановление**
   - Определить доступный низкорисковый способ еды/отдыха и заработка для каждого пакета.
-  - **Приёмка:** Автотест восстанавливает персонажа с нулевым капиталом и сломанным инструментом.
+  - **Приёмка:** Автотест восстанавливает персонажа с нулевым капиталом и сломанной техникой.
 
 - [ ] `Opus / Astra` **D04.10 — Балансовый журнал**
   - Расширить журнал типами активов и причинами изменений; не суммировать несопоставимые валюты.
   - **Приёмка:** Каждая сделка прослеживается; отчёт показывает локальные единицы.
 
 
-## D05 — Технологии и эволюция профессий
+## D05 — Технологии и эволюция ролей
 
 *Этап D0 / Ages / P3*
 
 **Вход:** D02, D03, D04, C01  
 **Область:** `Gameplay/Technology; Careers; Skills`  
-**Результат эпика:** Профессии открываются, меняются и теряют спрос вслед за технологиями.
+**Результат эпика:** Роли открываются, меняются и теряют спрос вслед за технологиями.
 
 - [ ] `Opus / Astra` **D05.01 — TechnologyDefinition**
   - Задать условия, prereq, региональные ограничения, окно доступности и эффекты.
@@ -1968,12 +1807,12 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Технология может быть открыта в одном регионе и ещё недоступна в другом.
 
 - [ ] `Sonnet / Sol` **D05.04 — Влияние на рынок**
-  - Добавить bounded-модификаторы спроса, производства и требований профессий.
+  - Добавить bounded-модификаторы спроса, производства и требований ролей.
   - **Приёмка:** Технология меняет только объявленные показатели и не обнуляет рынок.
 
-- [ ] `Sonnet / Sol` **D05.05 — Доступность профессий**
-  - Фильтровать профессии, ранги, действия и товары по активным технологиям.
-  - **Приёмка:** Роль механика открывается после нужного метода; старые профессии не исчезают из истории.
+- [ ] `Sonnet / Sol` **D05.05 — Доступность ролей**
+  - Фильтровать роли, ранги, действия и товары по активным технологиям.
+  - **Приёмка:** Роль веб-мастера открывается после появления сети; старые роли не исчезают из истории.
 
 - [ ] `Sonnet / Sol` **D05.06 — Таблица родственных навыков**
   - Задать переносимый XP и коэффициенты совместимости по переходам.
@@ -1981,7 +1820,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [ ] `Opus / Astra` **D05.07 — Переобучение**
   - Реализовать команду перехода с затратами, временем и закрытием обязательств.
-  - **Приёмка:** Переход недоступен до выполнения требований; история прежней профессии сохранена.
+  - **Приёмка:** Переход недоступен до выполнения требований; история прежней роли сохранена.
 
 - [ ] `Opus / Astra` **D05.08 — Защита от фарма переходов**
   - Записывать одноразовый зачёт квалификации по целевому навыку и источнику.
@@ -1989,28 +1828,28 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [ ] `Sonnet / Sol` **D05.09 — Устаревание**
   - Добавить снижение спроса, альтернативные ниши и рекомендации переобучения.
-  - **Приёмка:** После автоматизации прежняя профессия остаётся доступной хотя бы в базовой форме либо есть безопасная альтернатива.
+  - **Приёмка:** После автоматизации прежняя роль остаётся доступной хотя бы в базовой форме либо есть безопасная альтернатива.
 
 - [ ] `Opus / Astra` **D05.10 — Тест эволюции**
   - Создать сценарий технологического рубежа с тремя маршрутами игрока.
-  - **Приёмка:** На фиксированном seed видны разные последствия сохранения ремесла, переобучения и инвестиции.
+  - **Приёмка:** На фиксированном seed видны разные последствия поддержки старой платформы, переобучения и покупки новой техники.
 
 
-- [ ] `Opus / Astra` **D05.11 — Исторические типы занятости**
-  - Расширить модель C01: роль общины, ученичество, мастерская, поручение, наём, самостоятельное занятие, ресурсное соглашение; не навязывать HR и зарплату ранним эпохам.
-  - **Приёмка:** Один жизненный цикл поддерживает общину и современный договор; UI и выплаты соответствуют эпохе.
+- [ ] `Opus / Astra` **D05.11 — Типы занятости по эпохам**
+  - Расширить модель C01: смена в вычислительном центре, работа в магазине, договор с издателем, наём, фриланс, удалённая работа, квотное соглашение.
+  - **Приёмка:** Один жизненный цикл поддерживает смену оператора и современный договор; UI и выплаты соответствуют эпохе.
 
-- [ ] `Opus / Astra` **D05.12 — Локальный рынок занятий**
-  - Генерировать предложения по эпохе, региону, технологиям, спросу и новостям с разными профессиями, работодателями и самостоятельными занятиями.
-  - **Приёмка:** Нет анахронизмов; изменение спроса меняет набор предложений; текущая профессия не ограничивает список.
+- [ ] `Opus / Astra` **D05.12 — Рынок работы эпохи**
+  - Генерировать предложения по эпохе, региону, технологиям, спросу и новостям с разными ролями, работодателями и самостоятельной работой.
+  - **Приёмка:** Нет анахронизмов; изменение спроса меняет набор предложений; текущая роль не ограничивает список.
 
 - [ ] `Sonnet / Sol` **D05.13 — Смена работы во всех эпохах**
-  - Переиспользовать найм, прекращение обязательств и историю C01; адаптировать проверку требований и оплату в натуре, монетах, кредитах/квотах.
-  - **Приёмка:** Смена профессии в одном слоте сохраняет ресурсы и навыки, оплачивает выполненную работу один раз.
+  - Переиспользовать найм, прекращение обязательств и историю C01; адаптировать проверку требований и оплату деньгами, долей продаж, кредитами и квотами.
+  - **Приёмка:** Смена роли в одном слоте сохраняет ресурсы и навыки, оплачивает выполненную работу один раз.
 
 - [ ] `Sonnet / Sol` **D05.14 — Валидатор доступности труда**
-  - Проверять минимум два стартовых предложения/занятия разных профессий, два источника труда, достижимый двусторонний переход и безопасный выход из безработицы в каждом обычном сценарии.
-  - **Приёмка:** Пакет без альтернативной профессии или с недостижимым переходом не допускается к выпуску.
+  - Проверять минимум два стартовых предложения разных ролей, два источника работы, достижимый двусторонний переход и безопасный выход из безработицы в каждом обычном сценарии.
+  - **Приёмка:** Пакет без альтернативной роли или с недостижимым переходом не допускается к выпуску.
 
 
 ## D06 — Мировые события и новости эпох
@@ -2026,8 +1865,8 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Некорректный диапазон или отсутствующий шаблон отклонён.
 
 - [ ] `Sonnet / Sol` **D06.02 — Фильтр событий**
-  - Проверять эпоху, регион, сезон, технологии и состояние мира.
-  - **Приёмка:** В каменном веке не возникают новости о фондовом рынке или интернет-платформе.
+  - Проверять эпоху, регион, дату, технологии и состояние мира.
+  - **Приёмка:** В 1970-х не возникают новости о магазине приложений или интернет-платформе.
 
 - [ ] `Opus / Astra` **D06.03 — Выбор события**
   - Определить детерминированную выборку и приоритет уникальных событий.
@@ -2039,14 +1878,14 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [ ] `Opus / Astra` **D06.05 — Длительность эффекта**
   - Планировать снятие временного модификатора и обрабатывать его на временной границе.
-  - **Приёмка:** После окончания ярмарки цена возвращается к базовой с учётом прочих факторов.
+  - **Приёмка:** После окончания выставки цена возвращается к базовой с учётом прочих факторов.
 
 - [ ] `Sonnet / Sol` **D06.06 — NewsEntry**
   - Хранить ссылку на событие, timestamp, канал, параметры и область действия.
   - **Приёмка:** Запись соответствует фактическому модификатору и доступна после reload.
 
 - [ ] `Sonnet / Sol` **D06.07 — Каналы информации**
-  - Реализовать устные вести, объявления, газету, радио и цифровую ленту через определения.
+  - Реализовать доску объявлений, газету, компьютерный журнал, форум, сайт и ленту через определения.
   - **Приёмка:** Интерфейс не показывает современный канал в несовместимой эпохе.
 
 - [ ] `Sonnet / Sol` **D06.08 — Задержка доставки**
@@ -2079,7 +1918,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Результат эпика:** Новые эпохи доступны из меню, старые жизни остаются совместимыми.
 
 - [ ] `Opus / Astra` **D07.01 — Расширение SaveData**
-  - Добавить modeId, eraId, regionId, scenarioId, WorldState, TechnologyState, версии контента, seed, selectionMode, generatorVersion и requestId стартового плана; сохранить занятость и историю профессий.
+  - Добавить modeId, eraId, regionId, scenarioId, WorldState, TechnologyState, версии контента, seed, selectionMode, generatorVersion и requestId стартового плана; сохранить занятость и историю ролей.
   - **Приёмка:** Новые поля сериализуются и читаются без потерь.
 
 - [ ] `Opus / Astra` **D07.02 — Миграция A/B/C**
@@ -2095,16 +1934,16 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Classic запускается прежним маршрутом; основная кнопка не заставляет выбирать режим или эпоху при включённой случайности.
 
 - [ ] `Sonnet / Sol` **D07.05 — Карточки эпох**
-  - В ручном режиме отображать регион, профессии, основные механики, цели и статус пакета.
+  - В ручном режиме отображать регион, роли, основные механики, цели и статус пакета.
   - **Приёмка:** Доступная эпоха выбирается напрямую при отключённой галочке; случайный старт обходит экран выбора.
 
 - [ ] `Sonnet / Sol` **D07.06 — Старт сценария**
-  - Создавать новый слот по валидированному стартовому плану: случайная эпоха/регион/сценарий либо ручной выбор эпохи и необязательный выбор остальных параметров. Профессию можно освоить и сменить после старта.
-  - **Приёмка:** Отмена не создаёт частичный сейв и не меняет текущую жизнь; случайная эпоха не требует выбора профессии.
+  - Создавать новый слот по валидированному стартовому плану: случайная эпоха/регион/сценарий либо ручной выбор эпохи и необязательный выбор остальных параметров. Роль можно освоить и сменить после старта.
+  - **Приёмка:** Отмена не создаёт частичный сейв и не меняет текущую жизнь; случайная эпоха не требует выбора роли.
 
 - [ ] `Sonnet / Sol` **D07.07 — Навигация по capabilities**
   - Формировать вкладки из доступных систем с устойчивыми route ID.
-  - **Приёмка:** У каменного века нет банка/ПО; modern UI сохраняет свои вкладки.
+  - **Приёмка:** В 1970-х нет интернета и магазина приложений; modern UI сохраняет свои вкладки.
 
 - [ ] `Sonnet / Sol` **D07.08 — Тематизация**
   - Подключить палитру, иконки и терминологию через ThemeDefinition, не дублировать экраны.
@@ -2112,10 +1951,10 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [ ] `Sonnet / Sol` **D07.09 — Лента вестей**
   - Реализовать карточки новостей, время события, эффект, фильтры и переход к затронутой системе.
-  - **Приёмка:** Весть об изменении спроса открывает соответствующие профессии/рынок.
+  - **Приёмка:** Весть об изменении спроса открывает соответствующие роли/рынок.
 
 - [ ] `Sonnet / Sol` **D07.10 — Адаптивность и локализация**
-  - Проверить portrait, wide layout, клавиатуру, touch, длинные строки, локальные единицы и календарь.
+  - Проверить портретный телефон и планшет, touch, длинные строки, локальные единицы и календарь.
   - **Приёмка:** Нет обрезания критичных данных на целевых размерах; EN/UK/RU работают.
 
 - [ ] `Sonnet / Sol` **D07.12 — Настройка случайной эпохи**
@@ -2135,8 +1974,8 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Оба пути создают валидный стартовый план; настройка не влияет на Continue или фиксированный сценарий.
 
 - [ ] `Sonnet / Sol` **D07.16 — Карточка прибытия**
-  - После случайного старта показать эпоху, дату/сезон, регион, ресурсы, доступные профессии и переход на рынок труда.
-  - **Приёмка:** Игрок попадает в жизнь без выбора обязательной профессии и понимает, где искать работу.
+  - После случайного старта показать год, место, технику, ресурсы, доступные роли и переход на рынок труда.
+  - **Приёмка:** Игрок попадает в жизнь без выбора обязательной роли и понимает, где искать работу.
 
 - [ ] `Opus / Astra` **D07.17 — Атомарное создание слота**
   - Проверять NewLifeStartPlan, фиксировать seed, эпоху и requestId; блокировать повтор, отменять частичную запись при сбое.
@@ -2152,493 +1991,276 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [ ] `Sonnet / Sol` **D07.20 — Сквозной UX настроек**
   - Пройти свежая установка → случайная новая игра → Continue → выключить галочку → ручной старт → перезапуск → сброс настроек.
-  - **Приёмка:** На Android/Web/Windows оба маршрута работают, сохранённые жизни неизменны, тексты локализованы.
+  - **Приёмка:** На телефоне и планшете Android оба маршрута работают, сохранённые жизни неизменны, тексты локализованы.
 
 - [ ] `Opus / Astra` **D07.11 — Gate D0**
   - Запустить миграции, детерминированный прогон, проверки контента и сборки.
   - **Приёмка:** Classic и modern проходят прежние тесты, тестовый второй пакет не нарушает ядро.
 
 
-## D08 — Каменный век — пилот Ages
+## D08 — Большие машины 1970-х — пилот Ages
 
 *Этап D1 / Ages / P3*
 
 **Вход:** D07  
-**Область:** `Content/Eras/stone_age; Gameplay/Actions; Presentation`  
-**Результат эпика:** Отдельная завершённая жизнь с добычей, ремеслом, обменом и вестями.
+**Область:** `Content/Eras/mainframe; Gameplay/Actions; Presentation`  
+**Результат эпика:** Отдельная завершённая жизнь оператора и программиста большой машины.
 
-- [ ] `Sonnet / Sol` **D08.01 — Профессии и ранги**
-  - Добавить собирателя, следопыта, изготовителя орудий; по 4 ранга минимум.
-  - **Приёмка:** Каждая профессия имеет собственные навыки и путь к высшему рангу.
+- [ ] `Sonnet / Sol` `Low` **D08.01 — Роли и ранги**
+  - Добавить оператора ЭВМ, техника и младшего программиста; по 4 ранга минимум.
+  - **Приёмка:** Каждая роль имеет собственные навыки и путь к высшему рангу.
 
-- [ ] `Sonnet / Sol` **D08.02 — Добыча и поиск**
-  - Добавить сбор пищи и сырья, исследование доступных мест, сезонные результаты.
-  - **Приёмка:** Сбор учитывает запас региона, инструмент, время и навык.
+- [ ] `Sonnet / Sol` `Low` **D08.02 — Очередь машинного времени**
+  - Реализовать подготовку пакета заданий, постановку в очередь, ожидание и распечатку результата.
+  - **Приёмка:** Квота, время и приоритет учитываются; отменённое задание возвращает резерв один раз.
 
-- [ ] `Sonnet / Sol` **D08.03 — Ремесло**
-  - Добавить обработку камня/дерева и изготовление инструментов через рецепты.
-  - **Приёмка:** Улучшение инструмента меняет эффективность; входные материалы расходуются один раз.
+- [ ] `Sonnet / Sol` `Low` **D08.03 — Отладка по распечатке**
+  - Добавить поиск ошибки в распечатке и исправление перфокарт до следующего запуска.
+  - **Приёмка:** Навык снижает число запусков; ошибка не расходует ресурс дважды.
 
-- [ ] `Sonnet / Sol` **D08.04 — Обмен и община**
-  - Реализовать обмен ресурсами, вклад в общину и репутацию без обязательного кошелька.
-  - **Приёмка:** Сделка и помощь имеют различимые последствия; при нулевом запасе есть путь восстановления.
+- [ ] `Sonnet / Sol` `Low` **D08.04 — Смены в машинном зале**
+  - Реализовать дневные и ночные смены, смену лент, обслуживание накопителей и доступ к терминалу.
+  - **Приёмка:** Ночная смена даёт больше машинного времени и сильнее утомляет; простой имеет последствия.
 
-- [ ] `Sonnet / Sol` **D08.05 — Укрытие и быт**
-  - Добавить базовое укрытие, отдых, запас пищи и сезонные условия.
-  - **Приёмка:** Комфорт и сохранность запасов влияют на выживание без постоянной микрорутины.
+- [ ] `Sonnet / Sol` `Low` **D08.05 — Быт 1970-х**
+  - Добавить жильё, еду, отдых и технику комнаты этого времени.
+  - **Приёмка:** Базовый бесплатный путь доступен; товаров других эпох нет.
 
-- [ ] `Sonnet / Sol` **D08.06 — Методы и знания**
-  - Добавить минимум 8 методов с предпосылками и обучением у наставника.
-  - **Приёмка:** Каждый метод открывает действие, инструмент или полезное улучшение.
+- [ ] `Sonnet / Sol` `Low` **D08.06 — Технологии**
+  - Добавить минимум 8 технологий с предпосылками: терминал, разделение времени, мини-ЭВМ, новый язык.
+  - **Приёмка:** Каждая технология открывает действие, роль или полезное улучшение.
 
-- [ ] `Sonnet / Sol` **D08.07 — Вести и события**
-  - Создать 20 событий и 12 шаблонов вестей: сезоны, ресурсы, ремесло, община.
-  - **Приёмка:** Каждая весть связана с изменением; события не содержат современных институтов.
+- [ ] `Sonnet / Sol` `Low` **D08.07 — Новости и события**
+  - Создать 20 событий и 12 шаблонов новостей: техника, заказы, вычислительный центр, газета.
+  - **Приёмка:** Каждая новость связана с изменением; понятий других эпох нет.
 
-- [ ] `Sonnet / Sol` **D08.08 — Стартовые сценарии**
-  - Сделать 2 сценария с разными запасами и специализацией; цели по каждой профессии.
-  - **Приёмка:** Оба сценария можно закончить без современных механик.
+- [ ] `Sonnet / Sol` `Low` **D08.08 — Стартовые сценарии**
+  - Сделать 2 сценария (ночной оператор; выпускник с доступом к терминалу) и цель для каждой роли.
+  - **Приёмка:** Оба сценария проходятся без современных механик.
 
-- [ ] `Sonnet / Sol` **D08.09 — Контентный минимум**
-  - Довести каталог до 15 действий, 20 предметов/ресурсов, 3 профессий и валидной локализации.
+- [ ] `Sonnet / Sol` `Low` **D08.09 — Контентный минимум**
+  - Довести каталог до 15 действий, 20 предметов, 3 ролей и валидной локализации.
   - **Приёмка:** Валидатор подтверждает минимум и достижимость всех целей.
 
-- [ ] `Opus / Astra` **D08.10 — Баланс и уникальный UI**
-  - Настроить понятные ресурсы, подсказки обмена, вестей и инструментов.
-  - **Приёмка:** Playtest проходит первые 10 минут и значимую цель; нет банка, ПО и вакансий modern; локальные занятия в общине доступны.
+- [ ] `Opus / Astra` `Low` **D08.10 — Баланс и уникальный UI**
+  - Настроить темп, подсказки очереди, квоты и терминов эпохи.
+  - **Приёмка:** Прохождение даёт прогресс за первые 10 минут и значимую цель; интернета, магазина приложений и современных вакансий нет.
 
-- [ ] `Sonnet / Sol` **D08.12 — Занятия в общине и смена ремесла**
-  - Добавить поручения общины, ученичество и самостоятельный сбор/ремесло; оплата долей продукта или ресурсами; минимум два разных доступных занятия.
-  - **Приёмка:** В одной жизни игрок переходит собиратель → изготовитель орудий → следопыт и обратно без современных вакансий и утраты навыков.
+- [ ] `Sonnet / Sol` `Low` **D08.12 — Найм и смена роли**
+  - Добавить доску объявлений центра, университет и газету; минимум два разных доступных предложения.
+  - **Приёмка:** В одной жизни игрок переходит оператор → программист → техник и обратно без утраты навыков.
 
-- [ ] `Opus / Astra` **D08.11 — Gate D1**
-  - Собрать Android/Web/Windows и пройти Classic, modern и stone_age.
-  - **Приёмка:** Обе эпохи доступны случайно по умолчанию и вручную через настройки; можно устроиться и сменить занятие внутри каждой жизни, сохранять/возобновлять обе, завершить цели пилота.
+- [ ] `Opus / Astra` `Low` **D08.11 — Gate D1**
+  - Собрать Android и пройти Classic, modern и mainframe на телефоне и планшете.
+  - **Приёмка:** Обе эпохи доступны случайно по умолчанию и вручную через настройки; можно сменить роль внутри каждой жизни, сохранять и продолжать обе, завершить цели пилота.
 
-
-## D09 — Раннее земледелие
-
-*Этап D2 / Ages / P3*
-
-**Вход:** D08  
-**Область:** `Content/Eras/neolithic; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха neolithic с завершёнными профессиональными маршрутами.
-
-- [ ] `Sonnet / Sol` **D09.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities neolithic; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
-
-- [ ] `Sonnet / Sol` **D09.02 — Профессии**
-  - Добавить Земледелец, пастух, гончар; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
-
-- [ ] `Sonnet / Sol` **D09.03 — Основной цикл**
-  - Реализовать посев, рост, урожай и хранение; переиспользовать общие действия и добавить обработчик только при необходимости.
-  - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
-
-- [ ] `Sonnet / Sol` **D09.04 — Второй цикл**
-  - Реализовать пастбище и сезонный уход, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
-
-- [ ] `Sonnet / Sol` **D09.05 — Третий цикл**
-  - Реализовать гончарные изделия и обмен запасами, стоимость/ресурсы и риск по правилам эпохи.
-  - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
-
-- [ ] `Sonnet / Sol` **D09.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: полив и улучшение хранения; связать открытие с доступностью работ.
-  - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
-
-- [ ] `Sonnet / Sol` **D09.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: засуха, неурожай, новый способ полива.
-  - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
-
-- [ ] `Sonnet / Sol` **D09.08 — Сценарии и цели**
-  - Сделать 2 старта (выжить с малым участком; развить ремесленное хозяйство), цели (хозяйство с устойчивым запасом; мастерство гончара) и минимум одну цель для каждой роли.
-  - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
-
-- [ ] `Sonnet / Sol` **D09.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
-  - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
-
-- [ ] `Sonnet / Sol` **D09.11 — Рынок труда и переходы профессий**
-  - Земледелец, пастух, гончар: хозяйства, поручения поселения и самостоятельное ремесло. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
-
-- [ ] `Opus / Astra` **D09.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
-  - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
-
-
-## D10 — Ранние металлы и города
+## D09 — Домашние компьютеры, 1977–1989
 
 *Этап D2 / Ages / P3*
 
 **Вход:** D08  
-**Область:** `Content/Eras/early_metals; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха early_metals с завершёнными профессиональными маршрутами.
+**Область:** `Content/Eras/home_computer; Gameplay; Presentation`  
+**Результат эпика:** Самостоятельная эпоха home_computer с завершёнными карьерными маршрутами.
 
-- [ ] `Sonnet / Sol` **D10.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities early_metals; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
+- [ ] `Sonnet / Sol` `Low` **D09.01 — Манифест и рамки**
+  - Описать регион, правила календаря, экономику, каналы новостей и capabilities home_computer; задать факт/вымысел и ограничения.
+  - **Приёмка:** Пакет загружается отдельно, рамки и источники записаны в ERAS.md.
 
-- [ ] `Sonnet / Sol` **D10.02 — Профессии**
-  - Добавить Рудокоп, кузнец, перевозчик; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
+- [ ] `Sonnet / Sol` `Low` **D09.02 — Роли**
+  - Добавить роли: программист-самоучка, техник магазина, автор утилит; минимум 4 ранга на каждую и отдельные требования.
+  - **Приёмка:** У каждой роли есть работа, обучение, техника и достижимый высший ранг.
 
-- [ ] `Sonnet / Sol` **D10.03 — Основной цикл**
-  - Реализовать добыча руды, топливо и выплавка; переиспользовать общие действия и добавить обработчик только при необходимости.
+- [ ] `Sonnet / Sol` `Low` **D09.03 — Основной цикл**
+  - Реализовать программирование в тесной памяти: размер, скорость, качество; переиспользовать общие действия и добавить обработчик только при необходимости.
   - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
 
-- [ ] `Sonnet / Sol` **D10.04 — Второй цикл**
-  - Реализовать обработка металла и качество изделий, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
+- [ ] `Sonnet / Sol` `Low` **D09.04 — Второй цикл**
+  - Реализовать выпуск на кассетах и дискетах: тираж, упаковка, почтовые заказы, включая необходимые предметы и навыки.
+  - **Приёмка:** Улучшение навыка или техники меняет результат; отсутствуют бесконечные выплаты.
 
-- [ ] `Sonnet / Sol` **D10.05 — Третий цикл**
-  - Реализовать перевозка сырья и торговые заказы, стоимость/ресурсы и риск по правилам эпохи.
+- [ ] `Sonnet / Sol` `Low` **D09.05 — Третий цикл**
+  - Реализовать договор с издателем и свою маленькую студию, цену и риск по правилам эпохи.
   - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
 
-- [ ] `Sonnet / Sol` **D10.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: металлические инструменты и производственные методы; связать открытие с доступностью работ.
+- [ ] `Sonnet / Sol` `Low` **D09.06 — Технологический рубеж**
+  - Добавить минимум 8 технологий: цвет, звук, дискета, модем, новые модели компьютеров; связать открытие с доступностью работ.
   - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
 
-- [ ] `Sonnet / Sol` **D10.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: дефицит топлива, открытие месторождения, спрос на стройку.
+- [ ] `Sonnet / Sol` `Low` **D09.07 — События и новости**
+  - Добавить минимум 20 событий и 12 шаблонов новостей: новая несовместимая модель, пиратские копии, выставка, обзор в журнале.
   - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
 
-- [ ] `Sonnet / Sol` **D10.08 — Сценарии и цели**
-  - Сделать 2 старта (начинающий мастер; перевозчик с ограниченным капиталом), цели (мастерская с устойчивым снабжением; торговая сеть) и минимум одну цель для каждой роли.
+- [ ] `Sonnet / Sol` `Low` **D09.08 — Сценарии и цели**
+  - Сделать 2 старта (самоучка с дешёвым компьютером; техник магазина), цели (изданная игра; своя студия) и минимум одну цель для каждой роли.
   - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
 
-- [ ] `Sonnet / Sol` **D10.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
+- [ ] `Sonnet / Sol` `Low` **D09.09 — Наполнение и оформление**
+  - Минимум 15 рабочих действий и 20 предметов; добавить тему, комнату героя, подсказки и EN/UK/RU.
   - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
 
-- [ ] `Sonnet / Sol` **D10.11 — Рынок труда и переходы профессий**
-  - Рудокоп, перевозчик, кузнец: рудники, мастерские и торговые поручения. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
+- [ ] `Sonnet / Sol` `Low` **D09.11 — Рынок работы и смена роли**
+  - Источники работы: магазин, клуб любителей, журналы, издатели. Подключить предложения, требования, найм, график, оплату, увольнение и самостоятельную работу.
+  - **Приёмка:** Обычный старт даёт минимум два предложения разных ролей; в одном сейве можно перейти между ролями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
 
-- [ ] `Opus / Astra` **D10.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
+- [ ] `Opus / Astra` `Low` **D09.10 — Gate пакета**
+  - Прогнать старт, развитие каждой роли, трудную ситуацию, смену роли, reload и сборку Android.
   - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
 
-
-## D11 — Античный городской мир
+## D10 — ПК и первый Интернет, 1990–1999
 
 *Этап D2 / Ages / P3*
 
 **Вход:** D08  
-**Область:** `Content/Eras/classical; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха classical с завершёнными профессиональными маршрутами.
+**Область:** `Content/Eras/early_internet; Gameplay; Presentation`  
+**Результат эпика:** Самостоятельная эпоха early_internet с завершёнными карьерными маршрутами.
 
-- [ ] `Sonnet / Sol` **D11.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities classical; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
+- [ ] `Sonnet / Sol` `Low` **D10.01 — Манифест и рамки**
+  - Описать регион, правила календаря, экономику, каналы новостей и capabilities early_internet; задать факт/вымысел и ограничения.
+  - **Приёмка:** Пакет загружается отдельно, рамки и источники записаны в ERAS.md.
 
-- [ ] `Sonnet / Sol` **D11.02 — Профессии**
-  - Добавить Писец, земледелец, ремесленник; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
+- [ ] `Sonnet / Sol` `Low` **D10.02 — Роли**
+  - Добавить роли: сборщик ПК, администратор сети, веб-мастер; минимум 4 ранга на каждую и отдельные требования.
+  - **Приёмка:** У каждой роли есть работа, обучение, техника и достижимый высший ранг.
 
-- [ ] `Sonnet / Sol` **D11.03 — Основной цикл**
-  - Реализовать учёт заказов и работа писца; переиспользовать общие действия и добавить обработчик только при необходимости.
+- [ ] `Sonnet / Sol` `Low` **D10.03 — Основной цикл**
+  - Реализовать сборку, продажу и ремонт ПК; переиспользовать общие действия и добавить обработчик только при необходимости.
   - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
 
-- [ ] `Sonnet / Sol` **D11.04 — Второй цикл**
-  - Реализовать ремесленная мастерская и ученичество, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
+- [ ] `Sonnet / Sol` `Low` **D10.04 — Второй цикл**
+  - Реализовать работу в сети с оплатой за минуты: форумы, заказы, первые сайты, включая необходимые предметы и навыки.
+  - **Приёмка:** Улучшение навыка или техники меняет результат; отсутствуют бесконечные выплаты.
 
-- [ ] `Sonnet / Sol` **D11.05 — Третий цикл**
-  - Реализовать общественные заказы и городской рынок, стоимость/ресурсы и риск по правилам эпохи.
+- [ ] `Sonnet / Sol` `Low` **D10.05 — Третий цикл**
+  - Реализовать свой сайт или стартап с инвестициями, цену и риск по правилам эпохи.
   - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
 
-- [ ] `Sonnet / Sol` **D11.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: строительные и учётные методы; связать открытие с доступностью работ.
+- [ ] `Sonnet / Sol` `Low` **D10.06 — Технологический рубеж**
+  - Добавить минимум 8 технологий: графический интерфейс, компакт-диск, браузер, быстрый модем; связать открытие с доступностью работ.
   - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
 
-- [ ] `Sonnet / Sol` **D11.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: строительный заказ, перебои поставок, местные правила.
+- [ ] `Sonnet / Sol` `Low` **D10.07 — События и новости**
+  - Добавить минимум 20 событий и 12 шаблонов новостей: дешёвый доступ, вирус, волна инвестиций, обвал рынка.
   - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
 
-- [ ] `Sonnet / Sol` **D11.08 — Сценарии и цели**
-  - Сделать 2 старта (ученик ремесленника; городской работник), цели (собственная мастерская; выполненный городской проект) и минимум одну цель для каждой роли.
+- [ ] `Sonnet / Sol` `Low` **D10.08 — Сценарии и цели**
+  - Сделать 2 старта (сборщик в мастерской; студент с модемом), цели (сайт, который кормит; сеть крупной фирмы) и минимум одну цель для каждой роли.
   - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
 
-- [ ] `Sonnet / Sol` **D11.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
+- [ ] `Sonnet / Sol` `Low` **D10.09 — Наполнение и оформление**
+  - Минимум 15 рабочих действий и 20 предметов; добавить тему, комнату героя, подсказки и EN/UK/RU.
   - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
 
-- [ ] `Sonnet / Sol` **D11.11 — Рынок труда и переходы профессий**
-  - Земледелец, ремесленник, писец: хозяйства, мастерские и местные заказы. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
+- [ ] `Sonnet / Sol` `Low` **D10.11 — Рынок работы и смена роли**
+  - Источники работы: мастерские, фирмы, газета, форумы. Подключить предложения, требования, найм, график, оплату, увольнение и самостоятельную работу.
+  - **Приёмка:** Обычный старт даёт минимум два предложения разных ролей; в одном сейве можно перейти между ролями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
 
-- [ ] `Opus / Astra` **D11.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
+- [ ] `Opus / Astra` `Low` **D10.10 — Gate пакета**
+  - Прогнать старт, развитие каждой роли, трудную ситуацию, смену роли, reload и сборку Android.
   - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
 
-
-## D12 — Средневековый мир
-
-*Этап D2 / Ages / P3*
-
-**Вход:** D08  
-**Область:** `Content/Eras/medieval; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха medieval с завершёнными профессиональными маршрутами.
-
-- [ ] `Sonnet / Sol` **D12.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities medieval; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
-
-- [ ] `Sonnet / Sol` **D12.02 — Профессии**
-  - Добавить Подмастерье, пекарь, ткач; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
-
-- [ ] `Sonnet / Sol` **D12.03 — Основной цикл**
-  - Реализовать долгое ученичество и экзамен мастера; переиспользовать общие действия и добавить обработчик только при необходимости.
-  - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
-
-- [ ] `Sonnet / Sol` **D12.04 — Второй цикл**
-  - Реализовать ремесленные рецепты и качество партии, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
-
-- [ ] `Sonnet / Sol` **D12.05 — Третий цикл**
-  - Реализовать ярмарки, цеховые правила и клиентские заказы, стоимость/ресурсы и риск по правилам эпохи.
-  - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
-
-- [ ] `Sonnet / Sol` **D12.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: улучшение инструментов, ремесленных методов и логистики; связать открытие с доступностью работ.
-  - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
-
-- [ ] `Sonnet / Sol` **D12.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: ярмарка, дефицит сырья, изменение правил цеха.
-  - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
-
-- [ ] `Sonnet / Sol` **D12.08 — Сценарии и цели**
-  - Сделать 2 старта (подмастерье; начинающий торговец), цели (статус мастера; самостоятельная мастерская) и минимум одну цель для каждой роли.
-  - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
-
-- [ ] `Sonnet / Sol` **D12.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
-  - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
-
-- [ ] `Sonnet / Sol` **D12.11 — Рынок труда и переходы профессий**
-  - Подмастерье, пекарь, ткач: цехи, мастера, ярмарки и торговые поручения. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
-
-- [ ] `Opus / Astra` **D12.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
-  - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
-
-
-## D13 — Раннее Новое время
+## D11 — Веб и открытый код, 2000–2009
 
 *Этап D3 / Ages / P3*
 
 **Вход:** D08  
-**Область:** `Content/Eras/early_modern; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха early_modern с завершёнными профессиональными маршрутами.
+**Область:** `Content/Eras/web_era; Gameplay; Presentation`  
+**Результат эпика:** Самостоятельная эпоха web_era с завершёнными карьерными маршрутами.
 
-- [ ] `Sonnet / Sol` **D13.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities early_modern; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
+- [ ] `Sonnet / Sol` `Low` **D11.01 — Манифест и рамки**
+  - Описать регион, правила календаря, экономику, каналы новостей и capabilities web_era; задать факт/вымысел и ограничения.
+  - **Приёмка:** Пакет загружается отдельно, рамки и источники записаны в ERAS.md.
 
-- [ ] `Sonnet / Sol` **D13.02 — Профессии**
-  - Добавить Печатник, картограф, корабельный ремесленник; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
+- [ ] `Sonnet / Sol` `Low` **D11.02 — Роли**
+  - Добавить роли: веб-разработчик, администратор серверов, тестировщик; минимум 4 ранга на каждую и отдельные требования.
+  - **Приёмка:** У каждой роли есть работа, обучение, техника и достижимый высший ранг.
 
-- [ ] `Sonnet / Sol` **D13.03 — Основной цикл**
-  - Реализовать печать тиражей, материалы и сбыт; переиспользовать общие действия и добавить обработчик только при необходимости.
+- [ ] `Sonnet / Sol` `Low` **D11.03 — Основной цикл**
+  - Реализовать разработку веб-сервиса с нагрузкой и серверами; переиспользовать общие действия и добавить обработчик только при необходимости.
   - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
 
-- [ ] `Sonnet / Sol` **D13.04 — Второй цикл**
-  - Реализовать картографические заказы и исследование маршрута, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
+- [ ] `Sonnet / Sol` `Low` **D11.04 — Второй цикл**
+  - Реализовать участие в открытом коде: репутация, сообщество, поддержка, включая необходимые предметы и навыки.
+  - **Приёмка:** Улучшение навыка или техники меняет результат; отсутствуют бесконечные выплаты.
 
-- [ ] `Sonnet / Sol` **D13.05 — Третий цикл**
-  - Реализовать торговые отправки, сроки и потери груза, стоимость/ресурсы и риск по правилам эпохи.
+- [ ] `Sonnet / Sol` `Low` **D11.05 — Третий цикл**
+  - Реализовать доход сервиса: реклама в продукте, подписка, продажа доли, цену и риск по правилам эпохи.
   - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
 
-- [ ] `Sonnet / Sol` **D13.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: улучшение печати, навигации и учёта; связать открытие с доступностью работ.
+- [ ] `Sonnet / Sol` `Low` **D11.06 — Технологический рубеж**
+  - Добавить минимум 8 технологий: широкополосная сеть, фреймворки, виртуализация, системы версий; связать открытие с доступностью работ.
   - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
 
-- [ ] `Sonnet / Sol` **D13.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: рост спроса на издания, задержка доставки, новые правила рынка.
+- [ ] `Sonnet / Sol` `Low` **D11.07 — События и новости**
+  - Добавить минимум 20 событий и 12 шаблонов новостей: наплыв посетителей, уязвимость, спор о лицензии, сбой хостинга.
   - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
 
-- [ ] `Sonnet / Sol` **D13.08 — Сценарии и цели**
-  - Сделать 2 старта (ученик печатника; торговый агент), цели (успешное издательство; устойчивый маршрут) и минимум одну цель для каждой роли.
+- [ ] `Sonnet / Sol` `Low` **D11.08 — Сценарии и цели**
+  - Сделать 2 старта (ночной проект при дневной работе; администратор хостинга), цели (известный веб-сервис; популярная библиотека) и минимум одну цель для каждой роли.
   - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
 
-- [ ] `Sonnet / Sol` **D13.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
+- [ ] `Sonnet / Sol` `Low` **D11.09 — Наполнение и оформление**
+  - Минимум 15 рабочих действий и 20 предметов; добавить тему, комнату героя, подсказки и EN/UK/RU.
   - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
 
-- [ ] `Sonnet / Sol` **D13.11 — Рынок труда и переходы профессий**
-  - Печатник, картограф, корабельный ремесленник: издатели, мастерские, торговые дома. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
+- [ ] `Sonnet / Sol` `Low` **D11.11 — Рынок работы и смена роли**
+  - Источники работы: сайты вакансий, сообщества, рекомендации. Подключить предложения, требования, найм, график, оплату, увольнение и самостоятельную работу.
+  - **Приёмка:** Обычный старт даёт минимум два предложения разных ролей; в одном сейве можно перейти между ролями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
 
-- [ ] `Opus / Astra` **D13.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
+- [ ] `Opus / Astra` `Low` **D11.10 — Gate пакета**
+  - Прогнать старт, развитие каждой роли, трудную ситуацию, смену роли, reload и сборку Android.
   - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
 
-
-## D14 — Индустриальная эпоха
+## D12 — Смартфоны и облака, 2010–2021
 
 *Этап D3 / Ages / P3*
 
 **Вход:** D08  
-**Область:** `Content/Eras/industrial; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха industrial с завершёнными профессиональными маршрутами.
+**Область:** `Content/Eras/mobile_cloud; Gameplay; Presentation`  
+**Результат эпика:** Самостоятельная эпоха mobile_cloud с завершёнными карьерными маршрутами.
 
-- [ ] `Sonnet / Sol` **D14.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities industrial; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
+- [ ] `Sonnet / Sol` `Low` **D12.01 — Манифест и рамки**
+  - Описать регион, правила календаря, экономику, каналы новостей и capabilities mobile_cloud; задать факт/вымысел и ограничения.
+  - **Приёмка:** Пакет загружается отдельно, рамки и источники записаны в ERAS.md.
 
-- [ ] `Sonnet / Sol` **D14.02 — Профессии**
-  - Добавить Рабочий, механик, машинист; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
+- [ ] `Sonnet / Sol` `Low` **D12.02 — Роли**
+  - Добавить роли: мобильный разработчик, тестировщик, инженер облака; минимум 4 ранга на каждую и отдельные требования.
+  - **Приёмка:** У каждой роли есть работа, обучение, техника и достижимый высший ранг.
 
-- [ ] `Sonnet / Sol` **D14.03 — Основной цикл**
-  - Реализовать смены, норма выпуска и оплатa; переиспользовать общие действия и добавить обработчик только при необходимости.
+- [ ] `Sonnet / Sol` `Low` **D12.03 — Основной цикл**
+  - Реализовать выпуск приложения: проверка магазина, отзывы, обновления; переиспользовать общие действия и добавить обработчик только при необходимости.
   - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
 
-- [ ] `Sonnet / Sol` **D14.04 — Второй цикл**
-  - Реализовать станки, износ и ремонт оборудования, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
+- [ ] `Sonnet / Sol` `Low` **D12.04 — Второй цикл**
+  - Реализовать облачную инфраструктуру со счётом за использование, включая необходимые предметы и навыки.
+  - **Приёмка:** Улучшение навыка или техники меняет результат; отсутствуют бесконечные выплаты.
 
-- [ ] `Sonnet / Sol` **D14.05 — Третий цикл**
-  - Реализовать мастерская, массовое производство и транспорт, стоимость/ресурсы и риск по правилам эпохи.
+- [ ] `Sonnet / Sol` `Low` **D12.05 — Третий цикл**
+  - Реализовать удалённую команду и продуктовую компанию, цену и риск по правилам эпохи.
   - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
 
-- [ ] `Sonnet / Sol` **D14.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: механизация и переход от ремесла к техническим профессиям; связать открытие с доступностью работ.
+- [ ] `Sonnet / Sol` `Low` **D12.06 — Технологический рубеж**
+  - Добавить минимум 8 технологий: магазин приложений, контейнеры, автоматические сборки, машинное обучение; связать открытие с доступностью работ.
   - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
 
-- [ ] `Sonnet / Sol` **D14.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: новый станок, поломка, изменение нормы качества.
+- [ ] `Sonnet / Sol` `Low` **D12.07 — События и новости**
+  - Добавить минимум 20 событий и 12 шаблонов новостей: новые правила магазина, рост счёта за облако, переход на удалёнку, утечка данных.
   - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
 
-- [ ] `Sonnet / Sol` **D14.08 — Сценарии и цели**
-  - Сделать 2 старта (рабочий с минимальным инструментом; механик), цели (начальник цеха; рентабельное производство) и минимум одну цель для каждой роли.
+- [ ] `Sonnet / Sol` `Low` **D12.08 — Сценарии и цели**
+  - Сделать 2 старта (разработчик с одним тестовым телефоном; инженер в стартапе), цели (популярное приложение; технический директор) и минимум одну цель для каждой роли.
   - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
 
-- [ ] `Sonnet / Sol` **D14.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
+- [ ] `Sonnet / Sol` `Low` **D12.09 — Наполнение и оформление**
+  - Минимум 15 рабочих действий и 20 предметов; добавить тему, комнату героя, подсказки и EN/UK/RU.
   - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
 
-- [ ] `Sonnet / Sol` **D14.11 — Рынок труда и переходы профессий**
-  - Рабочий, механик, машинист: фабрики, объявления и железная дорога. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
+- [ ] `Sonnet / Sol` `Low` **D12.11 — Рынок работы и смена роли**
+  - Источники работы: профессиональные сети, рекрутеры, удалённый фриланс. Подключить предложения, требования, найм, график, оплату, увольнение и самостоятельную работу.
+  - **Приёмка:** Обычный старт даёт минимум два предложения разных ролей; в одном сейве можно перейти между ролями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
 
-- [ ] `Opus / Astra` **D14.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
+- [ ] `Opus / Astra` `Low` **D12.10 — Gate пакета**
+  - Прогнать старт, развитие каждой роли, трудную ситуацию, смену роли, reload и сборку Android.
   - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
-
-
-## D15 — Ранний XX век
-
-*Этап D3 / Ages / P3*
-
-**Вход:** D08  
-**Область:** `Content/Eras/modern_early; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха modern_early с завершёнными профессиональными маршрутами.
-
-- [ ] `Sonnet / Sol` **D15.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities modern_early; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
-
-- [ ] `Sonnet / Sol` **D15.02 — Профессии**
-  - Добавить Электрик, журналист, радиотехник; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
-
-- [ ] `Sonnet / Sol` **D15.03 — Основной цикл**
-  - Реализовать электротехнические заказы и надёжность; переиспользовать общие действия и добавить обработчик только при необходимости.
-  - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
-
-- [ ] `Sonnet / Sol` **D15.04 — Второй цикл**
-  - Реализовать издание газеты, аудитория и распространение, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
-
-- [ ] `Sonnet / Sol` **D15.05 — Третий цикл**
-  - Реализовать радиооборудование и техническое обслуживание, стоимость/ресурсы и риск по правилам эпохи.
-  - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
-
-- [ ] `Sonnet / Sol` **D15.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: электрификация, стандартизация и связь; связать открытие с доступностью работ.
-  - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
-
-- [ ] `Sonnet / Sol` **D15.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: новый стандарт, рост тиража, перебои электричества.
-  - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
-
-- [ ] `Sonnet / Sol` **D15.08 — Сценарии и цели**
-  - Сделать 2 старта (ученик техника; редакционный работник), цели (техническая служба; устойчивое издание) и минимум одну цель для каждой роли.
-  - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
-
-- [ ] `Sonnet / Sol` **D15.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
-  - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
-
-- [ ] `Sonnet / Sol` **D15.11 — Рынок труда и переходы профессий**
-  - Электрик, журналист, радиотехник: предприятия, редакции и службы. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
-
-- [ ] `Opus / Astra` **D15.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
-  - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
-
-
-## D16 — Ранняя цифровая эпоха
-
-*Этап D3 / Ages / P3*
-
-**Вход:** D08  
-**Область:** `Content/Eras/digital_dawn; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха digital_dawn с завершёнными профессиональными маршрутами.
-
-- [ ] `Sonnet / Sol` **D16.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities digital_dawn; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
-
-- [ ] `Sonnet / Sol` **D16.02 — Профессии**
-  - Добавить Оператор ПК, техник, программист; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
-
-- [ ] `Sonnet / Sol` **D16.03 — Основной цикл**
-  - Реализовать дорогое оборудование и вычислительные ограничения; переиспользовать общие действия и добавить обработчик только при необходимости.
-  - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
-
-- [ ] `Sonnet / Sol` **D16.04 — Второй цикл**
-  - Реализовать разработка и распространение ПО на доступных носителях, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
-
-- [ ] `Sonnet / Sol` **D16.05 — Третий цикл**
-  - Реализовать обслуживание локальных сетей и лицензирование, стоимость/ресурсы и риск по правилам эпохи.
-  - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
-
-- [ ] `Sonnet / Sol` **D16.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: новые поколения ПК, сети и инструменты разработки; связать открытие с доступностью работ.
-  - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
-
-- [ ] `Sonnet / Sol` **D16.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: выход платформы, падение цены памяти, рост спроса на сети.
-  - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
-
-- [ ] `Sonnet / Sol` **D16.08 — Сценарии и цели**
-  - Сделать 2 старта (владелец старого ПК; техник), цели (издатель ПО; сетевой специалист) и минимум одну цель для каждой роли.
-  - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
-
-- [ ] `Sonnet / Sol` **D16.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
-  - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
-
-- [ ] `Sonnet / Sol` **D16.11 — Рынок труда и переходы профессий**
-  - Оператор ПК, техник, программист, продавец и механик: компьютерные компании, магазины, ремонтные мастерские. Добавить два не-IT пути со своими навыками, действиями, рангами и целями. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
-
-- [ ] `Opus / Astra` **D16.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
-  - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
-
 
 ## D17 — Ближнее будущее
 
@@ -2646,52 +2268,51 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 **Вход:** D08  
 **Область:** `Content/Eras/near_future; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха near_future с завершёнными профессиональными маршрутами.
+**Результат эпика:** Самостоятельная эпоха near_future с завершёнными карьерными маршрутами.
 
-- [ ] `Sonnet / Sol` **D17.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities near_future; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
+- [ ] `Sonnet / Sol` `Low` **D17.01 — Манифест и рамки**
+  - Описать регион, правила календаря, экономику, каналы новостей и capabilities near_future; задать факт/вымысел и ограничения.
+  - **Приёмка:** Пакет загружается отдельно, рамки и источники записаны в ERAS.md.
 
-- [ ] `Sonnet / Sol` **D17.02 — Профессии**
-  - Добавить Оператор роботов, специалист AI, техник энергии; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
+- [ ] `Sonnet / Sol` `Low` **D17.02 — Роли**
+  - Добавить роли: наставник AI-агентов, техник роботов, инженер безопасности; минимум 4 ранга на каждую и отдельные требования.
+  - **Приёмка:** У каждой роли есть работа, обучение, техника и достижимый высший ранг.
 
-- [ ] `Sonnet / Sol` **D17.03 — Основной цикл**
-  - Реализовать управление роботизированной линией и обслуживание; переиспользовать общие действия и добавить обработчик только при необходимости.
+- [ ] `Sonnet / Sol` `Low` **D17.03 — Основной цикл**
+  - Реализовать постановку задач агентам и проверку их работы; переиспользовать общие действия и добавить обработчик только при необходимости.
   - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
 
-- [ ] `Sonnet / Sol` **D17.04 — Второй цикл**
-  - Реализовать обучение/развёртывание вымышленных AI-систем и лимиты вычислений, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
+- [ ] `Sonnet / Sol` `Low` **D17.04 — Второй цикл**
+  - Реализовать бюджет вычислений и энергии для своих систем, включая необходимые предметы и навыки.
+  - **Приёмка:** Улучшение навыка или техники меняет результат; отсутствуют бесконечные выплаты.
 
-- [ ] `Sonnet / Sol` **D17.05 — Третий цикл**
-  - Реализовать энергетические контракты и регулирование автономных систем, стоимость/ресурсы и риск по правилам эпохи.
+- [ ] `Sonnet / Sol` `Low` **D17.05 — Третий цикл**
+  - Реализовать допуски, проверки и ответственность за автономные системы, цену и риск по правилам эпохи.
   - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
 
-- [ ] `Sonnet / Sol` **D17.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: роботизация, энергоэффективность и автоматизация; связать открытие с доступностью работ.
+- [ ] `Sonnet / Sol` `Low` **D17.06 — Технологический рубеж**
+  - Добавить минимум 8 технологий: роботизация, квантовые вычисления, энергоэффективность, проверка доверия; связать открытие с доступностью работ.
   - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
 
-- [ ] `Sonnet / Sol` **D17.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: дефицит энергии, изменение лицензии, технологический прорыв.
+- [ ] `Sonnet / Sol` `Low` **D17.07 — События и новости**
+  - Добавить минимум 20 событий и 12 шаблонов новостей: дефицит энергии, ошибка агента, новый закон, технологический прорыв.
   - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
 
-- [ ] `Sonnet / Sol` **D17.08 — Сценарии и цели**
-  - Сделать 2 старта (оператор с квотой; техник локальной энергии), цели (автономное производство; архитектура AI-системы) и минимум одну цель для каждой роли.
+- [ ] `Sonnet / Sol` `Low` **D17.08 — Сценарии и цели**
+  - Сделать 2 старта (наставник с малой квотой; техник домашних роботов), цели (надёжная автономная система; лаборатория вычислений) и минимум одну цель для каждой роли.
   - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
 
-- [ ] `Sonnet / Sol` **D17.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
+- [ ] `Sonnet / Sol` `Low` **D17.09 — Наполнение и оформление**
+  - Минимум 15 рабочих действий и 20 предметов; добавить тему, комнату героя, подсказки и EN/UK/RU.
   - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
 
-- [ ] `Sonnet / Sol` **D17.11 — Рынок труда и переходы профессий**
-  - Оператор роботов, специалист AI, техник энергии, специалист услуг и логист: предприятия, службы, логистика. Добавить два самостоятельных нетехнических направления со своими рангами и целями. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
+- [ ] `Sonnet / Sol` `Low` **D17.11 — Рынок работы и смена роли**
+  - Источники работы: лицензируемые службы, биржа вычислительных задач, предприятия. Подключить предложения, требования, найм, график, оплату, увольнение и самостоятельную работу.
+  - **Приёмка:** Обычный старт даёт минимум два предложения разных ролей; в одном сейве можно перейти между ролями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
 
-- [ ] `Opus / Astra` **D17.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
+- [ ] `Opus / Astra` `Low` **D17.10 — Gate пакета**
+  - Прогнать старт, развитие каждой роли, трудную ситуацию, смену роли, reload и сборку Android.
   - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
-
 
 ## D18 — Далёкое будущее
 
@@ -2699,58 +2320,57 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 **Вход:** D08  
 **Область:** `Content/Eras/far_future; Gameplay; Presentation`  
-**Результат эпика:** Самостоятельная эпоха far_future с завершёнными профессиональными маршрутами.
+**Результат эпика:** Самостоятельная эпоха far_future с завершёнными карьерными маршрутами.
 
-- [ ] `Sonnet / Sol` **D18.01 — Манифест и рамки**
-  - Описать регион, правила календаря, экономику, каналы вестей и capabilities far_future; задать факт/вымысел и ограничения.
-  - **Приёмка:** Пакет загружается отдельно, рамки и редакторские источники записаны в ERAS.md.
+- [ ] `Sonnet / Sol` `Low` **D18.01 — Манифест и рамки**
+  - Описать регион, правила календаря, экономику, каналы новостей и capabilities far_future; задать факт/вымысел и ограничения.
+  - **Приёмка:** Пакет загружается отдельно, рамки и источники записаны в ERAS.md.
 
-- [ ] `Sonnet / Sol` **D18.02 — Профессии**
-  - Добавить Техник среды обитания, оператор синтеза, пилот грузовых дронов; минимум 4 ранга на каждую и отдельные требования.
-  - **Приёмка:** У каждой роли есть работа, обучение, инструменты и достижимый высший ранг.
+- [ ] `Sonnet / Sol` `Low` **D18.02 — Роли**
+  - Добавить роли: техник вычислительного узла, оператор сети колонии, хранитель цифрового наследия; минимум 4 ранга на каждую и отдельные требования.
+  - **Приёмка:** У каждой роли есть работа, обучение, техника и достижимый высший ранг.
 
-- [ ] `Sonnet / Sol` **D18.03 — Основной цикл**
-  - Реализовать поддержание среды обитания и замкнутых циклов ресурсов; переиспользовать общие действия и добавить обработчик только при необходимости.
+- [ ] `Sonnet / Sol` `Low` **D18.03 — Основной цикл**
+  - Реализовать обслуживание узла: энергия, охлаждение, резерв; переиспользовать общие действия и добавить обработчик только при необходимости.
   - **Приёмка:** Входы, время, выходы и отказы проверены тестами; цикл отличается от modern.
 
-- [ ] `Sonnet / Sol` **D18.04 — Второй цикл**
-  - Реализовать энергетические установки и лимиты мощности, включая необходимые предметы и навыки.
-  - **Приёмка:** Улучшение навыка или инструмента меняет результат; отсутствуют бесконечные выплаты.
+- [ ] `Sonnet / Sol` `Low` **D18.04 — Второй цикл**
+  - Реализовать сеть с задержкой связи между станциями, включая необходимые предметы и навыки.
+  - **Приёмка:** Улучшение навыка или техники меняет результат; отсутствуют бесконечные выплаты.
 
-- [ ] `Sonnet / Sol` **D18.05 — Третий цикл**
-  - Реализовать грузовые маршруты и автономные колониальные проекты, стоимость/ресурсы и риск по правилам эпохи.
+- [ ] `Sonnet / Sol` `Low` **D18.05 — Третий цикл**
+  - Реализовать изучение и восстановление древнего кода, цену и риск по правилам эпохи.
   - **Приёмка:** Есть успешный и неуспешный сценарий; итог виден в журнале.
 
-- [ ] `Sonnet / Sol` **D18.06 — Технологический рубеж**
-  - Добавить минимум 8 методов/технологий: синтез, автономные системы и развитие инфраструктуры; связать открытие с доступностью работ.
+- [ ] `Sonnet / Sol` `Low` **D18.06 — Технологический рубеж**
+  - Добавить минимум 8 технологий: новые узлы, разум станции, дальняя связь, самовосстановление; связать открытие с доступностью работ.
   - **Приёмка:** Один рубеж меняет рынок и даёт путь переобучения; prerequisites проверены.
 
-- [ ] `Sonnet / Sol` **D18.07 — События и вести**
-  - Добавить минимум 20 событий и 12 шаблонов вестей: задержка груза, перебой среды, открытие технологии.
+- [ ] `Sonnet / Sol` `Low` **D18.07 — События и новости**
+  - Добавить минимум 20 событий и 12 шаблонов новостей: потеря связи, находка древнего кода, перегрев узла, задержка груза.
   - **Приёмка:** Системные эффекты отражены в ленте, условия и cooldown проходят тесты.
 
-- [ ] `Sonnet / Sol` **D18.08 — Сценарии и цели**
-  - Сделать 2 старта (техник жилого модуля; оператор установки), цели (устойчивая колониальная система; автономный комплекс) и минимум одну цель для каждой роли.
+- [ ] `Sonnet / Sol` `Low` **D18.08 — Сценарии и цели**
+  - Сделать 2 старта (техник жилого модуля; хранитель архива), цели (устойчивая сеть колонии; разум станции) и минимум одну цель для каждой роли.
   - **Приёмка:** Стартовые условия различаются; пройти цели можно без недоступных активов.
 
-- [ ] `Sonnet / Sol` **D18.09 — Наполнение и оформление**
-  - Минимум 15 рабочих действий и 20 предметов/ресурсов; добавить тему, подсказки и EN/UK/RU.
+- [ ] `Sonnet / Sol` `Low` **D18.09 — Наполнение и оформление**
+  - Минимум 15 рабочих действий и 20 предметов; добавить тему, комнату героя, подсказки и EN/UK/RU.
   - **Приёмка:** Валидатор подтверждает объём, локализацию и отсутствие несовместимых технологий.
 
-- [ ] `Sonnet / Sol` **D18.11 — Рынок труда и переходы профессий**
-  - Техник среды, пилот дронов, оператор синтеза, координатор снабжения и специалист быта колонии: кооперативы, службы и ресурсные соглашения. Добавить два самостоятельных нетехнических направления со своими рангами и целями. Подключить местные предложения, требования, найм/соглашение, график, вознаграждение, увольнение и самостоятельные занятия.
-  - **Приёмка:** Каждая профессия имеет путь к работе/оплате; обычный старт даёт минимум два доступных занятия разных профессий; в одном сейве можно перейти между двумя профессиями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
+- [ ] `Sonnet / Sol` `Low` **D18.11 — Рынок работы и смена роли**
+  - Источники работы: службы колонии, квотные соглашения, исследовательские группы. Подключить предложения, требования, найм, график, оплату, увольнение и самостоятельную работу.
+  - **Приёмка:** Обычный старт даёт минимум два предложения разных ролей; в одном сейве можно перейти между ролями в обе стороны, пройти reload и получить оплату без дублей. Случайный и ручной старт пакета проверены.
 
-- [ ] `Opus / Astra` **D18.10 — Gate пакета**
-  - Прогнать старт, развитие каждой профессии, трудную ситуацию, смену профессии, reload и целевые сборки.
+- [ ] `Opus / Astra` `Low` **D18.10 — Gate пакета**
+  - Прогнать старт, развитие каждой роли, трудную ситуацию, смену роли, reload и сборку Android.
   - **Приёмка:** Нет блокирующих дефектов; базовый путь восстановления работает; пакет можно выпускать отдельно.
-
 
 ## D19 — Хроника, наследие и переход эпох
 
 *Этап D5 / Ages / P3*
 
-**Вход:** D08, D09–D18 (для полного релиза; разработка пилота после D08), C06  
+**Вход:** D08, D09–D12, D17, D18 (для полного релиза; разработка пилота после D08), C06  
 **Область:** `Gameplay/Legacy; Application/Sessions; Infrastructure/Persistence`  
 **Результат эпика:** Связанные жизни без переноса несовместимых активов и двойных наград.
 
@@ -2795,11 +2415,11 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Можно открыть архив отчёта и вернуться к текущей главе без изменения состояния.
 
 - [ ] `Sonnet / Sol` **D19.11 — Достижения эпох**
-  - Добавить коллекцию освоенных профессий, целей и особых сценариев без увеличения стартового богатства.
+  - Добавить коллекцию освоенных ролей, целей и особых сценариев без увеличения стартового богатства.
   - **Приёмка:** Достижения переживают новую жизнь, но не нарушают баланс.
 
 - [ ] `Sonnet / Sol` **D19.12 — Тест последовательности**
-  - Пройти stone_age → modern → far_future в тестовой хронике и загрузить каждую главу.
+  - Пройти mainframe → modern → far_future в тестовой хронике и загрузить каждую главу.
   - **Приёмка:** Архивы сохранены; невозможные предметы и новости не появляются в новой главе.
 
 
@@ -2807,12 +2427,12 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 *Этап D5 / Ages / P3*
 
-**Вход:** D08–D19  
+**Вход:** D08–D12, D17–D19  
 **Область:** `Tests; Content; Editor; Platform; Docs`  
-**Результат эпика:** Все 12 эпох доступны и проверены; релизы пакетов независимы.
+**Результат эпика:** Все 8 эпох доступны и проверены; релизы пакетов независимы.
 
 - [ ] `Sonnet / Sol` **D20.01 — Матрица покрытия**
-  - Создать ERAS.md с 12 ID, статусом пакета, профессиями, уникальным циклом и релизным gate.
+  - Создать ERAS.md с 8 ID, статусом пакета, ролями, уникальным циклом и релизным gate.
   - **Приёмка:** Все определения GDD §18 сопоставлены задачам; modern не дублируется.
 
 - [ ] `Sonnet / Sol` **D20.02 — Автотесты эпох**
@@ -2836,7 +2456,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Реестр фиксирует происхождение фактов; непроверенное не выдаётся за историческую истину.
 
 - [ ] `Sonnet / Sol` **D20.07 — Память и сборки**
-  - Профилировать время старта, память и размер контент-пакетов Android/Web/Windows.
+  - Профилировать время старта, память и размер контент-пакетов на Android.
   - **Приёмка:** Отчёт содержит фактические измерения; критичные превышения согласованного бюджета устранены.
 
 - [ ] `Sonnet / Sol` **D20.08 — Пакетная доставка**
@@ -2844,37 +2464,32 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Удаление опционального пакета не уничтожает сейв и не ломает базовую игру.
 
 - [ ] `Sonnet / Sol` **D20.09 — Монетизация эпох**
-  - Реализовать entitlement только после утверждения платформенной модели; бесплатные modern и stone_age остаются полноценными.
+  - Реализовать entitlement только после утверждения платформенной модели; бесплатные modern и mainframe остаются полноценными.
   - **Приёмка:** Отмена покупки, offline и восстановление прав не блокируют бесплатный контент; нет платной энергии.
 
 - [ ] `Sonnet / Sol` **D20.10 — Аналитика эпох**
   - Добавить обезличенные события выбора эпохи, целей, переходов и возвратов при разрешённой аналитике.
   - **Приёмка:** Нет отправки персональных данных или содержимого сейвов; отключение аналитики не меняет игру.
 
-- [ ] `Opus / Astra` **D20.11 — Steam go/no-go**
-  - Оценить интерес к Ages, готовность PC-версии, отзывы и экономику публикации.
-  - **Приёмка:** Решение и основания записаны; взнос не платится автоматически.
-  - **Решение (23.12.2026):** по умолчанию «нет», пока нет данных B11.08.
-
 - [ ] `Sonnet / Sol` **D20.13 — Матрица карьерных переходов**
-  - Для всех 12 эпох пройти найм/занятие, оплату, увольнение, переход в другую профессию и возврат; проверить современные не-IT пути и отсутствие анахронизмов.
-  - **Приёмка:** Каждый пакет соответствует §10/19, история и имущество не теряются, нет обязательного программирования.
+  - Для всех 8 эпох пройти найм, оплату, увольнение, переход в другую роль и возврат; проверить отсутствие анахронизмов.
+  - **Приёмка:** Каждый пакет соответствует §10/19, история и имущество не теряются.
 
 - [ ] `Sonnet / Sol` **D20.14 — Релизная проверка случайного старта**
   - Проверить default=true, оба пути новой игры, доступность всех выпущенных эпох, исключения режимов, настройки, сохранения и обновление каталога.
-  - **Приёмка:** На трёх платформах обычная новая игра случайна по умолчанию, ручной выбор работает при снятой галочке; старые жизни и Classic неизменны.
+  - **Приёмка:** На телефоне и планшете обычная новая игра случайна по умолчанию, ручной выбор работает при снятой галочке; старые жизни и Classic неизменны.
 
 - [ ] `Opus / Astra` **D20.12 — Gate D5**
   - Проверить релизный checklist, миграции, все установленные пакеты, локализацию и документацию.
-  - **Приёмка:** Все 12 эпох проходят обязательные проверки; незакрытые критичные дефекты блокируют релиз.
+  - **Приёмка:** Все 8 эпох проходят обязательные проверки; незакрытые критичные дефекты блокируют релиз.
 
 ## Финальный релизный контроль
 
 - [ ] `Opus / Astra` A4: функциональность референса реализована и проверена отдельно; никаких обязательных Ages-механик.
 - [ ] `Opus / Astra` B3: расширенный программистский симулятор готов; экономика, проекты, сохранения и платформы проверены.
-- [ ] `Opus / Astra` C6: общая система профессий и новых жизней, найм в IT/не-IT, смена работы в том же сейве, современный контент, миграции.
-- [ ] `Opus / Astra` D1: каменный век и современность — полноценные варианты; случайный старт по умолчанию, ручной выбор через настройки, локальная занятость и переходы профессий.
-- [ ] `Opus / Astra` D5: все заявленные пакеты (12 эпох), рынок труда и смена профессий в каждом, случайный/ручной старт, хроника, новостные эффекты, совместимость и сборки.
+- [ ] `Opus / Astra` C6: направления QA, DevOps и AI, новые жизни, смена роли в том же сейве, современный контент, миграции.
+- [ ] `Opus / Astra` D1: 1970-е и современность — полноценные варианты; случайный старт по умолчанию, ручной выбор через настройки, найм и смена роли.
+- [ ] `Opus / Astra` D5: все заявленные пакеты (8 эпох), рынок работы и смена ролей в каждом, случайный/ручной старт, хроника, новостные эффекты, совместимость и сборки.
 
 Эти пять контрольных пунктов — агрегированные gates, не дополнительные задачи. Если выпуск ограничен частью эпох, честно назвать готовые пакеты и не считать D5 полностью закрытым.
 
@@ -2883,17 +2498,17 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 # Career XP — UI Development Backlog
 
-**Версия 1.0 · 16.12.2026 · 206 UI-задач · 36 эпиков**
+**Версия 1.0 · 16.12.2026 · 182 UI-задачи · 32 эпика**
 
-Дополнение к [Career_XP_GDD.md](Career_XP_GDD.md) v2.1, [Tasks.md](Tasks.md) v2.1 и [Career_XP_UI_Specification.md](Career_XP_UI_Specification.md) v1.0. Сохраняет исходные 514 задач и ID. UI-задачи детализируют их представление и интеграцию; это не 206 полностью независимых дополнительных работ. Если часть уже выполнена в основном backlog, проверить критерии и отметить UI-ID после приёмки, не переписывать готовый код.
+Дополнение к [Career_XP_GDD.md](Career_XP_GDD.md) v3.0, [Tasks.md](Tasks.md) v3.0 и [Career_XP_UI_Specification.md](Career_XP_UI_Specification.md) v1.0. UI-задачи детализируют их представление и интеграцию; это не 182 полностью независимых дополнительных работ. Если часть уже выполнена в основном backlog, проверить критерии и отметить UI-ID после приёмки, не переписывать готовый код.
 
 ## Правила исполнения
 
 - ID `UI-A01.01` и далее — отдельное пространство идентификаторов; все задачи TODO. Приоритет по этапам A=P0, B=P1, C=P2, D=P3 (это порядок roadmap, не severity багов). Входные ссылки на A00–D20 и Axx.yy–Dxx.yy относятся к исходному backlog; UI-ссылки — к данному файлу. Ссылки на A4/B3/C6/D1 — продуктовые gates.
 - Вход основного эпика означает готовность конкретных используемых API/данных, а не ожидание закрытия всего эпика. UI-задачи, входящие в основной gate, выполняются до закрытия этого gate; не создавать циклическую зависимость с A16.08/B11/D20. Например, A06.01 и UI-A02 выполняются совместно. Для чистого layout разрешены фикстуры после аудита; закрывать интеграционные задачи только с реальными API.
 - Один ID за раз: прочитать AGENTS.md, GDD, спецификацию и связанную основную задачу; проверить реальные файлы/пакеты, минимальный diff, реализовать критерии и тесты, записать изменения и команды проверки. Не изобретать доменную механику в UI, не добавлять SDK без согласования.
-- A4 обязателен до B, B3 до C, C6 до D. В D сначала D0/D1 (stone_age + modern), затем D2–D4 пакетами; UI-D05–D14 независимы после пилота при готовности соответствующих основных задач; порядок выпусков следует GDD. Хронику можно прототипировать после D1, её полный gate — после всех заявленных пакетов. Новые эпохи не расширяют Classic.
-- Общая DoD: компиляция, проверка локализации EN/UK/RU, позитивное/отрицательное/граничное состояние, touch/keyboard, соответствующий EditMode/PlayMode или документированный ручной тест, без новых ошибок Unity Console. Для визуальных задач приложить screenshot хотя бы compact и wide; для интеграционных — реальный результат команды, без fake data в релизе. Отметить `[x]` только после выполнения приёмки. Сборки и performance требуют фактических измерений.
+- A4 обязателен до B, B3 до C, C6 до D. В D сначала D0/D1 (mainframe + modern), затем D2–D4 пакетами; UI-D05–UI-D08, UI-D13 и UI-D14 независимы после пилота при готовности соответствующих основных задач; порядок выпусков следует GDD. Хронику можно прототипировать после D1, её полный gate — после всех заявленных пакетов. Новые эпохи не расширяют Classic.
+- Общая DoD: компиляция, проверка локализации EN/UK/RU, позитивное/отрицательное/граничное состояние, touch/keyboard, соответствующий EditMode/PlayMode или документированный ручной тест, без новых ошибок Unity Console. Для визуальных задач приложить screenshot хотя бы телефона и планшета в портрете; для интеграционных — реальный результат команды, без fake data в релизе. Отметить `[x]` только после выполнения приёмки. Сборки и performance требуют фактических измерений.
 - Папки: `Assets/_Project/Presentation/{UI,Screens,Widgets,ViewModels,Navigation,Audio}`, `Assets/_Project/UI/{Layouts,Components,Styles,Themes,PanelSettings}`, `Art/UI`, `Content/Localization`, `Tests/EditMode` и `Tests/PlayMode`. Не создавать новый верхний слой. Пути, версия Unity и доступность UnityTemplates проверяются до реализации. Технические порты и симуляция — основной backlog.
 
 ## Объём
@@ -2901,10 +2516,10 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 | Этап | UI-задач | Приоритет | Цель |
 |---|---:|---|---|
 | A | 67 | P0 | 6 вкладок Classic и полный функциональный аналог |
-| B | 31 | P1 | Вакансии, навыки, проекты, новости, бизнес |
-| C | 18 | P2 | Все профессии, смена работы, уникальные экраны |
-| D | 90 | P3 | Случайный старт, 12 эпох, хроника |
-| **Всего** | **206** | | |
+| B | 30 | P1 | Вакансии, навыки, проекты, новости, бизнес |
+| C | 15 | P2 | Направления IT, смена работы, уникальные экраны |
+| D | 70 | P3 | Случайный старт, 8 эпох, хроника |
+| **Всего** | **182** | | |
 
 ## Карта UI-эпиков
 
@@ -2926,22 +2541,18 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 | UI-B03 | B2 | Проекты и продукты | B05 | 5 |
 | UI-B04 | B2 | Новости, события и рынок | B06,B07 | 4 |
 | UI-B05 | B2 | Студия и экономика | B08,B09 | 5 |
-| UI-B06 | B3 | Оболочка, монетизация и выпуск B | B09,B10,B11 | 6 |
-| UI-C01 | C1 | Единый рынок профессий | C01 | 6 |
-| UI-C02 | C1–C4 | Уникальные рабочие экраны | C02,C03,C04,C05 | 6 |
+| UI-B06 | B3 | Оболочка, монетизация и выпуск B | B09,B10,B11 | 5 |
+| UI-C01 | C1 | Единый рынок IT-ролей | C01 | 6 |
+| UI-C02 | C2 | Уникальные рабочие экраны | C04 | 3 |
 | UI-C03 | C5–C6 | Социальная жизнь и слоты | C06,C07,C08 | 6 |
 | UI-D01 | D0 | Тематическая архитектура | D01,D02,D07.07,D07.08 | 5 |
 | UI-D02 | D0–D1 | Случайный старт и ручной выбор | D07.04,D07.05,D07.06,D07.12,D07.13,D07.14,D07.15,D07.16,D07.17,D07.18 | 8 |
 | UI-D03 | D0–D1 | Работа, ресурсы, технологии и новости | D03,D04,D05,D06,D07.09 | 8 |
-| UI-D04 | D1 | Пилот stone_age и modern | D08,D07.19,D07.20 | 6 |
-| UI-D05 | D2 | Раннее земледелие — UI пакета | D09 | 5 |
-| UI-D06 | D2 | Ранние металлы — UI пакета | D10 | 5 |
-| UI-D07 | D2 | Античность — UI пакета | D11 | 5 |
-| UI-D08 | D2 | Средневековье — UI пакета | D12 | 5 |
-| UI-D09 | D3 | Раннее Новое время — UI пакета | D13 | 5 |
-| UI-D10 | D3 | Индустриальная эпоха — UI пакета | D14 | 5 |
-| UI-D11 | D3 | Ранний XX век — UI пакета | D15 | 5 |
-| UI-D12 | D3 | Ранняя цифровая эпоха — UI пакета | D16 | 5 |
+| UI-D04 | D1 | Пилот mainframe и modern | D08,D07.19,D07.20 | 6 |
+| UI-D05 | D2 | Домашние компьютеры — UI пакета | D09 | 5 |
+| UI-D06 | D2 | ПК и первый Интернет — UI пакета | D10 | 5 |
+| UI-D07 | D3 | Веб и открытый код — UI пакета | D11 | 5 |
+| UI-D08 | D3 | Смартфоны и облака — UI пакета | D12 | 5 |
 | UI-D13 | D4 | Ближнее будущее — UI пакета | D17 | 5 |
 | UI-D14 | D4 | Далёкое будущее — UI пакета | D18 | 5 |
 | UI-D15 | D5 | Хроника и наследие | D19 | 4 |
@@ -3024,7 +2635,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 - [x] **UI-A04.05 — Compact/medium/wide**
 
 - [ ] `Sonnet / Sol` **UI-A04.06 — Safe area и клавиатура**
-  - Реализация: Учесть вырезы, системные панели и экранную клавиатуру.
+  - Реализация: Отступы от вырезов и системных панелей уже сделаны в UI-R19. Осталась экранная клавиатура.
   - **Приёмка:** Поле банка и confirm остаются достижимыми на мобильном.
   - Блокер: поле перевода и подтверждение появятся в UI-A08.02; повторить мобильную приёмку после реализации формы.
 
@@ -3154,8 +2765,8 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Gate:** A4 · **Приоритет:** P0 · **Вход UI:** макеты одобрены пользователем
 
 - [ ] `Opus / Astra` **UI-R01 — Основа: палитра, стили, шапка, навигация**
-  - Реализация: Токены «Полночь и янтарь», чистые USS, навигация снизу на compact и сверху на wide, общие элементы: сцена, строка товара, подразделы, шкалы.
-  - **Приёмка:** Нет правок поверх правок в одном файле; compact/medium/wide без перекрытий; PlayMode и EditMode проходят.
+  - Реализация: Токены «Полночь и янтарь», чистые USS, нижнее меню, общие элементы: сцена, строка товара, подразделы, шкалы.
+  - **Приёмка:** Нет правок поверх правок в одном файле; телефон и планшет в портрете без перекрытий; PlayMode и EditMode проходят.
 
 - [x] **UI-R02 — Профиль и Учёба / Работа**
 
@@ -3175,13 +2786,37 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [x] **UI-R10 — Меню и комната растут с карьерой**
 
+- [x] **UI-R11 — Шкала выполнения действий**
+
+- [x] **UI-R17 — Капающий доход бизнеса**
+
+- [x] **UI-R12 — Нижнее меню и разделы со сценами**
+
+- [x] **UI-R13 — Цель по шагам**
+
+- [x] **UI-R18 — Живая комната**
+
+- [x] **UI-R19 — Портретная раскладка телефона и планшета**
+
+- [ ] `Opus / Astra` `Medium` **UI-R14 — Комната меняется от покупок**
+  - Реализация: сначала GDD §11: какие покупки (монитор, диплом, жильё) сразу видны в комнате и как это сочетается с тремя этапами карьеры. Зависит от UI-R12.
+  - **Приёмка:** покупка видна в комнате без перезапуска; вид восстанавливается из сохранения и не влияет на симуляцию.
+
+- [ ] `Opus / Astra` `Medium` **UI-R15 — Дневные и вечерние сцены разделов**
+  - Реализация: варианты `scene-*` для дня и вечера в стиле комнаты, выбор по игровому часу как у окна. Зависит от UI-R12.
+  - **Приёмка:** время суток в разделе совпадает с комнатой; источники записаны в реестре ассетов.
+
+- [ ] `Opus / Astra` `Medium` **UI-R16 — Сцена повышения**
+  - Реализация: короткая сцена нового ранга: что открылось и что изменилось в комнате. Зависит от UI-R13.
+  - **Приёмка:** показывается один раз на повышение, закрывается одним нажатием, не двигает игровое время.
+
 - [ ] `Opus / Astra` **UI-R05 — Меняющиеся картинки**
   - Реализация: Выбор кадра по прогрессу, выбору, времени суток и игровому дню; fallback на имеющиеся.
   - **Приёмка:** Выбор детерминирован, не влияет на симуляцию и сохранение; тесты на границы и отсутствующий кадр.
 
 - [ ] `Opus / Astra` **UI-R06 — Набор картинок**
-  - Реализация: Описания для около 30 кадров 1920×1080, градация в палитру, запись в реестре ассетов.
-  - **Приёмка:** Каждый кадр имеет источник и лицензию; кадрируется на 390×844 и 1280×860.
+  - Реализация: Описания для около 30 портретных кадров, градация в палитру, запись в реестре ассетов.
+  - **Приёмка:** Каждый кадр имеет источник и лицензию; кадрируется на 390×844 и 800×1280.
 
 ---
 
@@ -3221,11 +2856,11 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Вход UI:** UI-A10
 
 - [ ] `Sonnet / Sol` **UI-A11.01 — Матрица размеров**
-  - Реализация: Проверить 320/360/390/430/768/1024/1280/1920 и resize.
+  - Реализация: Проверить портретные 360×640, 360×800, 390×844, 412×915, 600×960, 768×1024 и 800×1280.
   - **Приёмка:** Ни одна критическая кнопка/сумма не перекрыта; отчёт со скриншотами.
 
 - [ ] `Sonnet / Sol` **UI-A11.02 — Клавиатура и touch**
-  - Реализация: Tab, Shift+Tab, Enter/Space, Esc, Android Back, tap targets.
+  - Реализация: Tap targets, Android Back; Tab, Enter и Esc для клавиатуры.
   - **Приёмка:** Весь обязательный цикл доступен без hover и только мыши.
 
 - [ ] `Sonnet / Sol` **UI-A11.03 — Длинные строки и контраст**
@@ -3241,8 +2876,8 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Нет роста подписок; зафиксированы реальные измерения и ограничения.
 
 - [ ] `Sonnet / Sol` **UI-A11.06 — Сборки A**
-  - Реализация: Smoke Android/Web/Windows, реальные сохранения и ввод.
-  - **Приёмка:** Артефакты одной версии, результаты записаны.
+  - Реализация: Smoke Android на телефоне и планшете, реальные сохранения и ввод.
+  - **Приёмка:** Версия и результаты записаны.
   - **Решение (23.12.2026):** Android — в эмуляторе и на подключённом телефоне, если он есть.
 
 - [ ] `Opus / Astra` **UI-A11.07 — Gate UI-A**
@@ -3397,10 +3032,6 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - Реализация: Добровольный оффер с наградой, cancel, unavailable, результат.
   - **Приёмка:** Отмена/ошибка не платит, подтверждение платит один раз.
 
-- [ ] `Sonnet / Sol` **UI-B06.04 — Платформенная видимость**
-  - Реализация: Windows Premium без ads, Web учитывает capabilities портала.
-  - **Приёмка:** Нет кнопки, которая вызывает неподдерживаемый SDK.
-
 - [ ] `Sonnet / Sol` **UI-B06.05 — Локализация и арт B**
   - Реализация: Вакансии, навыки, продукты, события, студия и ошибки EN/UK/RU.
   - **Приёмка:** Нет пропавших ключей или нелицензированного арта.
@@ -3410,30 +3041,30 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Нет P0/P1 UI дефектов; A регресс пройден, B3 отдельно подтверждён.
 
 
-## UI-C01 — Единый рынок профессий
+## UI-C01 — Единый рынок IT-ролей
 
 **Gate:** C1 · **Приоритет:** P2 · **Связь с основным backlog:** C01  
 **Вход UI:** UI-B06,B3
 
-- [ ] `Sonnet / Sol` **UI-C01.01 — C-S01 каталог профессий**
-  - Реализация: Список всех выпущенных профессий, квалификация и число предложений.
-  - **Приёмка:** Default все профессии, нет фильтра только по текущей.
+- [ ] `Sonnet / Sol` **UI-C01.01 — C-S01 каталог ролей**
+  - Реализация: Список всех выпущенных ролей, квалификация и число предложений.
+  - **Приёмка:** Default все роли, нет фильтра только по текущей.
 
-- [ ] `Sonnet / Sol` **UI-C01.02 — C-S02 детали профессии**
+- [ ] `Sonnet / Sol` **UI-C01.02 — C-S02 детали роли**
   - Реализация: Навыки, ранги, обучение, оборудование и вакансии.
-  - **Приёмка:** Не смешивать профессию с должностью; обучение доступно в найме.
+  - **Приёмка:** Не смешивать роль с должностью; обучение доступно в найме.
 
 - [ ] `Sonnet / Sol` **UI-C01.03 — C-S03 расширенный рынок**
-  - Реализация: Все отрасли, график, оплата, условия, тип занятости.
-  - **Приёмка:** Повар/продавец не требуют IT XP, видны закрытые и доступные предложения.
+  - Реализация: Все направления IT, график, оплата, условия, тип занятости.
+  - **Приёмка:** Требования берутся из роли; видны закрытые и доступные предложения.
 
 - [ ] `Sonnet / Sol` **UI-C01.04 — C-S04 смена работы**
   - Реализация: Preview старого/нового договора, расчёт и последствия конфликта.
   - **Приёмка:** Нет скрытого увольнения; отмена сохраняет прежний договор.
 
 - [ ] `Sonnet / Sol` **UI-C01.05 — C-S05 история карьеры**
-  - Реализация: Записи занятости, профессии и квалификации, фильтры.
-  - **Приёмка:** Навыки и имущество не сбрасываются; виден возврат в старую профессию.
+  - Реализация: Записи занятости, роли и квалификации, фильтры.
+  - **Приёмка:** Навыки и имущество не сбрасываются; виден возврат в старую роль.
 
 - [ ] `Sonnet / Sol` **UI-C01.06 — C-S06 самостоятельная занятость**
   - Реализация: Подработки, свой бизнес, основная работа и конфликты времени.
@@ -3442,33 +3073,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 ## UI-C02 — Уникальные рабочие экраны
 
-**Gate:** C1–C4 · **Приоритет:** P2 · **Связь с основным backlog:** C02,C03,C04,C05  
+**Gate:** C2 · **Приоритет:** P2 · **Связь с основным backlog:** C04  
 **Вход UI:** UI-C01
 
-- [ ] `Sonnet / Sol` **UI-C02.01 — C-S07 Creator**
-  - Реализация: Контент, аудитория, спонсоры, публикация и доход.
-  - **Приёмка:** Есть уникальный рабочий цикл, а не только переименованный freelance.
+- [ ] `Sonnet / Sol` `Medium` **UI-C02.03 — C-S09 QA**
+  - Реализация: Тест-план, найденные дефекты, отчёт и проверка исправлений.
+  - **Приёмка:** Отключённые механики скрыты, требования берутся из роли.
 
-- [ ] `Sonnet / Sol` **UI-C02.02 — C-S08 Design**
-  - Реализация: Брифы, портфолио и ассеты, клиентские и собственные проекты.
-  - **Приёмка:** Выполнение брифа/продажа корректно различаются.
+- [ ] `Sonnet / Sol` `Medium` **UI-C02.07 — C-S07 DevOps**
+  - Реализация: Состояние систем, развёртывание, инциденты, расходы.
+  - **Приёмка:** Решение по инциденту меняет показатели через команду, а не в UI.
 
-- [ ] `Sonnet / Sol` **UI-C02.03 — C-S09 QA/DevOps/AI**
-  - Реализация: Виджеты дефектов, инфраструктуры, вычислительных ресурсов по capabilities.
-  - **Приёмка:** Отключённые механики скрыты, требования из профессии.
-
-- [ ] `Sonnet / Sol` **UI-C02.04 — C-S10 писатель и музыкант**
-  - Реализация: Рукопись/издание/роялти; запись/выступление/аудитория.
-  - **Приёмка:** Оба пути имеют свои поля и действия, общие проекты переиспользуются.
-
-- [ ] `Sonnet / Sol` **UI-C02.05 — C-S11 производство и повар**
-  - Реализация: Рецепты/материалы/выход и качество, инженерные проекты, ресторан.
-  - **Приёмка:** Нет фиктивных прогнозов, реальные требования из Query.
-
-- [ ] `Sonnet / Sol` **UI-C02.06 — C-S12 массовые профессии**
-  - Реализация: Продажи, логистика, водитель/курьер, услуги, рабочие смены.
-  - **Приёмка:** Каждая выпущенная профессия имеет путь к работе и оплате через UI.
-
+- [ ] `Sonnet / Sol` `Medium` **UI-C02.08 — C-S08 AI**
+  - Реализация: Данные, вычисления, оценка модели, стоимость эксплуатации.
+  - **Приёмка:** Расходы видны до запуска; нет фиктивных прогнозов.
 
 ## UI-C03 — Социальная жизнь и слоты
 
@@ -3489,14 +3107,14 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [ ] `Sonnet / Sol` **UI-C03.04 — C-S16 сценарии**
   - Реализация: Условия, цели, разблокировка и старт.
-  - **Приёмка:** Обычный старт не требует выбора профессии; фиксированный сценарий допустим.
+  - **Приёмка:** Обычный старт не требует выбора роли; фиксированный сценарий допустим.
 
 - [ ] `Sonnet / Sol` **UI-C03.05 — C-S17 метапрофиль**
-  - Реализация: История жизней, профессии, достижения, косметика.
+  - Реализация: История жизней, роли, достижения, косметика.
   - **Приёмка:** Нет скрытого переноса денег между жизнями.
 
 - [ ] `Opus / Astra` **UI-C03.06 — Gate UI-C**
-  - Реализация: Курьер→продавец→повар→IT→возврат, смена договоров, слоты, регресс A/B.
+  - Реализация: Разработка→QA→DevOps→возврат, смена договоров, слоты, регресс A/B.
   - **Приёмка:** Все этапы работают в одной жизни, C6 закрывается отдельно.
 
 
@@ -3507,18 +3125,18 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 
 - [ ] `Opus / Astra` **UI-D01.01 — Capability registry**
   - Реализация: Маршруты с семантическим ID, visibility и fallback deep link.
-  - **Приёмка:** Нет банка/ПО без capability, modern сохраняет маршрут.
+  - **Приёмка:** Нет интернета и магазина приложений без capability, modern сохраняет маршрут.
 
 - [ ] `Opus / Astra` **UI-D01.02 — ThemeDefinition**
   - Реализация: Токены, иконки, assetRefs, label keys, fallback, загрузка.
   - **Приёмка:** Смена сессии не оставляет старую тему и ресурсы.
 
 - [ ] `Sonnet / Sol` **UI-D01.03 — Формат эпохи**
-  - Реализация: Calendar/region/season, currency/resource units и оплата в натуре.
-  - **Приёмка:** Каменный век не показывает $, даты не рассчитываются UI.
+  - Реализация: Calendar/region/season, currency/resource units.
+  - **Приёмка:** Машинное время и квоты не показываются со знаком $, даты не рассчитываются UI.
 
 - [ ] `Sonnet / Sol` **UI-D01.04 — D-S06 профиль эпохи**
-  - Реализация: Регион, сезон, нужды, ресурсы, занятие, цель.
+  - Реализация: Год, место, нужды, особый ресурс, роль, цель.
   - **Приёмка:** Нет пустых блоков неподдерживаемых систем.
 
 - [ ] `Sonnet / Sol` **UI-D01.05 — Валидатор UI-пакета**
@@ -3540,19 +3158,19 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Миграция/сброс true; false переживает restart; сейвы неизменны.
 
 - [ ] `Sonnet / Sol` **UI-D02.03 — D-S03 каталог эпох**
-  - Реализация: Только ручной маршрут, эпохи, профессии, условия, статус доступности.
+  - Реализация: Только ручной маршрут, эпохи, роли, условия, статус доступности.
   - **Приёмка:** Пакеты без прав/валидного сценария не выбираются; нет платного reroll.
 
 - [ ] `Sonnet / Sol` **UI-D02.04 — D-S04 детали эпохи**
-  - Реализация: Регион и сценарий опционально, валидный default, профессии для информации.
-  - **Приёмка:** Профессия не обязательна; отмена не создаёт слот.
+  - Реализация: Регион и сценарий опционально, валидный default, роли для информации.
+  - **Приёмка:** Роль не обязательна; отмена не создаёт слот.
 
 - [ ] `Sonnet / Sol` **UI-D02.05 — Случайный маршрут**
   - Реализация: При true запрос плана Application и commit, без собственного Random в UI.
   - **Приёмка:** Одна/ноль эпох обработаны, двойной click не создаёт два слота.
 
 - [ ] `Sonnet / Sol` **UI-D02.06 — D-S05 прибытие**
-  - Реализация: Эпоха, регион, сезон, ресурсы, профессии, CTA работа/профиль.
+  - Реализация: Год, место, техника, ресурсы, роли, CTA работа/профиль.
   - **Приёмка:** Карточка после сохранения, CTA не запускает новую жизнь.
 
 - [ ] `Sonnet / Sol` **UI-D02.07 — D-S15 missing pack**
@@ -3569,58 +3187,58 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 **Gate:** D0–D1 · **Приоритет:** P3 · **Связь с основным backlog:** D03,D04,D05,D06,D07.09  
 **Вход UI:** UI-D01
 
-- [ ] `Sonnet / Sol` **UI-D03.01 — D-S07 рынок труда эпох**
-  - Реализация: Община/ученичество/работодатель, профессии и условия, награда в допустимых единицах.
-  - **Приёмка:** Все предложения региона видны, нет обязательной современной зарплаты.
+- [ ] `Sonnet / Sol` **UI-D03.01 — D-S07 рынок работы эпох**
+  - Реализация: Работодатели и заказы эпохи, роли и условия, награда в допустимых единицах.
+  - **Приёмка:** Все предложения региона видны; вид экрана соответствует эпохе.
 
-- [ ] `Sonnet / Sol` **UI-D03.02 — D-S08 инструменты**
-  - Реализация: Инструменты и методы, качество, требования технологии и региона.
-  - **Приёмка:** Анахроничный инструмент не появляется, UI не открывает технологию.
+- [ ] `Sonnet / Sol` **UI-D03.02 — D-S08 техника**
+  - Реализация: Техника и программы эпохи, качество, требования технологии и региона.
+  - **Приёмка:** Анахроничная техника не появляется, UI не открывает технологию.
 
-- [ ] `Sonnet / Sol` **UI-D03.03 — D-S09 запасы**
-  - Реализация: Ресурсные строки, единицы, расход/поступление и вместимость где применимо.
-  - **Приёмка:** Безденежные запасы не форматируются валютой; ноль понятен.
+- [ ] `Sonnet / Sol` **UI-D03.03 — D-S09 особый ресурс**
+  - Реализация: Машинное время, трафик, облачный бюджет или квоты: остаток, резерв, расход и лимит.
+  - **Приёмка:** Ресурс не форматируется валютой; ноль понятен.
 
-- [ ] `Sonnet / Sol` **UI-D03.04 — D-S10 обмен**
-  - Реализация: Отдаваемый и получаемый ресурс, контрагент, preview, commit.
-  - **Приёмка:** Не вводить денежную цену в безденежной модели; отказ не теряет ресурсы.
+- [ ] `Sonnet / Sol` **UI-D03.04 — D-S10 покупка ресурса**
+  - Реализация: Цена, количество, preview, commit.
+  - **Приёмка:** Отказ не теряет деньги и ресурс.
 
 - [ ] `Sonnet / Sol` **UI-D03.05 — D-S11 технологии**
-  - Реализация: Prerequisites, доступные методы и профессии, эффекты рубежа.
+  - Реализация: Prerequisites, доступные методы и роли, эффекты рубежа.
   - **Приёмка:** Недоступные технологии объяснены, открытие через Gameplay.
 
 - [ ] `Sonnet / Sol` **UI-D03.06 — D-S12 вести**
   - Реализация: Канал, время события/получения, effect, срок, фильтры/read.
-  - **Приёмка:** Устная весть/газета/сеть по эпохе, чтение не применяет эффект.
+  - **Приёмка:** Газета/журнал/форум/лента по эпохе, чтение не применяет эффект.
 
 - [ ] `Sonnet / Sol` **UI-D03.07 — D-S13 событие мира**
-  - Реализация: Причины, последствия, активность, затронутые профессии, выбор при наличии.
+  - Реализация: Причины, последствия, активность, затронутые роли, выбор при наличии.
   - **Приёмка:** Архивный эффект не выглядит действующим; факт/вымысел обозначены.
 
 - [ ] `Sonnet / Sol` **UI-D03.08 — D-S14 контекст мира**
-  - Реализация: Регион, сезон, рынок, технологии, доступные действия.
+  - Реализация: Год, место, рынок, технологии, доступные действия.
   - **Приёмка:** Данные сессии, без симуляции планеты в UI.
 
 
-## UI-D04 — Пилот stone_age и modern
+## UI-D04 — Пилот mainframe и modern
 
 **Gate:** D1 · **Приоритет:** P3 · **Связь с основным backlog:** D08,D07.19,D07.20  
 **Вход UI:** UI-D02,UI-D03
 
-- [ ] `Sonnet / Sol` **UI-D04.01 — E-S01 каменный век**
-  - Реализация: Сбор, ремесло, обмен, орудия, община и обучение.
+- [ ] `Sonnet / Sol` **UI-D04.01 — E-S01 большие машины**
+  - Реализация: Пакет заданий, очередь, распечатка, смена в зале, обучение.
   - **Приёмка:** Видны входы/выходы, время и требования; уникальный цикл работает.
 
-- [ ] `Opus / Astra` **UI-D04.02 — Каменный век — арт и тема**
-  - Реализация: Охра, камень/дерево/кость, устные вести, локализованные термины.
-  - **Приёмка:** Никаких ПК, валютного банка и современной газеты без поддержки сценария.
+- [ ] `Opus / Astra` **UI-D04.02 — 1970-е — арт и тема**
+  - Реализация: Зелёный терминал, перфокарты, ленты, комната героя этого времени, локализованные термины.
+  - **Приёмка:** Никаких современных ПК, телефонов и интернета; стиль совпадает с комнатой Classic.
 
-- [ ] `Sonnet / Sol` **UI-D04.03 — Трудоустройство stone_age**
-  - Реализация: Собиратель, следопыт, изготовитель орудий; занятия общины, смена роли.
-  - **Приёмка:** Три профессии достижимы, смена не сбрасывает имущество/навыки.
+- [ ] `Sonnet / Sol` **UI-D04.03 — Трудоустройство mainframe**
+  - Реализация: Оператор, техник, младший программист; доска объявлений, смена роли.
+  - **Приёмка:** Три роли достижимы, смена не сбрасывает имущество и навыки.
 
 - [ ] `Sonnet / Sol` **UI-D04.04 — E-S10 modern**
-  - Реализация: Переиспользовать B/C, цифровую тему и рынок всех профессий.
+  - Реализация: Переиспользовать B/C, цифровую тему и рынок всех ролей.
   - **Приёмка:** Modern не урезан, Classic изолирован.
 
 - [ ] `Sonnet / Sol` **UI-D04.05 — Сквозной random UX**
@@ -3632,265 +3250,155 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Пилот принят; до этого не выпускать остальные пакеты.
 
 
-## UI-D05 — Раннее земледелие — UI пакета
+## UI-D05 — Домашние компьютеры — UI пакета
 
 **Gate:** D2 · **Приоритет:** P3 · **Связь с основным backlog:** D09  
 **Вход UI:** UI-D04
 
-- [ ] `Sonnet / Sol` **UI-D05.01 — E-S02 уникальный цикл**
-  - Реализация: Посев, урожай, стадо, гончарство: стадии, сезон, запасы, следующий шаг. Использовать данные и команды D09, не вычислять правила в UI.
+- [ ] `Sonnet / Sol` `Low` **UI-D05.01 — E-S02 уникальный цикл**
+  - Реализация: Память и размер программы, тираж, договор с издателем. Использовать данные и команды D09, не вычислять правила в UI.
   - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
 
-- [ ] `Opus / Astra` **UI-D05.02 — Тема и арт neolithic**
-  - Реализация: Шалфей, керамика, зерно; вести поселения и урожая. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
+- [ ] `Opus / Astra` `Low` **UI-D05.02 — Тема и арт home_computer**
+  - Реализация: Крупные пиксели, кассеты, телевизор вместо монитора; компьютерный журнал; комната героя с техникой эпохи. Подключить capability map, assetRefs и ключи EN/UK/RU.
+  - **Приёмка:** Нет анахроничных разделов; все изображения имеют лицензию или fallback; контраст проверен.
 
-- [ ] `Sonnet / Sol` **UI-D05.03 — Рынок труда neolithic**
-  - Реализация: Земледелец, пастух, гончар; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
+- [ ] `Sonnet / Sol` `Low` **UI-D05.03 — Рынок работы home_computer**
+  - Реализация: Программист-самоучка, техник магазина, автор утилит; показать работодателей, требования, оплату, смену работы и историю.
+  - **Приёмка:** Все выпущенные роли доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
 
-- [ ] `Sonnet / Sol` **UI-D05.04 — Вести и связи neolithic**
+- [ ] `Sonnet / Sol` `Low` **UI-D05.04 — Новости и связи home_computer**
   - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
+  - **Приёмка:** Новость отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
 
-- [ ] `Opus / Astra` **UI-D05.05 — Gate UI neolithic**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
+- [ ] `Opus / Astra` `Low` **UI-D05.05 — Gate UI home_computer**
+  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, телефон и планшет, отсутствие пакета.
+  - **Приёмка:** Один полный игровой путь и смена роли проверены; совместимость Classic/modern сохранена.
 
-
-## UI-D06 — Ранние металлы — UI пакета
+## UI-D06 — ПК и первый Интернет — UI пакета
 
 **Gate:** D2 · **Приоритет:** P3 · **Связь с основным backlog:** D10  
 **Вход UI:** UI-D04
 
-- [ ] `Sonnet / Sol` **UI-D06.01 — E-S03 уникальный цикл**
-  - Реализация: Руда → металл → изделие, мастерская, качество и перевозка. Использовать данные и команды D10, не вычислять правила в UI.
+- [ ] `Sonnet / Sol` `Low` **UI-D06.01 — E-S03 уникальный цикл**
+  - Реализация: Сборка ПК, минуты в сети, сайт и его посетители. Использовать данные и команды D10, не вычислять правила в UI.
   - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
 
-- [ ] `Opus / Astra` **UI-D06.02 — Тема и арт early_metals**
-  - Реализация: Медь, глина, металлические инструменты; вести поставок. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
+- [ ] `Opus / Astra` `Low` **UI-D06.02 — Тема и арт early_internet**
+  - Реализация: Бежевые корпуса, ЭЛТ-монитор, модем; форум; комната героя с техникой эпохи. Подключить capability map, assetRefs и ключи EN/UK/RU.
+  - **Приёмка:** Нет анахроничных разделов; все изображения имеют лицензию или fallback; контраст проверен.
 
-- [ ] `Sonnet / Sol` **UI-D06.03 — Рынок труда early_metals**
-  - Реализация: Рудокоп, кузнец, перевозчик; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
+- [ ] `Sonnet / Sol` `Low` **UI-D06.03 — Рынок работы early_internet**
+  - Реализация: Сборщик ПК, администратор сети, веб-мастер; показать работодателей, требования, оплату, смену работы и историю.
+  - **Приёмка:** Все выпущенные роли доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
 
-- [ ] `Sonnet / Sol` **UI-D06.04 — Вести и связи early_metals**
+- [ ] `Sonnet / Sol` `Low` **UI-D06.04 — Новости и связи early_internet**
   - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
+  - **Приёмка:** Новость отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
 
-- [ ] `Opus / Astra` **UI-D06.05 — Gate UI early_metals**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
+- [ ] `Opus / Astra` `Low` **UI-D06.05 — Gate UI early_internet**
+  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, телефон и планшет, отсутствие пакета.
+  - **Приёмка:** Один полный игровой путь и смена роли проверены; совместимость Classic/modern сохранена.
 
+## UI-D07 — Веб и открытый код — UI пакета
 
-## UI-D07 — Античность — UI пакета
-
-**Gate:** D2 · **Приоритет:** P3 · **Связь с основным backlog:** D11  
+**Gate:** D3 · **Приоритет:** P3 · **Связь с основным backlog:** D11  
 **Вход UI:** UI-D04
 
-- [ ] `Sonnet / Sol` **UI-D07.01 — E-S04 уникальный цикл**
-  - Реализация: Городские и общественные заказы, мастерская, ученичество, материалы. Использовать данные и команды D11, не вычислять правила в UI.
+- [ ] `Sonnet / Sol` `Low` **UI-D07.01 — E-S04 уникальный цикл**
+  - Реализация: Сервис, нагрузка, серверы, репутация в сообществе. Использовать данные и команды D11, не вычислять правила в UI.
   - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
 
-- [ ] `Opus / Astra` **UI-D07.02 — Тема и арт classical**
-  - Реализация: Слоновая кость, таблички, архитектурные мотивы; объявления. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
+- [ ] `Opus / Astra` `Low` **UI-D07.02 — Тема и арт web_era**
+  - Реализация: Первый плоский монитор, стойка серверов; сайты новостей; комната героя с техникой эпохи. Подключить capability map, assetRefs и ключи EN/UK/RU.
+  - **Приёмка:** Нет анахроничных разделов; все изображения имеют лицензию или fallback; контраст проверен.
 
-- [ ] `Sonnet / Sol` **UI-D07.03 — Рынок труда classical**
-  - Реализация: Писец, земледелец, ремесленник; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
+- [ ] `Sonnet / Sol` `Low` **UI-D07.03 — Рынок работы web_era**
+  - Реализация: Веб-разработчик, администратор серверов, тестировщик; показать работодателей, требования, оплату, смену работы и историю.
+  - **Приёмка:** Все выпущенные роли доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
 
-- [ ] `Sonnet / Sol` **UI-D07.04 — Вести и связи classical**
+- [ ] `Sonnet / Sol` `Low` **UI-D07.04 — Новости и связи web_era**
   - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
+  - **Приёмка:** Новость отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
 
-- [ ] `Opus / Astra` **UI-D07.05 — Gate UI classical**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
+- [ ] `Opus / Astra` `Low` **UI-D07.05 — Gate UI web_era**
+  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, телефон и планшет, отсутствие пакета.
+  - **Приёмка:** Один полный игровой путь и смена роли проверены; совместимость Classic/modern сохранена.
 
+## UI-D08 — Смартфоны и облака — UI пакета
 
-## UI-D08 — Средневековье — UI пакета
-
-**Gate:** D2 · **Приоритет:** P3 · **Связь с основным backlog:** D12  
+**Gate:** D3 · **Приоритет:** P3 · **Связь с основным backlog:** D12  
 **Вход UI:** UI-D04
 
-- [ ] `Sonnet / Sol` **UI-D08.01 — E-S05 уникальный цикл**
-  - Реализация: Цех, мастер, долгий заказ, ярмарка, обязательства. Использовать данные и команды D12, не вычислять правила в UI.
+- [ ] `Sonnet / Sol` `Low` **UI-D08.01 — E-S05 уникальный цикл**
+  - Реализация: Приложение, проверка магазина, отзывы, счёт за облако. Использовать данные и команды D12, не вычислять правила в UI.
   - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
 
-- [ ] `Opus / Astra` **UI-D08.02 — Тема и арт medieval**
-  - Реализация: Золото, дерево, ткань, знаки мастерских; городские вести. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
+- [ ] `Opus / Astra` `Low` **UI-D08.02 — Тема и арт mobile_cloud**
+  - Реализация: Ноутбук, тестовые телефоны, видеозвонки; лента в телефоне; комната героя с техникой эпохи. Подключить capability map, assetRefs и ключи EN/UK/RU.
+  - **Приёмка:** Нет анахроничных разделов; все изображения имеют лицензию или fallback; контраст проверен.
 
-- [ ] `Sonnet / Sol` **UI-D08.03 — Рынок труда medieval**
-  - Реализация: Подмастерье, пекарь, ткач; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
+- [ ] `Sonnet / Sol` `Low` **UI-D08.03 — Рынок работы mobile_cloud**
+  - Реализация: Мобильный разработчик, тестировщик, инженер облака; показать работодателей, требования, оплату, смену работы и историю.
+  - **Приёмка:** Все выпущенные роли доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
 
-- [ ] `Sonnet / Sol` **UI-D08.04 — Вести и связи medieval**
+- [ ] `Sonnet / Sol` `Low` **UI-D08.04 — Новости и связи mobile_cloud**
   - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
+  - **Приёмка:** Новость отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
 
-- [ ] `Opus / Astra` **UI-D08.05 — Gate UI medieval**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
-
-
-## UI-D09 — Раннее Новое время — UI пакета
-
-**Gate:** D3 · **Приоритет:** P3 · **Связь с основным backlog:** D13  
-**Вход UI:** UI-D04
-
-- [ ] `Sonnet / Sol` **UI-D09.01 — E-S06 уникальный цикл**
-  - Реализация: Печатные тиражи, торговые поставки, навигация карточками, риски. Использовать данные и команды D13, не вычислять правила в UI.
-  - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
-
-- [ ] `Opus / Astra` **UI-D09.02 — Тема и арт early_modern**
-  - Реализация: Морская бирюза, бумага и карты; печатные/портовые вести. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
-
-- [ ] `Sonnet / Sol` **UI-D09.03 — Рынок труда early_modern**
-  - Реализация: Печатник, картограф, корабельный ремесленник; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
-
-- [ ] `Sonnet / Sol` **UI-D09.04 — Вести и связи early_modern**
-  - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
-
-- [ ] `Opus / Astra` **UI-D09.05 — Gate UI early_modern**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
-
-
-## UI-D10 — Индустриальная эпоха — UI пакета
-
-**Gate:** D3 · **Приоритет:** P3 · **Связь с основным backlog:** D14  
-**Вход UI:** UI-D04
-
-- [ ] `Sonnet / Sol` **UI-D10.01 — E-S07 уникальный цикл**
-  - Реализация: Смена и норма, станки, обслуживание, выпуск партии. Использовать данные и команды D14, не вычислять правила в UI.
-  - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
-
-- [ ] `Opus / Astra` **UI-D10.02 — Тема и арт industrial**
-  - Реализация: Янтарь, металл и приборы; газеты и объявления фабрик. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
-
-- [ ] `Sonnet / Sol` **UI-D10.03 — Рынок труда industrial**
-  - Реализация: Рабочий, механик, машинист; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
-
-- [ ] `Sonnet / Sol` **UI-D10.04 — Вести и связи industrial**
-  - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
-
-- [ ] `Opus / Astra` **UI-D10.05 — Gate UI industrial**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
-
-
-## UI-D11 — Ранний XX век — UI пакета
-
-**Gate:** D3 · **Приоритет:** P3 · **Связь с основным backlog:** D15  
-**Вход UI:** UI-D04
-
-- [ ] `Sonnet / Sol` **UI-D11.01 — E-S08 уникальный цикл**
-  - Реализация: Электрификация, радио, редакционные и технические заказы. Использовать данные и команды D15, не вычислять правила в UI.
-  - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
-
-- [ ] `Opus / Astra` **UI-D11.02 — Тема и арт modern_early**
-  - Реализация: Кремовый, редакционные полосы, радио; пресса. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
-
-- [ ] `Sonnet / Sol` **UI-D11.03 — Рынок труда modern_early**
-  - Реализация: Электрик, журналист, радиотехник; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
-
-- [ ] `Sonnet / Sol` **UI-D11.04 — Вести и связи modern_early**
-  - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
-
-- [ ] `Opus / Astra` **UI-D11.05 — Gate UI modern_early**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
-
-
-## UI-D12 — Ранняя цифровая эпоха — UI пакета
-
-**Gate:** D3 · **Приоритет:** P3 · **Связь с основным backlog:** D16  
-**Вход UI:** UI-D04
-
-- [ ] `Sonnet / Sol` **UI-D12.01 — E-S09 уникальный цикл**
-  - Реализация: Ранние ПК, сети, распространение ПО, ремонт и продажа. Использовать данные и команды D16, не вычислять правила в UI.
-  - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
-
-- [ ] `Opus / Astra` **UI-D12.02 — Тема и арт digital_dawn**
-  - Реализация: Мятный, ретро-компьютеры; печатные и сетевые вести. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
-
-- [ ] `Sonnet / Sol` **UI-D12.03 — Рынок труда digital_dawn**
-  - Реализация: Оператор ПК, техник, программист, продавец, механик; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
-
-- [ ] `Sonnet / Sol` **UI-D12.04 — Вести и связи digital_dawn**
-  - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
-
-- [ ] `Opus / Astra` **UI-D12.05 — Gate UI digital_dawn**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
-
+- [ ] `Opus / Astra` `Low` **UI-D08.05 — Gate UI mobile_cloud**
+  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, телефон и планшет, отсутствие пакета.
+  - **Приёмка:** Один полный игровой путь и смена роли проверены; совместимость Classic/modern сохранена.
 
 ## UI-D13 — Ближнее будущее — UI пакета
 
 **Gate:** D4 · **Приоритет:** P3 · **Связь с основным backlog:** D17  
 **Вход UI:** UI-D04
 
-- [ ] `Sonnet / Sol` **UI-D13.01 — E-S11 уникальный цикл**
-  - Реализация: Автоматизация, вычисления, энергия, логистика, сервисные задачи. Использовать данные и команды D17, не вычислять правила в UI.
+- [ ] `Sonnet / Sol` `Low` **UI-D13.01 — E-S06 уникальный цикл**
+  - Реализация: Задачи агентов, проверка, вычисления и энергия. Использовать данные и команды D17, не вычислять правила в UI.
   - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
 
-- [ ] `Opus / Astra` **UI-D13.02 — Тема и арт near_future**
-  - Реализация: Голубой, технические формы; сетевые сводки. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
+- [ ] `Opus / Astra` `Low` **UI-D13.02 — Тема и арт near_future**
+  - Реализация: Голубой, прозрачные экраны, домашний робот; сетевые сводки; комната героя с техникой эпохи. Подключить capability map, assetRefs и ключи EN/UK/RU.
+  - **Приёмка:** Нет анахроничных разделов; все изображения имеют лицензию или fallback; контраст проверен.
 
-- [ ] `Sonnet / Sol` **UI-D13.03 — Рынок труда near_future**
-  - Реализация: Оператор роботов, специалист AI, техник энергии, специалист услуг, логист; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
+- [ ] `Sonnet / Sol` `Low` **UI-D13.03 — Рынок работы near_future**
+  - Реализация: Наставник AI-агентов, техник роботов, инженер безопасности; показать работодателей, требования, оплату, смену работы и историю.
+  - **Приёмка:** Все выпущенные роли доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
 
-- [ ] `Sonnet / Sol` **UI-D13.04 — Вести и связи near_future**
+- [ ] `Sonnet / Sol` `Low` **UI-D13.04 — Новости и связи near_future**
   - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
+  - **Приёмка:** Новость отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
 
-- [ ] `Opus / Astra` **UI-D13.05 — Gate UI near_future**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
-
+- [ ] `Opus / Astra` `Low` **UI-D13.05 — Gate UI near_future**
+  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, телефон и планшет, отсутствие пакета.
+  - **Приёмка:** Один полный игровой путь и смена роли проверены; совместимость Classic/modern сохранена.
 
 ## UI-D14 — Далёкое будущее — UI пакета
 
 **Gate:** D4 · **Приоритет:** P3 · **Связь с основным backlog:** D18  
 **Вход UI:** UI-D04
 
-- [ ] `Sonnet / Sol` **UI-D14.01 — E-S12 уникальный цикл**
-  - Реализация: Снабжение колонии, автономные системы, синтез, ресурсные циклы. Использовать данные и команды D18, не вычислять правила в UI.
+- [ ] `Sonnet / Sol` `Low` **UI-D14.01 — E-S07 уникальный цикл**
+  - Реализация: Узел, энергия, задержка связи, древний код. Использовать данные и команды D18, не вычислять правила в UI.
   - **Приёмка:** Все поддержанные входы, условия, время, результат и отказ видны; один полный цикл выполнен.
 
-- [ ] `Opus / Astra` **UI-D14.02 — Тема и арт far_future**
-  - Реализация: Сиреневый, орбитальные мотивы; сводки колонии. Подключить capability map, assetRefs и ключи EN/UK/RU.
-  - **Приёмка:** Нет анахроничных вкладок; все используемые изображения имеют лицензию или fallback; контраст проверен.
+- [ ] `Opus / Astra` `Low` **UI-D14.02 — Тема и арт far_future**
+  - Реализация: Сиреневый, иллюминатор вместо окна; сводки колонии; комната героя с техникой эпохи. Подключить capability map, assetRefs и ключи EN/UK/RU.
+  - **Приёмка:** Нет анахроничных разделов; все изображения имеют лицензию или fallback; контраст проверен.
 
-- [ ] `Sonnet / Sol` **UI-D14.03 — Рынок труда far_future**
-  - Реализация: Техник среды обитания, пилот грузовых дронов, оператор синтеза, координатор снабжения, специалист быта колонии; показать работодателей/поручения, требования, локальную оплату, смену работы и историю.
-  - **Приёмка:** Все выпущенные профессии доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
+- [ ] `Sonnet / Sol` `Low` **UI-D14.03 — Рынок работы far_future**
+  - Реализация: Техник узла, оператор сети, хранитель цифрового наследия; показать работодателей, требования, оплату, смену работы и историю.
+  - **Приёмка:** Все выпущенные роли доступны через рынок; смена сохраняет опыт и имущество, несовместимый договор требует подтверждения.
 
-- [ ] `Sonnet / Sol` **UI-D14.04 — Вести и связи far_future**
+- [ ] `Sonnet / Sol` `Low` **UI-D14.04 — Новости и связи far_future**
   - Реализация: Подключить каналы, активные эффекты, историю и переходы к уникальному циклу пакета.
-  - **Приёмка:** Весть отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
+  - **Приёмка:** Новость отображается в правильном календаре, чтение не изменяет эффект; недоступная ссылка объясняется.
 
-- [ ] `Opus / Astra` **UI-D14.05 — Gate UI far_future**
-  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, compact/wide, отсутствие пакета.
-  - **Приёмка:** Один полный игровой путь и смена профессии проверены; совместимость Classic/modern сохранена.
-
+- [ ] `Opus / Astra` `Low` **UI-D14.05 — Gate UI far_future**
+  - Реализация: Случайный/ручной старт, Continue, работа, уникальный цикл, тема, EN/UK/RU, телефон и планшет, отсутствие пакета.
+  - **Приёмка:** Один полный игровой путь и смена роли проверены; совместимость Classic/modern сохранена.
 
 ## UI-D15 — Хроника и наследие
 
@@ -3902,7 +3410,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Невыпущенная глава не запускается, текущая остаётся доступна.
 
 - [ ] `Sonnet / Sol` **UI-D15.02 — D-S17 итог жизни**
-  - Реализация: Профессии, история, локальные ресурсы, достижения, продолжение или завершение.
+  - Реализация: Роли, история, локальные ресурсы, достижения, продолжение или завершение.
   - **Приёмка:** Нет обязательного окончания жизни; суммы разных эпох не сравниваются как одна валюта.
 
 - [ ] `Sonnet / Sol` **UI-D15.03 — D-S18 переход**
@@ -3910,17 +3418,17 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Отмена и сбой оставляют корректную активную жизнь; повтор не выдаёт наследие.
 
 - [ ] `Sonnet / Sol` **UI-D15.04 — D-S19 архив**
-  - Реализация: Read-only прошлые главы, события и профессии, локализованная дата.
+  - Реализация: Read-only прошлые главы, события и роли, локализованная дата.
   - **Приёмка:** Песочница не переписывает хронику; архив не выдаёт повторных наград.
 
 
 ## UI-D16 — Интеграция и финальная приёмка
 
 **Gate:** D5 · **Приоритет:** P3 · **Связь с основным backlog:** D20  
-**Вход UI:** UI-D05–UI-D15
+**Вход UI:** UI-D05–UI-D08, UI-D13–UI-D15
 
 - [ ] `Sonnet / Sol` **UI-D16.01 — Регресс всех тем**
-  - Реализация: Проверить 12 тем, состояния, fallback, переключение между слотами и языками.
+  - Реализация: Проверить 8 тем, состояния, fallback, переключение между слотами и языками.
   - **Приёмка:** Нет утечки иконок, текста, маршрутов или фильтров иной эпохи.
 
 - [ ] `Sonnet / Sol` **UI-D16.02 — Тесты случайного старта**
@@ -3928,11 +3436,11 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Рандом не вызывается в UI; сохранённый план не меняется; default true.
 
 - [ ] `Sonnet / Sol` **UI-D16.03 — Тесты рынка труда**
-  - Реализация: В каждой эпохе найм/занятия, смена профессии, отказ, обучение и история.
+  - Реализация: В каждой эпохе найм/занятия, смена роли, отказ, обучение и история.
   - **Приёмка:** Нет пути, требующего начать заново для смены работы, кроме явно фиксированного испытания.
 
 - [ ] `Sonnet / Sol` **UI-D16.04 — Новости и технологии**
-  - Реализация: Проверить каналы, календарь, активные эффекты, новые/устаревшие профессии, переходы.
+  - Реализация: Проверить каналы, календарь, активные эффекты, новые/устаревшие роли, переходы.
   - **Приёмка:** Чтение не изменяет симуляцию; ссылки не ведут к анахронизмам.
 
 - [ ] `Sonnet / Sol` **UI-D16.05 — Локализация и доступность Ages**
@@ -3948,19 +3456,19 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   - **Приёмка:** Недоступный DLC исключается из случайного старта; базовая карьера не блокируется.
 
 - [ ] `Sonnet / Sol` **UI-D16.08 — Финальные сборки**
-  - Реализация: Android/Web/Windows, сценарии D1–D5 и регресс Classic/Modern, фактические SDK.
+  - Реализация: Android на телефоне и планшете, сценарии D1–D5 и регресс Classic/Modern, фактические SDK.
   - **Приёмка:** Проверены артефакты одной версии, ограничения явно записаны.
   - **Решение (23.12.2026):** Android — в эмуляторе и на подключённом телефоне, если он есть.
 
 - [ ] `Opus / Astra` **UI-D16.09 — Gate UI-D5**
-  - Реализация: Сверить весь реестр экранов, 12 пакетов, тесты, локализацию и лицензии.
+  - Реализация: Сверить весь реестр экранов, 8 пакетов, тесты, локализацию и лицензии.
   - **Приёмка:** Нет P0/P1 UI дефектов; основной D5 закрывается отдельно, backlog не обещает даты.
 
 ## Итоговый чек-лист для ревью
 
-- [ ] `Opus / Astra` Все экраны A-S01–20, B-S01–23, C-S01–17, D-S01–19 и E-S01–12 имеют реализованный маршрут/представление в соответствующем gate.
+- [ ] `Opus / Astra` Все экраны A-S01–20, B-S01–23, C-S01–09, C-S13–17, D-S01–19 и E-S01–07, E-S10 имеют реализованный маршрут/представление в соответствующем gate.
 - [ ] `Opus / Astra` Classic завершён до расширения; шесть вкладок, функциональный аналог, без обязательной рекламы.
-- [ ] `Opus / Astra` Современный рынок труда и исторические рынки показывают все выпущенные профессии; смена работы в одной жизни, не скрытое увольнение.
+- [ ] `Opus / Astra` Рынки всех эпох показывают все выпущенные роли; смена работы в одной жизни, не скрытое увольнение.
 - [ ] `Opus / Astra` Новая игра Ages по умолчанию случайна; ручной выбор только после отключения настройки. Continue/фиксированные режимы не перебрасываются.
 - [ ] `Opus / Astra` UI отображает реальные данные, не дублирует расчёты симуляции, сохраняет атомарность и корректную обработку ошибок.
 - [ ] `Opus / Astra` Локализация, доступность, адаптивность, лицензии и сборки проверены; нет открытых P0/P1 дефектов.

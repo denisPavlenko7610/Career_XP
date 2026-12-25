@@ -1,5 +1,20 @@
 {
   "dependencies": {
+    "com.rd.templates.audio": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Audio",
+    "com.rd.templates.cheats": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Framework/Cheats",
+    "com.rd.templates.csv": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Framework/Csv",
+    "com.rd.templates.editor-tools": "file:../../UnityTemplates/Assets/UnityTemplates/EditorTools",
+    "com.rd.templates.foundation": "file:../../UnityTemplates/Assets/UnityTemplates/Foundation",
+    "com.rd.templates.haptics": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Presentation/Haptics",
+    "com.rd.templates.input": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Input",
+    "com.rd.templates.localization": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Framework/Localization",
+    "com.rd.templates.notifications": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Presentation/Notifications",
+    "com.rd.templates.save": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Save",
+    "com.rd.templates.scene-flow": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/SceneFlow",
+    "com.rd.templates.screen-navigation": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Presentation/ScreenNavigation",
+    "com.rd.templates.settings": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Settings",
+    "com.rd.templates.startup": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Startup",
+    "com.rd.templates.tutorials": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Framework/Tutorials",
     "com.unity.addressables": "5.0.0",
     "com.unity.external-dependency-manager": "2.2.0",
     "com.unity.feature.2d": "3.0.0",
@@ -7,12 +22,6 @@
     "com.unity.ide.visualstudio": "2.0.30",
     "com.unity.inputsystem": "7.0.0",
     "com.unity.localization": "2.0.0",
-    "com.unity.pipeline": "1.2.0",
-    "com.unity.render-pipelines.universal": "17.7.0",
-    "com.unity.test-framework": "1.9.0",
-    "com.unity.timeline": "7.0.0",
-    "com.unity.ugui": "7.0.0",
-    "com.unity.ui": "2.0.0",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
     "com.unity.modules.ai": "1.0.0",
@@ -54,6 +63,12 @@
     "com.unity.modules.vehicles": "1.0.0",
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0"
+    "com.unity.modules.xr": "1.0.0",
+    "com.unity.pipeline": "1.2.0",
+    "com.unity.render-pipelines.universal": "17.7.0",
+    "com.unity.test-framework": "1.9.0",
+    "com.unity.timeline": "7.0.0",
+    "com.unity.ugui": "7.0.0",
+    "com.unity.ui": "2.0.0"
   }
 }

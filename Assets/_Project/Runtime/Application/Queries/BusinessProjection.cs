@@ -11,8 +11,8 @@ namespace CareerXP
 			string currentRankNameKey,
 			int currentRank,
 			int ownedCount,
-			long ownedGrossMonthlyMinor,
-			long ownedUpkeepMonthlyMinor,
+			long ownedGrossPerMinuteMinor,
+			long ownedUpkeepPerMinuteMinor,
 			IEnumerable<BusinessOptionProjection> businesses)
 		{
 			if (string.IsNullOrWhiteSpace(currentRankNameKey))
@@ -30,14 +30,14 @@ namespace CareerXP
 				throw new ArgumentOutOfRangeException(nameof(ownedCount), ownedCount, "ownedCount must not be negative");
 			}
 
-			if (ownedGrossMonthlyMinor < 0)
+			if (ownedGrossPerMinuteMinor < 0)
 			{
-				throw new ArgumentOutOfRangeException(nameof(ownedGrossMonthlyMinor), ownedGrossMonthlyMinor, "ownedGrossMonthlyMinor must not be negative");
+				throw new ArgumentOutOfRangeException(nameof(ownedGrossPerMinuteMinor), ownedGrossPerMinuteMinor, "ownedGrossPerMinuteMinor must not be negative");
 			}
 
-			if (ownedUpkeepMonthlyMinor < 0)
+			if (ownedUpkeepPerMinuteMinor < 0)
 			{
-				throw new ArgumentOutOfRangeException(nameof(ownedUpkeepMonthlyMinor), ownedUpkeepMonthlyMinor, "ownedUpkeepMonthlyMinor must not be negative");
+				throw new ArgumentOutOfRangeException(nameof(ownedUpkeepPerMinuteMinor), ownedUpkeepPerMinuteMinor, "ownedUpkeepPerMinuteMinor must not be negative");
 			}
 
 			if (businesses == null)
@@ -48,8 +48,8 @@ namespace CareerXP
 			CurrentRankNameKey = currentRankNameKey;
 			CurrentRank = currentRank;
 			OwnedCount = ownedCount;
-			OwnedGrossMonthlyMinor = ownedGrossMonthlyMinor;
-			OwnedUpkeepMonthlyMinor = ownedUpkeepMonthlyMinor;
+			OwnedGrossPerMinuteMinor = ownedGrossPerMinuteMinor;
+			OwnedUpkeepPerMinuteMinor = ownedUpkeepPerMinuteMinor;
 			List<BusinessOptionProjection> copy = new List<BusinessOptionProjection>(businesses);
 			_businesses = copy.AsReadOnly();
 		}
@@ -60,13 +60,13 @@ namespace CareerXP
 
 		public int OwnedCount { get; }
 
-		public long OwnedGrossMonthlyMinor { get; }
+		public long OwnedGrossPerMinuteMinor { get; }
 
-		public long OwnedUpkeepMonthlyMinor { get; }
+		public long OwnedUpkeepPerMinuteMinor { get; }
 
-		public long OwnedNetMonthlyMinor
+		public long OwnedNetPerMinuteMinor
 		{
-			get { return checked(OwnedGrossMonthlyMinor - OwnedUpkeepMonthlyMinor); }
+			get { return checked(OwnedGrossPerMinuteMinor - OwnedUpkeepPerMinuteMinor); }
 		}
 
 		public IReadOnlyList<BusinessOptionProjection> Businesses
@@ -88,11 +88,11 @@ namespace CareerXP
 			bool rankRequirementMet,
 			bool canPurchase,
 			bool canUpgrade,
-			long grossMonthlyMinor,
-			long upkeepMonthlyMinor,
+			long grossPerMinuteMinor,
+			long upkeepPerMinuteMinor,
 			long investmentMinor,
 			long nextUpgradeCostMinor,
-			long paybackMonths)
+			long paybackMinutes)
 		{
 			Definition = definition ?? throw new ArgumentNullException(nameof(definition));
 			if (currentLevel < 0 || currentLevel > definition.MaxLevel)
@@ -115,9 +115,9 @@ namespace CareerXP
 				throw new ArgumentOutOfRangeException(nameof(requiredRank), requiredRank, "requiredRank must be positive");
 			}
 
-			if (grossMonthlyMinor < 0 || upkeepMonthlyMinor < 0 || investmentMinor < 0 || nextUpgradeCostMinor < 0 || paybackMonths < 0)
+			if (grossPerMinuteMinor < 0 || upkeepPerMinuteMinor < 0 || investmentMinor < 0 || nextUpgradeCostMinor < 0 || paybackMinutes < 0)
 			{
-				throw new ArgumentOutOfRangeException(nameof(grossMonthlyMinor), "Business projection amounts must not be negative");
+				throw new ArgumentOutOfRangeException(nameof(grossPerMinuteMinor), "Business projection amounts must not be negative");
 			}
 
 			IsOwnedByPlayer = isOwnedByPlayer;
@@ -129,11 +129,11 @@ namespace CareerXP
 			RankRequirementMet = rankRequirementMet;
 			CanPurchase = canPurchase;
 			CanUpgrade = canUpgrade;
-			GrossMonthlyMinor = grossMonthlyMinor;
-			UpkeepMonthlyMinor = upkeepMonthlyMinor;
+			GrossPerMinuteMinor = grossPerMinuteMinor;
+			UpkeepPerMinuteMinor = upkeepPerMinuteMinor;
 			InvestmentMinor = investmentMinor;
 			NextUpgradeCostMinor = nextUpgradeCostMinor;
-			PaybackMonths = paybackMonths;
+			PaybackMinutes = paybackMinutes;
 		}
 
 		public BusinessDefinition Definition { get; }
@@ -156,19 +156,19 @@ namespace CareerXP
 
 		public bool CanUpgrade { get; }
 
-		public long GrossMonthlyMinor { get; }
+		public long GrossPerMinuteMinor { get; }
 
-		public long UpkeepMonthlyMinor { get; }
+		public long UpkeepPerMinuteMinor { get; }
 
-		public long NetMonthlyMinor
+		public long NetPerMinuteMinor
 		{
-			get { return checked(GrossMonthlyMinor - UpkeepMonthlyMinor); }
+			get { return checked(GrossPerMinuteMinor - UpkeepPerMinuteMinor); }
 		}
 
 		public long InvestmentMinor { get; }
 
 		public long NextUpgradeCostMinor { get; }
 
-		public long PaybackMonths { get; }
+		public long PaybackMinutes { get; }
 	}
 }

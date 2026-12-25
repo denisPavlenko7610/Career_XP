@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using CareerXP.Infrastructure.Content;
+using CareerXP.Infrastructure.Persistence;
 using NUnit.Framework;
 
 namespace CareerXP.Tests
@@ -77,7 +79,12 @@ namespace CareerXP.Tests
 				career: career,
 				bank: bank,
 				businesses: businesses,
-				corporation: new CorporationSnapshot(true, 4000));
+				corporation: new CorporationSnapshot(true, 4000),
+				adRewards: new AdRewardSnapshot(20, 2, new[] { Guid.NewGuid() }),
+				businessIncome: new BusinessIncomeSnapshot(4, 1500, 900, 300));
+			GameSessionSavePortAdapter adapter = new GameSessionSavePortAdapter(new InMemorySavePort());
+			Assert.AreEqual(SaveStatus.Succeeded, (await adapter.SaveAsync(data)).Status);
+			data = (await adapter.LoadAsync()).Data;
 			FakeTextSource source = new FakeTextSource();
 			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(source, new ClassicCatalogProvider(source));
 
@@ -95,6 +102,11 @@ namespace CareerXP.Tests
 			Assert.IsTrue(restored.State.Businesses.TryGet(ContentId.Create("classic.business.01"), out BusinessOwnershipSnapshot ownership));
 			Assert.AreEqual(BusinessSnapshot.PlayerOwnerId, ownership.OwnerId);
 			Assert.AreEqual(123, ownership.AcquiredAtMinute);
+			Assert.AreEqual(4, restored.State.BusinessIncome.Capture().ClosedPeriods);
+			Assert.AreEqual(1500, restored.State.BusinessIncome.Capture().ElapsedMilliseconds);
+			Assert.AreEqual(900, restored.State.BusinessIncome.Capture().GrossUnits);
+			Assert.AreEqual(300, restored.State.BusinessIncome.Capture().UpkeepUnits);
+			Assert.AreEqual(2, restored.State.AdRewards.Capture().Count);
 			Assert.IsTrue(restored.State.Corporation.IsCreated);
 			Assert.AreEqual(4000, restored.State.Corporation.CreatedAtMinute);
 			Assert.AreEqual(71, restored.GameSeed);

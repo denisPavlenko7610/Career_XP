@@ -61,16 +61,16 @@ namespace CareerXP.Tests
 			Assert.IsTrue(option.CanPurchase);
 			Assert.IsFalse(option.IsOwnedByPlayer);
 			Assert.AreEqual(0, projection.OwnedCount);
-			Assert.AreEqual(0, projection.OwnedGrossMonthlyMinor);
-			Assert.AreEqual(0, projection.OwnedUpkeepMonthlyMinor);
-			Assert.AreEqual(0, projection.OwnedNetMonthlyMinor);
+			Assert.AreEqual(0, projection.OwnedGrossPerMinuteMinor);
+			Assert.AreEqual(0, projection.OwnedUpkeepPerMinuteMinor);
+			Assert.AreEqual(0, projection.OwnedNetPerMinuteMinor);
 			Assert.AreEqual(business.SetupCostMinor, option.InvestmentMinor);
 			Assert.AreEqual(0, option.CurrentLevel);
 			Assert.AreEqual(1, option.ForecastLevel);
-			Assert.AreEqual(business.GrossMonthlyMinor, option.GrossMonthlyMinor);
-			Assert.AreEqual(business.UpkeepMonthlyMinor, option.UpkeepMonthlyMinor);
-			Assert.AreEqual(business.GrossMonthlyMinor - business.UpkeepMonthlyMinor, option.NetMonthlyMinor);
-			Assert.AreEqual(20, option.PaybackMonths);
+			Assert.AreEqual(business.GrossPerMinuteMinor, option.GrossPerMinuteMinor);
+			Assert.AreEqual(business.UpkeepPerMinuteMinor, option.UpkeepPerMinuteMinor);
+			Assert.AreEqual(business.GrossPerMinuteMinor - business.UpkeepPerMinuteMinor, option.NetPerMinuteMinor);
+			Assert.AreEqual(20, option.PaybackMinutes);
 			Assert.AreEqual(moneyBefore, state.Character.MoneyMinor);
 			Assert.IsEmpty(state.FinancialJournal.Capture().Entries);
 		}
@@ -121,23 +121,23 @@ namespace CareerXP.Tests
 			long moneyBefore = state.Character.MoneyMinor;
 			BusinessProjection projection = new BusinessProjectionQueryService(state, catalog.Businesses, catalog.Ranks).GetProjection();
 			BusinessOptionProjection option = FindBusiness(projection, business.Id.Value);
-			business.GetMonthlyAmounts(2, out long grossMonthlyMinor, out long upkeepMonthlyMinor);
+			business.GetAmountsPerMinute(2, out long grossPerMinuteMinor, out long upkeepPerMinuteMinor);
 			long investmentMinor = business.SetupCostMinor + business.GetUpgradeCostMinor(2);
-			long netMonthlyMinor = grossMonthlyMinor - upkeepMonthlyMinor;
-			long expectedPaybackMonths = investmentMinor / netMonthlyMinor
-				+ (investmentMinor % netMonthlyMinor == 0 ? 0 : 1);
+			long netPerMinuteMinor = grossPerMinuteMinor - upkeepPerMinuteMinor;
+			long expectedPaybackMinutes = investmentMinor / netPerMinuteMinor
+				+ (investmentMinor % netPerMinuteMinor == 0 ? 0 : 1);
 
 			Assert.AreEqual(1, projection.OwnedCount);
-			Assert.AreEqual(grossMonthlyMinor, projection.OwnedGrossMonthlyMinor);
-			Assert.AreEqual(upkeepMonthlyMinor, projection.OwnedUpkeepMonthlyMinor);
-			Assert.AreEqual(netMonthlyMinor, projection.OwnedNetMonthlyMinor);
+			Assert.AreEqual(grossPerMinuteMinor, projection.OwnedGrossPerMinuteMinor);
+			Assert.AreEqual(upkeepPerMinuteMinor, projection.OwnedUpkeepPerMinuteMinor);
+			Assert.AreEqual(netPerMinuteMinor, projection.OwnedNetPerMinuteMinor);
 			Assert.IsTrue(option.IsOwnedByPlayer);
 			Assert.AreEqual(2, option.CurrentLevel);
-			Assert.AreEqual(grossMonthlyMinor, option.GrossMonthlyMinor);
-			Assert.AreEqual(upkeepMonthlyMinor, option.UpkeepMonthlyMinor);
+			Assert.AreEqual(grossPerMinuteMinor, option.GrossPerMinuteMinor);
+			Assert.AreEqual(upkeepPerMinuteMinor, option.UpkeepPerMinuteMinor);
 			Assert.AreEqual(investmentMinor, option.InvestmentMinor);
 			Assert.AreEqual(business.GetUpgradeCostMinor(3), option.NextUpgradeCostMinor);
-			Assert.AreEqual(expectedPaybackMonths, option.PaybackMonths);
+			Assert.AreEqual(expectedPaybackMinutes, option.PaybackMinutes);
 			Assert.IsTrue(option.CanUpgrade);
 			Assert.AreEqual(moneyBefore, state.Character.MoneyMinor);
 			Assert.IsEmpty(state.FinancialJournal.Capture().Entries);

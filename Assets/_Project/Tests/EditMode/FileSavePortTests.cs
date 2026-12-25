@@ -270,8 +270,40 @@ namespace CareerXP.Tests
 			SaveResult<SaveData> loaded = await _port.LoadAsync();
 
 			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
-			Assert.AreEqual(19, loaded.Data.schemaVersion);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
 			CollectionAssert.AreEqual(new[] { operationId }, loaded.Data.processedOperationIds);
+		}
+
+		[Test]
+		public async Task LoadAsync_SchemaNineteenStartsBusinessIncomeFromZero()
+		{
+			string payload = new UnityJsonSaveSerializer().Serialize(CreateSaveData(1234));
+			int start = payload.IndexOf(",\"businessIncome\":", StringComparison.Ordinal);
+			int end = payload.IndexOf('}', start) + 1;
+			payload = payload.Remove(start, end - start)
+				.Replace("\"schemaVersion\":" + SaveData.CurrentSchemaVersion, "\"schemaVersion\":19");
+			StringAssert.Contains("\"schemaVersion\":19", payload);
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), payload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual(1234, loaded.Data.wallet.balanceCents);
+			Assert.AreEqual(0, loaded.Data.businessIncome.elapsedMilliseconds);
+			Assert.AreEqual(0, loaded.Data.businessIncome.grossUnits);
+		}
+
+		[Test]
+		public async Task SaveAsync_InvalidBusinessIncome_IsRefused()
+		{
+			SaveData data = CreateSaveData(1234);
+			data.businessIncome.upkeepUnits = 1;
+
+			SaveResult<SaveData> saved = await _port.SaveAsync(data);
+
+			Assert.AreEqual(SaveStatus.InvalidData, saved.Status);
 		}
 
 		[Test]

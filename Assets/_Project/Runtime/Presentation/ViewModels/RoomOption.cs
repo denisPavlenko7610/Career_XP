@@ -42,13 +42,15 @@ namespace CareerXP.Presentation
 			int effectBps = 0,
 			int level = 0,
 			int maxLevel = 0,
-			string actionKey = null)
+			string actionKey = null,
+			int requiredRating = 0)
 		{
 			MonthlyMinor = monthlyMinor;
 			EffectBps = effectBps;
 			Level = level;
 			MaxLevel = maxLevel;
 			ActionKey = actionKey;
+			RequiredRating = requiredRating;
 			Progress = progress;
 			ReasonKey = reasonKey;
 			RatingBefore = ratingBefore;
@@ -105,5 +107,7 @@ namespace CareerXP.Presentation
 		public int MaxLevel { get; }
 
 		public string ActionKey { get; }
+
+		public int RequiredRating { get; }
 	}
 }

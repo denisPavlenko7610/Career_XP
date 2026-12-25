@@ -106,6 +106,41 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void CommandResult_AsReplay_SuccessfulResult_PreservesFields()
+		{
+			CommandResult result = CommandResult.Success(540, 1200, 10).AsReplay();
+
+			Assert.AreEqual(CommandStatus.Succeeded, result.Status);
+			Assert.AreEqual(RequirementFailure.None, result.Failure);
+			Assert.AreEqual(default(ContentId), result.Reference);
+			Assert.AreEqual(540, result.MinuteAfter);
+			Assert.AreEqual(1200, result.MoneyDeltaMinor);
+			Assert.AreEqual(10, result.XpDelta);
+			Assert.IsTrue(result.Succeeded);
+			Assert.IsTrue(result.IsReplay);
+		}
+
+		[Test]
+		public void CommandResult_AsReplay_RefusedBoundaryResult_PreservesFields()
+		{
+			ContentId reference = ContentId.Create("classic.action.simple_order");
+			CommandResult result = CommandResult.Refused(
+				CommandStatus.RequirementNotMet,
+				RequirementFailure.KarmaTooLow,
+				reference,
+				0).AsReplay();
+
+			Assert.AreEqual(CommandStatus.RequirementNotMet, result.Status);
+			Assert.AreEqual(RequirementFailure.KarmaTooLow, result.Failure);
+			Assert.AreEqual(reference, result.Reference);
+			Assert.AreEqual(0, result.MinuteAfter);
+			Assert.AreEqual(0, result.MoneyDeltaMinor);
+			Assert.AreEqual(0, result.XpDelta);
+			Assert.IsFalse(result.Succeeded);
+			Assert.IsTrue(result.IsReplay);
+		}
+
+		[Test]
 		public void FirstSixActions_ApplyGddValues()
 		{
 			GameState state = NewGame();

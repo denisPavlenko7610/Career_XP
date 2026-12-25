@@ -41,6 +41,28 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new BusinessUpgradeCommandHandler(null, catalog.Businesses));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullBusinesses_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame(50000);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new BusinessUpgradeCommandHandler(state, null));
+
+			Assert.AreEqual("businesses", exception.ParamName);
+		}
+
+		[Test]
 		public void Handle_PlayerOwnershipUpgradeChargesConfiguredCostAndIsIdempotent()
 		{
 			ClassicCatalog catalog = LoadCatalog();
@@ -148,8 +170,8 @@ namespace CareerXP.Tests
 
 			Assert.Throws<ArgumentOutOfRangeException>(() => business.GetUpgradeCostMinor(1));
 			Assert.Throws<ArgumentOutOfRangeException>(() => business.GetUpgradeCostMinor(business.MaxLevel + 1));
-			Assert.Throws<ArgumentOutOfRangeException>(() => business.GetMonthlyAmounts(0, out long gross, out long upkeep));
-			Assert.Throws<ArgumentOutOfRangeException>(() => business.GetMonthlyAmounts(business.MaxLevel + 1, out long gross, out long upkeep));
+			Assert.Throws<ArgumentOutOfRangeException>(() => business.GetAmountsPerMinute(0, out long gross, out long upkeep));
+			Assert.Throws<ArgumentOutOfRangeException>(() => business.GetAmountsPerMinute(business.MaxLevel + 1, out long gross, out long upkeep));
 		}
 	}
 }

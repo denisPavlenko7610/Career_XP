@@ -113,8 +113,8 @@ BUSINESS_REQUIRED_FIELDS = (
 	"id",
 	"nameKey",
 	"setupCostMinor",
-	"grossMonthlyMinor",
-	"upkeepMonthlyMinor",
+	"grossPerMinuteMinor",
+	"upkeepPerMinuteMinor",
 	"requiredRankId",
 	"maxLevel",
 	"upgradeBaseCostMinor",
@@ -488,8 +488,8 @@ def _validate_businesses(tables: dict[str, CsvTable], issues: list[ValidationIss
 
 		for field in (
 			"setupCostMinor",
-			"grossMonthlyMinor",
-			"upkeepMonthlyMinor",
+			"grossPerMinuteMinor",
+			"upkeepPerMinuteMinor",
 			"maxLevel",
 			"upgradeBaseCostMinor",
 			"incomeGrowthBpsPerLevel",
@@ -508,8 +508,8 @@ def _validate_businesses(tables: dict[str, CsvTable], issues: list[ValidationIss
 			continue
 
 		setup_cost_minor = numeric_values["setupCostMinor"]
-		gross_monthly_minor = numeric_values["grossMonthlyMinor"]
-		upkeep_monthly_minor = numeric_values["upkeepMonthlyMinor"]
+		gross_per_minute_minor = numeric_values["grossPerMinuteMinor"]
+		upkeep_per_minute_minor = numeric_values["upkeepPerMinuteMinor"]
 		max_level = numeric_values["maxLevel"]
 		upgrade_base_cost_minor = numeric_values["upgradeBaseCostMinor"]
 		income_growth_bps_per_level = numeric_values["incomeGrowthBpsPerLevel"]
@@ -528,19 +528,19 @@ def _validate_businesses(tables: dict[str, CsvTable], issues: list[ValidationIss
 		includes_minimum_setup_cost |= setup_cost_minor == BUSINESS_MIN_SETUP_COST_MINOR
 		includes_maximum_setup_cost |= setup_cost_minor == BUSINESS_MAX_SETUP_COST_MINOR
 
-		if gross_monthly_minor <= 0:
-			_add_issue(issues, table.path, record.line, record_id, "grossMonthlyMinor", "must be positive")
+		if gross_per_minute_minor <= 0:
+			_add_issue(issues, table.path, record.line, record_id, "grossPerMinuteMinor", "must be positive")
 
-		if upkeep_monthly_minor < 0:
-			_add_issue(issues, table.path, record.line, record_id, "upkeepMonthlyMinor", "must not be negative")
+		if upkeep_per_minute_minor < 0:
+			_add_issue(issues, table.path, record.line, record_id, "upkeepPerMinuteMinor", "must not be negative")
 
-		if setup_cost_minor > 0 and gross_monthly_minor > upkeep_monthly_minor:
-			net_monthly_minor = gross_monthly_minor - upkeep_monthly_minor
+		if setup_cost_minor > 0 and gross_per_minute_minor > upkeep_per_minute_minor:
+			net_per_minute_minor = gross_per_minute_minor - upkeep_per_minute_minor
 
-			if net_monthly_minor * 10000 < setup_cost_minor * 300 or net_monthly_minor * 10000 > setup_cost_minor * 700:
-				_add_issue(issues, table.path, record.line, record_id, "upkeepMonthlyMinor", "net monthly return must be between 3% and 7% of setup cost")
-		elif setup_cost_minor > 0 and gross_monthly_minor <= upkeep_monthly_minor:
-			_add_issue(issues, table.path, record.line, record_id, "upkeepMonthlyMinor", "must be less than grossMonthlyMinor")
+			if net_per_minute_minor * 10000 < setup_cost_minor * 300 or net_per_minute_minor * 10000 > setup_cost_minor * 700:
+				_add_issue(issues, table.path, record.line, record_id, "upkeepPerMinuteMinor", "net return per minute must be between 3% and 7% of setup cost")
+		elif setup_cost_minor > 0 and gross_per_minute_minor <= upkeep_per_minute_minor:
+			_add_issue(issues, table.path, record.line, record_id, "upkeepPerMinuteMinor", "must be less than grossPerMinuteMinor")
 
 		if max_level != BUSINESS_MAX_LEVEL:
 			_add_issue(issues, table.path, record.line, record_id, "maxLevel", "must be " + str(BUSINESS_MAX_LEVEL))

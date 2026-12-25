@@ -72,6 +72,7 @@ namespace CareerXP.Infrastructure.Persistence
 					ReadTournamentRewardOperationIds(root);
 					ReadProcessedOperationIds(root);
 					ReadAdRewards(root);
+					ReadBusinessIncome(root);
 				}
 			}
 			catch (JsonException exception)
@@ -218,6 +219,32 @@ namespace CareerXP.Infrastructure.Persistence
 			ValidateOwnedBusinesses(data.ownedBusinesses, data.clock.totalMinutes);
 			ValidateCorporation(data.corporationCreated, data.corporationCreatedAtMinute, data.clock.totalMinutes);
 			ValidateAdRewards(data.adRewards);
+			ValidateBusinessIncome(data.businessIncome);
+		}
+
+		private static void ReadBusinessIncome(JsonElement root)
+		{
+			JsonElement businessIncome = ReadObject(root, "businessIncome");
+			ValidateBusinessIncome(new SaveBusinessIncomeData
+			{
+				closedPeriods = ReadInt64(businessIncome, "closedPeriods"),
+				elapsedMilliseconds = ReadInt32(businessIncome, "elapsedMilliseconds"),
+				grossUnits = ReadInt64(businessIncome, "grossUnits"),
+				upkeepUnits = ReadInt64(businessIncome, "upkeepUnits")
+			});
+		}
+
+		private static void ValidateBusinessIncome(SaveBusinessIncomeData businessIncome)
+		{
+			if (businessIncome == null
+				|| businessIncome.closedPeriods < 0
+				|| businessIncome.elapsedMilliseconds < 0
+				|| businessIncome.elapsedMilliseconds >= BusinessIncomeState.JournalPeriodMilliseconds
+				|| businessIncome.upkeepUnits < 0
+				|| businessIncome.grossUnits < businessIncome.upkeepUnits)
+			{
+				throw new InvalidSaveDataException("Business income fields are outside the supported range.");
+			}
 		}
 
 		private static void ReadAdRewards(JsonElement root)

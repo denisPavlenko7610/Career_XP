@@ -11,10 +11,10 @@ ui.warning.icon,!,!,!
 save.error.quota,Browser storage is full. Previous save is safe.,У сховищі браузера недостатньо місця. Попереднє збереження в безпеці.,В хранилище браузера недостаточно места. Предыдущее сохранение в безопасности.
 save.error.failed,Could not save progress. Try again.,Не вдалося зберегти прогрес. Спробуйте ще раз.,Не удалось сохранить прогресс. Попробуйте ещё раз.
 save.error.unavailable,Browser storage is unavailable. Progress may not persist.,Сховище браузера недоступне. Прогрес може не зберегтися.,Хранилище браузера недоступно. Прогресс может не сохраниться.
-shell.header.money,Money: —,Гроші: —,Деньги: —
-shell.header.time,Time: —,Час: —,Время: —
-shell.header.money.value,Money: {0},Гроші: {0},Деньги: {0}
-shell.header.time.value,"Time: Day {0}, {1:D2}:{2:D2}","Час: день {0}, {1:D2}:{2:D2}","Время: день {0}, {1:D2}:{2:D2}"
+shell.header.money,—,—,—
+shell.header.time,—,—,—
+shell.header.money.value,{0},{0},{0}
+shell.header.time.value,"Day {0}, {1:D2}:{2:D2}","День {0}, {1:D2}:{2:D2}","День {0}, {1:D2}:{2:D2}"
 profile.value.unavailable,—,—,—
 profile.value,{0},{0},{0}
 profile.rank,Rank: {0},Ранг: {0},Ранг: {0}
@@ -82,17 +82,17 @@ finance.property.confirm.purchase_transport,Buy {0}? Confirm to purchase.,Куп
 finance.property.confirm.sell_transport,Sell {0}? Confirm to sell.,Продати {0}? Підтвердьте продаж.,Продать {0}? Подтвердите продажу.
 finance.property.status.action_failed,The property action could not be completed.,Не вдалося виконати операцію з майном.,Не удалось выполнить операцию с имуществом.
 finance.business.title,Businesses,Бізнеси,Бизнесы
-finance.business.monthly_summary,Owned: {0} | Gross per game month: {1} | Upkeep: {2} | Net: {3},У власності: {0} | Валово за ігровий місяць: {1} | Обслуговування: {2} | Чистий дохід: {3},В собственности: {0} | Валовой доход за игровой месяц: {1} | Обслуживание: {2} | Чистый доход: {3}
-finance.business.active_time_note,Monthly figures are processed only while advancing game time; there is no offline payout.,Місячні суми обробляються лише під час просування ігрового часу; у закритій грі виплат немає.,Месячные суммы обрабатываются только при продвижении игрового времени; в закрытой игре выплат нет.
+finance.business.income_summary,Owned: {0} | Gross per minute: {1} | Upkeep: {2} | Net: {3},У власності: {0} | Валовий дохід за хвилину: {1} | Обслуговування: {2} | Чистий дохід: {3},В собственности: {0} | Валовой доход за минуту: {1} | Обслуживание: {2} | Чистый доход: {3}
+finance.business.active_time_note,Income drips in real time while the game is open; the menu and a closed game pause it.,"Дохід капає в реальному часі, поки гра відкрита; меню та закрита гра зупиняють його.","Доход капает в реальном времени, пока игра открыта; меню и закрытая игра ставят его на паузу."
 finance.business.owned.title,Owned businesses,Бізнеси у власності,Бизнесы в собственности
 finance.business.available.title,Available businesses,Доступні бізнеси,Доступные бизнесы
 finance.business.entry_cost,Entry price: {0},Ціна входу: {0},Цена входа: {0}
-finance.business.gross_monthly,Gross per game month: {0},Валовий дохід за ігровий місяць: {0},Валовой доход за игровой месяц: {0}
-finance.business.upkeep_monthly,Maintenance per game month: {0},Обслуговування за ігровий місяць: {0},Обслуживание за игровой месяц: {0}
-finance.business.net_monthly,Net estimate per active game month: {0},Чистий прогноз за активний ігровий місяць: {0},Чистый прогноз за активный игровой месяц: {0}
+finance.business.gross_per_minute,Gross per minute: {0},Валовий дохід за хвилину: {0},Валовой доход за минуту: {0}
+finance.business.upkeep_per_minute,Maintenance per minute: {0},Обслуговування за хвилину: {0},Обслуживание за минуту: {0}
+finance.business.net_per_minute,Net per minute: {0},Чистий дохід за хвилину: {0},Чистый доход за минуту: {0}
 finance.business.level,Level: {0}/{1},Рівень: {0}/{1},Уровень: {0}/{1}
 finance.business.level.available,Not owned; forecast at level 1 (max {0}),Не у власності; прогноз для рівня 1 (макс. {0}),Не в собственности; прогноз для уровня 1 (макс. {0})
-finance.business.payback,Estimated payback: {0} active game months,Орієнтовна окупність: {0} активних ігрових місяців,Ориентировочная окупаемость: {0} активных игровых месяцев
+finance.business.payback,Payback: {0} min of open game,Окупність: {0} хв відкритої гри,Окупаемость: {0} мин открытой игры
 finance.business.payback.unavailable,No payback estimate,Немає оцінки окупності,Нет оценки окупаемости
 finance.business.requirement,Current rank: {0} ({1}); required: {2} ({3}),Поточний ранг: {0} ({1}); потрібен: {2} ({3}),Текущий ранг: {0} ({1}); требуется: {2} ({3})
 finance.business.next_upgrade_cost,Next upgrade: {0},Наступне покращення: {0},Следующее улучшение: {0}
@@ -117,7 +117,7 @@ finance.journal.type.bank_deposit,Deposit,Внесення,Вклад
 finance.journal.type.bank_withdrawal,Withdrawal,Зняття,Снятие
 finance.journal.type.interest,Interest,Відсотки,Проценты
 finance.journal.source.bank_deposit,Bank deposit,Банківський депозит,Банковский вклад
-finance.journal.source.bank_withdrawal,Bank withdrawal,Зняття з банку,Снятие со счета
+finance.journal.source.bank_withdrawal,Bank withdrawal,Зняття з банку,Снятие со счёта
 finance.journal.source.interest,Monthly interest,Місячні відсотки,Месячные проценты
 finance.journal.source.housing_rent,Housing rent,Оренда житла,Аренда жилья
 finance.journal.source.housing_purchase,Housing purchase,Купівля житла,Покупка жилья
@@ -131,8 +131,8 @@ finance.journal.source.transport_maintenance,Vehicle maintenance,Обслуго�
 finance.journal.source.business_income,Business income,Дохід бізнесу,Доход бизнеса
 finance.journal.source.business_expenses,Business operating expenses,Операційні витрати бізнесу,Операционные расходы бизнеса
 finance.journal.entry,{0}: {1} — {2} | Wallet: {3} | Deposit: {4} | Day {5} {6}:{7},{0}: {1} — {2} | Гаманець: {3} | Депозит: {4} | День {5} {6}:{7},{0}: {1} — {2} | Кошелёк: {3} | Депозит: {4} | День {5} {6}:{7}
-shell.tab.pc,Computer,Комп'ютер,Компьютер
-shell.tab.software,Programs,Програми,Программы
+shell.tab.pc,Computer,ПК,ПК
+shell.tab.software,Programs,Софт,Софт
 shell.tab.career,Study / Work,Навчання / робота,Учёба / работа
 career.work.title,Career and work,Кар'єра і робота,Карьера и работа
 career.work.current-rank,Current rank: {0},Поточний ранг: {0},Текущий ранг: {0}
@@ -239,7 +239,7 @@ software.panel.status.stale,The license status changed. Refresh the catalog and 
 software.panel.status.failed,Purchase result is unavailable. Refresh the catalog; the purchase will not be sent again automatically.,Результат покупки недоступний. Оновіть каталог; покупку не буде автоматично надіслано повторно.,Результат покупки недоступен. Обновите каталог; покупка не будет отправлена повторно автоматически.
 software.panel.status.save-failed,Purchase completed but its save was not confirmed. Do not retry the purchase automatically.,Покупку завершено. Збереження не підтверджено. Не повторюйте покупку автоматично.,Покупка завершена. Сохранение не подтверждено. Не повторяйте покупку автоматически.
 software.panel.status.save-quota,Purchase completed but storage is full and its save was not confirmed. Do not retry the purchase automatically.,Покупку завершено. Сховище переповнене. Збереження не підтверджено. Не повторюйте покупку автоматично.,Покупка завершена. Хранилище переполнено. Сохранение не подтверждено. Не повторяйте покупку автоматически.
-shell.tab.life,Rest / Life,Відпочинок / життя,Отдых / жизнь
+shell.tab.life,Rest / Life,Життя,Отдых / жизнь
 life.recovery.title,Food and rest,Їжа та відпочинок,Еда и отдых
 life.recovery.food.title,Food,Їжа,Еда
 life.recovery.rest.title,Rest and sleep,Відпочинок і сон,Отдых и сон
@@ -354,6 +354,7 @@ settings.language.ukrainian,Українська,Українська,Украї
 settings.language.russian,Русский,Русский,Русский
 settings.sound-volume,Sound volume: {0}%,Гучність звуку: {0}%,Громкость звука: {0}%
 settings.vibration,Vibration,Вібрація,Вибрация
+settings.animations,Animations,Анімації,Анимации
 settings.back,Back,Назад,Назад
 settings.reset,Reset saved game,Скинути збереження,Сбросить сохранение
 settings.credits.icons,"Icons: juicy_fish, Flaticon (flaticon.com)","Іконки: juicy_fish, Flaticon (flaticon.com)","Иконки: juicy_fish, Flaticon (flaticon.com)"
@@ -446,21 +447,18 @@ room.rating,PC {0} → {1},ПК {0} → {1},ПК {0} → {1}
 room.learn,Study · {0},Вчитися · {0},Учиться · {0}
 room.buy.course,Buy course · {0},Купити курс · {0},Купить курс · {0}
 room.upgrade,Upgrade · {0},Покращити · {0},Улучшить · {0}
-room.buy,Buy · {0},Купити · {0},Купить · {0}
 room.take.course,Start course for free,Почати курс безкоштовно,Начать курс бесплатно
 room.bank,Bank,Банк,Банк
 room.housing,Housing,Житло,Жильё
 room.business,Business,Бізнес,Бизнес
 room.transport,Transport,Транспорт,Транспорт
-room.back,Back to room,До кімнати,В комнату
-room.bank.title,Deposit: {0},Вклад: {0},Вклад: {0}
 room.bank.put,Deposit {0},Покласти {0},Положить {0}
 room.bank.put_all,Deposit everything,Покласти все,Положить всё
 room.bank.take_all,Withdraw everything,Зняти все,Снять всё
-room.bank.take,Withdraw {0},Зняти {0},Снять {0}
 room.bank.change,Deposit {0} → {1},Вклад {0} → {1},Вклад {0} → {1}
-room.sell,Sell · {0},Продати · {0},Продать · {0}
+room.sell,Sell,Продати,Продать
 room.per_month,{0}/mo,{0}/міс,{0}/мес
+room.per_minute,{0}/min,{0}/хв,{0}/мин
 room.rest_bonus,Rest +{0}%,Відпочинок +{0}%,Отдых +{0}%
 room.travel_bonus,Travel −{0}%,Дорога −{0}%,Дорога −{0}%
 ads.offer.energy,Watch an ad: +{0} energy,Реклама: +{0} енергії,Реклама: +{0} энергии
@@ -468,3 +466,21 @@ ads.offer.shift,Watch an ad: +{0} shift bonus,Реклама: +{0} за змін
 ads.loading,Ad is loading…,Реклама завантажується…,Реклама загружается…
 ads.journal.shift-bonus,Ad bonus,Бонус за рекламу,Бонус за рекламу
 settings.ad-privacy,Ad privacy options,Налаштування реклами,Настройки рекламы
+room.life,Life,Життя,Жизнь
+room.hardware,Hardware,Залізо,Железо
+room.xp,+{0} XP,+{0} XP,+{0} XP
+room.act.study,Study,Вчитися,Учиться
+room.act.start,Start,Почати,Начать
+room.act.rest,Rest,Відпочити,Отдохнуть
+room.need.pc.value,PC {0} needed,Потрібен ПК {0},Нужен ПК {0}
+room.need.money.value,{0} short,Бракує {0},Не хватает {0}
+room.goal.count,{0} of {1},{0} з {1},{0} из {1}
+room.goal.value,{0} / {1},{0} / {1},{0} / {1}
+room.goal.percent,{0}%,{0}%,{0}%
+room.goal.done,Done,Готово,Готово
+room.goal.xp,XP,Досвід,Опыт
+room.goal.course,Course,Курс,Курс
+room.goal.pc,PC rating,Рейтинг ПК,Рейтинг ПК
+room.goal.tournament,Tournaments,Турніри,Турниры
+room.goal.karma,Karma,Карма,Карма
+room.bank.empty,The deposit is empty,Вклад порожній,Вклад пуст

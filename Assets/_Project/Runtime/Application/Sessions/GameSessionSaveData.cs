@@ -26,7 +26,8 @@ namespace CareerXP
 			BusinessSnapshot businesses = null,
 			CorporationSnapshot corporation = null,
 			IReadOnlyCollection<Guid> processedOperationIds = null,
-			AdRewardSnapshot adRewards = null
+			AdRewardSnapshot adRewards = null,
+			BusinessIncomeSnapshot businessIncome = null
 		)
 		{
 			if (contentVersion <= 0)
@@ -46,6 +47,7 @@ namespace CareerXP
 
 			ContentVersion = contentVersion;
 			AdRewards = adRewards ?? AdRewardSnapshot.Empty;
+			BusinessIncome = businessIncome ?? BusinessIncomeSnapshot.Empty;
 			GameSeed = gameSeed;
 			Character = character;
 			TotalMinutes = totalMinutes;
@@ -85,6 +87,8 @@ namespace CareerXP
 		public int ContentVersion { get; }
 
 		public AdRewardSnapshot AdRewards { get; }
+
+		public BusinessIncomeSnapshot BusinessIncome { get; }
 
 		public long GameSeed { get; }
 

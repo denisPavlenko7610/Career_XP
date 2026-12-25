@@ -116,21 +116,21 @@
 	color: var(--color-positive);
 }
 
-.shell-root--compact .software-stage {
+.shell-root .software-stage {
 	flex-direction: column;
 	align-items: stretch;
 }
 
-.shell-root--compact .software-stage > .program-preview {
+.shell-root .software-stage > .program-preview {
 	height: 190px;
 	margin: 0 0 var(--space-3) 0;
 }
 
-.shell-root--compact .software-stage > .software-license-list {
+.shell-root .software-stage > .software-license-list {
 	width: 100%;
 }
 
-.shell-root--compact .software-pick {
+.shell-root .software-pick {
 	width: 48.5%;
 }
 

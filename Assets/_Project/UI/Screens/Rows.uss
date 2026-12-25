@@ -69,16 +69,16 @@
 	white-space: normal;
 }
 
-.shell-root--compact .ui-row {
+.shell-root .ui-row {
 	flex-direction: column;
 	align-items: stretch;
 }
 
-.shell-root--compact .ui-row-info {
+.shell-root .ui-row-info {
 	margin: 0 0 var(--space-2) 0;
 }
 
-.shell-root--compact .ui-row > .button {
+.shell-root .ui-row > .button {
 	max-width: 100%;
 }
 

@@ -48,16 +48,6 @@
 	border-width: 1px;
 }
 
-.shell-root--medium .ui-card--bannered {
-	margin-right: 1.5%;
-	width: 48.5%;
-}
-
-.shell-root--wide .ui-card--bannered {
-	margin-right: 1%;
-	width: 32.3%;
-}
-
 .ui-card--bannered {
 	background-color: var(--color-card-shell);
 	background-image: none;
@@ -202,11 +192,11 @@
 	padding-top: 7px;
 }
 
-.shell-root--compact .ui-card-banner {
+.shell-root .ui-card-banner {
 	height: var(--card-banner-height-compact);
 }
 
-.shell-root--compact .ui-card-banner-emblem {
+.shell-root .ui-card-banner-emblem {
 	height: 42px;
 	width: 42px;
 }

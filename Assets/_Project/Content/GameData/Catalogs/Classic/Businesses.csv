@@ -1,4 +1,4 @@
-id,nameKey,setupCostMinor,grossMonthlyMinor,upkeepMonthlyMinor,requiredRankId,maxLevel,upgradeBaseCostMinor,incomeGrowthBpsPerLevel,maxNetReturnBps
+id,nameKey,setupCostMinor,grossPerMinuteMinor,upkeepPerMinuteMinor,requiredRankId,maxLevel,upgradeBaseCostMinor,incomeGrowthBpsPerLevel,maxNetReturnBps
 classic.business.01,classic.business.01.name,100000,8000,3000,classic.rank.02,5,10000,1000,700
 classic.business.02,classic.business.02.name,300000,24000,9000,classic.rank.03,5,30000,1000,700
 classic.business.03,classic.business.03.name,800000,64000,24000,classic.rank.04,5,80000,1000,700

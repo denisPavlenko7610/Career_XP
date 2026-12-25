@@ -26,6 +26,7 @@ namespace CareerXP.Tests
 			ILocalizationService localization = scopes[0].Container.Resolve<ILocalizationService>();
 			yield return localization.SetLocaleAsync("en");
 			yield return null;
+			scopes[0].Container.Resolve<ActivityRunner>().Speed = 100000d;
 		}
 
 		private static IEnumerator WaitForCatalog(ClassicCatalogProvider catalogProvider)
@@ -242,11 +243,12 @@ namespace CareerXP.Tests
 			session.ReplaceState(new GameSessionState(state, 17, 1));
 			SessionShellScreen shell = Object.FindObjectsByType<SessionShellScreen>()[0];
 			SessionShellView view = shell.View;
+			shell.Menu.Hide();
 			string profileTabId = view.CurrentTabId;
 			VisualElement root = shell.GetComponent<UIDocument>().rootVisualElement;
 			Button foodButton = root.Q<Button>(ProfilePanelView.QuickFoodButtonName);
 			PerformActionCommand submitted = default;
-			view.ActionSubmitted += command => submitted = command;
+			view.Commands.ActionSubmitted += command => submitted = command;
 
 			Assert.IsNotNull(foodButton);
 			Assert.IsTrue(foodButton.enabledSelf);

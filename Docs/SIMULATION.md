@@ -7,7 +7,15 @@ Clock, command order and formulas for stage A. Numbers are initial design values
 
 - One shared game clock counts whole minutes. Start: day 1, 08:00. A day has 24 hours, a month has a fixed number of days
   defined in the GDD when the bank is built (A10).
-- Needs, work, study and business all read this clock. Nothing waits for real time and nothing runs while the game is closed.
+- Needs, work and study all read this clock. Nothing runs while the game is closed.
+- Business income does not use this clock. It drips once per real second while the game is open; the menu, an ad and a
+  suspended app pause it. `BusinessIncomeTicker` in Presentation measures the time and passes milliseconds to
+  `BusinessIncomeCommandHandler`. `BusinessIncomeState` keeps the exact remainder, so frame rate and saves do not change the
+  total. The journal gets one income and one expense entry per 5 minutes of accrual; the save is written once per minute.
+- An action that takes game time first fills a progress bar for `1.5 + 1.5 * sqrt(game hours)` real seconds (GDD section 02).
+  `ActivityRunner` in Presentation owns that wait; the command runs when the bar is full. Gameplay and Application never
+  read real time, so the clock jumps by the whole duration at that moment. Purchases, transfers and promotions have no bar.
+- An unfinished bar is not saved. A new, loaded or cleared session cancels it without any cost.
 - Durations are never negative. A command that would advance time by less than zero is rejected.
 - Long commands advance through the next hour, day, month boundary or saved rent due minute in chronological order.
   Each boundary is processed once; bank interest is credited when each month closes, rent is charged at its saved due
@@ -23,7 +31,7 @@ Every player action is a command handled by Application in this order:
 3. Advance time in slices and process periodic boundary events as they are reached, including interest at month close,
    scheduled rent payments and monthly property/transport maintenance.
 4. Apply the result (XP, money, needs, items).
-5. Process any remaining overdue obligations (rent, periodic income and costs).
+5. Process any remaining overdue obligations (rent and periodic costs).
 6. Save.
 
 A failure at any step leaves no partial purchase: the reserved cost is released and the state is unchanged. A repeated

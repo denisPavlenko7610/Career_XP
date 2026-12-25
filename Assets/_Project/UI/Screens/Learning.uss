@@ -69,7 +69,7 @@
 	width: 100%;
 }
 
-.shell-root--compact .learning-education-card {
+.shell-root .learning-education-card {
 	flex-basis: 100%;
 	min-height: 260px;
 	margin-right: 0;
@@ -95,12 +95,6 @@
 	background-color: var(--color-surface);
 	justify-content: flex-end;
 	padding: var(--space-4);
-}
-
-.shell-root--wide .learning-education-card.ui-card--bannered {
-	width: 23.5%;
-	min-width: 220px;
-	margin-right: 1%;
 }
 
 .shell-root .learning-education-card.ui-card--bannered > .ui-card-banner {
@@ -140,6 +134,6 @@
 	background-color: rgba(20, 28, 54, 0.2);
 }
 
-.shell-root--compact .learning-education-card.ui-card--bannered > .ui-card-banner > .ui-card-banner-emblem {
+.shell-root .learning-education-card.ui-card--bannered > .ui-card-banner > .ui-card-banner-emblem {
 	background-color: rgba(20, 28, 54, 0.76);
 }

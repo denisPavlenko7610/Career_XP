@@ -17,6 +17,14 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() => new BankTransferCommandHandler(null));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
 		public void TryParsePositiveCents_AcceptsPositiveAsciiDigits()
 		{
 			bool parsed = Money.TryParsePositiveCents("0007", out Money amount);

@@ -21,8 +21,7 @@ namespace CareerXP
 				_catalog.Actions,
 				_catalog.Rest,
 				_catalog.Housing,
-				_catalog.Transports,
-				_catalog.Businesses);
+				_catalog.Transports);
 			List<FoodRestOptionProjection> food = new List<FoodRestOptionProjection>(_catalog.Food.Count);
 			List<FoodRestOptionProjection> rest = new List<FoodRestOptionProjection>(_catalog.Rest.Count);
 

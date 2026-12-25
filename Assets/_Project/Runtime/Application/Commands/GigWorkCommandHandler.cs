@@ -12,7 +12,6 @@ namespace CareerXP
 		private readonly ContentCatalog<CareerRankDefinition> _ranks;
 		private readonly ContentCatalog<TransportDefinition> _transports;
 		private readonly ContentCatalog<HousingDefinition> _housing;
-		private readonly ContentCatalog<BusinessDefinition> _businesses;
 		private readonly OperationLedger _ledger;
 
 		public GigWorkCommandHandler(
@@ -21,15 +20,13 @@ namespace CareerXP
 			ContentCatalog<CareerRankDefinition> ranks,
 			OperationLedger ledger = null,
 			ContentCatalog<TransportDefinition> transports = null,
-			ContentCatalog<HousingDefinition> housing = null,
-			ContentCatalog<BusinessDefinition> businesses = null)
+			ContentCatalog<HousingDefinition> housing = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_gigs = gigs ?? throw new ArgumentNullException(nameof(gigs));
 			_ranks = ranks ?? throw new ArgumentNullException(nameof(ranks));
 			_transports = transports;
 			_housing = housing;
-			_businesses = businesses;
 			_ledger = ledger ?? new OperationLedger(_state);
 		}
 
@@ -129,8 +126,7 @@ namespace CareerXP
 					_state.Clock.Calendar,
 					out scheduledWalletDeltaMinor,
 					housingCatalog: _housing,
-					transportCatalog: _transports,
-					businessCatalog: _businesses);
+					transportCatalog: _transports);
 				_state.Restore(outcome);
 			}
 			catch

@@ -123,6 +123,14 @@ namespace CareerXP.Presentation
 			RefreshLocalizedText();
 		}
 
+		public void ShowBalance(long moneyMinor)
+		{
+			if (_projection != null)
+			{
+				_total.text = FormatMoney(checked(moneyMinor + _projection.Bank.DepositBalance.Cents), GetCulture(_locale));
+			}
+		}
+
 		public void RefreshLocalizedText()
 		{
 			for (int index = 0; index < TabKeys.Length; index++)
@@ -176,7 +184,9 @@ namespace CareerXP.Presentation
 
 			BusinessProjection business = _projection.Business;
 			_business.Show(
-				business == null ? string.Empty : FormatMoney(business.OwnedNetMonthlyMinor, culture),
+				business == null
+					? string.Empty
+					: _localization.Get("room.per_minute", FormatMoney(business.OwnedNetPerMinuteMinor, culture)),
 				business == null
 					? string.Empty
 					: _localization.Get("finance.overview.owned", business.OwnedCount.ToString("N0", culture)));

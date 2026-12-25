@@ -16,6 +16,8 @@ namespace CareerXP.Tests
 		private const int MinimumSatietyForWork = 30;
 		private const long StrategySeed = 20261219L;
 		private const int GigStrategyWorkCommandCount = 20;
+		private const double DefaultSecondsPerCommand = 12d;
+		private const double GigCommandShare = 0.7d;
 
 		private enum SimulationStrategy
 		{
@@ -28,11 +30,35 @@ namespace CareerXP.Tests
 		{
 			private readonly HashSet<string> _incomeOperationIds = new HashSet<string>(StringComparer.Ordinal);
 			private readonly Dictionary<string, long> _milestoneMinutes = new Dictionary<string, long>(StringComparer.Ordinal);
+			private readonly Dictionary<string, double> _milestoneSeconds = new Dictionary<string, double>(StringComparer.Ordinal);
 			private readonly long _startingMinute;
+			private readonly double _secondsPerCommand;
+			private readonly BusinessIncomeCommandHandler _businessIncome;
+			private double _pendingSeconds;
 
-			public RunMetrics(long startingMinute)
+			public RunMetrics(long startingMinute, double secondsPerCommand = DefaultSecondsPerCommand, BusinessIncomeCommandHandler businessIncome = null)
 			{
 				_startingMinute = startingMinute;
+				_secondsPerCommand = secondsPerCommand;
+				_businessIncome = businessIncome;
+			}
+
+			public double RealSeconds { get; private set; }
+
+			public double SecondsPerCommand
+			{
+				get { return _secondsPerCommand; }
+			}
+
+			public void ApplyBusinessIncome()
+			{
+				int milliseconds = (int)Math.Round(_pendingSeconds * 1000d);
+				_pendingSeconds = 0d;
+
+				if (_businessIncome != null)
+				{
+					_businessIncome.Advance(milliseconds);
+				}
 			}
 
 			public long IncomeMinor { get; private set; }
@@ -51,6 +77,7 @@ namespace CareerXP.Tests
 				}
 
 				_milestoneMinutes.Add(milestone, state.Clock.TotalMinutes - _startingMinute);
+				_milestoneSeconds.Add(milestone, RealSeconds);
 			}
 
 			public string DescribeMilestones()
@@ -62,7 +89,7 @@ namespace CareerXP.Tests
 				{
 					if (_milestoneMinutes.TryGetValue(milestoneNames[index], out long elapsedMinutes))
 					{
-						descriptions.Add(string.Format(CultureInfo.InvariantCulture, "{0}_minutes={1}", milestoneNames[index], elapsedMinutes));
+						descriptions.Add(string.Format(CultureInfo.InvariantCulture, "{0}_minutes={1}/real={2:F1}", milestoneNames[index], elapsedMinutes, _milestoneSeconds[milestoneNames[index]] / 60d));
 					}
 					else
 					{
@@ -75,6 +102,8 @@ namespace CareerXP.Tests
 
 			public void Observe(GameState state)
 			{
+				RealSeconds += _secondsPerCommand;
+				_pendingSeconds += _secondsPerCommand;
 				IReadOnlyList<FinancialTransactionSnapshot> entries = state.FinancialJournal.Capture().Entries;
 
 				for (int index = 0; index < entries.Count; index++)
@@ -154,29 +183,25 @@ namespace CareerXP.Tests
 					presets: catalog.Presets,
 					rest: catalog.Rest,
 					housing: catalog.Housing,
-					transports: catalog.Transports,
-					businesses: catalog.Businesses);
+					transports: catalog.Transports);
 				GigWorkCommandHandler gigHandler = new GigWorkCommandHandler(
 					state,
 					catalog.Gigs,
 					catalog.Ranks,
 					transports: catalog.Transports,
-					housing: catalog.Housing,
-					businesses: catalog.Businesses);
+					housing: catalog.Housing);
 				CoursePurchaseCommandHandler coursePurchaseHandler = new CoursePurchaseCommandHandler(state, catalog.Courses);
 				CourseStudyCommandHandler courseStudyHandler = new CourseStudyCommandHandler(
 					state,
 					catalog.Courses,
 					housing: catalog.Housing,
-					transports: catalog.Transports,
-					businesses: catalog.Businesses);
+					transports: catalog.Transports);
 				ActionQueryService actionQuery = new ActionQueryService(
 					state,
 					catalog.Actions,
 					catalog.Rest,
 					catalog.Housing,
-					catalog.Transports,
-					catalog.Businesses);
+					catalog.Transports);
 				AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
 				ContentId courseId = ContentId.Create("classic.course.basics");
 
@@ -252,8 +277,14 @@ namespace CareerXP.Tests
 		[Test, Explicit("Long late-game balance probe using the real command handlers")]
 		public async Task LateGame_RealCommandsReachCorporationWithoutInjectedFunds()
 		{
-			string report = await RunCareerPath(true, StrategySeed);
-			Assert.Pass(report);
+			List<string> reports = new List<string>();
+
+			foreach (double secondsPerCommand in new[] { 8d, DefaultSecondsPerCommand, 16d })
+			{
+				reports.Add(await RunCareerPath(true, StrategySeed, secondsPerCommand));
+			}
+
+			Assert.Pass(string.Join(Environment.NewLine, reports));
 		}
 
 		[Test, Explicit("Long headless strategy simulation using the real command handlers")]
@@ -296,7 +327,7 @@ namespace CareerXP.Tests
 			}
 		}
 
-		private static async Task<string> RunCareerPath(bool includeLateGame, long seed)
+		private static async Task<string> RunCareerPath(bool includeLateGame, long seed, double secondsPerCommand = DefaultSecondsPerCommand)
 		{
 			GameDataTextSource source = new GameDataTextSource();
 			ClassicCatalogProvider catalogProvider = new ClassicCatalogProvider(source);
@@ -305,7 +336,10 @@ namespace CareerXP.Tests
 			ClassicCatalog catalog = catalogProvider.Catalog;
 			GameState state = session.State;
 			long startingMinute = state.Clock.TotalMinutes;
-			RunMetrics metrics = new RunMetrics(startingMinute);
+			RunMetrics metrics = new RunMetrics(
+				startingMinute,
+				secondsPerCommand,
+				new BusinessIncomeCommandHandler(state, catalog.Businesses));
 
 			ActionCommandHandler actionHandler = new ActionCommandHandler(
 				state,
@@ -313,15 +347,13 @@ namespace CareerXP.Tests
 				presets: catalog.Presets,
 				rest: catalog.Rest,
 				housing: catalog.Housing,
-				transports: catalog.Transports,
-				businesses: catalog.Businesses);
+				transports: catalog.Transports);
 			GigWorkCommandHandler gigHandler = new GigWorkCommandHandler(
 				state,
 				catalog.Gigs,
 				catalog.Ranks,
 				transports: catalog.Transports,
-				housing: catalog.Housing,
-				businesses: catalog.Businesses);
+				housing: catalog.Housing);
 			CoursePurchaseCommandHandler coursePurchaseHandler = new CoursePurchaseCommandHandler(state, catalog.Courses);
 			CourseStudyCommandHandler courseStudyHandler = new CourseStudyCommandHandler(state, catalog.Courses);
 			PcEquipmentTradeCommandHandler equipmentTradeHandler = new PcEquipmentTradeCommandHandler(state, catalog.Equipment);
@@ -329,6 +361,7 @@ namespace CareerXP.Tests
 			TournamentPlayCommandHandler tournamentHandler = new TournamentPlayCommandHandler(state, catalog.Tournaments, catalog.QuizQuestions);
 			PromotionCommandHandler promotionHandler = new PromotionCommandHandler(state, catalog.Ranks);
 			BusinessPurchaseCommandHandler businessPurchaseHandler = new BusinessPurchaseCommandHandler(state, catalog.Businesses, catalog.Ranks);
+			BusinessUpgradeCommandHandler businessUpgradeHandler = new BusinessUpgradeCommandHandler(state, catalog.Businesses);
 
 			Assert.AreEqual("classic.rank.01", state.Career.CurrentRankId.Value);
 
@@ -437,6 +470,11 @@ namespace CareerXP.Tests
 					PurchaseBusiness(targetRank.Rank - 1, state, catalog, gigHandler, actionHandler, businessPurchaseHandler, metrics);
 				}
 
+				if (includeLateGame && targetRank.Rank >= 5)
+				{
+					InvestInBusinesses(state, catalog, businessPurchaseHandler, businessUpgradeHandler, metrics);
+				}
+
 				if (targetRank.Rank == 3)
 				{
 					EnsureSoftwareOwned(
@@ -483,7 +521,14 @@ namespace CareerXP.Tests
 			if (includeLateGame)
 			{
 				OpenCorporationCommandHandler corporationHandler = new OpenCorporationCommandHandler(state, catalog.CorporationRequirements);
-				EarnMoneyUntil(state, catalog, gigHandler, actionHandler, catalog.CorporationRequirements.MinimumCapitalMinor, metrics);
+
+				while (state.Character.MoneyMinor < catalog.CorporationRequirements.MinimumCapitalMinor)
+				{
+					Assert.Less(state.Log.TotalRecorded, MaximumWorkCommandCount, "The corporation capital took too many commands");
+					InvestInBusinesses(state, catalog, businessPurchaseHandler, businessUpgradeHandler, metrics);
+					PerformBestAvailableGig(state, catalog, gigHandler, actionHandler, true, metrics);
+				}
+
 				CommandResult corporationResult = corporationHandler.Handle(new OpenCorporationCommand(Guid.NewGuid()));
 				metrics.Observe(state);
 
@@ -501,7 +546,7 @@ namespace CareerXP.Tests
 
 			return string.Format(
 				CultureInfo.InvariantCulture,
-				"Strategy report: seed={0}; strategy={1}; elapsedGameMinutes={2}; commandCount={3}; cumulativeIncomeMinor={4}; availableCapitalMinor={5}; ownedBusinesses={6}; deadEnds={7}; milestones={8}",
+				"Strategy report: seed={0}; strategy={1}; elapsedGameMinutes={2}; commandCount={3}; cumulativeIncomeMinor={4}; availableCapitalMinor={5}; ownedBusinesses={6}; deadEnds={7}; milestones={8}; secondsPerCommand={9}; realMinutes={10:F1}",
 				seed,
 				includeLateGame ? "business_investment" : "career_progression",
 				elapsedMinutes,
@@ -510,7 +555,9 @@ namespace CareerXP.Tests
 				availableCapitalMinor,
 				state.Businesses.OwnedBusinesses.Count,
 				metrics.DeadEndCount,
-				metrics.DescribeMilestones());
+				metrics.DescribeMilestones(),
+				secondsPerCommand,
+				metrics.RealSeconds / 60d);
 		}
 
 		private static async Task<string> RunGigIncomeStrategy(long seed)
@@ -529,15 +576,13 @@ namespace CareerXP.Tests
 				presets: catalog.Presets,
 				rest: catalog.Rest,
 				housing: catalog.Housing,
-				transports: catalog.Transports,
-				businesses: catalog.Businesses);
+				transports: catalog.Transports);
 			GigWorkCommandHandler gigHandler = new GigWorkCommandHandler(
 				state,
 				catalog.Gigs,
 				catalog.Ranks,
 				transports: catalog.Transports,
-				housing: catalog.Housing,
-				businesses: catalog.Businesses);
+				housing: catalog.Housing);
 
 			int completedGigCommands = 0;
 
@@ -811,6 +856,8 @@ namespace CareerXP.Tests
 
 		private static void PrepareNeeds(GameState state, ClassicCatalog catalog, ActionCommandHandler actionHandler, int minimumEnergy, RunMetrics metrics)
 		{
+			metrics.ApplyBusinessIncome();
+
 			while (state.Character.Energy < minimumEnergy)
 			{
 				PerformAction(actionHandler, catalog, "classic.rest.2", state, metrics);
@@ -830,8 +877,7 @@ namespace CareerXP.Tests
 				catalog.Actions,
 				catalog.Rest,
 				catalog.Housing,
-				catalog.Transports,
-				catalog.Businesses);
+				catalog.Transports);
 			int effectiveDurationMinutes = action.DurationMinutes;
 			bool foundEffectiveAction = false;
 
@@ -990,6 +1036,57 @@ namespace CareerXP.Tests
 			if (state.Businesses.OwnedBusinesses.Count == 1)
 			{
 				metrics.RecordMilestone("first_business", state);
+			}
+		}
+
+		private static void InvestInBusinesses(
+			GameState state,
+			ClassicCatalog catalog,
+			BusinessPurchaseCommandHandler purchaseHandler,
+			BusinessUpgradeCommandHandler upgradeHandler,
+			RunMetrics metrics)
+		{
+			long targetMinor = catalog.CorporationRequirements.MinimumCapitalMinor;
+			GigDefinition gig = FindBestAvailableGig(state, catalog, true);
+			double gigPerMinuteMinor = gig.RewardMinor * 60d / metrics.SecondsPerCommand * GigCommandShare;
+
+			while (true)
+			{
+				BusinessProjection projection = new BusinessProjectionQueryService(state, catalog.Businesses, catalog.Ranks).GetProjection();
+				double currentRate = projection.OwnedNetPerMinuteMinor + gigPerMinuteMinor;
+				double bestMinutes = (targetMinor - state.Character.MoneyMinor) / currentRate;
+				BusinessOptionProjection selected = null;
+
+				foreach (BusinessOptionProjection option in projection.Businesses)
+				{
+					if (!option.CanPurchase && !option.CanUpgrade)
+					{
+						continue;
+					}
+
+					long costMinor = option.IsOwnedByPlayer ? option.NextUpgradeCostMinor : option.Definition.SetupCostMinor;
+					option.Definition.GetAmountsPerMinute(option.CurrentLevel + 1, out long grossMinor, out long upkeepMinor);
+					long gainMinor = grossMinor - upkeepMinor - (option.IsOwnedByPlayer ? option.NetPerMinuteMinor : 0);
+					double minutes = (targetMinor - state.Character.MoneyMinor + costMinor) / (currentRate + gainMinor);
+
+					if (minutes < bestMinutes)
+					{
+						bestMinutes = minutes;
+						selected = option;
+					}
+				}
+
+				if (selected == null)
+				{
+					return;
+				}
+
+				CommandResult result = selected.IsOwnedByPlayer
+					? upgradeHandler.Handle(new UpgradeBusinessCommand(selected.Definition.Id, Guid.NewGuid()))
+					: purchaseHandler.Handle(new PurchaseBusinessCommand(selected.Definition.Id, Guid.NewGuid()));
+				metrics.Observe(state);
+
+				Assert.IsTrue(result.Succeeded, result.ToString());
 			}
 		}
 

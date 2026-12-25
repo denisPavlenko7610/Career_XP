@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Career XP is a 2D, UI-driven career and economy simulator (Programmer Simulator, later Life Simulator) for Android, Web
-and Windows / Microsoft Store. Unity 7000.0.0b2, URP 2D, UI Toolkit, RD.DependencyInjection. No 3D world, no mandatory server.
+Career XP is a 2D, UI-driven career and economy simulator of a computer specialist for Android phones and tablets, portrait only
+(Web and Windows are postponed, see `Docs/Tasks.md`). The hero has one profession; eras cover computer history from 1970 to the far future. Unity 7000.0.0b2, URP 2D, UI Toolkit, RD.DependencyInjection. No 3D world, no mandatory server.
 Localization: EN, UK, RU.
 
 ## Language
@@ -55,8 +55,12 @@ Localization: EN, UK, RU.
 
 ## Simulation rules
 
-- One shared game clock in whole minutes drives needs, work, study and business. A day has 24 hours; never wait for
-  real time.
+- One shared game clock in whole minutes drives needs, work and study. A day has 24 hours. Gameplay
+  and Application never read real time.
+- Business income is the only thing that runs in real time: it drips while the game is open and not paused by the menu or an ad.
+  `BusinessIncomeTicker` in Presentation passes elapsed milliseconds to `BusinessIncomeCommandHandler` (GDD section 06).
+- An action that takes game time (work, side job, study, food, rest) fills a progress bar for a few real seconds and gives its
+  result at the end (GDD section 02, `ActivityRunner` in Presentation). Purchases, transfers and promotions are instant.
 - A command runs in this order: check requirements, reserve the cost, advance time to the next event or period
   boundary, apply the result, process overdue obligations, save. A failure leaves no partial purchase.
 - Money is stored as integer cents. XP and rewards are calculated in one place. Durations are never negative.
@@ -74,22 +78,22 @@ Localization: EN, UK, RU.
 
 ## UnityTemplates
 
-- Reusable modules are linked from `../UnityTemplates` with directory junctions. The selection is `UnityTemplates.txt`.
-  After changing it, close Unity and run `../UnityTemplates/Tools/Link-UnityTemplates.ps1` from this folder.
+- Reusable modules are local packages from `../UnityTemplates`: `com.rd.templates.*` entries in `Packages/manifest.json`.
+  Add one with `../UnityTemplates/Tools/Templates.ps1 install -Project <game> -Packages <names> -Source Local -Apply`.
+  Do not edit package files from this project unless you intend to change the shared library for every game.
 - Linked folders are the source checkout itself and stay out of Git. Never edit them from here unless you mean to change
   the shared library, and never also install the same module through the Package Manager.
 - Before writing any reusable code (parsing, saves, settings, audio, input, navigation, toasts, timers, localization,
   startup and so on), check [Docs/UNITYTEMPLATES_CATALOG.md](Docs/UNITYTEMPLATES_CATALOG.md) (linked status) and the full
   `../UnityTemplates/Assets/UnityTemplates/Documentation/ModulesCatalog.md`, then the module README, for an existing module. Reuse or adapt it, and write own code only when no module fits (record why in
   [Docs/UNITYTEMPLATES_AUDIT.md](Docs/UNITYTEMPLATES_AUDIT.md)). Linked modules never enter Gameplay or Application.
-- Read the module README before using a module. See [Assets/UnityTemplates/AGENTS.md](Assets/UnityTemplates/AGENTS.md).
+- Read the module README before using a module. Gameplay and Application code never reference these assemblies.
 
 ## Testing
 
 - Pure C# rules get EditMode tests. See [Assets/_Project/Tests/AGENTS.md](Assets/_Project/Tests/AGENTS.md).
-- During development, check compilation on the active Editor/target. Defer the full Android/Web/Windows compile/build matrix
-  until the end of development; run earlier platform-specific checks only when a change directly affects that platform or
-  an active blocker requires it.
+- During development, check compilation on the active Editor/target. Defer the full Android build
+  check until the end of development; run it earlier only when a change directly affects the platform or an active blocker requires it.
 - Re-run the balance probe after changing any price, threshold or formula and compare against GDD section 07.
 - Definition of done: the project compiles, tests pass, the log has no new errors, UI is localized, saves load or
   migrate, data validates and new dependencies are documented.
@@ -113,6 +117,51 @@ Localization: EN, UK, RU.
 - First search the project for existing assets and use suitable ones. Only if none fits should you download free assets
   that match the project's needs and visual direction; verify from the authoritative source that the license permits
   commercial use, and retain required attribution and license records.
+
+## Fix what you notice
+
+- While working on code, if you notice something else worth fixing and you are certain the fix is correct, fix it along the way.
+  This is an exception to the rules that limit a change to the requested scope.
+- If you are not certain, leave the code as is and mention it in the reply.
+- Keep the user's uncommitted work intact, and list every extra fix in the reply.
+
+## Your own additions
+
+- When you want to add something that was not asked for, either propose it, or just add it if you are confident the user would agree.
+- End the reply with what you added on your own and why.
+
+## Test scope and order
+
+- Match the test run to the change. Do not run every test after a small edit. Where this file says tests must pass, it means the
+  tests of the scope chosen here.
+- Choose the widest scope that any changed file hits:
+  - None: documentation and task-list edits only.
+  - Module: a change inside one module or feature that keeps its public contract: its own tests (EditMode, plus PlayMode when runtime or
+    scene behaviour changed).
+  - Dependents: a changed public contract or shared code: that module and every test assembly that depends on it, found through asmdef
+    references.
+  - Full: shared foundation or bootstrap code, asmdefs, packages, Unity version or project settings, save formats or migrations, mass
+    moves or large refactoring, a release or store build, or an owner request.
+- Run in priority order and stop at the first failure: compilation and console; tests that cover the changed behaviour; the rest of the
+  affected EditMode tests; affected PlayMode tests; then slow, performance, `Explicit` and player-build checks, only when the change
+  concerns them or for a release.
+- Narrow a run with `unity command test run --filter <name> --filter-type TestName|Assembly|Category` (PlayMode adds
+  `--mode playmode --async-tests true`). One filter per run.
+- After a fix rerun the failed tests first, then the chosen scope once. Do not rerun a passed scope when nothing it covers has changed.
+- When the dependents are unclear, go one scope wider. Report the scope that was run and what was not.
+- Gameplay and Application changes usually need only the matching EditMode classes; UI and Presentation changes add the PlayMode tests of the affected screen.
+- A shared UnityTemplates module edited from this project also needs that module's tests.
+
+## Task priority
+
+- Every open task carries one priority: `Critical`, `High`, `Medium` or `Low`. Add it in the same edit that adds a task, right after the
+  difficulty label: ``- [ ] `Sonnet / Sol` `High` Task text``.
+- `Critical`: broken build or tests, data or save loss, a crash, a security leak or a release blocker. `High`: a broken or missing core
+  feature needed for the next release. `Medium`: a normal feature or quality improvement. `Low`: cosmetics, cleanup and ideas.
+- Take the highest-priority open, unblocked task with your own difficulty label; list order decides only between equal priorities.
+  An unblocked `Critical` task goes first, ahead of the current queue. A task named by the owner still wins.
+- Priority never overrides dependencies or gates. When a `Critical` task is blocked, take its open blocker first if your label allows it.
+- An older open task without a priority gets one when the queue is next read for work.
 
 ## Task difficulty labels
 
@@ -152,7 +201,6 @@ Localization: EN, UK, RU.
 | `Assets/_Project/UI` | [AGENTS.md](Assets/_Project/UI/AGENTS.md) |
 | `Assets/_Project/Editor` | [AGENTS.md](Assets/_Project/Editor/AGENTS.md) |
 | `Assets/_Project/Tests` | [AGENTS.md](Assets/_Project/Tests/AGENTS.md) |
-| `Assets/UnityTemplates` | [AGENTS.md](Assets/UnityTemplates/AGENTS.md) |
 
 ## Partial types
 
@@ -161,3 +209,4 @@ Localization: EN, UK, RU.
 ## No side branches
 
 - Commit directly to `master`. Do not create feature or task branches unless the user asks for one.
+- Do not create git worktrees either, unless the user asks for one.

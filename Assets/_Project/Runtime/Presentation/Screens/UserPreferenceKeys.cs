@@ -7,6 +7,7 @@ namespace CareerXP.Presentation
 		public static readonly SettingKey<string> Locale = SettingKey.String("language", "en", NormalizeLocale);
 		public static readonly SettingKey<float> AudioVolume = SettingKey.Float("audio.volume", 1f, NormalizeVolume);
 		public static readonly SettingKey<bool> VibrationEnabled = SettingKey.Bool("haptics.vibration-enabled", true);
+		public static readonly SettingKey<bool> AnimationsEnabled = SettingKey.Bool("motion.animations-enabled", true);
 
 		private static string NormalizeLocale(string locale)
 		{

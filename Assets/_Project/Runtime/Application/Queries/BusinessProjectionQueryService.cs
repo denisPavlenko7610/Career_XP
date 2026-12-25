@@ -24,8 +24,8 @@ namespace CareerXP
 			CareerRankDefinition currentRank = _ranks.Get(_state.Career.CurrentRankId);
 			BusinessSnapshot ownershipSnapshot = _state.Businesses.Capture();
 			long walletMinor = _state.Character.Wallet.Balance.Cents;
-			long ownedGrossMonthlyMinor = 0;
-			long ownedUpkeepMonthlyMinor = 0;
+			long ownedGrossPerMinuteMinor = 0;
+			long ownedUpkeepPerMinuteMinor = 0;
 			int ownedCount = 0;
 			List<BusinessOptionProjection> options = new List<BusinessOptionProjection>(_businesses.Count);
 
@@ -41,14 +41,14 @@ namespace CareerXP
 				bool isUnavailable = hasOwnership && !isOwnedByPlayer;
 				int currentLevel = isOwnedByPlayer ? ownership.Level : 0;
 				int forecastLevel = isOwnedByPlayer ? currentLevel : 1;
-				definition.GetMonthlyAmounts(forecastLevel, out long grossMonthlyMinor, out long upkeepMonthlyMinor);
+				definition.GetAmountsPerMinute(forecastLevel, out long grossPerMinuteMinor, out long upkeepPerMinuteMinor);
 				long investmentMinor = definition.SetupCostMinor;
 				long nextUpgradeCostMinor = 0;
 
 				if (isOwnedByPlayer)
 				{
-					ownedGrossMonthlyMinor = checked(ownedGrossMonthlyMinor + grossMonthlyMinor);
-					ownedUpkeepMonthlyMinor = checked(ownedUpkeepMonthlyMinor + upkeepMonthlyMinor);
+					ownedGrossPerMinuteMinor = checked(ownedGrossPerMinuteMinor + grossPerMinuteMinor);
+					ownedUpkeepPerMinuteMinor = checked(ownedUpkeepPerMinuteMinor + upkeepPerMinuteMinor);
 					ownedCount = checked(ownedCount + 1);
 
 					for (int targetLevel = 2; targetLevel <= currentLevel; targetLevel++)
@@ -69,7 +69,7 @@ namespace CareerXP
 				bool canUpgrade = isOwnedByPlayer
 					&& currentLevel < definition.MaxLevel
 					&& walletMinor >= nextUpgradeCostMinor;
-				long paybackMonths = CalculatePaybackMonths(investmentMinor, grossMonthlyMinor - upkeepMonthlyMinor);
+				long paybackMinutes = CalculatePaybackMinutes(investmentMinor, grossPerMinuteMinor - upkeepPerMinuteMinor);
 
 				options.Add(new BusinessOptionProjection(
 					definition,
@@ -82,33 +82,33 @@ namespace CareerXP
 					rankRequirementMet,
 					canPurchase,
 					canUpgrade,
-					grossMonthlyMinor,
-					upkeepMonthlyMinor,
+					grossPerMinuteMinor,
+					upkeepPerMinuteMinor,
 					investmentMinor,
 					nextUpgradeCostMinor,
-					paybackMonths));
+					paybackMinutes));
 			}
 
 			return new BusinessProjection(
 				currentRank.NameKey,
 				currentRank.Rank,
 				ownedCount,
-				ownedGrossMonthlyMinor,
-				ownedUpkeepMonthlyMinor,
+				ownedGrossPerMinuteMinor,
+				ownedUpkeepPerMinuteMinor,
 				options);
 		}
 
-		private static long CalculatePaybackMonths(long investmentMinor, long netMonthlyMinor)
+		private static long CalculatePaybackMinutes(long investmentMinor, long netPerMinuteMinor)
 		{
-			if (investmentMinor == 0 || netMonthlyMinor <= 0)
+			if (investmentMinor == 0 || netPerMinuteMinor <= 0)
 			{
 				return 0;
 			}
 
-			long wholeMonths = investmentMinor / netMonthlyMinor;
-			long remainingMinor = investmentMinor % netMonthlyMinor;
+			long wholeMinutes = investmentMinor / netPerMinuteMinor;
+			long remainingMinor = investmentMinor % netPerMinuteMinor;
 
-			return remainingMinor == 0 ? wholeMonths : checked(wholeMonths + 1);
+			return remainingMinor == 0 ? wholeMinutes : checked(wholeMinutes + 1);
 		}
 	}
 }

@@ -73,6 +73,8 @@ namespace CareerXP
 
 		public AdRewardState AdRewards { get; } = new AdRewardState();
 
+		public BusinessIncomeState BusinessIncome { get; } = new BusinessIncomeState();
+
 		public PcEquipmentState Equipment
 		{
 			get { return _equipment; }

@@ -34,6 +34,7 @@ namespace CareerXP.Bootstrap
 			builder.Register<SessionTransportTradeCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionTransportTradeCommandHandlerProvider>();
 			builder.Register<SessionBusinessPurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionBusinessPurchaseCommandHandlerProvider>();
 			builder.Register<SessionBusinessUpgradeCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionBusinessUpgradeCommandHandlerProvider>();
+			builder.Register<SessionBusinessIncomeCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionBusinessIncomeCommandHandlerProvider>();
 			builder.Register<SessionCorporationCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionCorporationCommandHandlerProvider>();
 			builder.Register<SessionTournamentPlayCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionTournamentPlayCommandHandlerProvider>();
 			builder.Register<SessionBankTransferCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionBankTransferCommandHandlerProvider>();
@@ -43,6 +44,12 @@ namespace CareerXP.Bootstrap
 			builder.Register<AutoSaveCommandService>(Lifetime.Scoped);
 			builder.RegisterFactory<NotificationCenter>(resolver => new NotificationCenter(), Lifetime.Scoped);
 			builder.Register<ActionCommandFeedbackService>(Lifetime.Scoped);
+			builder.Register<ActivityRunner>(Lifetime.Scoped);
+			builder.Register<SessionActivityGate>(Lifetime.Scoped);
+			builder.Register<SessionCommandRunner>(Lifetime.Scoped);
+			builder.Register<SessionActivityCommandController>(Lifetime.Scoped);
+			builder.Register<SessionTradeCommandController>(Lifetime.Scoped);
+			builder.Register<BusinessIncomeTicker>(Lifetime.Scoped);
 			builder.Register<GameSessionLifecycleService>(Lifetime.Scoped);
 			builder.Register<ScreenNavigatorFactory>(Lifetime.Singleton).As<IScreenNavigatorFactory>();
 		}

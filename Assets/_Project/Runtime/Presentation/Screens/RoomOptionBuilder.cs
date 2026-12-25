@@ -74,11 +74,7 @@ namespace CareerXP.Presentation
 				HousingDefinition definition = option.Definition;
 				bool isPurchase = definition.OwnershipType == HousingOwnershipType.Purchase && !option.IsOwned;
 				bool isAvailable = !option.IsActive && (isPurchase ? option.CanPurchase : option.CanActivate);
-				string actionKey = isPurchase
-					? "room.buy"
-					: definition.OwnershipType == HousingOwnershipType.Rental
-						? "finance.property.action.move_in"
-						: "finance.property.action.activate";
+				string actionKey = isPurchase ? null : "finance.property.action.move_in";
 				options.Add(new RoomOption(
 					definition.Id,
 					RoomOptionKind.Housing,
@@ -109,8 +105,7 @@ namespace CareerXP.Presentation
 						0,
 						0,
 						true,
-						RequirementFailure.None,
-						actionKey: "room.sell"));
+						RequirementFailure.None));
 				}
 			}
 
@@ -150,8 +145,7 @@ namespace CareerXP.Presentation
 						true,
 						RequirementFailure.None,
 						monthlyMinor: -definition.MaintenanceMinorMonthly,
-						effectBps: definition.TravelTimeReductionBps,
-						actionKey: "room.sell"));
+						effectBps: definition.TravelTimeReductionBps));
 
 					continue;
 				}
@@ -173,8 +167,7 @@ namespace CareerXP.Presentation
 						? "finance.property.status.active"
 						: hasOther ? "finance.property.action.sell_transport_first" : null,
 					monthlyMinor: -definition.MaintenanceMinorMonthly,
-					effectBps: definition.TravelTimeReductionBps,
-					actionKey: "room.buy"));
+					effectBps: definition.TravelTimeReductionBps));
 			}
 
 			return options;
@@ -215,10 +208,9 @@ namespace CareerXP.Presentation
 					!isMaximum && (isOwned ? option.CanUpgrade : option.CanPurchase),
 					!isOwned && !option.RankRequirementMet ? RequirementFailure.RankTooLow : RequirementFailure.NotEnoughMoney,
 					reasonKey: reasonKey,
-					monthlyMinor: option.NetMonthlyMinor,
+					monthlyMinor: option.NetPerMinuteMinor,
 					level: isOwned ? option.CurrentLevel : 0,
-					maxLevel: definition.MaxLevel,
-					actionKey: isOwned ? "room.upgrade" : "room.buy"));
+					maxLevel: definition.MaxLevel));
 			}
 
 			return options;
@@ -240,7 +232,7 @@ namespace CareerXP.Presentation
 				0,
 				isAvailable,
 				RequirementFailure.NotEnoughMoney,
-				actionKey: isDeposit ? "room.bank.put" : "room.bank.take");
+				reasonKey: isDeposit ? null : "room.bank.empty");
 		}
 
 		public static IReadOnlyList<RoomOption> GetWork(GameSessionProjection projection)
@@ -293,7 +285,8 @@ namespace CareerXP.Presentation
 						-gig.EnergyCost,
 						0,
 						isAvailable,
-						gig.IsAvailable ? needFailure : gig.Failure));
+						gig.IsAvailable ? needFailure : gig.Failure,
+						requiredRating: gig.MinPcRating));
 				}
 			}
 
@@ -388,7 +381,7 @@ namespace CareerXP.Presentation
 							RoomOptionKind.CourseBuy,
 							picture,
 							course.CanPurchase,
-							course.CanPurchase ? null : "room.need.money"));
+							course.CanPurchase ? null : GetCourseReasonKey(projection, course)));
 					}
 				}
 			}
@@ -503,6 +496,16 @@ namespace CareerXP.Presentation
 			}
 
 			return MoveLockedToEnd(options);
+		}
+
+		private static string GetCourseReasonKey(GameSessionProjection projection, LearningCourseProjection course)
+		{
+			string prerequisiteKey = course.PrerequisiteNameKey;
+			LearningCourseProjection prerequisite = prerequisiteKey == null
+				? null
+				: FindCourse(projection, candidate => candidate.NameKey == prerequisiteKey);
+
+			return prerequisite != null && !prerequisite.IsCompleted ? "room.need.course" : "room.need.money";
 		}
 
 		private static RoomOption CreateCourse(

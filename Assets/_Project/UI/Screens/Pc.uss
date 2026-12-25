@@ -80,18 +80,6 @@
 	width: 100%;
 }
 
-.shell-root--wide .financial-journal-panel,
-.shell-root--wide .software-panel,
-.shell-root--wide .career-work-panel,
-.shell-root--wide .tournament-panel,
-.shell-root--wide .learning-panel,
-.shell-root--wide .bank-summary-panel,
-.shell-root--wide .property-panel,
-.shell-root--wide .business-panel,
-.shell-root--wide .shell-action-cards {
-	max-width: 960px;
-}
-
 .software-license > .text-primary,
 .tournament-card > .text-title {
 	color: var(--color-text-primary);
@@ -117,17 +105,4 @@
 .financial-journal-panel {
 	background-color: rgba(33, 44, 82, 0.82);
 	border-color: rgba(148, 163, 184, 0.14);
-}
-
-.shell-root--wide .financial-journal-panel,
-.shell-root--wide .software-panel,
-.shell-root--wide .career-work-panel,
-.shell-root--wide .tournament-panel,
-.shell-root--wide .learning-panel,
-.shell-root--wide .bank-summary-panel,
-.shell-root--wide .property-panel,
-.shell-root--wide .business-panel,
-.shell-root--wide .shell-action-cards,
-.shell-root--wide .shell-page > .text-title {
-	max-width: 100%;
 }

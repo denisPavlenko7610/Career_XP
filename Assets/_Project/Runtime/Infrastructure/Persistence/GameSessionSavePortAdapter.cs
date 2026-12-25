@@ -39,7 +39,7 @@ namespace CareerXP.Infrastructure.Persistence
 
 			SaveData data = result.Data;
 
-			if (data == null || data.clock == null || data.character == null || data.wallet == null || data.bank == null || data.housing == null || data.transport == null || data.adRewards == null)
+			if (data == null || data.clock == null || data.character == null || data.wallet == null || data.bank == null || data.housing == null || data.transport == null || data.adRewards == null || data.businessIncome == null)
 			{
 				return SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
 			}
@@ -114,7 +114,12 @@ namespace CareerXP.Infrastructure.Persistence
 				businesses,
 				corporation,
 				ToProcessedOperationIds(data.processedOperationIds),
-				new AdRewardSnapshot(data.adRewards.utcDay, data.adRewards.count, ToProcessedOperationIds(data.adRewards.claimIds)));
+				new AdRewardSnapshot(data.adRewards.utcDay, data.adRewards.count, ToProcessedOperationIds(data.adRewards.claimIds)),
+				new BusinessIncomeSnapshot(
+					data.businessIncome.closedPeriods,
+					data.businessIncome.elapsedMilliseconds,
+					data.businessIncome.grossUnits,
+					data.businessIncome.upkeepUnits));
 
 			return SaveResult<GameSessionSaveData>.Success(sessionData);
 		}
@@ -197,6 +202,13 @@ namespace CareerXP.Infrastructure.Persistence
 					utcDay = data.AdRewards.UtcDay,
 					count = data.AdRewards.Count,
 					claimIds = ToProcessedOperationIdStrings(data.AdRewards.ClaimIds)
+				},
+				businessIncome = new SaveBusinessIncomeData
+				{
+					closedPeriods = data.BusinessIncome.ClosedPeriods,
+					elapsedMilliseconds = data.BusinessIncome.ElapsedMilliseconds,
+					grossUnits = data.BusinessIncome.GrossUnits,
+					upkeepUnits = data.BusinessIncome.UpkeepUnits
 				}
 			};
 

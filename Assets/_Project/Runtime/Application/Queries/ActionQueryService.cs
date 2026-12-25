@@ -10,7 +10,6 @@ namespace CareerXP
 		private readonly ContentCatalog<RestDefinition> _rest;
 		private readonly ContentCatalog<HousingDefinition> _housing;
 		private readonly ContentCatalog<TransportDefinition> _transports;
-		private readonly ContentCatalog<BusinessDefinition> _businesses;
 		private readonly ContentCatalog<CareerRankDefinition> _ranks;
 
 		public ActionQueryService(
@@ -19,7 +18,6 @@ namespace CareerXP
 			ContentCatalog<RestDefinition> rest = null,
 			ContentCatalog<HousingDefinition> housing = null,
 			ContentCatalog<TransportDefinition> transports = null,
-			ContentCatalog<BusinessDefinition> businesses = null,
 			ContentCatalog<CareerRankDefinition> ranks = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
@@ -27,7 +25,6 @@ namespace CareerXP
 			_rest = rest;
 			_housing = housing;
 			_transports = transports;
-			_businesses = businesses;
 			_ranks = ranks;
 		}
 
@@ -75,8 +72,7 @@ namespace CareerXP
 				_state.Needs,
 				_state.Clock.Calendar,
 				housingCatalog: _housing,
-				transportCatalog: _transports,
-				businessCatalog: _businesses);
+				transportCatalog: _transports);
 
 			return new ActionForecast(CommandStatus.Succeeded, RequirementFailure.None, beforeView, new GameSnapshot(after));
 		}

@@ -163,10 +163,6 @@ x86/
 
 # Built Visual Studio Code Extensions
 *.vsix
-/Assets/UnityTemplates/**/Runtime/
-/Assets/UnityTemplates/**/Editor/
-/Assets/UnityTemplates/**/Demo/
-/Assets/UnityTemplates/**/Tests/
 
 ### Unity extras
 /[Rr]ecordings/

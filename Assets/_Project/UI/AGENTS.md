@@ -9,6 +9,6 @@ UI Toolkit assets: UXML, USS and PanelSettings. The code that drives them is in 
 | `Theme` | USS variables for color, spacing and type; mobile and desktop variants |
 
 - Define colors and sizes as USS variables in `Theme`; do not hard-code them in screens.
-- Build for portrait mobile first, then widen for Web and Windows.
+- Portrait only, Android phones and tablets. No landscape or desktop layout. Tablet differences live under `.shell-root--tablet`.
 - Text uses localization bindings or keys, never literal strings.
-- Verify every screen on Android, Web and Windows layouts before accepting it.
+- Verify every screen in portrait at 390×844 and 800×1280 before accepting it.

@@ -63,7 +63,6 @@ namespace CareerXP
 					catalog.Rest,
 					catalog.Housing,
 					catalog.Transports,
-					catalog.Businesses,
 					catalog.Ranks);
 			BankAccountSnapshot bankSnapshot = state.Bank.Capture();
 			GameTime currentTime = state.Clock.Now;

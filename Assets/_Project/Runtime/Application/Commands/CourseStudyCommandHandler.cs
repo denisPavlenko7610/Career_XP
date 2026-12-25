@@ -8,7 +8,6 @@ namespace CareerXP
 		private readonly ContentCatalog<CourseDefinition> _courses;
 		private readonly ContentCatalog<HousingDefinition> _housing;
 		private readonly ContentCatalog<TransportDefinition> _transports;
-		private readonly ContentCatalog<BusinessDefinition> _businesses;
 		private readonly OperationLedger _ledger;
 
 		public CourseStudyCommandHandler(
@@ -16,14 +15,12 @@ namespace CareerXP
 			ContentCatalog<CourseDefinition> courses,
 			OperationLedger ledger = null,
 			ContentCatalog<HousingDefinition> housing = null,
-			ContentCatalog<TransportDefinition> transports = null,
-			ContentCatalog<BusinessDefinition> businesses = null)
+			ContentCatalog<TransportDefinition> transports = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_courses = courses ?? throw new ArgumentNullException(nameof(courses));
 			_housing = housing;
 			_transports = transports;
-			_businesses = businesses;
 			_ledger = ledger ?? new OperationLedger(_state);
 		}
 
@@ -114,8 +111,7 @@ namespace CareerXP
 					_state.Needs,
 					_state.Clock.Calendar,
 					housingCatalog: _housing,
-					transportCatalog: _transports,
-					businessCatalog: _businesses);
+					transportCatalog: _transports);
 				_state.Restore(outcome);
 				_state.Courses.ConsumeStudyMinutes(course.Id, studyMinutes);
 			}

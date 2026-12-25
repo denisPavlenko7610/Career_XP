@@ -66,6 +66,14 @@ namespace CareerXP.Presentation
 			RefreshLocalizedText();
 		}
 
+		public void ShowBalance(long moneyMinor)
+		{
+			if (_projection != null)
+			{
+				_wallet.text = _localization.Get("finance.bank.wallet", FormatMoney(moneyMinor, GetCulture(_locale)));
+			}
+		}
+
 		public void RefreshLocalizedText()
 		{
 			_title.text = _localization.Get("finance.bank.title");

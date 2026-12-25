@@ -65,10 +65,10 @@ requirements and action results in a table here.
 
 | Area | Project design | Reason | GDD |
 |------|----------------|--------|-----|
-| Currency | Dollars stored as integer cents, start $150 | Exact arithmetic, no float drift; original currency unknown | 03 |
+| Currency | Dollars stored as integer cents, start $20 | Exact arithmetic, no float drift; original currency unknown | 03 |
 | Hunger | Shown as "Satiety", 100 is good, 80 at start, 3 points per game hour | One direction for all bars; original scale unknown | 03 |
 | Fatigue | Shown as "Energy", 100 is good, 85 at start | Same reason | 03 |
-| Time | Whole game minutes, a day is 24 hours, start day 1 08:00, every action advances the clock | Deterministic, testable, no real-time waiting; original model unknown | 02, 03 |
+| Time | Whole game minutes, a day is 24 hours, start day 1 08:00, every action advances the clock after a progress bar of a few real seconds | The usual loop of career simulators; the rules stay deterministic and testable; original model unknown | 02, 03 |
 | Legal reputation | Karma -100..100 with five named statuses | Own thresholds, observed only as a concept | 03 |
 | Ranks, jobs, prices, XP | Own content and numbers | Original values unknown; avoids copying | 04 to 07 |
 | Dead ends | Free sleep, free minimal food, unpaid rent moves to basic housing | Player can never be locked out | 07 |

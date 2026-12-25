@@ -59,9 +59,6 @@ namespace CareerXP
 				rentPaid,
 				null,
 				null,
-				BusinessSnapshot.Empty,
-				null,
-				null,
 				out housingAfter,
 				out walletAfter);
 		}
@@ -80,47 +77,6 @@ namespace CareerXP
 			Action<long, Money> rentPaid,
 			Action<long, ContentId, Money> housingMaintenancePaid,
 			Action<long, ContentId, Money> transportMaintenancePaid,
-			out HousingSnapshot housingAfter,
-			out Money walletAfter)
-		{
-			return Process(
-				calendar,
-				fromMinute,
-				toMinute,
-				bank,
-				housing,
-				wallet,
-				transport,
-				housingCatalog,
-				transportCatalog,
-				interestAccrued,
-				rentPaid,
-				housingMaintenancePaid,
-				transportMaintenancePaid,
-				BusinessSnapshot.Empty,
-				null,
-				null,
-				out housingAfter,
-				out walletAfter);
-		}
-
-		public static BankAccountSnapshot Process(
-			GameCalendar calendar,
-			long fromMinute,
-			long toMinute,
-			BankAccountSnapshot bank,
-			HousingSnapshot housing,
-			Money wallet,
-			TransportSnapshot transport,
-			ContentCatalog<HousingDefinition> housingCatalog,
-			ContentCatalog<TransportDefinition> transportCatalog,
-			Action<long, long, Money> interestAccrued,
-			Action<long, Money> rentPaid,
-			Action<long, ContentId, Money> housingMaintenancePaid,
-			Action<long, ContentId, Money> transportMaintenancePaid,
-			BusinessSnapshot businesses,
-			ContentCatalog<BusinessDefinition> businessCatalog,
-			Action<long, BusinessMonthlyReport> businessMonthClosed,
 			out HousingSnapshot housingAfter,
 			out Money walletAfter)
 		{
@@ -229,26 +185,6 @@ namespace CareerXP
 							0,
 							currentHousing.OwnedHousingIds);
 					}
-				}
-
-				if (processMonthClose && businessCatalog != null)
-				{
-					Wallet businessWallet = new Wallet(currentWallet);
-					bool businessProcessed = BusinessMonthlyPeriodProcessor.TryProcess(
-						calendar,
-						currentMinute,
-						businesses ?? BusinessSnapshot.Empty,
-						businessCatalog,
-						businessWallet,
-						out BusinessMonthlyReport report);
-
-					if (!businessProcessed)
-					{
-						throw new InvalidOperationException("monthly business settlement could not be applied to the wallet");
-					}
-
-					currentWallet = businessWallet.Balance;
-					businessMonthClosed?.Invoke(closedMonth, report);
 				}
 
 				if (processMonthlyMaintenance)

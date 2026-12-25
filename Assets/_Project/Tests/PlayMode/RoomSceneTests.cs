@@ -17,10 +17,12 @@ namespace CareerXP.Tests
 	public sealed class RoomSceneTests
 	{
 		private const string MainScene = "Main";
+		private const double InstantActivitySpeed = 100000d;
 
 		private SessionShellScreen _shell;
 		private GameSession _session;
 		private GameSessionProjectionQueryService _projectionQuery;
+		private ActivityRunner _activities;
 		private VisualElement _root;
 		private ClassicCatalog _catalog;
 
@@ -45,35 +47,111 @@ namespace CareerXP.Tests
 			yield return OpenMain();
 			yield return StartSession(15000, 50, 85);
 
-			Submit(RoomView.FoodButtonName);
+			Submit(RoomDockView.LifeButtonName);
 			yield return null;
-			Submit(RoomView.OptionPrefix + "classic.food.2");
-			Submit(RoomView.SheetConfirmName);
+			Submit(RoomSectionView.OptionPrefix + "classic.food.2");
 			yield return null;
 			yield return null;
 
 			Assert.AreEqual(14800, _session.State.Character.Wallet.Balance.Cents);
 			Assert.AreEqual("$148", _root.Q<Label>(RoomView.MoneyName).text);
-			Assert.IsTrue(_shell.View.TryNavigateBack(), "Back closes the open sheet first");
+			Assert.IsTrue(_shell.View.TryNavigateBack(), "Back returns from the section to the room");
 			Assert.IsFalse(_shell.View.TryNavigateBack(), "Back from the room leaves it to the menu");
 		}
 
 		[UnityTest]
-		public IEnumerator Room_UnaffordableMealShowsTheReasonAndCannotBeConfirmed()
+		public IEnumerator Room_UnaffordableMealNamesTheShortageAndLeadsToWork()
 		{
 			yield return OpenMain();
 			yield return StartSession(100, 50, 85);
 
-			Submit(RoomView.FoodButtonName);
-			yield return null;
-			Submit(RoomView.OptionPrefix + "classic.food.2");
+			Submit(RoomDockView.LifeButtonName);
 			yield return null;
 
-			Assert.AreEqual(
-				"Not enough money",
-				_root.Q<Label>(RoomView.OptionPrefix + "classic.food.2-reason").text);
-			Assert.IsFalse(_root.Q<Button>(RoomView.SheetConfirmName).enabledSelf);
+			Assert.AreEqual("$1 short", _root.Q<Button>(RoomSectionView.OptionPrefix + "classic.food.2").text);
+
+			Submit(RoomSectionView.OptionPrefix + "classic.food.2");
+			yield return null;
+
 			Assert.AreEqual(100, _session.State.Character.Wallet.Balance.Cents);
+			Assert.IsNotNull(_root.Q<Button>(RoomSectionView.OptionPrefix + "classic.action.work_2"));
+		}
+
+		[UnityTest]
+		public IEnumerator Room_DockOpensEverySectionFromEveryOtherInOnePress()
+		{
+			yield return OpenMain();
+			yield return StartSession(15000, 80, 85);
+
+			Dictionary<string, RoomOptionKind> sections = new Dictionary<string, RoomOptionKind>
+			{
+				{ RoomDockView.WorkButtonName, RoomOptionKind.Work },
+				{ RoomDockView.StudyButtonName, RoomOptionKind.Course },
+				{ RoomDockView.PcButtonName, RoomOptionKind.Part },
+				{ RoomDockView.LifeButtonName, RoomOptionKind.Food },
+				{ RoomDockView.CityButtonName, RoomOptionKind.Deposit }
+			};
+
+			foreach (string from in sections.Keys)
+			{
+				foreach (KeyValuePair<string, RoomOptionKind> to in sections)
+				{
+					Submit(from);
+					Submit(to.Key);
+					yield return null;
+
+					VisualElement scene = _root.Q<VisualElement>(RoomSectionView.SceneName);
+					string sceneClass = "room-section-scene--" + to.Value.ToString().ToLowerInvariant();
+					Assert.IsTrue(scene.ClassListContains(sceneClass), from + " to " + to.Key);
+					Assert.IsTrue(_root.Q<Button>(to.Key).ClassListContains("room-dock-button--selected"), to.Key);
+				}
+			}
+
+			Submit(RoomDockView.HomeButtonName);
+			yield return null;
+
+			Assert.AreEqual(DisplayStyle.None, _root.Q<VisualElement>(RoomSectionView.RootName).resolvedStyle.display);
+			Assert.IsFalse(_shell.View.TryNavigateBack(), "Home is the root of the room");
+		}
+
+		[UnityTest]
+		public IEnumerator Room_SceneHasNoIconButtonsAndItsObjectsStillOpenSections()
+		{
+			yield return OpenMain();
+			yield return StartSession(15000, 80, 85);
+
+			RoomSceneView scene = FindScene();
+			Assert.IsNull(scene.Q<Button>(), "The dock is the only menu of the room");
+
+			VisualElement fridge = scene.Q<VisualElement>(RoomSceneView.ObjectPrefix + "fridge");
+
+			using (ClickEvent click = ClickEvent.GetPooled())
+			{
+				click.target = fridge;
+				fridge.SendEvent(click);
+			}
+
+			yield return null;
+
+			Assert.IsTrue(_root.Q<Button>(RoomDockView.LifeButtonName).ClassListContains("room-dock-button--selected"));
+		}
+
+		[UnityTest]
+		public IEnumerator Room_GoalStepsOpenTheSectionThatSolvesThem()
+		{
+			yield return OpenMain();
+			yield return StartSession(15000, 80, 85);
+
+			Submit(RoomGoalView.StepName(RoomGoalStepKind.Course));
+			yield return null;
+
+			Assert.IsTrue(_root.Q<Button>(RoomDockView.StudyButtonName).ClassListContains("room-dock-button--selected"));
+
+			Submit(RoomDockView.HomeButtonName);
+			Submit(RoomGoalView.StepName(RoomGoalStepKind.PcRating));
+			yield return null;
+
+			Assert.IsTrue(_root.Q<Button>(RoomDockView.PcButtonName).ClassListContains("room-dock-button--selected"));
 		}
 
 		[UnityTest]
@@ -110,6 +188,85 @@ namespace CareerXP.Tests
 			yield return null;
 
 			Assert.Greater(_session.State.Character.Wallet.Balance.Cents, 15000);
+		}
+
+		[UnityTest]
+		public IEnumerator Room_WorkPaysOnlyAfterTheBarFills()
+		{
+			yield return OpenMain();
+			yield return StartSession(15000, 80, 85);
+			_activities.Speed = 1d;
+			long startingMinute = _session.State.Clock.TotalMinutes;
+
+			Submit(RoomView.PrimaryButtonName);
+			yield return null;
+			yield return null;
+
+			VisualElement bar = _root.Q<VisualElement>(ActivityProgressView.RootName);
+			Assert.IsTrue(_activities.IsRunning);
+			Assert.AreEqual(DisplayStyle.Flex, bar.resolvedStyle.display);
+			Assert.IsNotEmpty(_root.Q<Label>(ActivityProgressView.TitleName).text);
+			Assert.IsFalse(_root.Q<Button>(RoomView.PrimaryButtonName).enabledSelf);
+			Assert.AreEqual(15000, _session.State.Character.Wallet.Balance.Cents);
+			Assert.AreEqual(startingMinute, _session.State.Clock.TotalMinutes);
+
+			_shell.Menu.ShowMenu();
+			double paused = _activities.Progress;
+			yield return null;
+			yield return null;
+
+			Assert.AreEqual(paused, _activities.Progress, "The menu pauses the activity");
+
+			_shell.Menu.Hide();
+			_activities.Speed = InstantActivitySpeed;
+			yield return WaitUntil(() => _session.State.Character.Wallet.Balance.Cents > 15000);
+
+			Assert.Greater(_session.State.Character.Wallet.Balance.Cents, 15000);
+			Assert.Greater(_session.State.Clock.TotalMinutes, startingMinute);
+			Assert.IsFalse(_activities.IsRunning);
+			Assert.AreEqual(DisplayStyle.None, bar.style.display.value);
+		}
+
+		[UnityTest]
+		public IEnumerator Room_SecondActionIsRefusedWhileAnActivityRuns()
+		{
+			yield return OpenMain();
+			yield return StartSession(15000, 40, 85);
+			_activities.Speed = 1d;
+			long startingMinute = _session.State.Clock.TotalMinutes;
+
+			Submit(RoomView.PrimaryButtonName);
+			yield return null;
+			Assert.IsTrue(_activities.IsRunning);
+			string runningNameKey = _activities.NameKey;
+
+			Submit(ProfilePanelView.QuickFoodButtonName);
+			yield return null;
+			yield return null;
+
+			Assert.IsTrue(_activities.IsRunning);
+			Assert.AreEqual(runningNameKey, _activities.NameKey);
+			Assert.AreEqual(40, _session.State.Character.Satiety);
+			Assert.AreEqual(startingMinute, _session.State.Clock.TotalMinutes);
+			Assert.IsTrue(_root.Q<Button>(ProfilePanelView.QuickFoodButtonName).enabledSelf, "A refused action stays available");
+		}
+
+		[UnityTest]
+		public IEnumerator Room_NewSessionCancelsTheRunningActivity()
+		{
+			yield return OpenMain();
+			yield return StartSession(15000, 80, 85);
+			_activities.Speed = 1d;
+
+			Submit(RoomView.PrimaryButtonName);
+			yield return null;
+			Assert.IsTrue(_activities.IsRunning);
+
+			yield return StartSession(20000, 80, 85);
+
+			Assert.IsFalse(_activities.IsRunning);
+			Assert.AreEqual(20000, _session.State.Character.Wallet.Balance.Cents);
+			Assert.IsTrue(_root.Q<Button>(RoomView.PrimaryButtonName).enabledSelf);
 		}
 
 		[UnityTest]
@@ -156,23 +313,22 @@ namespace CareerXP.Tests
 		}
 
 		[UnityTest]
-		public IEnumerator Room_CityOpensBuildingsAndBackReturnsToTheRoom()
+		public IEnumerator Room_CityOpensHousingAndBackReturnsToTheRoom()
 		{
 			yield return OpenMain();
 			yield return StartSession(15000, 80, 85);
 
-			Submit(RoomView.CityButtonName);
-			Submit(RoomView.HouseButtonName);
+			Submit(RoomDockView.CityButtonName);
+			Submit(RoomSectionView.TabName(RoomOptionKind.Housing));
 			yield return null;
 
 			Assert.IsTrue(_shell.View.IsRoomVisible);
-			Assert.IsTrue(_shell.View.TryNavigateBack(), "Back closes the building");
 			Assert.IsTrue(_shell.View.TryNavigateBack(), "Back leaves the city");
 			Assert.IsFalse(_shell.View.TryNavigateBack(), "Back from the room leaves it to the menu");
 
-			Submit(RoomView.CityButtonName);
-			Submit(RoomView.HouseButtonName);
-			Submit(RoomView.MoreButtonName);
+			Submit(RoomDockView.CityButtonName);
+			Submit(RoomSectionView.TabName(RoomOptionKind.Housing));
+			Submit(RoomSectionView.MoreButtonName);
 			yield return null;
 			yield return null;
 
@@ -186,23 +342,125 @@ namespace CareerXP.Tests
 		}
 
 		[UnityTest]
+		public IEnumerator Room_SleepMovesTheHeroToBedAndWorkKeepsThemAtTheDesk()
+		{
+			yield return OpenMain();
+			yield return StartSession(15000, 80, 40);
+
+			RoomSceneView scene = FindScene();
+			_activities.Speed = 0.001d;
+
+			Assert.IsTrue(_activities.TryStart("classic.rest.2.name", 480, () => { }, () => { }));
+			Assert.AreEqual(RoomPose.Sleeping, scene.Pose);
+			Assert.AreEqual(DisplayStyle.Flex, scene.Q<VisualElement>(className: "room-sleeper").style.display.value);
+
+			_activities.Cancel();
+			Assert.AreEqual(RoomPose.Idle, scene.Pose);
+			Assert.AreEqual(DisplayStyle.None, scene.Q<VisualElement>(className: "room-sleeper").style.display.value);
+
+			Assert.IsTrue(_activities.TryStart("classic.action.work_1.name", 60, () => { }, () => { }));
+			Assert.AreEqual(RoomPose.Working, scene.Pose);
+			_activities.Cancel();
+		}
+
+		[UnityTest]
+		public IEnumerator Room_AnimationsStopWhenTheSettingIsOff()
+		{
+			yield return OpenMain();
+			bool previous = _shell.Menu.AnimationsEnabled;
+
+			try
+			{
+				yield return StartSession(15000, 80, 85);
+
+				RoomSceneView scene = FindScene();
+				VisualElement head = scene.Q<VisualElement>(className: "room-hero-head");
+				_shell.Menu.SetAnimationsEnabled(true);
+				yield return null;
+				Assert.AreEqual(!_shell.Menu.IsVisible, scene.IsMotionEnabled);
+
+				_shell.Menu.SetAnimationsEnabled(false);
+				yield return null;
+				Assert.IsFalse(scene.IsMotionEnabled);
+				Assert.AreEqual(RoomCatState.Asleep, scene.CatState);
+
+				Translate still = head.style.translate.value;
+				yield return new WaitForSeconds(0.3f);
+				Assert.AreEqual(still, head.style.translate.value);
+			}
+			finally
+			{
+				_shell.Menu.SetAnimationsEnabled(previous);
+			}
+		}
+
+		[Test]
+		public void Scene_CatWakesWhenPettedAndSettlesWhenMotionStops()
+		{
+			RoomCatView cat = new RoomCatView(new VisualElement());
+			cat.SetRange(-100f, 0f);
+			Assert.AreEqual(RoomCatState.Asleep, cat.State);
+
+			cat.Pet();
+			Assert.AreEqual(RoomCatState.Awake, cat.State);
+
+			bool hasWalked = false;
+
+			for (int step = 0; step < 3000; step++)
+			{
+				cat.Animate(step * 0.1f, 0.1f);
+				hasWalked |= cat.State == RoomCatState.Walking;
+			}
+
+			Assert.IsTrue(hasWalked, "The cat walks sooner or later");
+			cat.ShowStill();
+			Assert.AreEqual(RoomCatState.Asleep, cat.State);
+		}
+
+		[UnityTest]
+		public IEnumerator Scene_ArrangesFurnitureForPhonesAndTablets()
+		{
+			yield return OpenMain();
+
+			RoomSceneView scene = new RoomSceneView();
+			_root.Q<VisualElement>(className: "shell-root").Add(scene);
+			scene.style.right = StyleKeyword.Auto;
+			scene.style.bottom = StyleKeyword.Auto;
+			scene.style.width = 390f;
+			scene.style.height = 640f;
+			yield return null;
+			yield return null;
+
+			VisualElement plant = scene.Q<VisualElement>(RoomSceneView.ObjectPrefix + "plant");
+			Assert.IsFalse(scene.IsWide);
+			Assert.AreEqual(DisplayStyle.None, plant.resolvedStyle.display);
+
+			scene.style.width = 720f;
+			scene.style.height = 700f;
+			yield return null;
+			yield return null;
+
+			Assert.IsTrue(scene.IsWide);
+			Assert.AreEqual(DisplayStyle.Flex, plant.resolvedStyle.display);
+			Assert.LessOrEqual(plant.layout.xMax, 720f + 10f);
+			scene.RemoveFromHierarchy();
+		}
+
+		[UnityTest]
 		public IEnumerator Room_BankDepositsAndWithdrawsEverything()
 		{
 			yield return OpenMain();
 			yield return StartSession(10000, 80, 85);
 
-			Submit(RoomView.CityButtonName);
-			Submit(RoomView.BankButtonName);
-			Submit(RoomView.OptionPrefix + "classic.bank.put_small");
-			Submit(RoomView.SheetConfirmName);
+			Submit(RoomDockView.CityButtonName);
+			Submit(RoomSectionView.OptionPrefix + "classic.bank.put_small");
 			yield return WaitUntil(() => _session.State.Character.Wallet.Balance.Cents == 0);
 
 			Assert.AreEqual(0, _session.State.Character.Wallet.Balance.Cents);
 			Assert.AreEqual(10000, _session.State.Bank.DepositBalance.Cents);
 
 			yield return null;
-			Submit(RoomView.OptionPrefix + "classic.bank.take_all");
-			Submit(RoomView.SheetConfirmName);
+			Submit(RoomSectionView.OptionPrefix + "classic.bank.take_all");
 			yield return WaitUntil(() => _session.State.Character.Wallet.Balance.Cents == 10000);
 
 			Assert.AreEqual(10000, _session.State.Character.Wallet.Balance.Cents);
@@ -234,16 +492,16 @@ namespace CareerXP.Tests
 			RoomOption transport = RoomOptionBuilder.GetTransport(projection)[0];
 			Assert.IsTrue(transport.IsAvailable);
 
-			Submit(RoomView.CityButtonName);
-			Submit(RoomView.GarageButtonName);
-			Submit(RoomView.SheetConfirmName);
+			Submit(RoomDockView.CityButtonName);
+			Submit(RoomSectionView.TabName(RoomOptionKind.Transport));
+			Submit(RoomSectionView.OptionName(transport));
 			yield return null;
 			Submit(PropertyPanelView.CancelButtonName);
 			yield return null;
 
 			Assert.AreEqual(15000, _session.State.Character.Wallet.Balance.Cents);
 
-			Submit(RoomView.SheetConfirmName);
+			Submit(RoomSectionView.OptionName(transport));
 			yield return null;
 			Submit(PropertyPanelView.ConfirmButtonName);
 			yield return WaitUntil(() => _session.State.Character.Wallet.Balance.Cents < 15000);
@@ -251,7 +509,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(15000 + transport.MoneyDeltaMinor, _session.State.Character.Wallet.Balance.Cents);
 
 			yield return null;
-			Assert.IsNotNull(_root.Q<Button>(RoomView.OptionName(transport.Id) + "-sell"));
+			Assert.IsNotNull(_root.Q<Button>(RoomSectionView.OptionName(transport) + "-sell"));
 		}
 
 		[UnityTest]
@@ -260,11 +518,19 @@ namespace CareerXP.Tests
 			yield return OpenMain();
 			yield return StartSession(10000000, 80, 85);
 
-			Submit(RoomView.CityButtonName);
-			Submit(RoomView.ShopButtonName);
+			Submit(RoomDockView.CityButtonName);
+			Submit(RoomSectionView.TabName(RoomOptionKind.Business));
 			yield return null;
 
-			Assert.IsFalse(_root.Q<Button>(RoomView.SheetConfirmName).enabledSelf);
+			Assert.IsTrue(_projectionQuery.TryGetProjection(out GameSessionProjection projection));
+			RoomOption business = RoomOptionBuilder.GetBusinesses(projection)[0];
+			Assert.IsFalse(business.IsAvailable);
+
+			Submit(RoomSectionView.OptionName(business));
+			yield return null;
+
+			Assert.AreEqual(10000000, _session.State.Character.Wallet.Balance.Cents);
+			Assert.AreEqual(DisplayStyle.None, _root.Q<VisualElement>(RoomSectionView.RootName).resolvedStyle.display, "A rank lock leads to the goal");
 		}
 
 		[UnityTest]
@@ -273,24 +539,21 @@ namespace CareerXP.Tests
 			yield return OpenMain();
 			yield return StartSession(500000, 80, 85);
 
-			Submit(RoomView.WorkButtonName);
-			Submit(RoomView.StudyTabName);
+			Submit(RoomDockView.StudyButtonName);
 			yield return null;
 
 			Assert.IsTrue(_projectionQuery.TryGetProjection(out GameSessionProjection before));
 			RoomOption offer = RoomOptionBuilder.GetStudy(before)[0];
 			Assert.AreEqual(RoomOptionKind.CourseBuy, offer.Kind);
 
-			Submit(RoomView.OptionName(offer.Id));
-			Submit(RoomView.SheetConfirmName);
+			Submit(RoomSectionView.OptionName(offer));
 			yield return WaitUntil(() => _session.State.Character.Wallet.Balance.Cents < 500000);
 
 			Assert.AreEqual(500000 + offer.MoneyDeltaMinor, _session.State.Character.Wallet.Balance.Cents);
 			long minuteBeforeStudy = _session.State.Clock.TotalMinutes;
 
-			yield return WaitUntil(() => _root.Q<Button>(RoomView.SheetConfirmName).enabledSelf);
-			Submit(RoomView.OptionName(offer.Id));
-			Submit(RoomView.SheetConfirmName);
+			yield return WaitUntil(() => _root.Q<Button>(RoomSectionView.OptionName(offer)).enabledSelf);
+			Submit(RoomSectionView.OptionName(offer));
 			yield return WaitUntil(() => _session.State.Clock.TotalMinutes > minuteBeforeStudy);
 
 			Assert.Greater(_session.State.Clock.TotalMinutes, minuteBeforeStudy);
@@ -302,8 +565,7 @@ namespace CareerXP.Tests
 			yield return OpenMain();
 			yield return StartSession(10000, 80, 85);
 
-			Submit(RoomView.WorkButtonName);
-			Submit(RoomView.PcTabName);
+			Submit(RoomDockView.PcButtonName);
 			yield return null;
 
 			Assert.IsTrue(_projectionQuery.TryGetProjection(out GameSessionProjection projection));
@@ -311,21 +573,26 @@ namespace CareerXP.Tests
 			Assert.IsTrue(upgrade.IsAvailable);
 			Assert.Greater(upgrade.RatingAfter, upgrade.RatingBefore);
 
-			Submit(RoomView.OptionName(upgrade.Id));
-			Submit(RoomView.SheetConfirmName);
+			Submit(RoomSectionView.OptionName(upgrade));
 			yield return WaitUntil(() => _session.State.Character.Wallet.Balance.Cents < 10000);
 
 			Assert.AreEqual(10000 + upgrade.MoneyDeltaMinor, _session.State.Character.Wallet.Balance.Cents);
 
 			yield return StartSession(0, 80, 85);
-			Submit(RoomView.WorkButtonName);
-			Submit(RoomView.SoftwareTabName);
+			Submit(RoomDockView.PcButtonName);
+			Submit(RoomSectionView.TabName(RoomOptionKind.Software));
 			yield return null;
 
-			Assert.IsFalse(_root.Q<Button>(RoomView.SheetConfirmName).enabledSelf);
-			Assert.IsNotNull(_root.Q<Button>(RoomView.MoreButtonName));
+			Assert.IsTrue(_projectionQuery.TryGetProjection(out GameSessionProjection broke));
 
-			Submit(RoomView.MoreButtonName);
+			foreach (RoomOption program in RoomOptionBuilder.GetSoftware(broke))
+			{
+				Assert.IsFalse(program.IsAvailable, program.Id.Value);
+			}
+
+			Assert.IsNotNull(_root.Q<Button>(RoomSectionView.MoreButtonName));
+
+			Submit(RoomSectionView.MoreButtonName);
 			yield return null;
 			yield return null;
 
@@ -355,16 +622,16 @@ namespace CareerXP.Tests
 			string[][] paths =
 			{
 				new string[0],
-				new[] { RoomView.WorkButtonName, RoomView.WorkTabName },
-				new[] { RoomView.WorkButtonName, RoomView.StudyTabName },
-				new[] { RoomView.WorkButtonName, RoomView.PcTabName },
-				new[] { RoomView.WorkButtonName, RoomView.SoftwareTabName },
-				new[] { RoomView.FoodButtonName },
-				new[] { RoomView.RestButtonName },
-				new[] { RoomView.CityButtonName, RoomView.BankButtonName },
-				new[] { RoomView.CityButtonName, RoomView.HouseButtonName },
-				new[] { RoomView.CityButtonName, RoomView.ShopButtonName },
-				new[] { RoomView.CityButtonName, RoomView.GarageButtonName }
+				new[] { RoomDockView.WorkButtonName },
+				new[] { RoomDockView.StudyButtonName },
+				new[] { RoomDockView.PcButtonName },
+				new[] { RoomDockView.PcButtonName, RoomSectionView.TabName(RoomOptionKind.Software) },
+				new[] { RoomDockView.LifeButtonName },
+				new[] { RoomDockView.LifeButtonName, RoomSectionView.TabName(RoomOptionKind.Rest) },
+				new[] { RoomDockView.CityButtonName },
+				new[] { RoomDockView.CityButtonName, RoomSectionView.TabName(RoomOptionKind.Housing) },
+				new[] { RoomDockView.CityButtonName, RoomSectionView.TabName(RoomOptionKind.Business) },
+				new[] { RoomDockView.CityButtonName, RoomSectionView.TabName(RoomOptionKind.Transport) }
 			};
 
 			long money = _session.State.Character.Wallet.Balance.Cents;
@@ -433,6 +700,11 @@ namespace CareerXP.Tests
 			Assert.AreEqual("night", RoomSceneView.GetPhase(21));
 		}
 
+		private RoomSceneView FindScene()
+		{
+			return _root.Q<VisualElement>(RoomView.RootName).Q<RoomSceneView>();
+		}
+
 		private IEnumerator OpenMain()
 		{
 			yield return SceneManager.LoadSceneAsync(MainScene, LoadSceneMode.Single);
@@ -453,8 +725,39 @@ namespace CareerXP.Tests
 			_catalog = catalogProvider.Catalog;
 			_session = scope.Container.Resolve<GameSession>();
 			_projectionQuery = scope.Container.Resolve<GameSessionProjectionQueryService>();
+			_activities = scope.Container.Resolve<ActivityRunner>();
+			_activities.Speed = InstantActivitySpeed;
 			_shell = Object.FindObjectsByType<SessionShellScreen>()[0];
 			_root = _shell.GetComponent<UIDocument>().rootVisualElement;
+		}
+
+		[UnityTest]
+		public IEnumerator Room_BusinessIncomeDripsAndPausesInTheMenu()
+		{
+			yield return OpenMain();
+			yield return StartSession(15000, 80, 85);
+			Assert.IsTrue(_session.State.Businesses.TryPurchase(
+				ContentId.Create("classic.business.09"),
+				BusinessSnapshot.PlayerOwnerId,
+				480));
+			_shell.View.RefreshProjection();
+			long minute = _session.State.Clock.TotalMinutes;
+			Label money = _root.Q<Label>(RoomView.MoneyName);
+			string moneyBefore = money.text;
+
+			yield return new WaitForSecondsRealtime(1.5f);
+			yield return WaitUntil(() => _session.State.Character.MoneyMinor > 15000);
+
+			Assert.Greater(_session.State.Character.MoneyMinor, 15000);
+			Assert.AreEqual(minute, _session.State.Clock.TotalMinutes);
+			Assert.AreNotEqual(moneyBefore, money.text);
+			Assert.AreEqual(DisplayStyle.Flex, _root.Q<Label>(RoomView.IncomeName).resolvedStyle.display);
+
+			_shell.Menu.ShowMenu();
+			long paused = _session.State.Character.MoneyMinor;
+			yield return new WaitForSecondsRealtime(1.5f);
+
+			Assert.AreEqual(paused, _session.State.Character.MoneyMinor, "The menu pauses business income");
 		}
 
 		private IEnumerator StartSession(long moneyMinor, int satiety, int energy)

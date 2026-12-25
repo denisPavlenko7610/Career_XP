@@ -13,8 +13,7 @@ namespace CareerXP
 			PcEquipmentSnapshot equipment = null,
 			long additionalRefundMinor = 0,
 			ContentCatalog<HousingDefinition> housingCatalog = null,
-			ContentCatalog<TransportDefinition> transportCatalog = null,
-			ContentCatalog<BusinessDefinition> businessCatalog = null)
+			ContentCatalog<TransportDefinition> transportCatalog = null)
 		{
 			return Calculate(
 				before,
@@ -25,8 +24,7 @@ namespace CareerXP
 				equipment,
 				additionalRefundMinor,
 				housingCatalog,
-				transportCatalog,
-				businessCatalog);
+				transportCatalog);
 		}
 
 		public static GameStateSnapshot Calculate(
@@ -38,8 +36,7 @@ namespace CareerXP
 			PcEquipmentSnapshot equipment = null,
 			long additionalRefundMinor = 0,
 			ContentCatalog<HousingDefinition> housingCatalog = null,
-			ContentCatalog<TransportDefinition> transportCatalog = null,
-			ContentCatalog<BusinessDefinition> businessCatalog = null)
+			ContentCatalog<TransportDefinition> transportCatalog = null)
 		{
 			CharacterSnapshot initial = before.Character;
 			CharacterState character = CharacterState.StartNew(new StartingConfig(
@@ -106,34 +103,6 @@ namespace CareerXP
 					maintenance.Cents,
 					-maintenance.Cents,
 					0)),
-				before.Businesses,
-				businessCatalog,
-				(closedMonth, report) =>
-				{
-					if (report.GrossIncomeMinor > 0)
-					{
-						financialJournal.Record(new FinancialTransactionSnapshot(
-							"business.income." + closedMonth.ToString(CultureInfo.InvariantCulture),
-							FinancialTransactionType.Income,
-							"finance.journal.source.business_income",
-							report.MonthCloseMinute,
-							report.GrossIncomeMinor,
-							report.GrossIncomeMinor,
-							0));
-					}
-
-					if (report.OperatingExpensesMinor > 0)
-					{
-						financialJournal.Record(new FinancialTransactionSnapshot(
-							"business.expenses." + closedMonth.ToString(CultureInfo.InvariantCulture),
-							FinancialTransactionType.Expense,
-							"finance.journal.source.business_expenses",
-							report.MonthCloseMinute,
-							report.OperatingExpensesMinor,
-							-report.OperatingExpensesMinor,
-							0));
-					}
-				},
 				out HousingSnapshot housingAfter,
 				out Money walletAfter);
 			scheduledWalletDeltaMinor = walletAfter.Cents - walletBeforeScheduledPayments.Cents;

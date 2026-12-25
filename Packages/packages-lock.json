@@ -1,5 +1,130 @@
 {
   "dependencies": {
+    "com.rd.templates.audio": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Audio",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0",
+        "com.unity.modules.audio": "1.0.0"
+      }
+    },
+    "com.rd.templates.cheats": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Framework/Cheats",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0",
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
+    "com.rd.templates.csv": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Framework/Csv",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
+    "com.rd.templates.editor-tools": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/EditorTools",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
+    "com.rd.templates.foundation": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Foundation",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
+    "com.rd.templates.haptics": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Presentation/Haptics",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
+    "com.rd.templates.input": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Input",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0",
+        "com.unity.inputsystem": "1.8.0",
+        "com.unity.modules.jsonserialize": "1.0.0"
+      }
+    },
+    "com.rd.templates.localization": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Framework/Localization",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0"
+      }
+    },
+    "com.rd.templates.notifications": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Presentation/Notifications",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0",
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
+    "com.rd.templates.save": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Save",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0",
+        "com.unity.modules.jsonserialize": "1.0.0"
+      }
+    },
+    "com.rd.templates.scene-flow": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/SceneFlow",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0",
+        "com.unity.modules.imgui": "1.0.0"
+      }
+    },
+    "com.rd.templates.screen-navigation": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Presentation/ScreenNavigation",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0"
+      }
+    },
+    "com.rd.templates.settings": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Settings",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0"
+      }
+    },
+    "com.rd.templates.startup": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Core/Startup",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0"
+      }
+    },
+    "com.rd.templates.tutorials": {
+      "version": "file:../../UnityTemplates/Assets/UnityTemplates/Modules/Framework/Tutorials",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.rd.templates.foundation": "1.0.0",
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
     "com.unity.2d.animation": {
       "version": "18.0.1",
       "depth": 1,

@@ -74,7 +74,7 @@ Author: juicy_fish ([profile](https://www.flaticon.com/authors/juicy-fish)), sty
 ## Room art
 
 `Assets/_Project/Art/Room/*.png` is original vector artwork drawn for this project with Claude (scene layers, day phases,
-option pictures and the `scene-*` pictures of the tabs, menu and dialogs), exported at three times the design size. No third-party material is used and no attribution is
+the animated layers of the hero, cat, bed, window and curtains, option pictures and the `scene-*` pictures of the tabs and dialogs), exported at three times the design size. No third-party material is used and no attribution is
 required.
 
 ## App icon and store graphics

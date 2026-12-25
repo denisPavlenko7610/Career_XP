@@ -151,82 +151,19 @@
 	border-color: var(--color-accent);
 }
 
-.shell-root--compact .profile-section--hero {
+.shell-root .profile-section--hero {
 	min-height: 360px;
 }
 
-.shell-root--compact .profile-section--hero .profile-section-content {
+.shell-root .profile-section--hero .profile-section-content {
 	min-height: 360px;
 	justify-content: flex-end;
 	padding: var(--space-4);
 	background-image: url("project://database/Assets/_Project/Art/Room/scrim-bottom.png");
 }
 
-.shell-root--compact .profile-rank-title {
+.shell-root .profile-rank-title {
 	font-size: var(--font-size-hero);
-}
-
-.shell-rank {
-	flex-shrink: 0;
-	margin: 0 var(--space-4) 0 0;
-	padding-left: 26px;
-	color: var(--color-text-primary);
-	background-image: url("project://database/Assets/_Project/UI/Icons/icon-xp.svg");
-	background-size: 18px 18px;
-	background-position-x: left 0;
-	background-repeat: no-repeat;
-	-unity-background-image-tint-color: var(--color-text-secondary);
-}
-
-.shell-header > .profile-section--needs {
-	flex-direction: row;
-	margin: 0 var(--space-4) 0 0;
-	flex-shrink: 1;
-	width: 340px;
-}
-
-.shell-header > .profile-section--needs .profile-section-content {
-	flex-direction: row;
-	flex-grow: 1;
-	padding: 0;
-}
-
-.shell-header > .profile-section--needs .profile-meter {
-	flex-direction: row;
-	align-items: center;
-	flex-grow: 1;
-	flex-basis: 0;
-	margin: 0 0 0 var(--space-3);
-	padding: 0;
-	border-width: 0;
-	background-color: transparent;
-	min-width: 0;
-}
-
-.shell-header > .profile-section--needs .ui-need-bar-direction,
-.shell-header > .profile-section--needs .ui-status-indicator,
-.shell-header > .profile-section--needs .unity-progress-bar__title {
-	display: none;
-}
-
-.shell-header > .profile-section--needs .ui-need-bar-progress {
-	flex-grow: 1;
-	flex-basis: 0;
-	margin: 0 var(--space-2);
-	min-width: 40px;
-}
-
-.shell-header > .profile-section--needs .ui-need-bar-value {
-	margin: 0;
-}
-
-.shell-root .shell-header > .profile-section--needs .ui-need-bar-progress .unity-progress-bar__background {
-	min-height: 8px;
-	height: 8px;
-}
-
-.shell-root .shell-header > .profile-section--needs .unity-progress-bar__progress {
-	background-color: var(--color-text-primary);
 }
 
 .profile-meter {
@@ -246,16 +183,4 @@
 
 .profile-meter--energy {
 	background-image: url("project://database/Assets/_Project/UI/Icons/icon-energy.svg");
-}
-
-.shell-root .shell-header > .profile-section--needs .profile-meter {
-	padding: 0 0 0 22px;
-	background-position-y: center;
-}
-
-.shell-root .shell-header > .profile-section--needs .unity-progress-bar,
-.shell-root .shell-header > .profile-section--needs .unity-progress-bar__container {
-	height: 8px;
-	min-height: 8px;
-	margin: 0;
 }

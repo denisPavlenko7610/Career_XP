@@ -28,7 +28,7 @@ namespace CareerXP.Presentation
 	{
 		public const string RootName = "business-panel";
 		public const string TitleName = "business-title";
-		public const string SummaryName = "business-monthly-summary";
+		public const string SummaryName = "business-income-summary";
 		public const string ActiveTimeNoteName = "business-active-time-note";
 		public const string OwnedListName = "business-owned-list";
 		public const string AvailableListName = "business-available-list";
@@ -293,11 +293,11 @@ namespace CareerXP.Presentation
 
 			CultureInfo culture = GetCulture(_locale);
 			_summary.text = _localization.Get(
-				"finance.business.monthly_summary",
+				"finance.business.income_summary",
 				_projection.OwnedCount.ToString("N0", culture),
-				FormatMoney(_projection.OwnedGrossMonthlyMinor, culture),
-				FormatMoney(_projection.OwnedUpkeepMonthlyMinor, culture),
-				FormatMoney(_projection.OwnedNetMonthlyMinor, culture));
+				FormatMoney(_projection.OwnedGrossPerMinuteMinor, culture),
+				FormatMoney(_projection.OwnedUpkeepPerMinuteMinor, culture),
+				FormatMoney(_projection.OwnedNetPerMinuteMinor, culture));
 
 			foreach (BusinessOptionProjection option in _projection.Businesses)
 			{
@@ -320,22 +320,22 @@ namespace CareerXP.Presentation
 				"finance.business.entry_cost",
 				FormatMoney(definition.SetupCostMinor, culture));
 			CreateLabel(card, GrossName(definition.Id), "business-detail").text = _localization.Get(
-				"finance.business.gross_monthly",
-				FormatMoney(option.GrossMonthlyMinor, culture));
+				"finance.business.gross_per_minute",
+				FormatMoney(option.GrossPerMinuteMinor, culture));
 			CreateLabel(card, UpkeepName(definition.Id), "business-detail").text = _localization.Get(
-				"finance.business.upkeep_monthly",
-				FormatMoney(option.UpkeepMonthlyMinor, culture));
+				"finance.business.upkeep_per_minute",
+				FormatMoney(option.UpkeepPerMinuteMinor, culture));
 			CreateLabel(card, NetName(definition.Id), "business-detail").text = _localization.Get(
-				"finance.business.net_monthly",
-				FormatMoney(option.NetMonthlyMinor, culture));
+				"finance.business.net_per_minute",
+				FormatMoney(option.NetPerMinuteMinor, culture));
 
 			string levelText = option.IsOwnedByPlayer
 				? _localization.Get("finance.business.level", option.CurrentLevel, definition.MaxLevel)
 				: _localization.Get("finance.business.level.available", definition.MaxLevel);
 			CreateLabel(card, LevelName(definition.Id), "business-detail").text = levelText;
 
-			string paybackText = option.PaybackMonths > 0
-				? _localization.Get("finance.business.payback", option.PaybackMonths.ToString("N0", culture))
+			string paybackText = option.PaybackMinutes > 0
+				? _localization.Get("finance.business.payback", option.PaybackMinutes.ToString("N0", culture))
 				: _localization.Get("finance.business.payback.unavailable");
 			CreateLabel(card, PaybackName(definition.Id), "business-detail").text = paybackText;
 			CreateLabel(card, RequirementName(definition.Id), "business-detail").text = _localization.Get(

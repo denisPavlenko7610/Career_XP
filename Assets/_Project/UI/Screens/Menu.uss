@@ -47,7 +47,7 @@
 .session-menu-button {
 	flex-grow: 0;
 	flex-shrink: 0;
-	margin-left: var(--space-2);
+	margin-left: auto;
 	max-width: var(--shell-menu-button-width);
 	min-height: 40px;
 	min-width: var(--shell-menu-button-width);
@@ -115,23 +115,16 @@
 	justify-content: space-between;
 }
 
-.shell-root--compact .session-menu-button {
+.session-menu-vibration-row > .session-menu-control {
+	flex-grow: 0;
+}
+
+.shell-root .session-menu-button {
 	max-width: 72px;
 	min-width: 72px;
 	width: 72px;
 	padding-left: var(--space-1);
 	padding-right: var(--space-1);
-}
-
-.shell-root--wide .session-menu-button {
-	width: var(--shell-menu-wide);
-	min-width: var(--shell-menu-wide);
-	max-width: var(--shell-menu-wide);
-	background-image: url("project://database/Assets/_Project/UI/Icons/icon-settings.svg");
-	background-position-x: var(--space-2);
-	background-position-y: center;
-	background-size: var(--icon-size) var(--icon-size);
-	padding-left: var(--shell-hero-icon);
 }
 
 .session-menu-credits {
@@ -141,13 +134,9 @@
 }
 
 .session-menu-overlay {
-	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu.png");
-	background-size: cover;
-	background-position-x: center;
-	background-position-y: center;
-	background-repeat: no-repeat;
 	align-items: flex-start;
 	padding: 0;
+	overflow: hidden;
 }
 
 #session-menu-settings-panel,
@@ -158,15 +147,14 @@
 }
 
 #session-menu-main {
-	align-self: flex-start;
-	justify-content: center;
-	height: 100%;
-	max-width: 560px;
-	width: 560px;
-	padding: var(--space-6) 180px 120px var(--space-8);
-	background-color: transparent;
-	background-image: url("project://database/Assets/_Project/Art/Room/scrim-left.png");
-	-unity-background-scale-mode: stretch-to-fill;
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	max-width: 100%;
+	padding: var(--space-6) var(--space-4) 84px;
+	background-color: var(--color-background);
 	border-width: 0;
 	border-radius: 0;
 }
@@ -228,62 +216,39 @@
 	color: var(--color-accent);
 }
 
-.shell-root--compact #session-menu-main {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	width: 100%;
-	max-width: 100%;
-	height: auto;
-	padding: var(--space-6) var(--space-4) 84px;
-	background-image: none;
-	background-color: var(--color-background);
-}
-
-.shell-root--compact .session-menu-rank-name {
+.shell-root .session-menu-rank-name {
 	display: none;
 }
 
-.shell-root--compact .session-menu-rank--current > .session-menu-rank-name {
+.shell-root .session-menu-rank--current > .session-menu-rank-name {
 	display: flex;
 	width: 120px;
 }
 
-.shell-root--compact #session-menu-settings-panel,
-.shell-root--compact #session-menu-recovery-panel {
+.shell-root #session-menu-settings-panel,
+.shell-root #session-menu-recovery-panel {
 	position: relative;
 	top: 0;
 }
 
-.shell-root--compact .session-menu-overlay {
-	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-phone.png");
-	background-size: 100% auto;
-	background-position-y: top;
-}
-
-.shell-root--compact .session-menu-career {
+.shell-root .session-menu-career {
 	padding-left: 48px;
 	padding-right: 48px;
-}
-
-.session-menu-overlay.session-menu-overlay--stage1 {
-	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-1.png");
-}
-
-.shell-root--compact .session-menu-overlay.session-menu-overlay--stage1 {
-	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-phone-1.png");
-}
-
-.session-menu-overlay.session-menu-overlay--stage2 {
-	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-2.png");
-}
-
-.shell-root--compact .session-menu-overlay.session-menu-overlay--stage2 {
-	background-image: url("project://database/Assets/_Project/Art/Room/scene-menu-phone-2.png");
 }
 
 .shell-root .session-menu-action {
 	border-radius: 18px;
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.shell-root--tablet #session-menu-main {
+	align-items: center;
+}
+
+.shell-root--tablet #session-menu-main > .session-menu-action {
+	max-width: 440px;
+}
+
+.shell-root--tablet .session-menu-rank-name {
+	display: flex;
 }

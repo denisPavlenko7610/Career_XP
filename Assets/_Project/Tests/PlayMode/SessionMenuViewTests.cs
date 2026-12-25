@@ -78,6 +78,9 @@ namespace CareerXP.Tests
 				Assert.AreEqual(1f, settings.Get(UserPreferenceKeys.AudioVolume));
 				menu.SetVibrationEnabled(false);
 				Assert.IsFalse(settings.Get(UserPreferenceKeys.VibrationEnabled));
+				Assert.IsTrue(menu.AnimationsEnabled, "Animations are on by default");
+				menu.SetAnimationsEnabled(false);
+				Assert.IsFalse(menu.Root.Q<RoomSceneView>().IsMotionEnabled);
 
 				menu.ShowResetConfirmation();
 				menu.CancelReset();
@@ -90,6 +93,7 @@ namespace CareerXP.Tests
 				Assert.AreEqual("uk", restored.Get(UserPreferenceKeys.Locale));
 				Assert.AreEqual(1f, restored.Get(UserPreferenceKeys.AudioVolume));
 				Assert.IsFalse(restored.Get(UserPreferenceKeys.VibrationEnabled));
+				Assert.IsFalse(restored.Get(UserPreferenceKeys.AnimationsEnabled));
 			}
 			finally
 			{

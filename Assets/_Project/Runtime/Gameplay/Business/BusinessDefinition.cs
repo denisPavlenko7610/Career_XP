@@ -8,8 +8,8 @@ namespace CareerXP
 			ContentId id,
 			string nameKey,
 			long setupCostMinor,
-			long grossMonthlyMinor,
-			long upkeepMonthlyMinor,
+			long grossPerMinuteMinor,
+			long upkeepPerMinuteMinor,
 			ContentId requiredRankId,
 			int maxLevel,
 			long upgradeBaseCostMinor,
@@ -25,14 +25,19 @@ namespace CareerXP
 				throw DefinitionGuard.Fail(id, "setupCostMinor", "must be positive");
 			}
 
-			GrossMonthlyMinor = DefinitionGuard.NotNegative(id, "grossMonthlyMinor", grossMonthlyMinor);
+			GrossPerMinuteMinor = DefinitionGuard.NotNegative(id, "grossPerMinuteMinor", grossPerMinuteMinor);
 
-			if (GrossMonthlyMinor == 0)
+			if (GrossPerMinuteMinor == 0)
 			{
-				throw DefinitionGuard.Fail(id, "grossMonthlyMinor", "must be positive");
+				throw DefinitionGuard.Fail(id, "grossPerMinuteMinor", "must be positive");
 			}
 
-			UpkeepMonthlyMinor = DefinitionGuard.NotNegative(id, "upkeepMonthlyMinor", upkeepMonthlyMinor);
+			UpkeepPerMinuteMinor = DefinitionGuard.NotNegative(id, "upkeepPerMinuteMinor", upkeepPerMinuteMinor);
+
+			if (UpkeepPerMinuteMinor >= GrossPerMinuteMinor)
+			{
+				throw DefinitionGuard.Fail(id, "upkeepPerMinuteMinor", "must be less than grossPerMinuteMinor");
+			}
 
 			if (!requiredRankId.IsValid)
 			{
@@ -69,9 +74,9 @@ namespace CareerXP
 
 		public long SetupCostMinor { get; }
 
-		public long GrossMonthlyMinor { get; }
+		public long GrossPerMinuteMinor { get; }
 
-		public long UpkeepMonthlyMinor { get; }
+		public long UpkeepPerMinuteMinor { get; }
 
 		public ContentId RequiredRankId { get; }
 
@@ -93,39 +98,39 @@ namespace CareerXP
 			return checked(UpgradeBaseCostMinor * targetLevel);
 		}
 
-		public void GetMonthlyAmounts(int level, out long grossMonthlyMinor, out long upkeepMonthlyMinor)
+		public void GetAmountsPerMinute(int level, out long grossPerMinuteMinor, out long upkeepPerMinuteMinor)
 		{
 			if (level < 1 || level > MaxLevel)
 			{
 				throw new ArgumentOutOfRangeException(nameof(level), level, "level must be between 1 and maxLevel");
 			}
 
-			grossMonthlyMinor = GrossMonthlyMinor;
-			upkeepMonthlyMinor = UpkeepMonthlyMinor;
+			grossPerMinuteMinor = GrossPerMinuteMinor;
+			upkeepPerMinuteMinor = UpkeepPerMinuteMinor;
 
 			for (int currentLevel = 1; currentLevel < level; currentLevel++)
 			{
-				grossMonthlyMinor = ApplyLevelGrowth(grossMonthlyMinor);
-				upkeepMonthlyMinor = ApplyLevelGrowth(upkeepMonthlyMinor);
+				grossPerMinuteMinor = ApplyLevelGrowth(grossPerMinuteMinor);
+				upkeepPerMinuteMinor = ApplyLevelGrowth(upkeepPerMinuteMinor);
 			}
 
-			long maximumNetMonthlyMinor = GetMaximumNetMonthlyMinor();
+			long maximumNetPerMinuteMinor = GetMaximumNetPerMinuteMinor();
 
-			if (grossMonthlyMinor - upkeepMonthlyMinor > maximumNetMonthlyMinor)
+			if (grossPerMinuteMinor - upkeepPerMinuteMinor > maximumNetPerMinuteMinor)
 			{
-				grossMonthlyMinor = checked(upkeepMonthlyMinor + maximumNetMonthlyMinor);
+				grossPerMinuteMinor = checked(upkeepPerMinuteMinor + maximumNetPerMinuteMinor);
 			}
 		}
 
-		private long ApplyLevelGrowth(long monthlyAmountMinor)
+		private long ApplyLevelGrowth(long amountMinor)
 		{
 			decimal growthMultiplier = (10000m + IncomeGrowthBpsPerLevel) / 10000m;
-			decimal grownAmount = monthlyAmountMinor * growthMultiplier;
+			decimal grownAmount = amountMinor * growthMultiplier;
 
 			return checked((long)Math.Round(grownAmount, MidpointRounding.AwayFromZero));
 		}
 
-		private long GetMaximumNetMonthlyMinor()
+		private long GetMaximumNetPerMinuteMinor()
 		{
 			decimal cap = (decimal)SetupCostMinor * MaxNetReturnBps / 10000m;
 

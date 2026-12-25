@@ -125,29 +125,29 @@
 	font-size: var(--font-size-small);
 }
 
-.shell-root--compact .finance-hero {
+.shell-root .finance-hero {
 	flex-direction: column;
 	min-height: 0;
 	padding: var(--space-3);
 }
 
-.shell-root--compact .finance-summary {
+.shell-root .finance-summary {
 	min-width: 0;
 	align-self: stretch;
 	padding: var(--space-3);
 }
 
-.shell-root--compact .finance-summary-total {
+.shell-root .finance-summary-total {
 	font-size: 36px;
 }
 
-.shell-root--compact .money-chart {
+.shell-root .money-chart {
 	margin: var(--space-3) 0 0 0;
 	height: 110px;
 	min-height: 110px;
 }
 
-.shell-root--compact .finance-card {
+.shell-root .finance-card {
 	width: 48.5%;
 }
 
@@ -256,11 +256,11 @@
 	border-width: 0;
 }
 
-.shell-root--compact .finance-section .property-list {
+.shell-root .finance-section .property-list {
 	padding: var(--space-3);
 }
 
-.shell-root--compact .finance-section .property-list > .ui-card--bannered.ui-row {
+.shell-root .finance-section .property-list > .ui-card--bannered.ui-row {
 	width: 100%;
 }
 
