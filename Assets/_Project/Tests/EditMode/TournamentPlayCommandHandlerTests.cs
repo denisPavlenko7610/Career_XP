@@ -66,6 +66,96 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new TournamentPlayCommandHandler(null, Catalog.Tournaments, Catalog.QuizQuestions));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullTournaments_ThrowsArgumentNullException()
+		{
+			GameState state = CreateState();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new TournamentPlayCommandHandler(state, null, Catalog.QuizQuestions));
+
+			Assert.AreEqual("tournaments", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullQuestions_ThrowsArgumentNullException()
+		{
+			GameState state = CreateState();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new TournamentPlayCommandHandler(state, Catalog.Tournaments, null));
+
+			Assert.AreEqual("questions", exception.ParamName);
+		}
+
+		[Test]
+		public void Handle_RepeatedSuccessfulOperation_ReturnsReplayWithOriginalResultFields()
+		{
+			TournamentDefinition tournament = Catalog.Tournaments.Get(ContentId.Create("classic.tournament.1"));
+			GameState state = CreateState();
+			TournamentPlayCommandHandler handler = new TournamentPlayCommandHandler(state, Catalog.Tournaments, Catalog.QuizQuestions);
+			TournamentPlayCommand command = new TournamentPlayCommand(
+				tournament.Id,
+				CreateAnswers(tournament, tournament.QuestionCount),
+				Guid.NewGuid());
+
+			TournamentPlayResult result = handler.Handle(command);
+			TournamentPlayResult replay = handler.Handle(command);
+
+			Assert.IsTrue(result.Succeeded);
+			Assert.IsFalse(result.IsReplay);
+			Assert.AreEqual(tournament.Id, replay.TournamentId);
+			Assert.AreEqual(tournament.QuestionCount, replay.CorrectAnswers);
+			Assert.AreEqual(tournament.QuestionCount, replay.QuestionCount);
+			Assert.IsTrue(replay.Won);
+			Assert.AreEqual(CommandStatus.Succeeded, replay.CommandResult.Status);
+			Assert.AreEqual(RequirementFailure.None, replay.CommandResult.Failure);
+			Assert.AreEqual(result.CommandResult.MinuteAfter, replay.CommandResult.MinuteAfter);
+			Assert.AreEqual(tournament.RewardMinor, replay.CommandResult.MoneyDeltaMinor);
+			Assert.AreEqual(tournament.RewardXp, replay.CommandResult.XpDelta);
+			Assert.IsTrue(replay.Succeeded);
+			Assert.IsTrue(replay.IsReplay);
+			Assert.AreEqual(15000 + tournament.RewardMinor, state.Character.MoneyMinor);
+			Assert.AreEqual(tournament.RewardXp, state.Character.Xp);
+		}
+
+		[Test]
+		public void Handle_RepeatedRefusedOperation_ReturnsReplayWithOriginalResultFields()
+		{
+			TournamentDefinition tournament = Catalog.Tournaments.Get(ContentId.Create("classic.tournament.1"));
+			GameState state = CreateState();
+			TournamentPlayCommandHandler handler = new TournamentPlayCommandHandler(state, Catalog.Tournaments, Catalog.QuizQuestions);
+			TournamentPlayCommand command = new TournamentPlayCommand(tournament.Id, new List<TournamentAnswer>(), Guid.NewGuid());
+
+			TournamentPlayResult result = handler.Handle(command);
+			TournamentPlayResult replay = handler.Handle(command);
+
+			Assert.AreEqual(CommandStatus.InvalidTournamentAnswers, result.CommandResult.Status);
+			Assert.IsFalse(result.Succeeded);
+			Assert.IsFalse(result.IsReplay);
+			Assert.AreEqual(tournament.Id, replay.TournamentId);
+			Assert.AreEqual(0, replay.CorrectAnswers);
+			Assert.AreEqual(0, replay.QuestionCount);
+			Assert.IsFalse(replay.Won);
+			Assert.AreEqual(CommandStatus.InvalidTournamentAnswers, replay.CommandResult.Status);
+			Assert.AreEqual(RequirementFailure.None, replay.CommandResult.Failure);
+			Assert.AreEqual(tournament.Id, replay.CommandResult.Reference);
+			Assert.AreEqual(state.Clock.TotalMinutes, replay.CommandResult.MinuteAfter);
+			Assert.AreEqual(0, replay.CommandResult.MoneyDeltaMinor);
+			Assert.AreEqual(0, replay.CommandResult.XpDelta);
+			Assert.IsFalse(replay.Succeeded);
+			Assert.IsTrue(replay.IsReplay);
+		}
+
+		[Test]
 		public void Handle_FourOfFiveAwardsRewardsAndRecordsExpertRequirement()
 		{
 			TournamentDefinition tournament = Catalog.Tournaments.Get(ContentId.Create("classic.tournament.1"));

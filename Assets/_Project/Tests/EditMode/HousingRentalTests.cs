@@ -27,6 +27,28 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new HousingChangeCommandHandler(null, catalog.Housing));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullHousing_ThrowsArgumentNullException()
+		{
+			GameState state = CreateState(0);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new HousingChangeCommandHandler(state, null));
+
+			Assert.AreEqual("housing", exception.ParamName);
+		}
+
+		[Test]
 		public void Handle_RentWithExactFunds_ChargesFirstMonthAndSchedulesNextPayment()
 		{
 			ClassicCatalog catalog = LoadCatalog();

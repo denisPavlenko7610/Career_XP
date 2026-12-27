@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using CareerXP.Infrastructure.Content;
@@ -61,6 +63,188 @@ namespace CareerXP.Tests
 			}
 
 			return null;
+		}
+
+		private static SoftwareLicenseProjection CreateLicense(
+			ContentId id,
+			string nameKey,
+			long priceMinor,
+			bool isOwned,
+			bool canPurchase,
+			IEnumerable<SoftwareGigProjection> relatedGigs)
+		{
+			ConstructorInfo constructor = typeof(SoftwareLicenseProjection).GetConstructor(
+				BindingFlags.Instance | BindingFlags.NonPublic,
+				null,
+				new Type[]
+				{
+					typeof(ContentId),
+					typeof(string),
+					typeof(long),
+					typeof(bool),
+					typeof(bool),
+					typeof(IEnumerable<SoftwareGigProjection>)
+				},
+				null);
+			Assert.IsNotNull(constructor, "SoftwareLicenseProjection constructor was not found");
+
+			return (SoftwareLicenseProjection)constructor.Invoke(new object[]
+			{
+				id,
+				nameKey,
+				priceMinor,
+				isOwned,
+				canPurchase,
+				relatedGigs
+			});
+		}
+
+		private static TException AssertLicenseConstructorThrows<TException>(
+			ContentId id,
+			string nameKey,
+			long priceMinor,
+			bool isOwned,
+			bool canPurchase,
+			IEnumerable<SoftwareGigProjection> relatedGigs)
+			where TException : Exception
+		{
+			TargetInvocationException invocationException = Assert.Throws<TargetInvocationException>(
+				() => CreateLicense(id, nameKey, priceMinor, isOwned, canPurchase, relatedGigs));
+			TException exception = invocationException.InnerException as TException;
+
+			Assert.IsNotNull(exception);
+
+			return exception;
+		}
+
+		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new SoftwarePurchaseCommandHandler(null, null));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullSoftware_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState(catalog, 0);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new SoftwarePurchaseCommandHandler(state, null));
+
+			Assert.AreEqual("software", exception.ParamName);
+		}
+
+		[Test]
+		public void SoftwareLicenseProjection_ValidValues_ProjectsValues()
+		{
+			ContentId id = ContentId.Create("classic.software.editor");
+			SoftwareLicenseProjection license = CreateLicense(
+				id,
+				"software.editor.name",
+				125,
+				false,
+				true,
+				Array.Empty<SoftwareGigProjection>());
+
+			Assert.AreEqual(id, license.Id);
+			Assert.AreEqual("software.editor.name", license.NameKey);
+			Assert.AreEqual(125, license.PriceMinor);
+			Assert.IsFalse(license.IsOwned);
+			Assert.IsTrue(license.CanPurchase);
+			Assert.IsEmpty(license.RelatedGigs);
+		}
+
+		[Test]
+		public void SoftwareLicenseProjection_ZeroPrice_ProjectsBoundaryValue()
+		{
+			SoftwareLicenseProjection license = CreateLicense(
+				ContentId.Create("classic.software.editor"),
+				"software.editor.name",
+				0,
+				false,
+				false,
+				Array.Empty<SoftwareGigProjection>());
+
+			Assert.AreEqual(0, license.PriceMinor);
+		}
+
+		[Test]
+		public void SoftwareLicenseProjection_InvalidId_ThrowsArgumentException()
+		{
+			ArgumentException exception = AssertLicenseConstructorThrows<ArgumentException>(
+				default(ContentId),
+				"software.editor.name",
+				0,
+				false,
+				false,
+				Array.Empty<SoftwareGigProjection>());
+
+			Assert.AreEqual("id", exception.ParamName);
+			StringAssert.StartsWith("id must be valid", exception.Message);
+		}
+
+		[TestCase(null)]
+		[TestCase("")]
+		[TestCase(" ")]
+		public void SoftwareLicenseProjection_InvalidNameKey_ThrowsArgumentException(string nameKey)
+		{
+			ArgumentException exception = AssertLicenseConstructorThrows<ArgumentException>(
+				ContentId.Create("classic.software.editor"),
+				nameKey,
+				0,
+				false,
+				false,
+				Array.Empty<SoftwareGigProjection>());
+
+			Assert.AreEqual("nameKey", exception.ParamName);
+			StringAssert.StartsWith("nameKey is required", exception.Message);
+		}
+
+		[Test]
+		public void SoftwareLicenseProjection_NegativePrice_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = AssertLicenseConstructorThrows<ArgumentOutOfRangeException>(
+				ContentId.Create("classic.software.editor"),
+				"software.editor.name",
+				-1,
+				false,
+				false,
+				Array.Empty<SoftwareGigProjection>());
+
+			Assert.AreEqual("priceMinor", exception.ParamName);
+		}
+
+		[Test]
+		public void SoftwareLicenseProjection_OwnedAndPurchasable_ThrowsArgumentException()
+		{
+			ArgumentException exception = AssertLicenseConstructorThrows<ArgumentException>(
+				ContentId.Create("classic.software.editor"),
+				"software.editor.name",
+				0,
+				true,
+				true,
+				Array.Empty<SoftwareGigProjection>());
+
+			Assert.AreEqual("canPurchase", exception.ParamName);
+			StringAssert.StartsWith("An owned license cannot be purchased", exception.Message);
+		}
+
+		[Test]
+		public void SoftwareLicenseProjection_NullRelatedGigs_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = AssertLicenseConstructorThrows<ArgumentNullException>(
+				ContentId.Create("classic.software.editor"),
+				"software.editor.name",
+				0,
+				false,
+				false,
+				null);
+
+			Assert.AreEqual("relatedGigs", exception.ParamName);
 		}
 
 		[Test]
@@ -182,6 +366,54 @@ namespace CareerXP.Tests
 			}
 
 			Assert.AreEqual(5, catalog.Software.Count);
+		}
+
+		[Test]
+		public void SoftwareProjectionQueryService_Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ContentCatalog<SoftwareDefinition> software = new ContentCatalog<SoftwareDefinition>(Array.Empty<SoftwareDefinition>());
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new SoftwareProjectionQueryService(null, software, null));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void SoftwareProjectionQueryService_Constructor_NullSoftware_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState(catalog, 0);
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new SoftwareProjectionQueryService(state, null, null));
+
+			Assert.AreEqual("software", exception.ParamName);
+		}
+
+		[Test]
+		public void SoftwareProjectionQueryService_Constructor_NullCareerWork_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState(catalog, 0);
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new SoftwareProjectionQueryService(state, catalog.Software, null));
+
+			Assert.AreEqual("careerWork", exception.ParamName);
+		}
+
+		[Test]
+		public void SoftwareProjectionQueryService_GetProjection_WithoutSoftwareState_ThrowsInvalidOperationException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = GameState.StartNew(
+				new StartingConfig(0, 0, 0, 80, 85, 480, StartingConfig.MaximumPcRating),
+				new NeedsConfig(3),
+				new GameCalendar(30),
+				73);
+			CareerWorkProjection careerWork = new CareerWorkProjectionQueryService(state, catalog.Ranks, catalog.Gigs).GetProjection();
+			SoftwareProjectionQueryService query = new SoftwareProjectionQueryService(state, catalog.Software, careerWork);
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(() => query.GetProjection());
+
+			Assert.AreEqual("The game state has no software state", exception.Message);
 		}
 
 		[Test]

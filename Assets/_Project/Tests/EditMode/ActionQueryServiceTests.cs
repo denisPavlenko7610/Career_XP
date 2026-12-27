@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using CareerXP.Infrastructure.Content;
 using NUnit.Framework;
@@ -38,6 +39,58 @@ namespace CareerXP.Tests
 			Assert.Fail("Action was not returned: " + id);
 
 			return default;
+		}
+
+		private static ActionDefinition InvokeGetEffectiveAction(ActionQueryService queries, ContentId actionId)
+		{
+			MethodInfo method = typeof(ActionQueryService).GetMethod(
+				"GetEffectiveAction",
+				BindingFlags.Instance | BindingFlags.NonPublic);
+			Assert.IsNotNull(method);
+
+			return (ActionDefinition)method.Invoke(queries, new object[] { actionId });
+		}
+
+		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new ActionQueryService(null, Catalog.Actions));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullActions_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new ActionQueryService(state, null));
+
+			Assert.AreEqual("actions", exception.ParamName);
+		}
+
+		[Test]
+		public void GetEffectiveAction_ExistingAction_ReturnsEffectiveDefinition()
+		{
+			ActionQueryService queries = new ActionQueryService(NewGame(), Catalog.Actions);
+			ContentId actionId = ContentId.Create("classic.action.simple_order");
+			ActionDefinition expected = Catalog.Actions.Get(actionId);
+
+			ActionDefinition actual = InvokeGetEffectiveAction(queries, actionId);
+
+			Assert.AreSame(expected, actual);
+		}
+
+		[Test]
+		public void GetEffectiveAction_UnknownAction_ReturnsNull()
+		{
+			ActionQueryService queries = new ActionQueryService(NewGame(), Catalog.Actions);
+
+			ActionDefinition action = InvokeGetEffectiveAction(queries, ContentId.Create("test.action.unknown"));
+
+			Assert.IsNull(action);
 		}
 
 		[Test]

@@ -14,11 +14,13 @@ namespace CareerXP.Infrastructure.Persistence
 		{
 			if (cancellationToken.IsCancellationRequested)
 			{
+
 				return Task.FromCanceled<SaveResult<SaveData>>(cancellationToken);
 			}
 
 			if (_primary == null)
 			{
+
 				return Task.FromResult(SaveResult<SaveData>.Failure(SaveStatus.NotFound));
 			}
 
@@ -29,11 +31,13 @@ namespace CareerXP.Infrastructure.Persistence
 		{
 			if (cancellationToken.IsCancellationRequested)
 			{
+
 				return Task.FromCanceled<SaveResult<SaveData>>(cancellationToken);
 			}
 
 			if (_backup == null)
 			{
+
 				return Task.FromResult(SaveResult<SaveData>.Failure(SaveStatus.NotFound));
 			}
 
@@ -44,11 +48,13 @@ namespace CareerXP.Infrastructure.Persistence
 		{
 			if (cancellationToken.IsCancellationRequested)
 			{
+
 				return Task.FromCanceled<SaveResult<SaveData>>(cancellationToken);
 			}
 
 			if (data == null)
 			{
+
 				return Task.FromResult(SaveResult<SaveData>.Failure(SaveStatus.InvalidData));
 			}
 
@@ -58,6 +64,7 @@ namespace CareerXP.Infrastructure.Persistence
 			}
 			catch (InvalidSaveDataException)
 			{
+
 				return Task.FromResult(SaveResult<SaveData>.Failure(SaveStatus.InvalidData));
 			}
 
@@ -75,6 +82,7 @@ namespace CareerXP.Infrastructure.Persistence
 		{
 			if (cancellationToken.IsCancellationRequested)
 			{
+
 				return Task.FromCanceled<SaveResult<SaveData>>(cancellationToken);
 			}
 
@@ -144,6 +152,7 @@ namespace CareerXP.Infrastructure.Persistence
 						};
 				}
 			}
+
 			SaveEquipmentData equipment = data.equipment == null
 				? null
 				: new SaveEquipmentData
@@ -169,6 +178,7 @@ namespace CareerXP.Infrastructure.Persistence
 						};
 				}
 			}
+
 			SaveFinancialTransactionData[] financialTransactions = null;
 
 			if (data.financialTransactions != null)
@@ -192,6 +202,7 @@ namespace CareerXP.Infrastructure.Persistence
 						};
 				}
 			}
+
 			SaveTournamentCooldownData[] tournamentCooldowns = null;
 
 			if (data.tournamentCooldowns != null)

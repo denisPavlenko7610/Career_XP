@@ -1,6 +1,8 @@
+using System;
 using System.Threading.Tasks;
 using CareerXP.Infrastructure.Persistence;
 using NUnit.Framework;
+using RD.Save;
 
 namespace CareerXP.Tests
 {
@@ -14,6 +16,31 @@ namespace CareerXP.Tests
 		{
 			_storage = new MemoryWebSaveStorage();
 			_port = new WebSavePort(_storage);
+		}
+
+		[Test]
+		public void Constructor_WithValidDependencies_CreatesPort()
+		{
+			WebSavePort port = new WebSavePort(_storage, new UnityJsonSaveSerializer());
+
+			Assert.IsNotNull(port);
+		}
+
+		[Test]
+		public void Constructor_WhenStorageIsNull_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new WebSavePort(null, new UnityJsonSaveSerializer()));
+
+			Assert.AreEqual("storage", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_WhenSerializerIsNull_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() => new WebSavePort(_storage, null));
+
+			Assert.AreEqual("serializer", exception.ParamName);
 		}
 
 		[Test]

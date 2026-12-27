@@ -39,6 +39,29 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+
+			ArgumentNullException exception =
+				Assert.Throws<ArgumentNullException>(() => _ = new CoursePurchaseCommandHandler(null, catalog.Courses));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullCourses_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState(catalog, 0);
+
+			ArgumentNullException exception =
+				Assert.Throws<ArgumentNullException>(() => _ = new CoursePurchaseCommandHandler(state, null));
+
+			Assert.AreEqual("courses", exception.ParamName);
+		}
+
+		[Test]
 		public void Catalog_LoadsAllCourseDefinitionsAndTheirPrices()
 		{
 			ClassicCatalog catalog = LoadCatalog();

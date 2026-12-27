@@ -27,6 +27,26 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => _ = new OpenCorporationCommandHandler(null, Requirements));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullRequirements_ThrowsArgumentNullException()
+		{
+			GameState state = NewGame(0);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => _ = new OpenCorporationCommandHandler(state, null));
+
+			Assert.AreEqual("requirements", exception.ParamName);
+		}
+
+		[Test]
 		public void Handle_ExactBusinessAndCapitalRequirementsAtMonthBoundary_CreatesWithoutSpending()
 		{
 			int boundaryMinute = checked((int)Calendar.MinutesPerMonth);

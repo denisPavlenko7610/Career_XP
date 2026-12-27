@@ -15,6 +15,15 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullSession_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GameSessionSnapshotQueryService(null));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
 		public void TryGetSnapshot_WhenSessionHasNoState_ReturnsFalse()
 		{
 			using (GameSession session = new GameSession())

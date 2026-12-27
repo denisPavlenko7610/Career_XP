@@ -79,11 +79,6 @@ namespace CareerXP.Presentation
 			get { return _tapCount; }
 		}
 
-		public string LastInput
-		{
-			get { return _lastInput; }
-		}
-
 		public void Refresh()
 		{
 			_title.text = _localization.Get("probe.title");

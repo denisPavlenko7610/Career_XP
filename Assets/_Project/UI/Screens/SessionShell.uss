@@ -112,11 +112,6 @@
 	font-size: var(--font-size-card-title);
 }
 
-.shell-page-title {
-	-unity-background-image-tint-color: var(--shell-clear-tint);
-	background-size: var(--shell-detail-icon) var(--shell-detail-icon);
-}
-
 #shell-title-profile {
 	background-image: url("project://database/Assets/_Project/UI/Icons/tab-profile.svg");
 	-unity-background-image-tint-color: var(--color-text-secondary);

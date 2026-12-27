@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using CareerXP.Infrastructure.Content;
 using NUnit.Framework;
@@ -25,6 +26,70 @@ namespace CareerXP.Tests
 				NeedsConfigLoader.Load(Read),
 				GameCalendarLoader.Load(Read),
 				17);
+		}
+
+		private static FoodRestOptionProjection CreateOption(
+			ContentId id,
+			string nameKey,
+			long costMinor,
+			int durationMinutes,
+			GameSnapshot before,
+			GameSnapshot after,
+			bool isAvailable,
+			RequirementFailure failure)
+		{
+			ConstructorInfo constructor = typeof(FoodRestOptionProjection).GetConstructor(
+				BindingFlags.Instance | BindingFlags.NonPublic,
+				null,
+				new Type[]
+				{
+					typeof(ContentId),
+					typeof(string),
+					typeof(long),
+					typeof(int),
+					typeof(GameSnapshot),
+					typeof(GameSnapshot),
+					typeof(bool),
+					typeof(RequirementFailure)
+				},
+				null);
+			Assert.IsNotNull(constructor, "FoodRestOptionProjection constructor was not found");
+
+			return (FoodRestOptionProjection)constructor.Invoke(new object[]
+			{
+				id,
+				nameKey,
+				costMinor,
+				durationMinutes,
+				before,
+				after,
+				isAvailable,
+				failure
+			});
+		}
+
+		private static TException AssertOptionThrows<TException>(
+			ContentId id,
+			string nameKey,
+			long costMinor,
+			int durationMinutes)
+			where TException : Exception
+		{
+			TargetInvocationException invocationException = Assert.Throws<TargetInvocationException>(
+				() => CreateOption(
+					id,
+					nameKey,
+					costMinor,
+					durationMinutes,
+					default(GameSnapshot),
+					default(GameSnapshot),
+					true,
+					RequirementFailure.None));
+			TException exception = invocationException.InnerException as TException;
+
+			Assert.IsNotNull(exception);
+
+			return exception;
 		}
 
 		private static FoodRestOptionProjection Find(
@@ -112,6 +177,85 @@ namespace CareerXP.Tests
 				Assert.AreEqual(8, projection.FoodRest.Food.Count);
 				Assert.AreEqual(6, projection.FoodRest.Rest.Count);
 			}
+		}
+
+		[Test]
+		public void Constructor_ValidMinimumCostAndDuration_ProjectsValues()
+		{
+			ContentId id = ContentId.Create("classic.food.minimum");
+			FoodRestOptionProjection projection = CreateOption(
+				id,
+				"classic.food.minimum.name",
+				0,
+				1,
+				default(GameSnapshot),
+				default(GameSnapshot),
+				true,
+				RequirementFailure.None);
+
+			Assert.AreEqual(id, projection.Id);
+			Assert.AreEqual("classic.food.minimum.name", projection.NameKey);
+			Assert.AreEqual(0, projection.CostMinor);
+			Assert.AreEqual(1, projection.DurationMinutes);
+			Assert.AreEqual(0, projection.SatietyBefore);
+			Assert.AreEqual(0, projection.SatietyAfter);
+			Assert.AreEqual(0, projection.EnergyBefore);
+			Assert.AreEqual(0, projection.EnergyAfter);
+			Assert.IsTrue(projection.IsAvailable);
+			Assert.AreEqual(RequirementFailure.None, projection.Failure);
+		}
+
+		[Test]
+		public void Constructor_InvalidId_ThrowsArgumentException()
+		{
+			ArgumentException exception = AssertOptionThrows<ArgumentException>(default(ContentId), "food.name", 0, 1);
+
+			Assert.AreEqual("id", exception.ParamName);
+			StringAssert.Contains("A food or rest action requires a valid id", exception.Message);
+		}
+
+		[TestCase(null)]
+		[TestCase("")]
+		[TestCase(" ")]
+		public void Constructor_WhiteSpaceNameKey_ThrowsArgumentException(string nameKey)
+		{
+			ArgumentException exception = AssertOptionThrows<ArgumentException>(
+				ContentId.Create("classic.food.test"),
+				nameKey,
+				0,
+				1);
+
+			Assert.AreEqual("nameKey", exception.ParamName);
+			StringAssert.Contains("A food or rest action requires a name key", exception.Message);
+		}
+
+		[TestCase(-1L)]
+		[TestCase(long.MinValue)]
+		public void Constructor_NegativeCost_ThrowsArgumentOutOfRangeException(long costMinor)
+		{
+			ArgumentOutOfRangeException exception = AssertOptionThrows<ArgumentOutOfRangeException>(
+				ContentId.Create("classic.food.test"),
+				"food.name",
+				costMinor,
+				1);
+
+			Assert.AreEqual("costMinor", exception.ParamName);
+			StringAssert.Contains("cost must not be negative", exception.Message);
+		}
+
+		[TestCase(0)]
+		[TestCase(-1)]
+		[TestCase(int.MinValue)]
+		public void Constructor_NonPositiveDuration_ThrowsArgumentOutOfRangeException(int durationMinutes)
+		{
+			ArgumentOutOfRangeException exception = AssertOptionThrows<ArgumentOutOfRangeException>(
+				ContentId.Create("classic.food.test"),
+				"food.name",
+				0,
+				durationMinutes);
+
+			Assert.AreEqual("durationMinutes", exception.ParamName);
+			StringAssert.Contains("duration must be positive", exception.Message);
 		}
 	}
 }

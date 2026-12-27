@@ -91,11 +91,6 @@ namespace CareerXP.Presentation
 			RefreshLocalizedText();
 		}
 
-		public bool IsOpen
-		{
-			get { return _isOpen; }
-		}
-
 		public void Show(string titleKey, string messageKey, Action confirmed, Action cancelled, params object[] messageArguments)
 		{
 			if (_disposed || _isOpen)

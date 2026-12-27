@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using CareerXP.Infrastructure.Content;
 using NUnit.Framework;
@@ -9,6 +11,50 @@ namespace CareerXP.Tests
 {
 	public sealed class PcEquipmentProjectionQueryTests
 	{
+		private static PcEquipmentProjection CreateProjection(
+			int currentRating,
+			long balanceMinor,
+			IEnumerable<PcEquipmentSlotProjection> slots,
+			IEnumerable<PcPresetProjection> presets)
+		{
+			ConstructorInfo constructor = typeof(PcEquipmentProjection).GetConstructor(
+				BindingFlags.Instance | BindingFlags.NonPublic,
+				null,
+				new Type[]
+				{
+					typeof(int),
+					typeof(long),
+					typeof(IEnumerable<PcEquipmentSlotProjection>),
+					typeof(IEnumerable<PcPresetProjection>)
+				},
+				null);
+			Assert.IsNotNull(constructor, "PcEquipmentProjection constructor was not found");
+
+			return (PcEquipmentProjection)constructor.Invoke(new object[]
+			{
+				currentRating,
+				balanceMinor,
+				slots,
+				presets
+			});
+		}
+
+		private static TException AssertConstructorThrows<TException>(
+			int currentRating,
+			long balanceMinor,
+			IEnumerable<PcEquipmentSlotProjection> slots,
+			IEnumerable<PcPresetProjection> presets)
+			where TException : Exception
+		{
+			TargetInvocationException invocationException = Assert.Throws<TargetInvocationException>(
+				() => CreateProjection(currentRating, balanceMinor, slots, presets));
+			TException exception = invocationException.InnerException as TException;
+
+			Assert.IsNotNull(exception);
+
+			return exception;
+		}
+
 		private static ClassicCatalog LoadCatalog()
 		{
 			string gameDataRoot = Path.Combine(UnityEngine.Application.dataPath, "_Project", "Content", "GameData");
@@ -98,6 +144,69 @@ namespace CareerXP.Tests
 			Assert.Fail("The equipment projection is missing the requested preset");
 
 			return null;
+		}
+
+		[Test]
+		public void Constructor_MinimumValues_ProjectsEmptyCollections()
+		{
+			PcEquipmentProjection projection = CreateProjection(
+				0,
+				0,
+				new PcEquipmentSlotProjection[0],
+				new PcPresetProjection[0]);
+
+			Assert.AreEqual(0, projection.CurrentRating);
+			Assert.AreEqual(0, projection.BalanceMinor);
+			Assert.AreEqual(0, projection.Slots.Count);
+			Assert.AreEqual(0, projection.Presets.Count);
+		}
+
+		[Test]
+		public void Constructor_NegativeCurrentRating_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = AssertConstructorThrows<ArgumentOutOfRangeException>(
+				-1,
+				0,
+				new PcEquipmentSlotProjection[0],
+				new PcPresetProjection[0]);
+
+			Assert.AreEqual("currentRating", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NegativeBalanceMinor_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = AssertConstructorThrows<ArgumentOutOfRangeException>(
+				0,
+				-1,
+				new PcEquipmentSlotProjection[0],
+				new PcPresetProjection[0]);
+
+			Assert.AreEqual("balanceMinor", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullSlots_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = AssertConstructorThrows<ArgumentNullException>(
+				0,
+				0,
+				null,
+				new PcPresetProjection[0]);
+
+			Assert.AreEqual("slots", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullPresets_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = AssertConstructorThrows<ArgumentNullException>(
+				0,
+				0,
+				new PcEquipmentSlotProjection[0],
+				null);
+
+			Assert.AreEqual("presets", exception.ParamName);
 		}
 
 		[Test]

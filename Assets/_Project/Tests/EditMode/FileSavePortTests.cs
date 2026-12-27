@@ -121,6 +121,25 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Failure_NonSuccessStatus_ReturnsFailureWithoutData()
+		{
+			SaveResult<SaveData> result = SaveResult<SaveData>.Failure(SaveStatus.NotFound);
+
+			Assert.AreEqual(SaveStatus.NotFound, result.Status);
+			Assert.IsNull(result.Data);
+			Assert.IsFalse(result.Succeeded);
+		}
+
+		[Test]
+		public void Failure_SucceededStatus_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => SaveResult<SaveData>.Failure(SaveStatus.Succeeded));
+
+			Assert.AreEqual("status", exception.ParamName);
+		}
+
+		[Test]
 		public async Task SaveAsync_WhenSuccessful_RoundTripsDataAndRotatesBackup()
 		{
 			SaveResult<SaveData> firstSave = await _port.SaveAsync(CreateSaveData(1000));

@@ -33,6 +33,65 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullSource_ThrowsArgumentNullException()
+		{
+			FakeTextSource source = new FakeTextSource();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new ClassicGameSessionFactory(null, new ClassicCatalogProvider(source)));
+
+			Assert.AreEqual("source", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullCatalogProvider_ThrowsArgumentNullException()
+		{
+			FakeTextSource source = new FakeTextSource();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new ClassicGameSessionFactory(source, null));
+
+			Assert.AreEqual("catalogProvider", exception.ParamName);
+		}
+
+		[Test]
+		public void RestoreAsync_NullData_ThrowsArgumentNullException()
+		{
+			FakeTextSource source = new FakeTextSource();
+			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(source, new ClassicCatalogProvider(source));
+
+			ArgumentNullException exception = Assert.ThrowsAsync<ArgumentNullException>(() => factory.RestoreAsync(null));
+
+			Assert.AreEqual("data", exception.ParamName);
+		}
+
+		[Test]
+		public async Task RestoreAsync_MismatchedSavedPcRating_ThrowsInvalidOperationException()
+		{
+			FakeTextSource source = new FakeTextSource();
+			ClassicCatalogProvider catalogProvider = new ClassicCatalogProvider(source);
+			await catalogProvider.LoadAsync();
+			PcEquipmentDefinition cpu = catalogProvider.Catalog.Equipment.Get(ContentId.Create("classic.pc.cpu.2"));
+			PcEquipmentState equipmentState = new PcEquipmentState(catalogProvider.Catalog.Equipment.All);
+			equipmentState.TryAddOwnedItem(cpu);
+			equipmentState.Equip(cpu.Slot, cpu.Id);
+			PcEquipmentSnapshot equipment = equipmentState.Capture();
+			GameSessionSaveData data = new GameSessionSaveData(
+				3,
+				42,
+				new CharacterSnapshot(Money.FromCents(15000), 0, 0, 80, 0, 85),
+				480,
+				19,
+				10,
+				equipment: equipment);
+			ClassicGameSessionFactory factory = new ClassicGameSessionFactory(source, catalogProvider);
+
+			InvalidOperationException exception = Assert.ThrowsAsync<InvalidOperationException>(() => factory.RestoreAsync(data));
+
+			StringAssert.Contains("The saved PC rating does not match the saved equipment loadout", exception.Message);
+		}
+
+		[Test]
 		public async Task CreateNewAsync_UsesConfiguredBalanceAndContentVersion()
 		{
 			FakeTextSource source = new FakeTextSource();

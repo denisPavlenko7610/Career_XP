@@ -26,6 +26,36 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			System.ArgumentNullException exception = Assert.Throws<System.ArgumentNullException>(
+				() => new CareerWorkProjectionQueryService(null, null, null));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullRanks_ThrowsArgumentNullException()
+		{
+			GameState state = CreateState();
+			System.ArgumentNullException exception = Assert.Throws<System.ArgumentNullException>(
+				() => new CareerWorkProjectionQueryService(state, null, null));
+
+			Assert.AreEqual("ranks", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullGigs_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState();
+			System.ArgumentNullException exception = Assert.Throws<System.ArgumentNullException>(
+				() => new CareerWorkProjectionQueryService(state, catalog.Ranks, null));
+
+			Assert.AreEqual("gigs", exception.ParamName);
+		}
+
+		[Test]
 		public void GetProjection_StartingState_ReturnsCurrentAndNextRankAndAllGigs()
 		{
 			ClassicCatalog catalog = LoadCatalog();

@@ -21,6 +21,7 @@ namespace CareerXP.Bootstrap
 			if (_current != null && _current != this)
 			{
 				Destroy(gameObject);
+
 				return;
 			}
 

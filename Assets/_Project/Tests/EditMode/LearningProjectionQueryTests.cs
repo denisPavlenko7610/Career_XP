@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using CareerXP.Infrastructure.Content;
 using NUnit.Framework;
@@ -45,6 +46,239 @@ namespace CareerXP.Tests
 			}
 
 			throw new InvalidOperationException("Learning projection is missing course " + courseId);
+		}
+
+		private static LearningCourseProjection CreateCourseProjection(
+			CourseDefinition course,
+			string prerequisiteNameKey,
+			bool isPurchased,
+			bool isCompleted,
+			int remainingMinutes,
+			bool canPurchase,
+			IEnumerable<string> requiredRankNameKeys)
+		{
+			ConstructorInfo constructor = typeof(LearningCourseProjection).GetConstructor(
+				BindingFlags.Instance | BindingFlags.NonPublic,
+				null,
+				new Type[]
+				{
+					typeof(CourseDefinition),
+					typeof(string),
+					typeof(bool),
+					typeof(bool),
+					typeof(int),
+					typeof(bool),
+					typeof(IEnumerable<string>)
+				},
+				null);
+			Assert.IsNotNull(constructor, "LearningCourseProjection constructor was not found");
+
+			return (LearningCourseProjection)constructor.Invoke(new object[]
+			{
+				course,
+				prerequisiteNameKey,
+				isPurchased,
+				isCompleted,
+				remainingMinutes,
+				canPurchase,
+				requiredRankNameKeys
+			});
+		}
+
+		private static TException AssertCourseProjectionConstructorThrows<TException>(
+			CourseDefinition course,
+			string prerequisiteNameKey,
+			bool isPurchased,
+			bool isCompleted,
+			int remainingMinutes,
+			bool canPurchase,
+			IEnumerable<string> requiredRankNameKeys)
+			where TException : Exception
+		{
+			TargetInvocationException invocationException = Assert.Throws<TargetInvocationException>(
+				() => CreateCourseProjection(
+					course,
+					prerequisiteNameKey,
+					isPurchased,
+					isCompleted,
+					remainingMinutes,
+					canPurchase,
+					requiredRankNameKeys));
+			TException exception = invocationException.InnerException as TException;
+
+			Assert.IsNotNull(exception);
+
+			return exception;
+		}
+
+		[Test]
+		public void LearningCourseProjection_NullCourse_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = AssertCourseProjectionConstructorThrows<ArgumentNullException>(
+				null,
+				null,
+				false,
+				false,
+				0,
+				false,
+				new string[0]);
+
+			Assert.AreEqual("course", exception.ParamName);
+		}
+
+		[Test]
+		public void LearningCourseProjection_NegativeRemainingMinutes_ThrowsArgumentOutOfRangeException()
+		{
+			CourseDefinition course = LoadCatalog().Courses.Get(ContentId.Create("classic.course.csharp"));
+			ArgumentOutOfRangeException exception = AssertCourseProjectionConstructorThrows<ArgumentOutOfRangeException>(
+				course,
+				null,
+				false,
+				false,
+				-1,
+				false,
+				new string[0]);
+
+			Assert.AreEqual("remainingMinutes", exception.ParamName);
+		}
+
+		[Test]
+		public void LearningCourseProjection_RemainingMinutesAboveDuration_ThrowsArgumentOutOfRangeException()
+		{
+			CourseDefinition course = LoadCatalog().Courses.Get(ContentId.Create("classic.course.csharp"));
+			ArgumentOutOfRangeException exception = AssertCourseProjectionConstructorThrows<ArgumentOutOfRangeException>(
+				course,
+				null,
+				false,
+				false,
+				course.DurationMinutes + 1,
+				false,
+				new string[0]);
+
+			Assert.AreEqual("remainingMinutes", exception.ParamName);
+		}
+
+		[Test]
+		public void LearningCourseProjection_NullRequiredRankNameKeys_ThrowsArgumentNullException()
+		{
+			CourseDefinition course = LoadCatalog().Courses.Get(ContentId.Create("classic.course.csharp"));
+			ArgumentNullException exception = AssertCourseProjectionConstructorThrows<ArgumentNullException>(
+				course,
+				null,
+				false,
+				false,
+				course.DurationMinutes,
+				false,
+				null);
+
+			Assert.AreEqual("requiredRankNameKeys", exception.ParamName);
+		}
+
+		[Test]
+		public void LearningCourseProjection_ValidArguments_CopiesRankRequirementsAndProjectsValues()
+		{
+			CourseDefinition course = LoadCatalog().Courses.Get(ContentId.Create("classic.course.csharp"));
+			List<string> requiredRankNameKeys = new List<string> { "rank.programmer", "rank.senior" };
+			LearningCourseProjection projection = CreateCourseProjection(
+				course,
+				"course.prerequisite.name",
+				true,
+				false,
+				course.DurationMinutes,
+				false,
+				requiredRankNameKeys);
+
+			Assert.AreEqual(course.Id, projection.Id);
+			Assert.AreEqual(course.NameKey, projection.NameKey);
+			Assert.AreEqual(course.CostMinor, projection.CostMinor);
+			Assert.AreEqual(course.DurationMinutes, projection.DurationMinutes);
+			Assert.AreEqual(course.RewardXp, projection.RewardXp);
+			Assert.AreEqual("course.prerequisite.name", projection.PrerequisiteNameKey);
+			Assert.IsTrue(projection.IsPurchased);
+			Assert.IsFalse(projection.IsCompleted);
+			Assert.AreEqual(course.DurationMinutes, projection.RemainingMinutes);
+			Assert.IsFalse(projection.CanPurchase);
+			Assert.AreEqual(Math.Min(course.BlockMinutes, course.DurationMinutes), projection.NextBlockMinutes);
+			Assert.IsTrue(projection.CanStudy);
+			Assert.AreEqual(2, projection.RequiredRankNameKeys.Count);
+			Assert.AreEqual("rank.programmer", projection.RequiredRankNameKeys[0]);
+			Assert.Throws<NotSupportedException>(() => ((IList<string>)projection.RequiredRankNameKeys).Add("rank.lead"));
+
+			requiredRankNameKeys.Clear();
+
+			Assert.AreEqual(2, projection.RequiredRankNameKeys.Count);
+		}
+
+		[Test]
+		public void LearningCourseProjection_RemainingMinutesAtBoundaries_AcceptsZeroAndDuration()
+		{
+			CourseDefinition course = LoadCatalog().Courses.Get(ContentId.Create("classic.course.csharp"));
+			LearningCourseProjection zeroRemaining = CreateCourseProjection(
+				course,
+				null,
+				false,
+				false,
+				0,
+				true,
+				new string[0]);
+			LearningCourseProjection fullRemaining = CreateCourseProjection(
+				course,
+				null,
+				true,
+				false,
+				course.DurationMinutes,
+				false,
+				new string[0]);
+
+			Assert.AreEqual(0, zeroRemaining.RemainingMinutes);
+			Assert.AreEqual(0, zeroRemaining.NextBlockMinutes);
+			Assert.IsFalse(zeroRemaining.CanStudy);
+			Assert.AreEqual(course.DurationMinutes, fullRemaining.RemainingMinutes);
+			Assert.AreEqual(Math.Min(course.BlockMinutes, course.DurationMinutes), fullRemaining.NextBlockMinutes);
+			Assert.IsTrue(fullRemaining.CanStudy);
+		}
+
+		[Test]
+		public void LearningProjectionQueryService_NullState_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new LearningProjectionQueryService(null, catalog.Education, catalog.Courses, catalog.Ranks));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void LearningProjectionQueryService_NullEducation_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState(catalog);
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new LearningProjectionQueryService(state, null, catalog.Courses, catalog.Ranks));
+
+			Assert.AreEqual("education", exception.ParamName);
+		}
+
+		[Test]
+		public void LearningProjectionQueryService_NullCourses_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState(catalog);
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new LearningProjectionQueryService(state, catalog.Education, null, catalog.Ranks));
+
+			Assert.AreEqual("courses", exception.ParamName);
+		}
+
+		[Test]
+		public void LearningProjectionQueryService_NullRanks_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState(catalog);
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new LearningProjectionQueryService(state, catalog.Education, catalog.Courses, null));
+
+			Assert.AreEqual("ranks", exception.ParamName);
 		}
 
 		[Test]

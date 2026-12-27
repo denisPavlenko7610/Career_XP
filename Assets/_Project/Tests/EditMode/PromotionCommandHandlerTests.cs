@@ -50,6 +50,26 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => _ = new PromotionCommandHandler(null, Ranks()));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullRanks_ThrowsArgumentNullException()
+		{
+			GameState state = NewState();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => _ = new PromotionCommandHandler(state, null));
+
+			Assert.AreEqual("ranks", exception.ParamName);
+		}
+
+		[Test]
 		public void Handle_RequirementsMetAtExactThresholds_PromotesWithoutSpendingResources()
 		{
 			GameState state = NewState();

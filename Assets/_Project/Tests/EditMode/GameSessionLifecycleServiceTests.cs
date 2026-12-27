@@ -114,6 +114,162 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_ValidDependencies_CreatesServiceWithoutCurrentSession()
+		{
+			GameSessionLifecycleService service = new GameSessionLifecycleService(
+				new GameSession(),
+				new FakeSessionFactory(),
+				new FakeSessionSavePort());
+
+			Assert.IsNotNull(service);
+			Assert.IsNull(service.CurrentSession);
+		}
+
+		[Test]
+		public void Constructor_NullSession_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GameSessionLifecycleService(null, new FakeSessionFactory(), new FakeSessionSavePort()));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullFactory_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GameSessionLifecycleService(new GameSession(), null, new FakeSessionSavePort()));
+
+			Assert.AreEqual("factory", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullSavePort_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GameSessionLifecycleService(new GameSession(), new FakeSessionFactory(), null));
+
+			Assert.AreEqual("savePort", exception.ParamName);
+		}
+
+		[Test]
+		public void SessionTransitionResult_Success_ReturnsSession()
+		{
+			GameSession session = new GameSession();
+			SessionTransitionResult result = SessionTransitionResult.Success(session);
+
+			Assert.AreEqual(SessionTransitionStatus.Succeeded, result.Status);
+			Assert.AreSame(session, result.Session);
+			Assert.IsTrue(result.Succeeded);
+		}
+
+		[Test]
+		public void SessionTransitionResult_SuccessWithoutSession_ReturnsSuccessfulResultWithoutSession()
+		{
+			SessionTransitionResult result = SessionTransitionResult.SuccessWithoutSession();
+
+			Assert.AreEqual(SessionTransitionStatus.Succeeded, result.Status);
+			Assert.IsNull(result.Session);
+			Assert.IsTrue(result.Succeeded);
+		}
+
+		[TestCase(SessionTransitionStatus.Cancelled)]
+		[TestCase(SessionTransitionStatus.RecoveryUnavailable)]
+		public void SessionTransitionResult_Failure_ValidStatusesReturnFailedResult(SessionTransitionStatus status)
+		{
+			SessionTransitionResult result = SessionTransitionResult.Failure(status);
+
+			Assert.AreEqual(status, result.Status);
+			Assert.IsNull(result.Session);
+			Assert.IsFalse(result.Succeeded);
+		}
+
+		[Test]
+		public void SessionTransitionResult_Failure_SucceededStatusThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => SessionTransitionResult.Failure(SessionTransitionStatus.Succeeded));
+
+			Assert.AreEqual("status", exception.ParamName);
+		}
+
+		[TestCase(0)]
+		[TestCase(-1)]
+		public void GameSessionSaveData_NonPositiveContentVersion_ThrowsArgumentOutOfRangeException(int contentVersion)
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => CreateSaveData(contentVersion, 1234, 0));
+
+			Assert.AreEqual("contentVersion", exception.ParamName);
+		}
+
+		[Test]
+		public void GameSessionSaveData_NegativeTotalMinutes_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => CreateSaveData(2, -1, 0));
+
+			Assert.AreEqual("totalMinutes", exception.ParamName);
+		}
+
+		[TestCase(-1)]
+		[TestCase(StartingConfig.MaximumPcRating + 1)]
+		public void GameSessionSaveData_PcRatingOutsideSupportedRange_ThrowsArgumentOutOfRangeException(int pcRating)
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => CreateSaveData(2, 1234, pcRating));
+
+			Assert.AreEqual("pcRating", exception.ParamName);
+		}
+
+		[Test]
+		public void GameSessionSaveData_EmptyProcessedOperationId_ThrowsArgumentException()
+		{
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => CreateSaveData(2, 1234, 0, new Guid[] { Guid.Empty }));
+
+			Assert.AreEqual("processedOperationIds", exception.ParamName);
+			StringAssert.Contains("Processed operation ids must be unique and non-empty", exception.Message);
+		}
+
+		[Test]
+		public void GameSessionSaveData_DuplicateProcessedOperationId_ThrowsArgumentException()
+		{
+			Guid operationId = Guid.NewGuid();
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => CreateSaveData(2, 1234, 0, new Guid[] { operationId, operationId }));
+
+			Assert.AreEqual("processedOperationIds", exception.ParamName);
+			StringAssert.Contains("Processed operation ids must be unique and non-empty", exception.Message);
+		}
+
+		[Test]
+		public void GameSessionSaveData_ValidValues_PreservesSnapshotValues()
+		{
+			Guid[] operationIds = new Guid[] { Guid.NewGuid(), Guid.NewGuid() };
+			GameSessionSaveData data = CreateSaveData(3, 1234, 27, operationIds);
+
+			Assert.AreEqual(3, data.ContentVersion);
+			Assert.AreEqual(-17, data.GameSeed);
+			Assert.AreEqual(1234, data.TotalMinutes);
+			Assert.AreEqual(7654321UL, data.RandomState);
+			Assert.AreEqual(27, data.PcRating);
+			Assert.IsNotNull(data.Character);
+			CollectionAssert.AreEqual(operationIds, data.ProcessedOperationIds);
+		}
+
+		[TestCase(0)]
+		[TestCase(StartingConfig.MaximumPcRating)]
+		public void GameSessionSaveData_SupportedBoundaryValues_PreservesValues(int pcRating)
+		{
+			GameSessionSaveData data = CreateSaveData(1, 0, pcRating);
+
+			Assert.AreEqual(1, data.ContentVersion);
+			Assert.AreEqual(0, data.TotalMinutes);
+			Assert.AreEqual(pcRating, data.PcRating);
+		}
+
+		[Test]
 		public async Task StartNewAsync_UsesConfiguredStateAndDisposesPreviousSession()
 		{
 			FakeSessionSavePort savePort = new FakeSessionSavePort();
@@ -556,6 +712,25 @@ namespace CareerXP.Tests
 			CharacterSnapshot character = new CharacterSnapshot(Money.FromCents(moneyMinor), 987, -3, 70, 30, 2);
 
 			return new GameSessionSaveData(2, gameSeed, character, 1234, 7654321UL);
+		}
+
+		private static GameSessionSaveData CreateSaveData(
+			int contentVersion,
+			long totalMinutes,
+			int pcRating,
+			Guid[] processedOperationIds = null
+		)
+		{
+			CharacterSnapshot character = new CharacterSnapshot(Money.FromCents(25000), 987, -3, 70, 30, 2);
+
+			return new GameSessionSaveData(
+				contentVersion,
+				-17,
+				character,
+				totalMinutes,
+				7654321UL,
+				pcRating,
+				processedOperationIds: processedOperationIds);
 		}
 	}
 }

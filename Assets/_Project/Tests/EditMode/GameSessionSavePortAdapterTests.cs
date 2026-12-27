@@ -8,6 +8,15 @@ namespace CareerXP.Tests
 	public sealed class GameSessionSavePortAdapterTests
 	{
 		[Test]
+		public void Constructor_NullSavePort_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GameSessionSavePortAdapter(null));
+
+			Assert.AreEqual("savePort", exception.ParamName);
+		}
+
+		[Test]
 		public async Task SaveAndLoadAsync_RoundTripsSessionState()
 		{
 			InMemorySavePort savePort = new InMemorySavePort();

@@ -18,11 +18,13 @@ namespace CareerXP.Infrastructure.Persistence
 
 		public Task<SaveResult<GameSessionSaveData>> LoadAsync(CancellationToken cancellationToken = default)
 		{
+
 			return LoadCoreAsync(false, cancellationToken);
 		}
 
 		public Task<SaveResult<GameSessionSaveData>> LoadBackupAsync(CancellationToken cancellationToken = default)
 		{
+
 			return LoadCoreAsync(true, cancellationToken);
 		}
 
@@ -34,6 +36,7 @@ namespace CareerXP.Infrastructure.Persistence
 
 			if (!result.Succeeded)
 			{
+
 				return SaveResult<GameSessionSaveData>.Failure(result.Status);
 			}
 
@@ -41,6 +44,7 @@ namespace CareerXP.Infrastructure.Persistence
 
 			if (data == null || data.clock == null || data.character == null || data.wallet == null || data.bank == null || data.housing == null || data.transport == null || data.adRewards == null || data.businessIncome == null)
 			{
+
 				return SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
 			}
 
@@ -50,6 +54,7 @@ namespace CareerXP.Infrastructure.Persistence
 			}
 			catch (InvalidSaveDataException)
 			{
+
 				return SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
 			}
 
@@ -121,6 +126,7 @@ namespace CareerXP.Infrastructure.Persistence
 					data.businessIncome.grossUnits,
 					data.businessIncome.upkeepUnits));
 
+
 			return SaveResult<GameSessionSaveData>.Success(sessionData);
 		}
 
@@ -131,6 +137,7 @@ namespace CareerXP.Infrastructure.Persistence
 		{
 			if (data == null)
 			{
+
 				return SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
 			}
 
@@ -218,6 +225,7 @@ namespace CareerXP.Infrastructure.Persistence
 			}
 			catch (InvalidSaveDataException)
 			{
+
 				return SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
 			}
 

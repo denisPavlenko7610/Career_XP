@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using NUnit.Framework;
 
 namespace CareerXP.Tests
@@ -72,6 +73,144 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void ReplaceState_AfterDispose_ThrowsObjectDisposedException()
+		{
+			GameSession session = CreateSession();
+			session.Dispose();
+
+			Assert.Throws<ObjectDisposedException>(() => session.ReplaceState(default(GameSessionState)));
+		}
+
+		[Test]
+		public void ReplaceState_MissingState_ThrowsArgumentException()
+		{
+			GameSession session = new GameSession();
+
+			ArgumentException exception = Assert.Throws<ArgumentException>(
+				() => session.ReplaceState(default(GameSessionState)));
+
+			Assert.AreEqual("state", exception.ParamName);
+			StringAssert.Contains("The game state is missing", exception.Message);
+		}
+
+		[Test]
+		public void ReplaceState_ValidState_ReplacesMetadataAndNotifies()
+		{
+			GameSession session = CreateSession();
+			InvokeNotifyStateChanged(session);
+			Guid previousSessionId = session.SessionId;
+			int stateChangedCalls = 0;
+			session.StateChanged += () => stateChangedCalls++;
+			GameState state = GameState.StartNew(
+				new StartingConfig(25000, 10, 5, 90, 75, 540),
+				new NeedsConfig(4),
+				new GameCalendar(31),
+				73);
+
+			session.ReplaceState(new GameSessionState(state, 73, 3));
+
+			Assert.AreSame(state, session.State);
+			Assert.AreEqual(73, session.GameSeed);
+			Assert.AreEqual(3, session.ContentVersion);
+			Assert.AreNotEqual(Guid.Empty, session.SessionId);
+			Assert.AreNotEqual(previousSessionId, session.SessionId);
+			Assert.AreEqual(0, session.Revision);
+			Assert.AreEqual(1, stateChangedCalls);
+		}
+
+		[Test]
+		public void ClearState_AfterDispose_ThrowsObjectDisposedException()
+		{
+			GameSession session = CreateSession();
+			session.Dispose();
+
+			Assert.Throws<ObjectDisposedException>(() => session.ClearState());
+		}
+
+		[Test]
+		public void ClearState_ActiveSession_ClearsMetadataReleasesSubscriptionsAndNotifies()
+		{
+			List<string> log = new List<string>();
+			GameSession session = CreateSession();
+			session.Track(new Probe("subscription", log));
+			InvokeNotifyStateChanged(session);
+			int stateChangedCalls = 0;
+			session.StateChanged += () => stateChangedCalls++;
+
+			session.ClearState();
+
+			Assert.IsFalse(session.HasState);
+			Assert.IsNull(session.State);
+			Assert.AreEqual(0, session.GameSeed);
+			Assert.AreEqual(0, session.ContentVersion);
+			Assert.AreEqual(Guid.Empty, session.SessionId);
+			Assert.AreEqual(0, session.Revision);
+			Assert.AreEqual(0, session.SubscriptionCount);
+			CollectionAssert.AreEqual(new[] { "subscription" }, log);
+			Assert.AreEqual(1, stateChangedCalls);
+
+			session.ClearState();
+
+			Assert.IsFalse(session.HasState);
+			Assert.AreEqual(Guid.Empty, session.SessionId);
+			Assert.AreEqual(2, stateChangedCalls);
+		}
+
+		[Test]
+		public void CaptureSaveData_WithoutActiveState_ThrowsInvalidOperationException()
+		{
+			GameSession session = new GameSession();
+			InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
+				() => session.CaptureSaveData());
+
+			Assert.AreEqual("The session has no active game state", exception.Message);
+		}
+
+		[Test]
+		public void NotifyStateChanged_ActiveSession_IncrementsRevisionAndNotifies()
+		{
+			GameSession session = CreateSession();
+			int stateChangedCalls = 0;
+			session.StateChanged += () => stateChangedCalls++;
+
+			InvokeNotifyStateChanged(session);
+
+			Assert.AreEqual(1, session.Revision);
+			Assert.AreEqual(1, stateChangedCalls);
+		}
+
+		[Test]
+		public void NotifyStateChanged_RevisionAtMaximum_ThrowsOverflowExceptionWithoutNotifying()
+		{
+			GameSession session = CreateSession();
+			FieldInfo revisionField = typeof(GameSession).GetField("_revision", BindingFlags.Instance | BindingFlags.NonPublic);
+			Assert.IsNotNull(revisionField);
+			revisionField.SetValue(session, long.MaxValue);
+			int stateChangedCalls = 0;
+			session.StateChanged += () => stateChangedCalls++;
+
+			TargetInvocationException invocationException = Assert.Throws<TargetInvocationException>(
+				() => InvokeNotifyStateChanged(session));
+
+			Assert.IsInstanceOf<OverflowException>(invocationException.InnerException);
+			Assert.AreEqual(long.MaxValue, session.Revision);
+			Assert.AreEqual(0, stateChangedCalls);
+		}
+
+		[Test]
+		public void NotifyStateChanged_WithoutActiveState_DoesNotIncrementRevisionOrNotify()
+		{
+			GameSession session = new GameSession();
+			int stateChangedCalls = 0;
+			session.StateChanged += () => stateChangedCalls++;
+
+			InvokeNotifyStateChanged(session);
+
+			Assert.AreEqual(0, session.Revision);
+			Assert.AreEqual(0, stateChangedCalls);
+		}
+
+		[Test]
 		public void CaptureSaveData_CopiesSessionMetadataAndGameplayState()
 		{
 			GameSession session = CreateSession();
@@ -97,6 +236,16 @@ namespace CareerXP.Tests
 			session.ReplaceState(new GameSessionState(state, 41, 2));
 
 			return session;
+		}
+
+		private static void InvokeNotifyStateChanged(GameSession session)
+		{
+			MethodInfo method = typeof(GameSession).GetMethod(
+				"NotifyStateChanged",
+				BindingFlags.Instance | BindingFlags.NonPublic);
+			Assert.IsNotNull(method);
+
+			method.Invoke(session, null);
 		}
 	}
 }

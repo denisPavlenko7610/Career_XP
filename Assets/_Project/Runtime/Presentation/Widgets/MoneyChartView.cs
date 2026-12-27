@@ -21,11 +21,6 @@ namespace CareerXP.Presentation
 			generateVisualContent += Draw;
 		}
 
-		public int PointCount
-		{
-			get { return _values.Count; }
-		}
-
 		public void SetValues(IReadOnlyList<long> values)
 		{
 			_values.Clear();

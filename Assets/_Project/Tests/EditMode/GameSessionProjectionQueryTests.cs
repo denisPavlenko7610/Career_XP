@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -121,6 +122,282 @@ namespace CareerXP.Tests
 				17);
 		}
 
+		private static GameSessionProjection CreateProjection(
+			GameSnapshot snapshot,
+			IReadOnlyList<ActionQueryResult> actions,
+			BankProjection bank)
+		{
+			ConstructorInfo constructor = typeof(GameSessionProjection).GetConstructor(
+				BindingFlags.Instance | BindingFlags.NonPublic,
+				null,
+				new Type[]
+				{
+					typeof(GameSnapshot),
+					typeof(IReadOnlyList<ActionQueryResult>),
+					typeof(BankProjection),
+					typeof(CareerWorkProjection),
+					typeof(PcEquipmentProjection),
+					typeof(SoftwareProjection),
+					typeof(LearningProjection),
+					typeof(FoodRestProjection),
+					typeof(TournamentProjection),
+					typeof(PropertyProjection),
+					typeof(BusinessProjection)
+				},
+				null);
+			Assert.IsNotNull(constructor, "GameSessionProjection constructor was not found");
+
+			return (GameSessionProjection)constructor.Invoke(new object[]
+			{
+				snapshot,
+				actions,
+				bank,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null
+			});
+		}
+
+		private static TException AssertProjectionConstructorThrows<TException>(
+			GameSnapshot snapshot,
+			IReadOnlyList<ActionQueryResult> actions,
+			BankProjection bank)
+			where TException : Exception
+		{
+			TargetInvocationException invocationException = Assert.Throws<TargetInvocationException>(
+				() => CreateProjection(snapshot, actions, bank));
+			TException exception = invocationException.InnerException as TException;
+
+			Assert.IsNotNull(exception);
+
+			return exception;
+		}
+
+		private static HousingOptionProjection CreateHousingOptionProjection(
+			HousingDefinition definition,
+			bool isOwned,
+			bool isActive,
+			bool canActivate,
+			bool canPurchase,
+			bool canSell,
+			int effectBps,
+			long monthlyCostMinor,
+			long projectedMonthlyExpensesMinor,
+			long projectedMonthlyExpensesAfterSaleMinor)
+		{
+			ConstructorInfo constructor = typeof(HousingOptionProjection).GetConstructor(
+				BindingFlags.Instance | BindingFlags.NonPublic,
+				null,
+				new Type[]
+				{
+					typeof(HousingDefinition),
+					typeof(bool),
+					typeof(bool),
+					typeof(bool),
+					typeof(bool),
+					typeof(bool),
+					typeof(int),
+					typeof(long),
+					typeof(long),
+					typeof(long)
+				},
+				null);
+			Assert.IsNotNull(constructor, "HousingOptionProjection constructor was not found");
+
+			return (HousingOptionProjection)constructor.Invoke(new object[]
+			{
+				definition,
+				isOwned,
+				isActive,
+				canActivate,
+				canPurchase,
+				canSell,
+				effectBps,
+				monthlyCostMinor,
+				projectedMonthlyExpensesMinor,
+				projectedMonthlyExpensesAfterSaleMinor
+			});
+		}
+
+		private static TException AssertHousingOptionProjectionConstructorThrows<TException>(
+			HousingDefinition definition,
+			bool isOwned,
+			bool isActive,
+			bool canActivate,
+			bool canPurchase,
+			bool canSell,
+			int effectBps,
+			long monthlyCostMinor,
+			long projectedMonthlyExpensesMinor,
+			long projectedMonthlyExpensesAfterSaleMinor)
+			where TException : Exception
+		{
+			TargetInvocationException invocationException = Assert.Throws<TargetInvocationException>(
+				() => CreateHousingOptionProjection(
+					definition,
+					isOwned,
+					isActive,
+					canActivate,
+					canPurchase,
+					canSell,
+					effectBps,
+					monthlyCostMinor,
+					projectedMonthlyExpensesMinor,
+					projectedMonthlyExpensesAfterSaleMinor));
+			TException exception = invocationException.InnerException as TException;
+
+			Assert.IsNotNull(exception);
+
+			return exception;
+		}
+
+		private static PropertyProjection CreatePropertyProjection(
+			long currentMonthlyExpensesMinor,
+			int currentHousingEffectBps,
+			int currentTransportEffectBps,
+			IEnumerable<HousingOptionProjection> housing,
+			IEnumerable<TransportOptionProjection> transport)
+		{
+			ConstructorInfo constructor = typeof(PropertyProjection).GetConstructor(
+				BindingFlags.Instance | BindingFlags.NonPublic,
+				null,
+				new Type[]
+				{
+					typeof(long),
+					typeof(int),
+					typeof(int),
+					typeof(IEnumerable<HousingOptionProjection>),
+					typeof(IEnumerable<TransportOptionProjection>)
+				},
+				null);
+			Assert.IsNotNull(constructor, "PropertyProjection constructor was not found");
+
+			return (PropertyProjection)constructor.Invoke(new object[]
+			{
+				currentMonthlyExpensesMinor,
+				currentHousingEffectBps,
+				currentTransportEffectBps,
+				housing,
+				transport
+			});
+		}
+
+		private static TException AssertPropertyProjectionConstructorThrows<TException>(
+			long currentMonthlyExpensesMinor,
+			IEnumerable<HousingOptionProjection> housing,
+			IEnumerable<TransportOptionProjection> transport)
+			where TException : Exception
+		{
+			TargetInvocationException invocationException = Assert.Throws<TargetInvocationException>(
+				() => CreatePropertyProjection(
+					currentMonthlyExpensesMinor,
+					0,
+					0,
+					housing,
+					transport));
+			TException exception = invocationException.InnerException as TException;
+
+			Assert.IsNotNull(exception);
+
+			return exception;
+		}
+
+		private static GameSessionProjection CreateSessionProjection()
+		{
+			using (GameSession session = new GameSession())
+			{
+				session.ReplaceState(new GameSessionState(CreateState(15), 17, 1));
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, CreateActionCatalog());
+				bool hasProjection = query.TryGetProjection(out GameSessionProjection projection);
+
+				Assert.IsTrue(hasProjection);
+
+				return projection;
+			}
+		}
+
+		[Test]
+		public void GameSessionState_NullState_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GameSessionState(null, 17, 1));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[TestCase(0)]
+		[TestCase(-1)]
+		public void GameSessionState_NonPositiveContentVersion_ThrowsArgumentOutOfRangeException(int contentVersion)
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => new GameSessionState(CreateState(), 17, contentVersion));
+
+			Assert.AreEqual("contentVersion", exception.ParamName);
+		}
+
+		[TestCase(1, long.MinValue)]
+		[TestCase(int.MaxValue, long.MaxValue)]
+		public void GameSessionState_ValidValues_PreservesStateAndMetadata(int contentVersion, long gameSeed)
+		{
+			GameState state = CreateState();
+			GameSessionState sessionState = new GameSessionState(state, gameSeed, contentVersion);
+
+			Assert.AreSame(state, sessionState.State);
+			Assert.AreEqual(gameSeed, sessionState.GameSeed);
+			Assert.AreEqual(contentVersion, sessionState.ContentVersion);
+		}
+
+		[Test]
+		public void Constructor_NullSessionForActionProvider_ThrowsArgumentNullException()
+		{
+			Func<ContentCatalog<ActionDefinition>> getActions = () => CreateActionCatalog();
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GameSessionProjectionQueryService(null, getActions));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullActionProvider_ThrowsArgumentNullException()
+		{
+			using (GameSession session = new GameSession())
+			{
+				Func<ContentCatalog<ActionDefinition>> getActions = null;
+				ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+					() => new GameSessionProjectionQueryService(session, getActions));
+
+				Assert.AreEqual("getActions", exception.ParamName);
+			}
+		}
+
+		[Test]
+		public void Constructor_NullSessionForClassicCatalogProvider_ThrowsArgumentNullException()
+		{
+			Func<ClassicCatalog> getClassicCatalog = () => null;
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GameSessionProjectionQueryService(null, getClassicCatalog));
+
+			Assert.AreEqual("session", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullClassicCatalogProvider_ThrowsArgumentNullException()
+		{
+			using (GameSession session = new GameSession())
+			{
+				Func<ClassicCatalog> getClassicCatalog = null;
+				ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+					() => new GameSessionProjectionQueryService(session, getClassicCatalog));
+
+				Assert.AreEqual("getClassicCatalog", exception.ParamName);
+			}
+		}
+
 		[Test]
 		public void TryGetProjection_WithoutSessionState_ReturnsFalse()
 		{
@@ -160,6 +437,71 @@ namespace CareerXP.Tests
 				Assert.AreEqual(480, state.Clock.TotalMinutes);
 				Assert.Throws<NotSupportedException>(() => ((IList<ActionQueryResult>)projection.Actions).Add(default(ActionQueryResult)));
 			}
+		}
+
+		[Test]
+		public void GameSessionProjection_ValidArguments_CopiesActionsAndProjectsValues()
+		{
+			GameSessionProjection source = CreateSessionProjection();
+			List<ActionQueryResult> actions = new List<ActionQueryResult>(source.Actions);
+			GameSessionProjection projection = CreateProjection(source.Snapshot, actions, source.Bank);
+
+			Assert.AreEqual(source.SessionId, projection.SessionId);
+			Assert.AreEqual(source.Revision, projection.Revision);
+			Assert.AreSame(source.Bank, projection.Bank);
+			Assert.AreEqual(source.Actions.Count, projection.Actions.Count);
+			Assert.AreEqual(source.Actions[0].ActionId, projection.Actions[0].ActionId);
+			Assert.Throws<NotSupportedException>(() => ((IList<ActionQueryResult>)projection.Actions).Add(default(ActionQueryResult)));
+
+			actions.Clear();
+
+			Assert.AreEqual(1, projection.Actions.Count);
+		}
+
+		[Test]
+		public void GameSessionProjection_EmptyActions_AcceptsBoundary()
+		{
+			GameSessionProjection source = CreateSessionProjection();
+			GameSessionProjection projection = CreateProjection(source.Snapshot, new ActionQueryResult[0], source.Bank);
+
+			Assert.AreEqual(0, projection.Actions.Count);
+		}
+
+		[Test]
+		public void GameSessionProjection_EmptySessionId_ThrowsArgumentException()
+		{
+			GameSessionProjection source = CreateSessionProjection();
+			ArgumentException exception = AssertProjectionConstructorThrows<ArgumentException>(
+				default(GameSnapshot),
+				source.Actions,
+				source.Bank);
+
+			Assert.AreEqual("snapshot", exception.ParamName);
+			StringAssert.Contains("A session projection requires an active session id", exception.Message);
+		}
+
+		[Test]
+		public void GameSessionProjection_NullActions_ThrowsArgumentNullException()
+		{
+			GameSessionProjection source = CreateSessionProjection();
+			ArgumentNullException exception = AssertProjectionConstructorThrows<ArgumentNullException>(
+				source.Snapshot,
+				null,
+				source.Bank);
+
+			Assert.AreEqual("actions", exception.ParamName);
+		}
+
+		[Test]
+		public void GameSessionProjection_NullBank_ThrowsArgumentNullException()
+		{
+			GameSessionProjection source = CreateSessionProjection();
+			ArgumentNullException exception = AssertProjectionConstructorThrows<ArgumentNullException>(
+				source.Snapshot,
+				source.Actions,
+				null);
+
+			Assert.AreEqual("bank", exception.ParamName);
 		}
 
 		[Test]
@@ -307,6 +649,135 @@ namespace CareerXP.Tests
 				Assert.AreNotEqual(firstSessionId, session.SessionId);
 				Assert.AreEqual(0, session.Revision);
 			}
+		}
+
+		[Test]
+		public void HousingOptionProjection_ValidDefinition_ProjectsProperties()
+		{
+			HousingDefinition definition = new HousingDefinition(
+				ContentId.Create("classic.housing.projection.test"),
+				"test.housing.projection",
+				HousingOwnershipType.Rental,
+				0,
+				12000,
+				30);
+			HousingOptionProjection projection = CreateHousingOptionProjection(
+				definition,
+				true,
+				true,
+				false,
+				true,
+				false,
+				250,
+				12000,
+				15000,
+				3000);
+
+			Assert.AreSame(definition, projection.Definition);
+			Assert.IsTrue(projection.IsOwned);
+			Assert.IsTrue(projection.IsActive);
+			Assert.IsFalse(projection.CanActivate);
+			Assert.IsTrue(projection.CanPurchase);
+			Assert.IsFalse(projection.CanSell);
+			Assert.AreEqual(250, projection.EffectBps);
+			Assert.AreEqual(12000, projection.MonthlyCostMinor);
+			Assert.AreEqual(15000, projection.ProjectedMonthlyExpensesMinor);
+			Assert.AreEqual(3000, projection.ProjectedMonthlyExpensesAfterSaleMinor);
+		}
+
+		[Test]
+		public void HousingOptionProjection_NullDefinition_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = AssertHousingOptionProjectionConstructorThrows<ArgumentNullException>(
+				null,
+				false,
+				false,
+				false,
+				false,
+				false,
+				0,
+				0,
+				0,
+				0);
+
+			Assert.AreEqual("definition", exception.ParamName);
+		}
+
+		[Test]
+		public void HousingOptionProjection_ZeroValues_AreAccepted()
+		{
+			HousingDefinition definition = new HousingDefinition(
+				ContentId.Create("classic.housing.projection.empty"),
+				"test.housing.projection.empty",
+				HousingOwnershipType.Free,
+				0,
+				0,
+				0);
+			HousingOptionProjection projection = CreateHousingOptionProjection(
+				definition,
+				false,
+				false,
+				false,
+				false,
+				false,
+				0,
+				0,
+				0,
+				0);
+
+			Assert.AreSame(definition, projection.Definition);
+			Assert.AreEqual(0, projection.EffectBps);
+			Assert.AreEqual(0, projection.MonthlyCostMinor);
+			Assert.AreEqual(0, projection.ProjectedMonthlyExpensesMinor);
+			Assert.AreEqual(0, projection.ProjectedMonthlyExpensesAfterSaleMinor);
+		}
+
+		[Test]
+		public void PropertyProjection_NegativeMonthlyExpenses_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = AssertPropertyProjectionConstructorThrows<ArgumentOutOfRangeException>(
+				-1,
+				new HousingOptionProjection[0],
+				new TransportOptionProjection[0]);
+
+			Assert.AreEqual("currentMonthlyExpensesMinor", exception.ParamName);
+		}
+
+		[Test]
+		public void PropertyProjection_NullHousing_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = AssertPropertyProjectionConstructorThrows<ArgumentNullException>(
+				0,
+				null,
+				new TransportOptionProjection[0]);
+
+			Assert.AreEqual("housing", exception.ParamName);
+		}
+
+		[Test]
+		public void PropertyProjection_NullTransport_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = AssertPropertyProjectionConstructorThrows<ArgumentNullException>(
+				0,
+				new HousingOptionProjection[0],
+				null);
+
+			Assert.AreEqual("transport", exception.ParamName);
+		}
+
+		[Test]
+		public void PropertyProjection_ZeroMonthlyExpenses_IsAccepted()
+		{
+			PropertyProjection projection = CreatePropertyProjection(
+				0,
+				0,
+				0,
+				new HousingOptionProjection[0],
+				new TransportOptionProjection[0]);
+
+			Assert.AreEqual(0, projection.CurrentMonthlyExpensesMinor);
+			Assert.AreEqual(0, projection.Housing.Count);
+			Assert.AreEqual(0, projection.Transport.Count);
 		}
 
 		[Test]

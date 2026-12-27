@@ -46,12 +46,15 @@ namespace CareerXP.Infrastructure.Persistence
 		{
 			if (payload == null)
 			{
+
 				return SaveStatus.InvalidData;
 			}
 
 #if UNITY_WEBGL && !UNITY_EDITOR
+
 			return MapStatus(CareerXpWriteSave(payload));
 #else
+
 			return SaveStatus.Unavailable;
 #endif
 		}
@@ -59,8 +62,10 @@ namespace CareerXP.Infrastructure.Persistence
 		public SaveStatus Delete()
 		{
 #if UNITY_WEBGL && !UNITY_EDITOR
+
 			return MapStatus(CareerXpDeleteSave());
 #else
+
 			return SaveStatus.Unavailable;
 #endif
 		}
@@ -84,12 +89,16 @@ namespace CareerXP.Infrastructure.Persistence
 			switch (status)
 			{
 				case 0:
+
 					return SaveStatus.Succeeded;
 				case 1:
+
 					return SaveStatus.QuotaExceeded;
 				case 2:
+
 					return SaveStatus.Unavailable;
 				default:
+
 					return SaveStatus.Failed;
 			}
 		}

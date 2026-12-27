@@ -15,7 +15,7 @@ namespace CareerXP
 
 			if (restDefinition.DurationMinutes != action.DurationMinutes || restDefinition.PriceMinor != action.CostMinor)
 			{
-				throw new System.InvalidOperationException("The rest catalog does not match its action: " + action.Id.Value);
+				throw new System.InvalidOperationException("Rest catalog does not match its action: " + action.Id.Value);
 			}
 
 			if (!housing.TryGet(state.Housing.ActiveHousingId, out HousingDefinition activeHousing))

@@ -144,6 +144,41 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GigWorkCommandHandler(null, catalog.Gigs, catalog.Ranks));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullGigs_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateCharacter(catalog: catalog);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GigWorkCommandHandler(state, null, catalog.Ranks));
+
+			Assert.AreEqual("gigs", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullRanks_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateCharacter(catalog: catalog);
+
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GigWorkCommandHandler(state, catalog.Gigs, null));
+
+			Assert.AreEqual("ranks", exception.ParamName);
+		}
+
+		[Test]
 		public void Handle_EligibleTestCharacterPerformsAllSevenMiddleGigs()
 		{
 			ClassicCatalog catalog = LoadCatalog();

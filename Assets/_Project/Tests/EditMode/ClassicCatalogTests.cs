@@ -276,6 +276,14 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void ClassicCatalogLoader_NullReadText_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() => new ClassicCatalogLoader(null));
+
+			Assert.AreEqual("readText", exception.ParamName);
+		}
+
+		[Test]
 		public void Load_RealGameData_BuildsAllCatalogsWithManifestCounts()
 		{
 			ClassicCatalogLoader loader = new ClassicCatalogLoader(path => File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8));

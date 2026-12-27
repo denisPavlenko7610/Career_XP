@@ -50,6 +50,7 @@ namespace CareerXP
 
 		public bool Owns(ContentId businessId)
 		{
+
 			return TryGet(businessId, out BusinessOwnershipSnapshot business);
 		}
 
@@ -60,11 +61,14 @@ namespace CareerXP
 				if (_ownedBusinesses[index].BusinessId == businessId)
 				{
 					business = _ownedBusinesses[index];
+
 					return true;
 				}
+
 			}
 
 			business = default;
+
 			return false;
 		}
 	}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using CareerXP.Infrastructure.Content;
 using NUnit.Framework;
@@ -40,6 +41,162 @@ namespace CareerXP.Tests
 			}
 
 			throw new InvalidOperationException("Tournament projection is missing tournament " + tournamentId);
+		}
+
+		private static TournamentCardProjection CreateTournamentCard(
+			TournamentDefinition definition,
+			IEnumerable<TournamentQuestionProjection> questions,
+			TournamentLockReason lockReason,
+			long cooldownRemainingMinutes,
+			bool canPractice)
+		{
+			ConstructorInfo constructor = typeof(TournamentCardProjection).GetConstructor(
+				BindingFlags.Instance | BindingFlags.NonPublic,
+				null,
+				new Type[]
+				{
+					typeof(TournamentDefinition),
+					typeof(IEnumerable<TournamentQuestionProjection>),
+					typeof(TournamentLockReason),
+					typeof(long),
+					typeof(bool)
+				},
+				null);
+			Assert.IsNotNull(constructor, "TournamentCardProjection constructor was not found");
+
+			return (TournamentCardProjection)constructor.Invoke(new object[]
+			{
+				definition,
+				questions,
+				lockReason,
+				cooldownRemainingMinutes,
+				canPractice
+			});
+		}
+
+		private static TException AssertConstructorThrows<TException>(
+			TournamentDefinition definition,
+			IEnumerable<TournamentQuestionProjection> questions,
+			TournamentLockReason lockReason,
+			long cooldownRemainingMinutes,
+			bool canPractice)
+			where TException : Exception
+		{
+			TargetInvocationException invocationException = Assert.Throws<TargetInvocationException>(
+				() => CreateTournamentCard(definition, questions, lockReason, cooldownRemainingMinutes, canPractice));
+			TException exception = invocationException.InnerException as TException;
+
+			Assert.IsNotNull(exception);
+
+			return exception;
+		}
+
+		[Test]
+		public void TournamentCardProjection_ValidValues_ProjectsProperties()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			TournamentDefinition definition = catalog.Tournaments.All[0];
+			GameState state = CreateState(definition.RequiredXp);
+			TournamentProjectionQueryService query = new TournamentProjectionQueryService(
+				state,
+				catalog.Tournaments,
+				catalog.QuizQuestions);
+			TournamentCardProjection source = FindTournament(query.GetProjection(), definition.Id.Value);
+			TournamentCardProjection projection = CreateTournamentCard(
+				definition,
+				source.Questions,
+				TournamentLockReason.None,
+				0,
+				true);
+
+			Assert.AreEqual(definition.Id, projection.Id);
+			Assert.AreEqual(definition.NameKey, projection.NameKey);
+			Assert.AreEqual(definition.Difficulty, projection.Difficulty);
+			Assert.AreEqual(definition.RequiredXp, projection.RequiredXp);
+			Assert.AreEqual(definition.RewardMinor, projection.RewardMinor);
+			Assert.AreEqual(definition.RewardXp, projection.RewardXp);
+			Assert.AreEqual(definition.QuestionCount, projection.QuestionCount);
+			Assert.AreEqual(definition.PassCount, projection.PassCount);
+			Assert.AreEqual(definition.CooldownDays, projection.CooldownDays);
+			Assert.AreEqual(TournamentLockReason.None, projection.LockReason);
+			Assert.AreEqual(0, projection.CooldownRemainingMinutes);
+			Assert.IsTrue(projection.CanPlayForReward);
+			Assert.IsTrue(projection.CanPractice);
+			Assert.AreEqual(definition.QuestionCount, projection.Questions.Count);
+			Assert.Throws<NotSupportedException>(() => ((IList<TournamentQuestionProjection>)projection.Questions).Clear());
+		}
+
+		[Test]
+		public void TournamentCardProjection_NullDefinition_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = AssertConstructorThrows<ArgumentNullException>(
+				null,
+				Array.Empty<TournamentQuestionProjection>(),
+				TournamentLockReason.None,
+				0,
+				false);
+
+			Assert.AreEqual("definition", exception.ParamName);
+		}
+
+		[Test]
+		public void TournamentCardProjection_NullQuestions_ThrowsArgumentNullException()
+		{
+			TournamentDefinition definition = LoadCatalog().Tournaments.All[0];
+			ArgumentNullException exception = AssertConstructorThrows<ArgumentNullException>(
+				definition,
+				null,
+				TournamentLockReason.None,
+				0,
+				false);
+
+			Assert.AreEqual("questions", exception.ParamName);
+		}
+
+		[Test]
+		public void TournamentCardProjection_NegativeCooldown_ThrowsArgumentOutOfRangeException()
+		{
+			TournamentDefinition definition = LoadCatalog().Tournaments.All[0];
+			ArgumentOutOfRangeException exception = AssertConstructorThrows<ArgumentOutOfRangeException>(
+				definition,
+				Array.Empty<TournamentQuestionProjection>(),
+				TournamentLockReason.None,
+				-1,
+				false);
+
+			Assert.AreEqual("cooldownRemainingMinutes", exception.ParamName);
+		}
+
+		[Test]
+		public void TournamentProjectionQueryService_Constructor_NullState_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new TournamentProjectionQueryService(null, catalog.Tournaments, catalog.QuizQuestions));
+
+			Assert.AreEqual("state", exception.ParamName);
+		}
+
+		[Test]
+		public void TournamentProjectionQueryService_Constructor_NullTournaments_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState();
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new TournamentProjectionQueryService(state, null, catalog.QuizQuestions));
+
+			Assert.AreEqual("tournaments", exception.ParamName);
+		}
+
+		[Test]
+		public void TournamentProjectionQueryService_Constructor_NullQuestions_ThrowsArgumentNullException()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateState();
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new TournamentProjectionQueryService(state, catalog.Tournaments, null));
+
+			Assert.AreEqual("questions", exception.ParamName);
 		}
 
 		[Test]
