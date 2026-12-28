@@ -313,6 +313,7 @@ pc.equipment.comparison,Part rating: {0} → {1}; total PC rating: {2} → {3},�
 pc.equipment.price,Price: {0},Ціна: {0},Цена: {0}
 pc.equipment.refund,Trade-in: {0},Повернення за стару деталь: {0},Возврат за старую деталь: {0}
 pc.equipment.net,Net cost: {0},Чиста вартість: {0},Чистая стоимость: {0}
+pc.equipment.confirm.purchase,Buy {0} for {1}? Trade-in: {2}; net cost: {3}; PC rating: {4} → {5}.,Купити {0} за {1}? Повернення за стару деталь: {2}; чиста вартість: {3}; рейтинг ПК: {4} → {5}.,Купить {0} за {1}? Возврат за старую деталь: {2}; чистая стоимость: {3}; рейтинг ПК: {4} → {5}.
 pc.equipment.purchase,Purchase,Придбати,Купить
 pc.equipment.owned,Already owned,Вже придбано,Уже куплено
 pc.equipment.unaffordable,Insufficient funds,Недостатньо коштів,Недостаточно средств

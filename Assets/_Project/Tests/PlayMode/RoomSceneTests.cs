@@ -478,6 +478,32 @@ namespace CareerXP.Tests
 			Assert.AreEqual(RoomCatState.Asleep, cat.State);
 		}
 
+		[Test]
+		public void Scene_CatTailAndTorsoShareBreathingTransform()
+		{
+			VisualElement root = new VisualElement();
+			RoomCatView cat = new RoomCatView(root);
+			VisualElement tail = root.Q<VisualElement>(className: "room-cat-tail");
+			VisualElement torso = root.Q<VisualElement>(className: "room-cat-body");
+
+			cat.Animate(0.95f, 0.1f);
+
+			Assert.AreSame(torso.parent, tail.parent);
+			Assert.Greater(torso.parent.style.scale.value.value.y, 1f);
+			Assert.AreEqual(StyleKeyword.Null, torso.style.scale.keyword);
+
+			cat.Pet();
+			cat.Animate(0f, 0.15f);
+			cat.Animate(0f, 0.15f);
+
+			Assert.Greater(tail.style.rotate.value.angle.value, 0f);
+
+			cat.ShowStill();
+
+			Assert.AreEqual(0f, tail.style.rotate.value.angle.value);
+			Assert.AreEqual(1f, torso.parent.style.scale.value.value.y);
+		}
+
 		[UnityTest]
 		public IEnumerator Scene_ArrangesFurnitureForPhonesAndTablets()
 		{

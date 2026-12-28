@@ -93,6 +93,136 @@ namespace CareerXP.Tests
 		}
 
 		[UnityTest]
+		public IEnumerator PcTab_EquipmentPurchase_CancelDoesNotChangeStateAndConfirmIsOneShot()
+		{
+			yield return OpenMain();
+
+			SessionShellScreen shell = FindShell();
+			SessionLifetimeScope scope = Object.FindObjectsByType<SessionLifetimeScope>()[0];
+			ClassicCatalogProvider catalogProvider = scope.Container.Resolve<ClassicCatalogProvider>();
+			ILocalizationService localization = scope.Container.Resolve<ILocalizationService>();
+
+			for (int attempt = 0; attempt < 120 && !catalogProvider.IsLoaded; attempt++)
+			{
+				yield return null;
+			}
+
+			Assert.IsTrue(catalogProvider.IsLoaded, "The classic catalog must load before projecting PC equipment");
+			ClassicCatalog catalog = catalogProvider.Catalog;
+			PcEquipmentDefinition candidate = GetEquipmentItem(catalog, PcEquipmentSlot.Cpu, 3);
+			GameSession session = scope.Container.Resolve<GameSession>();
+			GameState state = GameState.StartNew(
+				new StartingConfig(candidate.PriceMinor, 0, 0, 80, 85, 480),
+				new NeedsConfig(3),
+				new GameCalendar(30),
+				17,
+				CreateEquipment(catalog, 2));
+			session.ReplaceState(new GameSessionState(state, 17, 1));
+			shell.View.RefreshProjection();
+			VisualElement root = shell.GetComponent<UIDocument>().rootVisualElement;
+			Submit(root.Q<Button>(SessionShellView.TabButtonPrefix + "pc"));
+			yield return null;
+			yield return null;
+
+			Button purchase = root.Q<Button>(PcEquipmentPanelView.PurchaseButtonPrefix + candidate.Id.Value);
+			VisualElement dialog = root.Q<VisualElement>(PcEquipmentPanelView.ConfirmationRootName);
+			Button confirm = root.Q<Button>(PcEquipmentPanelView.ConfirmButtonName);
+			Button cancel = root.Q<Button>(PcEquipmentPanelView.CancelButtonName);
+			long startingMoney = state.Character.MoneyMinor;
+			long startingCommands = state.Log.TotalRecorded;
+			int startingOwnedItems = state.Equipment.OwnedItemCount;
+			int startingRating = state.Equipment.Rating;
+			purchase.Focus();
+			Assert.IsTrue(purchase.enabledSelf, "The exact equipment price must be affordable");
+			Submit(purchase);
+
+			Assert.AreEqual(DisplayStyle.Flex, dialog.resolvedStyle.display);
+			Assert.AreSame(cancel, root.focusController.focusedElement);
+			Assert.AreEqual(
+				localization.Get(
+					"pc.equipment.confirm.purchase",
+					localization.Get(candidate.NameKey),
+					"$200.00",
+					"$25.00",
+					"$175.00",
+					"25",
+					"31"),
+				root.Q<Label>(PcEquipmentPanelView.ConfirmationMessageName).text);
+			Submit(cancel);
+
+			Assert.AreEqual(DisplayStyle.None, dialog.resolvedStyle.display);
+			Assert.AreSame(purchase, root.focusController.focusedElement);
+			Assert.AreEqual(startingMoney, state.Character.MoneyMinor);
+			Assert.AreEqual(startingOwnedItems, state.Equipment.OwnedItemCount);
+			Assert.AreEqual(startingRating, state.Equipment.Rating);
+			Assert.AreEqual(startingCommands, state.Log.TotalRecorded);
+
+			Submit(purchase);
+			Submit(confirm);
+			Submit(confirm);
+
+			for (int attempt = 0; attempt < 120 && state.Character.MoneyMinor == startingMoney; attempt++)
+			{
+				yield return null;
+			}
+
+			Assert.AreEqual(2500, state.Character.MoneyMinor);
+			Assert.AreEqual(startingOwnedItems, state.Equipment.OwnedItemCount);
+			Assert.AreEqual(31, state.Equipment.Rating);
+			Assert.AreEqual(startingCommands + 1, state.Log.TotalRecorded);
+			Assert.IsTrue(state.Equipment.TryGetEquippedItem(PcEquipmentSlot.Cpu, out ContentId equippedCpuId));
+			Assert.AreEqual(candidate.Id, equippedCpuId);
+		}
+
+		[UnityTest]
+		public IEnumerator PcTab_EquipmentPurchase_OneCentShortIsRejectedBeforeConfirmation()
+		{
+			yield return OpenMain();
+
+			SessionShellScreen shell = FindShell();
+			SessionLifetimeScope scope = Object.FindObjectsByType<SessionLifetimeScope>()[0];
+			ClassicCatalogProvider catalogProvider = scope.Container.Resolve<ClassicCatalogProvider>();
+			ILocalizationService localization = scope.Container.Resolve<ILocalizationService>();
+
+			for (int attempt = 0; attempt < 120 && !catalogProvider.IsLoaded; attempt++)
+			{
+				yield return null;
+			}
+
+			Assert.IsTrue(catalogProvider.IsLoaded, "The classic catalog must load before projecting PC equipment");
+			ClassicCatalog catalog = catalogProvider.Catalog;
+			PcEquipmentDefinition candidate = GetEquipmentItem(catalog, PcEquipmentSlot.Cpu, 3);
+			long startingMoney = candidate.PriceMinor - 1;
+			GameSession session = scope.Container.Resolve<GameSession>();
+			GameState state = GameState.StartNew(
+				new StartingConfig(startingMoney, 0, 0, 80, 85, 480),
+				new NeedsConfig(3),
+				new GameCalendar(30),
+				17,
+				CreateEquipment(catalog, 2));
+			session.ReplaceState(new GameSessionState(state, 17, 1));
+			shell.View.RefreshProjection();
+			VisualElement root = shell.GetComponent<UIDocument>().rootVisualElement;
+			Submit(root.Q<Button>(SessionShellView.TabButtonPrefix + "pc"));
+			yield return null;
+			yield return null;
+
+			Button purchase = root.Q<Button>(PcEquipmentPanelView.PurchaseButtonPrefix + candidate.Id.Value);
+			VisualElement dialog = root.Q<VisualElement>(PcEquipmentPanelView.ConfirmationRootName);
+			long startingCommands = state.Log.TotalRecorded;
+
+			Assert.IsFalse(purchase.enabledSelf);
+			Assert.AreEqual(localization.Get("pc.equipment.unaffordable"), purchase.text);
+			Submit(purchase);
+
+			Assert.AreEqual(DisplayStyle.None, dialog.resolvedStyle.display);
+			Assert.AreEqual(startingMoney, state.Character.MoneyMinor);
+			Assert.AreEqual(6, state.Equipment.OwnedItemCount);
+			Assert.AreEqual(25, state.Equipment.Rating);
+			Assert.AreEqual(startingCommands, state.Log.TotalRecorded);
+		}
+
+		[UnityTest]
 		public IEnumerator SoftwareTab_PurchaseRefreshesLicenseAndLinkedOrders()
 		{
 			yield return OpenMain();

@@ -30,6 +30,7 @@ Localization: EN, UK, RU.
   stays `[ ]` until the acceptance criterion is met. Work on one id at a time: check its inputs and the existing code, name
   the files you will change, implement the task with tests for the normal path, refusal and boundaries, and report the id,
   changes, commands and results. Do not mark `[x]` before the acceptance criterion holds.
+- A missing dependency ID does not block queue selection unless the current status explicitly says that work remains incomplete or blocked. This does not bypass acceptance or Gate rules.
 - Both files are large (GDD about 200 KB, Tasks.md about 360 KB): search for the heading or task id and read only that section. Re-read
   the exact section before editing it, and never cite a file you only searched.
 - Stages: A Classic, B Programmer, C Life, D Ages. Finish A (gate A4) before B, B (gate B3) before C, and C (gate C6) before D. Do not
@@ -91,6 +92,7 @@ Localization: EN, UK, RU.
 
 ## Testing
 
+- Do not run tests for now; wait until explicitly asked to resume running them.
 - Pure C# rules get EditMode tests. See [Assets/_Project/Tests/AGENTS.md](Assets/_Project/Tests/AGENTS.md).
 - During development, check compilation on the active Editor/target. Defer the full Android build
   check until the end of development; run it earlier only when a change directly affects the platform or an active blocker requires it.
@@ -173,7 +175,7 @@ Localization: EN, UK, RU.
 
 ## Task difficulty labels
 
-- After a task is accepted, keep only its `[x]` status, stable ID and short title in `Docs/Tasks.md`. Remove implementation steps, file lists, acceptance criteria and completion notes from the task card. Leave separate design, validation and history records untouched.
+- After a task is accepted, either remove its card or keep only its `[x]` status, stable ID and short title in `Docs/Tasks.md`; removal is optional. Remove implementation steps, file lists, acceptance criteria and completion notes from any retained card. Leave separate design, validation and history records untouched.
 - Every open task in [Docs/Tasks.md](Docs/Tasks.md) carries one label: `Junie Lite / Luna`, `Sonnet / Sol`, `Opus / Astra` or `Владелец`. The table and rules are in that file.
 - The name after the slash is the GPT counterpart (Luna, Sol, Astra). Always write the full label.
 - Add the label in the same edit that adds a task. When unsure, pick the stronger label.

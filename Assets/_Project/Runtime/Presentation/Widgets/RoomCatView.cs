@@ -10,6 +10,7 @@ namespace CareerXP.Presentation
 		private const float StandHeight = -22f;
 		private const float WalkSpeed = 34f;
 		private const float HeartSeconds = 1.8f;
+		private const float TailFlickSeconds = 0.6f;
 		private const int BehaviourSeed = 1970;
 
 		private static readonly Vector2 Canvas = new Vector2(420f, 228f);
@@ -20,7 +21,6 @@ namespace CareerXP.Presentation
 		private readonly VisualElement _figure;
 		private readonly VisualElement _upper;
 		private readonly VisualElement _tail;
-		private readonly VisualElement _torso;
 		private readonly VisualElement _head;
 		private readonly VisualElement _closedEyes;
 		private readonly VisualElement _openEyes;
@@ -51,13 +51,13 @@ namespace CareerXP.Presentation
 
 			_upper = RoomLayers.Fill(_figure, "room-cat-upper");
 			_tail = RoomLayers.Fill(_upper, "room-cat-tail");
-			_torso = RoomLayers.Fill(_upper, "room-cat-body");
+			RoomLayers.Fill(_upper, "room-cat-body");
 			_head = RoomLayers.Fill(_upper, "room-cat-head");
 			_closedEyes = RoomLayers.Fill(_head, "room-cat-eyes-closed");
 			_openEyes = RoomLayers.Fill(_head, "room-cat-eyes-open");
 			RoomLayers.SetPivot(_figure, 47f, 50f);
-			RoomLayers.SetPivot(_tail, 76f, 69f);
-			RoomLayers.SetPivot(_torso, 50f, 71f);
+			RoomLayers.SetPivot(_tail, 75.5f, 66f);
+			RoomLayers.SetPivot(_upper, 50f, 71f);
 			RoomLayers.SetPivot(_head, 26f, 62f);
 
 			for (int index = 0; index < _hearts.Length; index++)
@@ -119,10 +119,13 @@ namespace CareerXP.Presentation
 			float breath = 0.5f + 0.5f * RoomLayers.Wave(time, isAsleep ? 3.8f : 2.4f);
 			RoomLayers.Move(_walker, _offset, 0f);
 			RoomLayers.Move(_upper, 0f, _height * StandHeight + (isWalking ? 1.2f * RoomLayers.Wave(time, 0.32f) : 0f));
-			RoomLayers.Resize(_torso, 1f, 1f + 0.035f * breath * (1f - _height));
+			RoomLayers.Resize(_upper, 1f, 1f + 0.035f * breath * (1f - _height));
 			RoomLayers.Move(_head, 0f, isAsleep ? 1.2f * (1f - breath) : -2f);
 			RoomLayers.Turn(_head, isAsleep ? 0f : 3f * RoomLayers.Wave(time, 3.1f));
-			RoomLayers.Turn(_tail, (isAsleep ? 3f : 9f) * RoomLayers.Wave(time, isAsleep ? 5f : 1.6f));
+			float tailSway = (isAsleep ? 3f : 7f) * RoomLayers.Wave(time, isAsleep ? 5f : 1.6f);
+			float petProgress = Mathf.Clamp01(_heartTime / TailFlickSeconds);
+			float tailFlick = 8f * (1f - petProgress) * RoomLayers.Wave(petProgress, 1f);
+			RoomLayers.Turn(_tail, tailSway + tailFlick);
 
 			for (int index = 0; index < _legs.Length; index++)
 			{
@@ -150,7 +153,7 @@ namespace CareerXP.Presentation
 			RoomLayers.Move(_walker, 0f, 0f);
 			RoomLayers.Resize(_figure, 1f, 1f);
 			RoomLayers.Move(_upper, 0f, 0f);
-			RoomLayers.Resize(_torso, 1f, 1f);
+			RoomLayers.Resize(_upper, 1f, 1f);
 			RoomLayers.Move(_head, 0f, 0f);
 			RoomLayers.Turn(_head, 0f);
 			RoomLayers.Turn(_tail, 0f);
@@ -212,7 +215,7 @@ namespace CareerXP.Presentation
 			{
 				float progress = Mathf.Clamp01(_heartTime * 1.5f / HeartSeconds - 0.25f * index);
 				RoomLayers.Move(_hearts[index], 25f * Mathf.Sin(progress * 6f + index), -190f * progress);
-				_hearts[index].style.opacity = Mathf.Sin(progress * Mathf.PI);
+				_hearts[index].style.opacity = progress >= 1f ? 0f : Mathf.Sin(progress * Mathf.PI);
 			}
 		}
 	}

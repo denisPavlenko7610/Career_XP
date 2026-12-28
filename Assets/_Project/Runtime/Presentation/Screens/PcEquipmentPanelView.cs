@@ -23,8 +23,14 @@ namespace CareerXP.Presentation
 		public const string SlotPrefix = "pc-equipment-slot-";
 		public const string ItemPrefix = "pc-equipment-item-";
 		public const string PurchaseButtonPrefix = "pc-equipment-purchase-";
+		public const string ConfirmationRootName = "pc-equipment-confirmation";
+		public const string ConfirmationTitleName = "pc-equipment-confirmation-title";
+		public const string ConfirmationMessageName = "pc-equipment-confirmation-message";
+		public const string ConfirmButtonName = "pc-equipment-confirmation-confirm";
+		public const string CancelButtonName = "pc-equipment-confirmation-cancel";
 
 		private readonly ILocalizationService _localization;
+		private readonly ConfirmationDialogView _confirmationDialog;
 		private readonly VisualElement _root;
 		private readonly Label _title;
 		private readonly Label _rating;
@@ -40,14 +46,21 @@ namespace CareerXP.Presentation
 		private bool _showPresets;
 		private PcEquipmentProjection _projection;
 		private string _locale = "en";
+		private ContentId _pendingPurchaseId;
+		private bool _hasPendingPurchase;
 		private bool _purchaseBusy;
 		private bool _disposed;
 
-		public PcEquipmentPanelView(VisualElement parent, ILocalizationService localization)
+		public PcEquipmentPanelView(VisualElement parent, VisualElement dialogHost, ILocalizationService localization)
 		{
 			if (parent == null)
 			{
 				throw new ArgumentNullException(nameof(parent));
+			}
+
+			if (dialogHost == null)
+			{
+				throw new ArgumentNullException(nameof(dialogHost));
 			}
 
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
@@ -85,6 +98,14 @@ namespace CareerXP.Presentation
 			content.Add(_presetSection);
 			content.Add(_slotList);
 			parent.Add(_root);
+			_confirmationDialog = new ConfirmationDialogView(
+				dialogHost,
+				_localization,
+				ConfirmationRootName,
+				ConfirmationTitleName,
+				ConfirmationMessageName,
+				ConfirmButtonName,
+				CancelButtonName);
 
 			RefreshLocalizedText();
 			Clear();
@@ -101,7 +122,10 @@ namespace CareerXP.Presentation
 		public void Clear()
 		{
 			_projection = null;
+			_pendingPurchaseId = default(ContentId);
+			_hasPendingPurchase = false;
 			_purchaseBusy = false;
+			_confirmationDialog.Dismiss();
 			RefreshContent();
 		}
 
@@ -118,6 +142,7 @@ namespace CareerXP.Presentation
 
 		public void RefreshLocalizedText()
 		{
+			_confirmationDialog.RefreshLocalizedText();
 			RefreshContent();
 		}
 
@@ -136,6 +161,7 @@ namespace CareerXP.Presentation
 
 			_disposed = true;
 			PurchaseSubmitted = null;
+			_confirmationDialog.Dispose();
 			_root.RemoveFromHierarchy();
 		}
 
@@ -340,10 +366,57 @@ namespace CareerXP.Presentation
 
 		private void OnPurchaseClicked(ContentId equipmentId)
 		{
-			if (!_disposed && !_purchaseBusy)
+			if (_disposed || _purchaseBusy || _projection == null || _hasPendingPurchase)
 			{
-				PurchaseSubmitted?.Invoke(equipmentId);
+				return;
 			}
+
+			foreach (PcEquipmentSlotProjection slot in _projection.Slots)
+			{
+				foreach (PcEquipmentItemProjection item in slot.Items)
+				{
+					if (item.Id != equipmentId || !item.CanPurchase)
+					{
+						continue;
+					}
+
+					_pendingPurchaseId = equipmentId;
+					_hasPendingPurchase = true;
+					CultureInfo culture = GetCulture(_locale);
+					_confirmationDialog.Show(
+						"ui.confirmation.title",
+						"pc.equipment.confirm.purchase",
+						ConfirmPendingPurchase,
+						CancelPendingPurchase,
+						_localization.Get(item.NameKey),
+						FormatMoney(item.PriceMinor, culture),
+						FormatMoney(item.SaleRefundMinor, culture),
+						FormatMoney(item.NetCostMinor, culture),
+						item.CurrentPcRating.ToString("N0", culture),
+						item.ProjectedPcRating.ToString("N0", culture));
+
+					return;
+				}
+			}
+		}
+
+		private void ConfirmPendingPurchase()
+		{
+			if (!_hasPendingPurchase)
+			{
+				return;
+			}
+
+			ContentId equipmentId = _pendingPurchaseId;
+			_pendingPurchaseId = default(ContentId);
+			_hasPendingPurchase = false;
+			PurchaseSubmitted?.Invoke(equipmentId);
+		}
+
+		private void CancelPendingPurchase()
+		{
+			_pendingPurchaseId = default(ContentId);
+			_hasPendingPurchase = false;
 		}
 
 		private static Label CreateLabel(string name, string styleClass)

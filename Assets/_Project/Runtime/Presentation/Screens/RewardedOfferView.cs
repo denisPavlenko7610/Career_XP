@@ -58,20 +58,22 @@ namespace CareerXP.Presentation
 			bool energy = _ads.CanOfferEnergy();
 			long bonus = _shiftOperationId == Guid.Empty ? 0 : _ads.GetShiftBonus(_shiftOperationId);
 			bool ready = _ads.IsReady;
+			bool requesting = _ads.IsShowing;
+			bool displayOffers = ready || requesting;
 
-			_energyButton.style.display = energy ? DisplayStyle.Flex : DisplayStyle.None;
-			_energyButton.text = ready
-				? _localization.Get("ads.offer.energy", AdRewardCommandHandler.EnergyReward.ToString(CultureInfo.InvariantCulture))
-				: _localization.Get("ads.loading");
+			_energyButton.style.display = energy && displayOffers ? DisplayStyle.Flex : DisplayStyle.None;
+			_energyButton.text = requesting
+				? _localization.Get("ads.loading")
+				: _localization.Get("ads.offer.energy", AdRewardCommandHandler.EnergyReward.ToString(CultureInfo.InvariantCulture));
 			_energyButton.SetEnabled(ready);
 
-			_shiftButton.style.display = bonus > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-			_shiftButton.text = ready
-				? _localization.Get("ads.offer.shift", "$" + (bonus / 100m).ToString("N2", CultureInfo.InvariantCulture))
-				: _localization.Get("ads.loading");
+			_shiftButton.style.display = bonus > 0 && displayOffers ? DisplayStyle.Flex : DisplayStyle.None;
+			_shiftButton.text = requesting
+				? _localization.Get("ads.loading")
+				: _localization.Get("ads.offer.shift", "$" + (bonus / 100m).ToString("N2", CultureInfo.InvariantCulture));
 			_shiftButton.SetEnabled(ready);
 
-			_root.style.display = energy || bonus > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+			_root.style.display = (energy || bonus > 0) && displayOffers ? DisplayStyle.Flex : DisplayStyle.None;
 		}
 
 		public void Dispose()

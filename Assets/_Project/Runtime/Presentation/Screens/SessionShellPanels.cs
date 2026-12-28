@@ -38,7 +38,7 @@ namespace CareerXP.Presentation
 			Property = new PropertyPanelView(_financeHub.PropertyContent, localization, layoutRoot);
 			_financialJournal = new FinancialJournalPanelView(_financeHub.JournalContent, localization);
 			ScrollView pcScroll = AddPageScroll(root, "pc");
-			PcEquipment = new PcEquipmentPanelView(pcScroll, localization);
+			PcEquipment = new PcEquipmentPanelView(pcScroll, layoutRoot, localization);
 			ScrollView softwareScroll = AddPageScroll(root, "software");
 			Software = new SoftwarePanelView(softwareScroll, localization);
 			CareerScroll = AddPageScroll(root, "career");
