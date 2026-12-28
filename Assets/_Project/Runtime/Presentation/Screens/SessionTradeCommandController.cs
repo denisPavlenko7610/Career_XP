@@ -25,6 +25,7 @@ namespace CareerXP.Presentation
 		private readonly IGameSessionBusinessPurchaseCommandHandlerProvider _businessPurchaseHandlers;
 		private readonly IGameSessionBusinessUpgradeCommandHandlerProvider _businessUpgradeHandlers;
 		private readonly IGameSessionBankTransferCommandHandlerProvider _bankTransferHandlers;
+		private readonly IGameSessionWorldChoiceCommandHandlerProvider _worldChoiceHandlers;
 		private SessionShellView _view;
 		private bool _equipmentPurchaseBusy;
 		private bool _softwarePurchaseBusy;
@@ -33,6 +34,7 @@ namespace CareerXP.Presentation
 		private bool _propertyCommandBusy;
 		private bool _businessCommandBusy;
 		private bool _bankCommandBusy;
+		private bool _worldChoiceBusy;
 
 		public SessionTradeCommandController(
 			GameSession session,
@@ -51,7 +53,8 @@ namespace CareerXP.Presentation
 			IGameSessionTransportTradeCommandHandlerProvider transportTradeHandlers,
 			IGameSessionBusinessPurchaseCommandHandlerProvider businessPurchaseHandlers,
 			IGameSessionBusinessUpgradeCommandHandlerProvider businessUpgradeHandlers,
-			IGameSessionBankTransferCommandHandlerProvider bankTransferHandlers
+			IGameSessionBankTransferCommandHandlerProvider bankTransferHandlers,
+			IGameSessionWorldChoiceCommandHandlerProvider worldChoiceHandlers
 		)
 		{
 			_session = session ?? throw new ArgumentNullException(nameof(session));
@@ -71,6 +74,7 @@ namespace CareerXP.Presentation
 			_businessPurchaseHandlers = businessPurchaseHandlers ?? throw new ArgumentNullException(nameof(businessPurchaseHandlers));
 			_businessUpgradeHandlers = businessUpgradeHandlers ?? throw new ArgumentNullException(nameof(businessUpgradeHandlers));
 			_bankTransferHandlers = bankTransferHandlers ?? throw new ArgumentNullException(nameof(bankTransferHandlers));
+			_worldChoiceHandlers = worldChoiceHandlers ?? throw new ArgumentNullException(nameof(worldChoiceHandlers));
 		}
 
 		public void Attach(SessionShellView view)
@@ -88,6 +92,7 @@ namespace CareerXP.Presentation
 			_view.Commands.PropertyActionSubmitted += OnPropertyActionSubmitted;
 			_view.Commands.BusinessActionSubmitted += OnBusinessActionSubmitted;
 			_view.Commands.BankTransferSubmitted += OnBankTransferSubmitted;
+			_view.Commands.WorldChoiceSubmitted += OnWorldChoiceSubmitted;
 		}
 
 		public void Detach()
@@ -104,6 +109,7 @@ namespace CareerXP.Presentation
 			_view.Commands.PropertyActionSubmitted -= OnPropertyActionSubmitted;
 			_view.Commands.BusinessActionSubmitted -= OnBusinessActionSubmitted;
 			_view.Commands.BankTransferSubmitted -= OnBankTransferSubmitted;
+			_view.Commands.WorldChoiceSubmitted -= OnWorldChoiceSubmitted;
 		}
 
 		private void OnEquipmentPurchaseSubmitted(ContentId equipmentId)
@@ -407,6 +413,32 @@ namespace CareerXP.Presentation
 				default:
 					return null;
 			}
+		}
+
+		private void OnWorldChoiceSubmitted(WorldChoiceCommand command)
+		{
+			if (_worldChoiceBusy
+				|| !_session.HasState
+				|| _gate.IsBlocked()
+				|| !_worldChoiceHandlers.TryGetHandler(out WorldChoiceCommandHandler handler))
+			{
+				return;
+			}
+
+			_worldChoiceBusy = true;
+			_view.Commands.SetWorldChoiceBusy(true);
+			_ = _runner.RunAsync(
+				async () =>
+				{
+					AutoSaveCommandResult result = await _autoSave.HandleAsync(_session, handler, command, CancellationToken.None);
+					_runner.ShowRoomResult(_view, result);
+				},
+				null,
+				() =>
+				{
+					_worldChoiceBusy = false;
+					_view.Commands.SetWorldChoiceBusy(false);
+				});
 		}
 
 		private void OnBankTransferSubmitted(BankTransferCommand command)

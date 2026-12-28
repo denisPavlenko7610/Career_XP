@@ -7,6 +7,7 @@ namespace CareerXP.Presentation
 		Study,
 		Pc,
 		Life,
-		City
+		City,
+		News
 	}
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -98,6 +99,14 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void WritePcPresets_NullCatalog_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() => DefinitionJson.WritePcPresets(null));
+
+			Assert.AreEqual("catalog", exception.ParamName);
+		}
+
+		[Test]
 		public void Requirements_ExportThenImport_PreservesNestedTree()
 		{
 			ContentCatalog<RequirementDefinition> original = DefinitionJson.ReadRequirements(RequirementsPath, ValidRequirements);
@@ -119,6 +128,14 @@ namespace CareerXP.Tests
 			Assert.AreEqual(RequirementKind.MinXp, root.Children[5].Kind);
 			Assert.AreEqual(150, root.Children[5].Amount);
 			Assert.AreEqual(exported, DefinitionJson.WriteRequirements(restored));
+		}
+
+		[Test]
+		public void WriteRequirements_NullCatalog_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() => DefinitionJson.WriteRequirements(null));
+
+			Assert.AreEqual("catalog", exception.ParamName);
 		}
 
 		[Test]

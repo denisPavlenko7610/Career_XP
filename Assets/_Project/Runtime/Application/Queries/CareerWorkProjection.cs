@@ -166,7 +166,10 @@ namespace CareerXP
 			int currentPcRating,
 			int currentEnergy,
 			RequirementResult requirement,
-			int durationMinutes)
+			int durationMinutes,
+			WorldTopic? topic = null,
+			int demandBps = RewardCalculator.NeutralMultiplierBps,
+			bool isVacancy = false)
 		{
 			if (gig == null)
 			{
@@ -201,6 +204,9 @@ namespace CareerXP
 				: null;
 			IsAvailable = requirement.IsMet;
 			Failure = requirement.Reason;
+			Topic = topic;
+			DemandBps = demandBps;
+			IsVacancy = isVacancy;
 		}
 
 		public ContentId Id { get; }
@@ -230,6 +236,12 @@ namespace CareerXP
 		public ContentId? RequiredSoftwareId { get; }
 
 		public string RequiredSoftwareNameKey { get; }
+
+		public WorldTopic? Topic { get; }
+
+		public int DemandBps { get; }
+
+		public bool IsVacancy { get; }
 
 		public bool IsAvailable { get; }
 

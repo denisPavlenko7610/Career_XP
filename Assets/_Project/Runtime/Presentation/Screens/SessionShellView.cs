@@ -110,6 +110,7 @@ namespace CareerXP.Presentation
 			_panels.Room.CityRequested += OnRoomCityRequested;
 			_panels.Room.ProfileRequested += OnRoomProfileRequested;
 			_panels.Room.StudyRequested += OnRoomStudyRequested;
+			_panels.Room.TournamentRequested += OnRoomTournamentRequested;
 			_panels.Room.PcRequested += OnRoomPcRequested;
 			_panels.Room.SoftwareRequested += OnRoomSoftwareRequested;
 			VisualElement navigationBar = SessionShellElements.RequireClass(root, "shell-navigation");
@@ -371,7 +372,10 @@ namespace CareerXP.Presentation
 			int minuteOfDay = (int)(snapshot.TotalMinutes % GameCalendar.MinutesPerDay);
 			int hour = minuteOfDay / GameCalendar.MinutesPerHour;
 			int minute = minuteOfDay % GameCalendar.MinutesPerHour;
-			_time.text = _localization.Get("shell.header.time.value", day, hour, minute);
+			WorldProjection world = _projection.World;
+			_time.text = world == null
+				? _localization.Get("shell.header.time.value", day, hour, minute)
+				: _localization.Get("room.time.year", world.Year, day, hour, minute);
 		}
 
 		private void ClearProjection()
@@ -410,6 +414,11 @@ namespace CareerXP.Presentation
 		private void OnRoomStudyRequested()
 		{
 			_navigation.OpenTab(SessionShellNavigation.CareerRouteId);
+		}
+
+		private void OnRoomTournamentRequested()
+		{
+			_navigation.OpenCareerSection(TournamentPanelView.TournamentListName);
 		}
 
 		private void OnRoomPcRequested()

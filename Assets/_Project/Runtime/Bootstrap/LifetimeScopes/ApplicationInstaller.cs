@@ -35,6 +35,7 @@ namespace CareerXP.Bootstrap
 #endif
 			builder.Register<ClassicGameSessionFactory>(Lifetime.Singleton).As<IGameSessionFactory>();
 			builder.Register<ClassicCatalogProvider>(Lifetime.Singleton);
+			builder.Register<WorldCatalogProvider>(Lifetime.Singleton);
 			builder.Register<CatalogLoadingEntryPoint>(Lifetime.Singleton);
 			builder.RegisterFactory<StartupPipeline>(resolver => new StartupPipeline(
 				new IStartupStep[] { resolver.Resolve<CatalogLoadingEntryPoint>() }

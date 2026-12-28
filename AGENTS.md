@@ -152,6 +152,14 @@ Localization: EN, UK, RU.
 - Gameplay and Application changes usually need only the matching EditMode classes; UI and Presentation changes add the PlayMode tests of the affected screen.
 - A shared UnityTemplates module edited from this project also needs that module's tests.
 
+## Update the task list after a task
+
+- In the same edit that closes a task (removes it, marks it done or shortens its card), update the tasks that wait for it: search
+  the task document for its ID, including ranges that cover it, in waiting lines, dependency tables, `stage-order` comments and prose.
+- Remove the closed ID from each waiting line or table cell and split a range around it; delete the line when nothing is left.
+- If the result changes what a waiting task has to do (files, APIs, scope, a decision, or a blocker that remains), update its card
+  too. A task that was closed only partly stays listed as a blocker, with what is still missing.
+
 ## Task priority
 
 - Every open task carries one priority: `Critical`, `High`, `Medium` or `Low`. Add it in the same edit that adds a task, right after the

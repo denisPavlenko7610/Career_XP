@@ -267,6 +267,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 34533e939f114044aac3c5030e1ae51d
+    m_Address: Catalogs/World/GigEras.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 354e7cfc1e6226c44bd30ee92b6ced3e
     m_Address: Eras/classical/WorldEvents.csv
     m_ReadOnly: 0
@@ -633,6 +639,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 6a71e55baa2585c409c7d1423c36a7b1
+    m_Address: Catalogs/World/Vacancies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 6c1e53e9741ccb743a697a0ec6a0a8a5
     m_Address: Eras/far_future/WorldEvents.csv
     m_ReadOnly: 0
@@ -647,6 +659,12 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 6e2e5a50296ee1342a6351664319ea79
     m_Address: Eras/stone_age/ScenarioResources.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 704f1c85cdd7b2a469ceb34f06462942
+    m_Address: Catalogs/World/Milestones.csv
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -789,6 +807,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 90607419597aa7546bee60a77a5eb3a5
+    m_Address: Catalogs/World/Incidents.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 90a414a6da5bc4a4882f656564ca289d
     m_Address: Eras/modern/Training.csv
     m_ReadOnly: 0
@@ -827,6 +851,12 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 97de28d0b88f34340913b25a28c13b50
     m_Address: Eras/classical/Technologies.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 990ae0e74e008cd47be4de9f1e4d23ff
+    m_Address: Catalogs/World/Choices.csv
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1263,6 +1293,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: f6f8f8fe28547b64fbe94835c573f9c9
+    m_Address: Catalogs/World/Timeline.csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: f824aa2803a949a40b942143cf6bedf3
     m_Address: Eras/modern/Regions.csv
     m_ReadOnly: 0
@@ -1280,7 +1316,7 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid:
+    m_FolderGuid: 
   - m_GUID: fc01c322e5e410446add2310046b5bf2
     m_Address: Eras/classical/WorkProviders.csv
     m_ReadOnly: 0

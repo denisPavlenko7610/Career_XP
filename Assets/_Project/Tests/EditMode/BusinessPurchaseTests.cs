@@ -17,7 +17,7 @@ namespace CareerXP.Tests
 			return loader.Load();
 		}
 
-		private static GameState CreateState(long moneyMinor, int startMinute = 480, string rankId = "classic.rank.02")
+		private static GameState CreateState(long moneyMinor, int startMinute = 480, string rankId = "classic.rank.07")
 		{
 			GameState state = GameState.StartNew(
 				new StartingConfig(moneyMinor, 0, 0, 80, 85, startMinute),

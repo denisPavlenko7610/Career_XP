@@ -185,7 +185,7 @@ namespace CareerXP.Tests
 			return loader.Load();
 		}
 
-		private static GameState CreateState(long moneyMinor, string rankId = "classic.rank.02")
+		private static GameState CreateState(long moneyMinor, string rankId = "classic.rank.07")
 		{
 			GameState state = GameState.StartNew(
 				new StartingConfig(moneyMinor, 0, 0, 100, 100, 480),
@@ -502,7 +502,7 @@ namespace CareerXP.Tests
 			BusinessOptionProjection option = FindBusiness(projection, business.Id.Value);
 
 			Assert.AreEqual(9, projection.Businesses.Count);
-			Assert.AreEqual(2, projection.CurrentRank);
+			Assert.AreEqual(7, projection.CurrentRank);
 			Assert.IsTrue(option.CanPurchase);
 			Assert.IsFalse(option.IsOwnedByPlayer);
 			Assert.AreEqual(0, projection.OwnedCount);

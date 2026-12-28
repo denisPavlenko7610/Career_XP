@@ -7,6 +7,7 @@ namespace CareerXP
 		private readonly GameSession _session;
 		private readonly Func<ContentCatalog<ActionDefinition>> _getActions;
 		private readonly Func<ClassicCatalog> _getClassicCatalog;
+		private readonly Func<WorldMarket> _getMarket;
 
 		public GameSessionProjectionQueryService(GameSession session, ContentCatalog<ActionDefinition> actions)
 			: this(session, () => actions)
@@ -24,10 +25,14 @@ namespace CareerXP
 		{
 		}
 
-		public GameSessionProjectionQueryService(GameSession session, Func<ClassicCatalog> getClassicCatalog)
+		public GameSessionProjectionQueryService(
+			GameSession session,
+			Func<ClassicCatalog> getClassicCatalog,
+			Func<WorldMarket> getMarket = null)
 		{
 			_session = session ?? throw new ArgumentNullException(nameof(session));
 			_getClassicCatalog = getClassicCatalog ?? throw new ArgumentNullException(nameof(getClassicCatalog));
+			_getMarket = getMarket;
 		}
 
 		public bool TryGetProjection(out GameSessionProjection projection)
@@ -73,9 +78,10 @@ namespace CareerXP
 				bankSnapshot.MinimumBalanceThisMonth,
 				BankAccount.CalculateMonthlyInterest(bankSnapshot.MinimumBalanceThisMonth),
 				nextInterestMonth);
+			WorldMarket market = catalog == null || _getMarket == null ? null : _getMarket();
 			CareerWorkProjection careerWork = catalog == null
 				? null
-				: new CareerWorkProjectionQueryService(state, catalog.Ranks, catalog.Gigs, catalog.Transports).GetProjection();
+				: new CareerWorkProjectionQueryService(state, catalog.Ranks, catalog.Gigs, catalog.Transports, market).GetProjection();
 			PcEquipmentProjection pcEquipment = catalog == null || state.Equipment == null
 				? null
 				: new PcEquipmentProjectionQueryService(state, catalog.Equipment, catalog.Presets).GetProjection();
@@ -97,6 +103,9 @@ namespace CareerXP
 			BusinessProjection business = catalog == null
 				? null
 				: new BusinessProjectionQueryService(state, catalog.Businesses, catalog.Ranks).GetProjection();
+			WorldProjection world = market == null
+				? null
+				: new WorldProjectionQueryService(state, catalog.Ranks, market).GetProjection();
 			GameSessionProjection result = new GameSessionProjection(
 				snapshot,
 				actionQuery.GetActions(),
@@ -108,7 +117,8 @@ namespace CareerXP
 				foodRest,
 				tournaments,
 				property,
-				business);
+				business,
+				world);
 
 			if (!ReferenceEquals(_session.State, state) || _session.SessionId != sessionId || _session.Revision != revision)
 			{

@@ -115,6 +115,67 @@ namespace CareerXP.Tests
 		}
 
 		[UnityTest]
+		public IEnumerator Room_HeadlineOpensNewsAndTemporaryWork()
+		{
+			yield return OpenMain();
+			yield return StartSession(15000, 80, 85);
+
+			StringAssert.StartsWith("1970 · Day 1", _root.Q<Label>(RoomView.TimeName).text);
+			Assert.AreEqual("Queues at the computing centre", _root.Q<Label>(RoomView.HeadlineName).text);
+
+			Submit(RoomView.NewsButtonName);
+			yield return null;
+
+			Assert.AreEqual(DisplayStyle.Flex, _root.Q<VisualElement>(RoomNewsView.RootName).resolvedStyle.display);
+			Assert.IsNotNull(_root.Q<VisualElement>(RoomNewsView.ArticlePrefix + "world.milestone.punch_queue-0"));
+			Assert.AreEqual("+10%", _root.Q<Label>(RoomNewsView.TrendPrefix + "data").text);
+			Assert.IsNull(_root.Q<VisualElement>(RoomNewsView.ChoiceName), "The first days have no choice");
+
+			Submit(RoomNewsView.WorkButtonName);
+			yield return null;
+
+			Assert.AreEqual(DisplayStyle.None, _root.Q<VisualElement>(RoomNewsView.RootName).resolvedStyle.display);
+			_projectionQuery.TryGetProjection(out GameSessionProjection projection);
+			CareerGigProjection vacancy = projection.CareerWork.Gigs[0];
+			Assert.IsTrue(vacancy.IsVacancy);
+			Assert.IsNotNull(_root.Q<Button>(RoomSectionView.OptionPrefix + vacancy.Id.Value));
+
+			Submit(RoomDockView.HomeButtonName);
+			Submit(RoomView.NewsButtonName);
+			yield return null;
+
+			Assert.IsTrue(_shell.View.TryNavigateBack(), "Back returns from the news to the room");
+			Assert.AreEqual(DisplayStyle.None, _root.Q<VisualElement>(RoomNewsView.RootName).resolvedStyle.display);
+		}
+
+		[UnityTest]
+		public IEnumerator Room_NewsChoiceIsDecidedOnce()
+		{
+			yield return OpenMain();
+			yield return StartSession(1000000, 80, 85);
+
+			_session.State.Clock.Advance(3L * GameCalendar.MinutesPerDay);
+			_shell.View.RefreshProjection();
+			yield return null;
+
+			_projectionQuery.TryGetProjection(out GameSessionProjection before);
+			WorldChoiceProjection choice = before.World.Choice;
+			Submit(RoomView.NewsButtonName);
+			yield return null;
+
+			Submit(RoomNewsView.OptionPrefix + "0");
+			yield return null;
+			yield return null;
+
+			Assert.AreEqual(
+				before.Snapshot.MoneyMinor + choice.Options[0].Outcome.MoneyMinor,
+				_session.State.Character.MoneyMinor);
+			_projectionQuery.TryGetProjection(out GameSessionProjection after);
+			Assert.IsTrue(after.World.Choice.IsResolved);
+			Assert.IsNull(_root.Q<Button>(RoomNewsView.OptionPrefix + "0"), "A made decision cannot be repeated");
+		}
+
+		[UnityTest]
 		public IEnumerator Room_SceneHasNoIconButtonsAndItsObjectsStillOpenSections()
 		{
 			yield return OpenMain();

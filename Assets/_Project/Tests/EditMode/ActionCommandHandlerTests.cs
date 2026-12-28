@@ -140,6 +140,51 @@ namespace CareerXP.Tests
 			Assert.IsTrue(result.IsReplay);
 		}
 
+		[TestCase("classic.action.work_1", 15, 7)]
+		[TestCase("classic.action.work_2", 16, 0)]
+		[TestCase("classic.action.work_4", 32, 0)]
+		public void WorkShift_AtEnergyBoundary_ChargesFullCost(string id, int requiredEnergy, int energyAfter)
+		{
+			GameState state = NewGame(energy: requiredEnergy);
+
+			CommandResult result = WorkHandler(state).Handle(Command(id));
+
+			Assert.IsTrue(result.Succeeded);
+			Assert.AreEqual(energyAfter, state.Character.Energy);
+		}
+
+		[TestCase("classic.action.work_1", 15)]
+		[TestCase("classic.action.work_2", 16)]
+		[TestCase("classic.action.work_4", 32)]
+		public void WorkShift_BelowEnergyBoundary_IsRefusedWithoutChanges(string id, int requiredEnergy)
+		{
+			GameState state = NewGame(energy: requiredEnergy - 1);
+
+			CommandResult result = WorkHandler(state).Handle(Command(id));
+
+			Assert.AreEqual(RequirementFailure.EnergyTooLow, result.Failure);
+			Assert.AreEqual(requiredEnergy - 1, state.Character.Energy);
+			Assert.AreEqual(80, state.Character.Satiety);
+			Assert.AreEqual(15000, state.Character.MoneyMinor);
+			Assert.AreEqual(480, state.Clock.TotalMinutes);
+		}
+
+		[Test]
+		public void WorkShift_FromZeroNeedsAndMoney_IsReachableWithFreeSleepAndAid()
+		{
+			GameState state = NewGame(satiety: 0, energy: 0, money: 0);
+			ActionCommandHandler handler = WorkHandler(state);
+
+			Assert.IsTrue(handler.Handle(Command("classic.rest.2")).Succeeded);
+
+			for (int attempt = 0; attempt < 5 && state.Character.Satiety < 20; attempt++)
+			{
+				Assert.IsTrue(handler.Handle(Command("classic.action.food_aid")).Succeeded);
+			}
+
+			Assert.IsTrue(handler.Handle(Command("classic.action.work_4")).Succeeded);
+		}
+
 		[Test]
 		public void FirstSixActions_ApplyGddValues()
 		{

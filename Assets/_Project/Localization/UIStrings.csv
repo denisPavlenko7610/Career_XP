@@ -447,6 +447,7 @@ room.rating,PC {0} → {1},ПК {0} → {1},ПК {0} → {1}
 room.learn,Study · {0},Вчитися · {0},Учиться · {0}
 room.buy.course,Buy course · {0},Купити курс · {0},Купить курс · {0}
 room.upgrade,Upgrade · {0},Покращити · {0},Улучшить · {0}
+room.tournament,Tournament · +{0},Турнір · +{0},Турнир · +{0}
 room.take.course,Start course for free,Почати курс безкоштовно,Начать курс бесплатно
 room.bank,Bank,Банк,Банк
 room.housing,Housing,Житло,Жильё
@@ -484,3 +485,289 @@ room.goal.pc,PC rating,Рейтинг ПК,Рейтинг ПК
 room.goal.tournament,Tournaments,Турніри,Турниры
 room.goal.karma,Karma,Карма,Карма
 room.bank.empty,The deposit is empty,Вклад порожній,Вклад пуст
+world.gig.01_1970.name,Punching cards,Набивання перфокарт,Набивка перфокарт
+world.gig.01_2032.name,Tagging training samples,Розмітка навчальних зразків,Разметка обучающих образцов
+world.gig.02_1970.name,Rewinding magnetic tapes,Перемотування магнітних стрічок,Перемотка магнитных лент
+world.gig.02_1980.name,Home computer setup,Налаштування домашнього комп'ютера,Настройка домашнего компьютера
+world.gig.02_2035.name,Home robot setup,Налаштування домашнього робота,Настройка домашнего робота
+world.gig.03_1970.name,Loading a program from tape,Завантаження програми зі стрічки,Загрузка программы с ленты
+world.gig.03_1988.name,Installing from floppy disks,Встановлення з дискет,Установка с дискет
+world.gig.03_2035.name,Personal AI setup,Налаштування особистого ШІ,Настройка личного ИИ
+world.gig.04_1970.name,Sorting a tape archive,Впорядкування архіву стрічок,Разбор архива лент
+world.gig.05_1970.name,Replacing circuit boards,Заміна плат,Замена плат
+world.gig.06_1970.name,Payroll on a line printer,Відомість на рядковому принтері,Ведомость на строчном принтере
+world.gig.07_1970.name,Short calculation program,Коротка розрахункова програма,Короткая расчётная программа
+world.gig.08_1970.name,Finding an error in a printout,Пошук помилки в роздруківці,Поиск ошибки в распечатке
+world.gig.09_1970.name,Computing centre newsletter,Бюлетень обчислювального центру,Бюллетень вычислительного центра
+world.gig.09_1985.name,Bulletin board page,Сторінка електронної дошки,Страница электронной доски
+world.gig.09_2035.name,Virtual showroom,Віртуальна вітрина,Виртуальная витрина
+world.gig.10_1970.name,Terminal dialogue program,Програма-співрозмовник для термінала,Программа-собеседник для терминала
+world.gig.10_2035.name,Digital companion,Цифровий компаньйон,Цифровой компаньон
+world.gig.11_1970.name,Checking a punched program,Перевірка перфорованої програми,Проверка перфорированной программы
+world.gig.12_1970.name,Card index on tape,Картотека на стрічці,Картотека на ленте
+world.gig.13_1970.name,Subroutine library,Бібліотека підпрограм,Библиотека подпрограмм
+world.gig.14_1970.name,Night shift in the machine room,Нічна зміна в машинному залі,Ночная смена в машинном зале
+world.gig.14_2012.name,Cloud setup,Налаштування хмари,Настройка облака
+world.gig.14_2035.name,Orbital node setup,Налаштування орбітального вузла,Настройка орбитального узла
+world.gig.15_1970.name,Linking two machines,З'єднання двох машин,Соединение двух машин
+world.gig.18_1970.name,Access log check,Перевірка журналу доступу,Проверка журнала доступа
+world.gig.19_1970.name,Moving an archive to disks,Перенесення архіву на диски,Перенос архива на диски
+world.gig.20_1970.name,Game for a lab terminal,Гра для лабораторного термінала,Игра для лабораторного терминала
+world.gig.20_1980.name,Arcade game prototype,Прототип аркадної гри,Прототип аркадной игры
+world.gig.21_1970.name,Computing centre planning,Планування обчислювального центру,Планирование вычислительного центра
+world.milestone.punch_queue.title,Queues at the computing centre,Черги в обчислювальному центрі,Очереди в вычислительном центре
+world.milestone.punch_queue.body,Punched cards pile up faster than anyone can read them. Careful hands are in demand.,"Перфокарти накопичуються швидше, ніж їх встигають читати. Уважні руки на вагу золота.","Перфокарты копятся быстрее, чем их успевают читать. Внимательные руки на вес золота."
+world.milestone.floppy.title,A disk that bends,"Диск, що гнеться","Диск, который гнётся"
+world.milestone.floppy.body,A soft magnetic disk fits in an envelope. Tape archivists pretend not to notice.,"М'який магнітний диск вміщається в конверт. Архіваріуси стрічок удають, що не помітили.","Мягкий магнитный диск помещается в конверт. Архивариусы лент делают вид, что не заметили."
+world.milestone.paddle_games.title,A dot on the screen beats the jukebox,Крапка на екрані перемогла музичний автомат,Точка на экране победила музыкальный автомат
+world.milestone.paddle_games.body,Cafés install cabinets where two people chase a glowing dot. The coin box jams by evening.,"Кав'ярні ставлять автомати, де двоє ганяють сяйливу крапку. До вечора монетник забитий.","Кафе ставят автоматы, где двое гоняют светящуюся точку. К вечеру монетник забит."
+world.milestone.lab_mail.title,Letters without envelopes,Листи без конвертів,Письма без конвертов
+world.milestone.lab_mail.body,Laboratories write to each other through terminals. Half the letters ask whether the letter arrived.,"Лабораторії листуються через термінали. Половина листів питає, чи дійшов лист.","Лаборатории переписываются через терминалы. Половина писем спрашивает, дошло ли письмо."
+world.milestone.kit_computers.title,A computer in a parts box,Комп'ютер у коробці деталей,Компьютер в коробке деталей
+world.milestone.kit_computers.body,Hobbyists solder their own machines at kitchen tables. Soup is served in the hallway.,Аматори паяють власні машини на кухонних столах. Суп подають у коридорі.,Любители паяют собственные машины на кухонных столах. Суп подают в коридоре.
+world.milestone.garage_firms.title,Garages without cars,Гаражі без автівок,Гаражи без машин
+world.milestone.garage_firms.body,"Tiny software firms rent garages. The cars are offended, investors are curious.","Крихітні софтверні фірми орендують гаражі. Автівки ображені, інвестори зацікавлені.","Крошечные софтверные фирмы снимают гаражи. Машины обижены, инвесторы заинтересованы."
+world.milestone.home_boxes.title,A computer next to the TV,Комп'ютер біля телевізора,Компьютер рядом с телевизором
+world.milestone.home_boxes.body,Ready-made home machines reach the shops. Families argue over who gets the screen.,"Готові домашні машини з'явилися в крамницях. Родини сперечаються, кому дістанеться екран.","Готовые домашние машины появились в магазинах. Семьи спорят, кому достанется экран."
+world.milestone.arcade_boom.title,Arcades open until midnight,Зали автоматів до півночі,Залы автоматов до полуночи
+world.milestone.arcade_boom.body,Space battles for a coin. Studios hire anyone who can draw with sixteen pixels.,"Космічні битви за монету. Студії беруть кожного, хто малює шістнадцятьма пікселями.","Космические битвы за монету. Студии берут каждого, кто рисует шестнадцатью пикселями."
+world.milestone.grid_tables.title,The table that counts itself,"Таблиця, що рахує сама","Таблица, которая считает сама"
+world.milestone.grid_tables.body,Accountants see an electronic grid and buy a whole computer for it.,Бухгалтери побачили електронну сітку й купили заради неї цілий комп'ютер.,Бухгалтеры увидели электронную сетку и купили ради неё целый компьютер.
+world.milestone.office_pc.title,A beige box on every desk,Бежева скринька на кожному столі,Бежевый ящик на каждом столе
+world.milestone.office_pc.body,Offices order desktop computers by the truck. Someone must plug them all in.,Офіси замовляють настільні комп'ютери вантажівками. Комусь треба все це ввімкнути.,Офисы заказывают настольные компьютеры грузовиками. Кому-то надо всё это включить.
+world.milestone.first_virus.title,A program that copies itself,"Програма, що копіює себе","Программа, которая копирует себя"
+world.milestone.first_virus.body,A prank travels from disk to disk and recites a poem. Nobody asked for the poem.,Жарт мандрує з диска на диск і читає вірш. Вірша ніхто не просив.,Шутка кочует с диска на диск и читает стихи. Стихов никто не просил.
+world.milestone.cartridge_glut.title,Mountains of unsold cartridges,Гори непроданих картриджів,Горы непроданных картриджей
+world.milestone.cartridge_glut.body,"Shops drown in hurried games. Studios close, and patient authors wait it out.","Крамниці тонуть у поспішних іграх. Студії закриваються, терплячі автори чекають.","Магазины тонут в поспешных играх. Студии закрываются, терпеливые авторы ждут."
+world.milestone.windows_mouse.title,Pictures instead of commands,Картинки замість команд,Картинки вместо команд
+world.milestone.windows_mouse.body,Screens gain windows and a little arrow. Training firms teach people to hold a mouse.,На екранах з'явилися вікна й стрілочка. Курси вчать людей тримати мишу.,На экранах появились окна и стрелочка. Курсы учат людей держать мышь.
+world.milestone.bbs_wave.title,The phone is busy again,Телефон знову зайнятий,Телефон опять занят
+world.milestone.bbs_wave.body,Bulletin boards over modems win the nights. Relatives cannot call for a week.,Електронні дошки через модем захоплюють ночі. Родичі не можуть додзвонитися тиждень.,Электронные доски через модем захватывают ночи. Родственники не дозваниваются неделю.
+world.milestone.pocket_blocks.title,Games move into the pocket,Ігри переїхали в кишеню,Игры переехали в карман
+world.milestone.pocket_blocks.body,Handheld consoles empty the battery shelves. Buses miss their stops.,Портативні консолі спустошили полиці з батарейками. Пасажири проїжджають зупинки.,Портативные консоли опустошили полки с батарейками. Пассажиры проезжают остановки.
+world.milestone.open_code.title,Code for everyone,Код для всіх,Код для всех
+world.milestone.open_code.body,Volunteers write a system together and give it away. Economists ask to repeat that.,Добровольці разом пишуть систему й віддають її задарма. Економісти просять повторити.,Добровольцы вместе пишут систему и отдают её даром. Экономисты просят повторить.
+world.milestone.web_opens.title,Pages linked by blue words,"Сторінки, пов'язані синіми словами","Страницы, связанные синими словами"
+world.milestone.web_opens.body,A graphical browser opens the web to everybody. The first pages are under construction.,Графічний браузер відкрив мережу всім. Перші сторінки ще будуються.,Графический браузер открыл сеть всем. Первые страницы ещё строятся.
+world.milestone.three_d.title,Flat worlds gain depth,Пласкі світи стають об'ємними,Плоские миры становятся объёмными
+world.milestone.three_d.body,Graphics cards bring 3D home. The hero now also gets stuck in corners.,Відеокарти приносять 3D додому. Тепер герой ще й застрягає в кутах.,Видеокарты приносят 3D домой. Теперь герой ещё и застревает в углах.
+world.milestone.search_age.title,One box answers everything,Один рядок відповідає на все,Одна строка отвечает на всё
+world.milestone.search_age.body,Search engines tame the web. Librarians demand an apology.,Пошуковики приборкали мережу. Бібліотекарі вимагають вибачень.,Поисковики приручили сеть. Библиотекари требуют извинений.
+world.milestone.two_digits.title,Two digits frighten the world,Дві цифри лякають світ,Две цифры пугают мир
+world.milestone.two_digits.body,Old programs store years in two digits. Anyone who reads old code names the price.,"Старі програми зберігають рік двома цифрами. Хто читає старий код, той називає ціну.","Старые программы хранят год двумя цифрами. Кто читает старый код, тот называет цену."
+world.milestone.bubble_burst.title,The site bubble bursts,Бульбашка сайтів луснула,Пузырь сайтов лопнул
+world.milestone.bubble_burst.body,Firms with a logo but no profit vanish. Office chairs have never been cheaper.,"Фірми з логотипом, але без прибутку зникають. Офісні крісла ще не були такі дешеві.","Фирмы с логотипом, но без прибыли исчезают. Офисные кресла ещё не были так дёшевы."
+world.milestone.worm_mail.title,Do not open that letter,Не відкривайте цей лист,Не открывайте это письмо
+world.milestone.worm_mail.body,A mail worm sends itself to every address book. Someone opened it to check.,"Поштовий черв'як розсилає себе всім контактам. Хтось відкрив його, щоб перевірити.","Почтовый червь рассылает себя всем контактам. Кто-то открыл его, чтобы проверить."
+world.milestone.social_pages.title,Everyone has a page now,Тепер у кожного є сторінка,Теперь у каждого есть страница
+world.milestone.social_pages.body,People collect friends and post their lunch. Servers digest it all.,Люди колекціонують друзів і викладають обіди. Сервери все це перетравлюють.,Люди коллекционируют друзей и выкладывают обеды. Серверы всё это переваривают.
+world.milestone.smart_phones.title,The buttons vanished from phones,З телефонів зникли кнопки,С телефонов исчезли кнопки
+world.milestone.smart_phones.body,"A glass slab replaces a camera, a map and a player. Every business wants an app.","Скляна пластина замінила камеру, мапу і плеєр. Кожен бізнес хоче застосунок.","Стеклянная пластина заменила камеру, карту и плеер. Каждый бизнес хочет приложение."
+world.milestone.credit_storm.title,Budgets under the knife,Бюджети під ножем,Бюджеты под нож
+world.milestone.credit_storm.body,A financial storm freezes projects. Coffee in the office is now a benefit.,Фінансова буря заморожує проєкти. Кава в офісі тепер вважається премією.,Финансовая буря замораживает проекты. Кофе в офисе теперь считается премией.
+world.milestone.cloud_rent.title,Servers go up to the cloud,Сервери піднялися в хмару,Серверы поднялись в облако
+world.milestone.cloud_rent.body,Companies rent computers they will never see. The invoice is perfectly visible.,"Компанії орендують комп'ютери, яких ніколи не побачать. Зате рахунок видно чудово.","Компании арендуют компьютеры, которых никогда не увидят. Зато счёт видно прекрасно."
+world.milestone.indie_wave.title,"Three people, one hit","Троє людей, один хіт","Три человека, один хит"
+world.milestone.indie_wave.body,Tiny teams outsell giants. Every kitchen now has a game studio.,Крихітні команди обганяють гігантів. На кожній кухні тепер ігрова студія.,Крошечные команды обгоняют гигантов. На каждой кухне теперь игровая студия.
+world.milestone.big_data.title,Data is measured in warehouses,Дані міряють складами,Данные меряют складами
+world.milestone.big_data.body,Firms save every click just in case. Analysts look for the case.,Фірми зберігають кожен клік про всяк випадок. Аналітики шукають той випадок.,Фирмы хранят каждый клик на всякий случай. Аналитики ищут этот случай.
+world.milestone.crypto_rush.title,Video cards are gone,Відеокарти зникли,Видеокарты исчезли
+world.milestone.crypto_rush.body,Miners buy every card in town and heat their flats with them.,Майнери скупили всі карти в місті й опалюють ними квартири.,Майнеры скупили все карты в городе и отапливают ими квартиры.
+world.milestone.data_rules.title,Privacy gets a law,Приватність отримала закон,Приватность получила закон
+world.milestone.data_rules.body,Every site asks about cookies. Nobody receives a cookie.,Кожен сайт питає про печиво. Печива ніхто не отримує.,Каждый сайт спрашивает о печенье. Печенья никто не получает.
+world.milestone.home_office.title,The office moves to the kitchen,Офіс переїхав на кухню,Офис переехал на кухню
+world.milestone.home_office.body,Whole companies work from home. The cat leads the morning meeting.,Цілі компанії працюють з дому. Ранкову нараду веде кіт.,Целые компании работают из дома. Утреннее совещание ведёт кот.
+world.milestone.chip_drought.title,Chips run short,Чипів не вистачає,Чипов не хватает
+world.milestone.chip_drought.body,Factories wait a year for parts. Repairers save everything that still blinks.,"Заводи чекають деталі рік. Ремонтники рятують усе, що ще блимає.","Заводы ждут детали год. Ремонтники спасают всё, что ещё мигает."
+world.milestone.talking_models.title,The machine keeps the conversation going,Машина підтримує розмову,Машина поддерживает разговор
+world.milestone.talking_models.body,"Language models write letters, code and excuses. Good examples to learn from are precious.","Мовні моделі пишуть листи, код і відмовки. Добрі приклади для навчання дорого коштують.","Языковые модели пишут письма, код и отговорки. Хорошие примеры для обучения дорого стоят."
+world.milestone.agent_offices.title,A colleague made of code,Колега з коду,Коллега из кода
+world.milestone.agent_offices.body,Software agents take routine tasks. People are hired to check what they did.,"Програмні агенти беруть рутину. Людей наймають перевіряти, що вони наробили.","Программные агенты берут рутину. Людей нанимают проверять, что они наделали."
+world.milestone.deepfake_wave.title,The boss's voice was not the boss,Голос шефа був не шефом,Голос шефа был не шефом
+world.milestone.deepfake_wave.body,"Forged calls order urgent transfers. Firms invent secret words, then forget them.",Підроблені дзвінки вимагають термінових переказів. Фірми вигадують паролі й забувають їх.,Поддельные звонки требуют срочных переводов. Фирмы придумывают пароли и забывают их.
+world.milestone.light_glasses.title,Dragons at the bus stop,Дракони на зупинці,Драконы на остановке
+world.milestone.light_glasses.body,Light glasses draw games over the street. Passers-by dodge nothing in particular.,Легкі окуляри малюють ігри поверх вулиці. Перехожі ухиляються невідомо від чого.,Лёгкие очки рисуют игры поверх улицы. Прохожие уворачиваются неизвестно от чего.
+world.milestone.home_robots.title,The robot folds the laundry,Робот складає білизну,Робот складывает бельё
+world.milestone.home_robots.body,"Household robots become affordable. Socks still disappear, now with an event log.","Домашні роботи стали доступні. Шкарпетки й далі зникають, зате з журналом подій.","Домашние роботы стали доступны. Носки по-прежнему исчезают, зато с журналом событий."
+world.milestone.quantum_keys.title,Old locks are no longer locks,Старі замки більше не замки,Старые замки больше не замки
+world.milestone.quantum_keys.body,Quantum machines open old ciphers. The whole world changes its keys in one season.,Квантові машини відмикають старі шифри. Увесь світ міняє ключі за один сезон.,Квантовые машины вскрывают старые шифры. Весь мир меняет ключи за один сезон.
+world.milestone.orbit_servers.title,Data centres in orbit,Дата-центри на орбіті,Дата-центры на орбите
+world.milestone.orbit_servers.body,"Cooling is free up there, but a cable swap needs a rocket.","Охолодження там безплатне, але заміна кабелю потребує ракети.","Охлаждение там бесплатное, но для замены кабеля нужна ракета."
+world.milestone.living_chips.title,Chips grown in a garden,"Чипи, вирощені в саду","Чипы, выращенные в саду"
+world.milestone.living_chips.body,Living processors repair themselves. Please water the server on Tuesdays.,"Живі процесори лагодять себе самі. Поливайте, будь ласка, сервер щовівторка.","Живые процессоры чинят себя сами. Поливайте, пожалуйста, сервер по вторникам."
+world.milestone.moon_line.title,A steady line to the Moon,Стабільний зв'язок із Місяцем,Стабильная связь с Луной
+world.milestone.moon_line.body,Lunar crews join city networks. Support answers with a one-second pause.,Місячні екіпажі під'єдналися до міських мереж. Підтримка відповідає з паузою в секунду.,Лунные экипажи подключились к городским сетям. Поддержка отвечает с паузой в секунду.
+world.milestone.dream_games.title,Games you play asleep,"Ігри, у які грають уві сні","Игры, в которые играют во сне"
+world.milestone.dream_games.body,Dream cinemas sell out. Waking up counts as pausing.,Квитки в кінотеатри снів розкуплено. Прокидання вважається паузою.,Билеты в кинотеатры снов раскуплены. Пробуждение считается паузой.
+world.milestone.digital_archive.title,The memory of every city,Пам'ять кожного міста,Память каждого города
+world.milestone.digital_archive.body,Cities restore a century of old files. Somebody still has to read the floppies.,Міста відновлюють файли за ціле століття. Комусь досі треба прочитати дискети.,Города восстанавливают файлы за целый век. Кому-то всё ещё надо прочитать дискеты.
+world.milestone.quiet_day.title,A day without updates,День без оновлень,День без обновлений
+world.milestone.quiet_day.body,The planet agrees on one quiet day a year. Engineers use it to write updates.,Планета домовилася про один тихий день на рік. Інженери пишуть у нього оновлення.,Планета договорилась об одном тихом дне в году. Инженеры пишут в него обновления.
+world.incident.machine_heat.title,Heatwave in the machine room,Спека в машинному залі,Жара в машинном зале
+world.incident.machine_heat.body,"Machines switch off from the heat, and so do operators. Repairs cannot wait.","Машини вимикаються від спеки, оператори теж. Ремонт не чекає.","Машины отключаются от жары, операторы тоже. Ремонт не ждёт."
+world.incident.coffee_console.title,Coffee meets the control panel,Кава зустріла пульт,Кофе встретил пульт
+world.incident.coffee_console.body,A mug wins against a million-dollar machine. Technicians are called at once.,Горнятко перемогло дорогу машину. Терміново кличуть техніків.,Кружка победила дорогую машину. Срочно зовут техников.
+world.incident.lost_tape.title,The payroll tape is missing,Зникла стрічка із зарплатами,Пропала лента с зарплатами
+world.incident.lost_tape.body,A factory rebuilds its records by hand before payday. Tempers are short.,Завод вручну відновлює дані до дня виплат. Нерви на межі.,Завод вручную восстанавливает данные до дня выплат. Нервы на пределе.
+world.incident.census.title,A census is announced,Оголошено перепис,Объявлена перепись
+world.incident.census.body,"The city counts everyone, including one very confident pigeon.","Місто рахує всіх, зокрема одного дуже впевненого голуба.","Город считает всех, включая одного очень уверенного голубя."
+world.incident.bank_order.title,A bank orders new software,Банк замовляє нові програми,Банк заказывает новые программы
+world.incident.bank_order.body,"The deadline was yesterday, the budget is generous.","Термін був учора, зате бюджет щедрий.","Срок был вчера, зато бюджет щедрый."
+world.incident.budget_freeze.title,Budget freeze,Заморозка бюджетів,Заморозка бюджетов
+world.incident.budget_freeze.body,"Clients postpone orders until next quarter, as they did last quarter.",Клієнти відкладають замовлення до наступного кварталу. Як і минулого.,Клиенты откладывают заказы до следующего квартала. Как и в прошлом.
+world.incident.excavator.title,An excavator finds the cable,Екскаватор знайшов кабель,Экскаватор нашёл кабель
+world.incident.excavator.body,A whole district is offline. The operator says the cable started it.,"Цілий район без зв'язку. Машиніст каже, що кабель почав перший.","Целый район без связи. Машинист говорит, что кабель начал первым."
+world.incident.chess_match.title,Human against machine,Людина проти машини,Человек против машины
+world.incident.chess_match.body,A chess duel fills the hall. The machine is the only calm one there.,Шаховий двобій зібрав повну залу. Спокійна там лише машина.,Шахматная дуэль собрала полный зал. Спокойна там только машина.
+world.incident.magazine_listing.title,A game printed in a magazine,"Гра, надрукована в журналі","Игра, напечатанная в журнале"
+world.incident.magazine_listing.body,Readers type in twelve pages of code. The typo is on page eleven.,Читачі набирають дванадцять сторінок коду. Помилка на одинадцятій.,Читатели набирают двенадцать страниц кода. Опечатка на одиннадцатой.
+world.incident.memory_prices.title,Memory gets cheaper,Пам'ять дешевшає,Память дешевеет
+world.incident.memory_prices.body,People buy new parts and forget repairs. Programs grow to fill the space.,"Люди купують нові деталі й забувають про ремонт. Програми ростуть, щоб усе заповнити.","Люди покупают новые детали и забывают о ремонте. Программы растут, чтобы всё заполнить."
+world.incident.password_note.title,The password was on a sticker,Пароль був на наліпці,Пароль был на наклейке
+world.incident.password_note.body,A visitor signs in as the director. An audit is ordered before lunch.,Відвідувач увійшов як директор. Аудит замовили ще до обіду.,Посетитель вошёл как директор. Аудит заказали ещё до обеда.
+world.incident.quiet_guard.title,Nothing got hacked this year,Цього року нікого не зламали,В этом году никого не взломали
+world.incident.quiet_guard.body,Managers conclude that security is unnecessary and cut its budget.,"Керівники роблять висновок, що захист не потрібен, і ріжуть його бюджет.","Руководители делают вывод, что защита не нужна, и режут её бюджет."
+world.incident.quest_craze.title,Nobody can open the third door,Ніхто не може відчинити треті двері,Никто не может открыть третью дверь
+world.incident.quest_craze.body,A text quest breaks friendships and sells notebooks. Everyone wants another one.,Текстовий квест руйнує дружбу й продає зошити. Усі хочуть ще один.,Текстовый квест рушит дружбу и продаёт тетради. Все хотят ещё один.
+world.incident.modem_tariff.title,Night calls get dearer,Нічні дзвінки подорожчали,Ночные звонки подорожали
+world.incident.modem_tariff.body,Modem fans count minutes instead of sheep.,Любителі модемів рахують хвилини замість овець.,Любители модемов считают минуты вместо овец.
+world.incident.printer_strike.title,Printers go on strike,Принтери страйкують,Принтеры бастуют
+world.incident.printer_strike.body,All of them report a paper jam. There is no paper in them.,Усі повідомляють про зім'ятий папір. Паперу в них немає.,Все сообщают о замятой бумаге. Бумаги в них нет.
+world.incident.virus_season.title,Virus season,Сезон вірусів,Сезон вирусов
+world.incident.virus_season.body,A new pest crawls through offices. This time without poems.,Новий шкідник повзе офісами. Цього разу без віршів.,Новый вредитель ползёт по офисам. На этот раз без стихов.
+world.incident.screenshot_leak.title,Screenshots of a secret game leak,Витекли кадри секретної гри,Утекли кадры секретной игры
+world.incident.screenshot_leak.body,Fans build theories from a blurry corner. Testers are needed immediately.,Фанати будують теорії з розмитого кутка. Терміново потрібні тестери.,Фанаты строят теории по размытому углу. Срочно нужны тестеры.
+world.incident.broken_release.title,The hero falls through the floor,Герой провалюється крізь підлогу,Герой проваливается сквозь пол
+world.incident.broken_release.body,A long-awaited release disappoints. Players take a break from new games.,Довгоочікуваний реліз розчарував. Гравці відпочивають від новинок.,Долгожданный релиз разочаровал. Игроки отдыхают от новинок.
+world.incident.viral_page.title,A page with one button,Сторінка з однією кнопкою,Страница с одной кнопкой
+world.incident.viral_page.body,"Millions press it. Nobody knows what it does, and the server is melting.","Її тиснуть мільйони. Ніхто не знає навіщо, а сервер плавиться.","Её жмут миллионы. Никто не знает зачем, а сервер плавится."
+world.incident.deleted_base.title,Someone deleted the main database,Хтось видалив головну базу,Кто-то удалил главную базу
+world.incident.deleted_base.body,The backup exists. It is stored in the main database.,Резервна копія є. Вона лежить у головній базі.,Резервная копия есть. Она лежит в главной базе.
+world.incident.old_backup.title,Archives are full,Архіви переповнені,Архивы переполнены
+world.incident.old_backup.body,Firms stop collecting data until they find out what they already have.,"Фірми не збирають нових даних, доки не розберуться зі старими.","Фирмы не собирают новые данные, пока не разберутся со старыми."
+world.incident.retro_wave.title,Old computers are fashionable,Старі комп'ютери знову в моді,Старые компьютеры снова в моде
+world.incident.retro_wave.body,Collectors pay for yellowed plastic. The attic becomes an investment.,Колекціонери платять за пожовклий пластик. Горище стає інвестицією.,Коллекционеры платят за пожелтевший пластик. Чердак становится инвестицией.
+world.incident.update_friday.title,A Friday update,Оновлення в п'ятницю,Обновление в пятницу
+world.incident.update_friday.body,"It was one tiny line. The weekend is cancelled, the rate is doubled.","То був один маленький рядок. Вихідні скасовано, ставки зросли.","Это была одна маленькая строка. Выходные отменены, ставки выросли."
+world.incident.robot_cat.title,The robot cat ignores its owners,Робокіт ігнорує господарів,Робокот игнорирует хозяев
+world.incident.robot_cat.body,Buyers call it perfectly realistic. Mechanics call it a queue.,"Покупці кажуть, що він дуже реалістичний. Майстри кажуть, що це черга.","Покупатели говорят, что он очень реалистичен. Мастера говорят, что это очередь."
+world.incident.solar_storm.title,A solar storm hits the lines,Сонячна буря вдарила по зв'язку,Солнечная буря ударила по связи
+world.incident.solar_storm.body,"The night sky glows, the networks do not. Line crews work until dawn.","Нічне небо сяє, а мережі ні. Бригади працюють до світанку.","Ночное небо сияет, а сети нет. Бригады работают до рассвета."
+world.vacancy.card_sorter.name,Emergency punched card sorter,Терміновий сортувальник перфокарт,Срочный сортировщик перфокарт
+world.vacancy.tube_checker.name,Computer cabinet inspector,Контролер шаф ЕОМ,Проверяющий шкафов ЭВМ
+world.vacancy.flowchart_artist.name,Flowchart draughtsman,Кресляр блок-схем,Чертёжник блок-схем
+world.vacancy.line_operator.name,Data line operator,Оператор лінії передачі даних,Оператор линии передачи данных
+world.vacancy.machine_guard.name,Machine room night guard,Нічний черговий машинного залу,Ночной дежурный машинного зала
+world.vacancy.chess_teacher.name,Chess teacher for a computer,Учитель шахів для комп'ютера,Учитель шахмат для компьютера
+world.vacancy.kit_solderer.name,Home computer assembler,Складальник домашніх комп'ютерів,Сборщик домашних компьютеров
+world.vacancy.pixel_painter.name,Pixel painter,Піксельний художник,Пиксельный художник
+world.vacancy.sheet_tutor.name,Spreadsheet tutor for accountants,Репетитор таблиць для бухгалтерів,Репетитор таблиц для бухгалтеров
+world.vacancy.disk_doctor.name,Infected disk doctor,Лікар заражених дискет,Врач заражённых дискет
+world.vacancy.board_host.name,Bulletin board host,Ведучий електронної дошки,Ведущий электронной доски
+world.vacancy.mouse_coach.name,Mouse and window coach,Тренер із миші та вікон,Тренер по мыши и окнам
+world.vacancy.web_master.name,Webmaster of everything,Вебмайстер на всі руки,Вебмастер на все руки
+world.vacancy.year_fixer.name,Two-digit year hunter,Мисливець на двозначні роки,Охотник на двузначные годы
+world.vacancy.cafe_admin.name,Internet café administrator,Адміністратор інтернет-кафе,Администратор интернет-кафе
+world.vacancy.guild_support.name,Online world game master,Майстер онлайн-світу,Мастер онлайн-мира
+world.vacancy.app_builder.name,App builder for a bakery,Розробник застосунку для пекарні,Разработчик приложения для пекарни
+world.vacancy.data_gardener.name,Data gardener,Садівник даних,Садовник данных
+world.vacancy.bug_hunter.name,Bug bounty hunter,Мисливець за вразливостями,Охотник за уязвимостями
+world.vacancy.stream_tech.name,Live stream technician,Технік прямих трансляцій,Техник прямых трансляций
+world.vacancy.prompt_editor.name,Editor of machine answers,Редактор машинних відповідей,Редактор машинных ответов
+world.vacancy.agent_supervisor.name,Supervisor of software agents,Наглядач програмних агентів,Надзиратель программных агентов
+world.vacancy.robot_trainer.name,Household robot trainer,Тренер домашніх роботів,Тренер домашних роботов
+world.vacancy.key_changer.name,Quantum lock replacer,Майстер квантових замків,Мастер квантовых замков
+world.vacancy.orbit_dispatcher.name,Orbital network dispatcher,Диспетчер орбітальної мережі,Диспетчер орбитальной сети
+world.vacancy.dream_director.name,Dream level director,Режисер рівнів для снів,Режиссёр уровней для снов
+world.choice.night_machine.title,The machine is free tonight,Машина вільна сьогодні вночі,Машина свободна сегодня ночью
+world.choice.night_machine.body,The operator offers you the night slot nobody wants.,"Оператор пропонує нічний час, який нікому не потрібен.","Оператор предлагает ночное время, которое никому не нужно."
+world.choice.night_machine.a,Experiment until dawn,Експериментувати до світанку,Экспериментировать до рассвета
+world.choice.night_machine.b,Swap the slot for a tip,Обміняти час на чайові,Обменять время на чаевые
+world.choice.burnt_board.title,A board from the bin,Плата зі смітника,Плата из мусорки
+world.choice.burnt_board.body,You find a burnt circuit board. A collector is already looking at it.,Ти знаходиш згорілу плату. Колекціонер уже придивляється.,Ты находишь сгоревшую плату. Коллекционер уже присматривается.
+world.choice.burnt_board.a,Sell it as rare,Продати як рідкісну,Продать как редкую
+world.choice.burnt_board.b,Repair it and give it to a school,Полагодити й віддати школі,Починить и отдать школе
+world.choice.club_lecture.title,A club asks for a talk,Гурток просить лекцію,Кружок просит лекцию
+world.choice.club_lecture.body,"Twenty curious people, one projector and no fee.","Двадцять допитливих людей, один проєктор і жодного гонорару.","Двадцать любопытных людей, один проектор и никакого гонорара."
+world.choice.club_lecture.a,Give the talk,Прочитати лекцію,Прочитать лекцию
+world.choice.club_lecture.b,Take a small paid order instead,Узяти дрібне замовлення,Взять мелкий заказ
+world.choice.old_professor.title,The professor sells the library,Професор продає бібліотеку,Профессор продаёт библиотеку
+world.choice.old_professor.body,"A whole shelf on algorithms, with angry notes in the margins.",Ціла полиця про алгоритми з сердитими нотатками на берегах.,Целая полка об алгоритмах с сердитыми пометками на полях.
+world.choice.old_professor.a,Buy the shelf,Купити полицю,Купить полку
+world.choice.old_professor.b,Help carry it downstairs,Допомогти знести вниз,Помочь спустить вниз
+world.choice.garage_partner.title,A friend has a garage,У друга є гараж,У друга есть гараж
+world.choice.garage_partner.body,The friend wants to start a company and is short of a soldering iron.,"Друг хоче заснувати фірму, але бракує паяльника.","Друг хочет основать фирму, но не хватает паяльника."
+world.choice.garage_partner.a,Buy the tools and learn together,Купити інструменти й учитися разом,Купить инструменты и учиться вместе
+world.choice.garage_partner.b,Only advise for a fee,Лише консультувати за гроші,Только консультировать за деньги
+world.choice.copy_disks.title,"""Just copy it for me""",«Просто скопіюй мені»,«Просто скопируй мне»
+world.choice.copy_disks.body,A neighbour wants a stack of games copied and offers cash.,Сусід хоче стос скопійованих ігор і пропонує готівку.,Сосед хочет стопку скопированных игр и предлагает наличные.
+world.choice.copy_disks.a,Copy the disks,Скопіювати диски,Скопировать диски
+world.choice.copy_disks.b,Show how to write a game,"Показати, як написати гру","Показать, как написать игру"
+world.choice.tv_crew.title,Television at the door,Телебачення на порозі,Телевидение на пороге
+world.choice.tv_crew.body,They need an expert who speaks clearly and owns a clean shirt.,"Їм потрібен експерт, що чітко говорить і має чисту сорочку.","Им нужен эксперт, который чётко говорит и имеет чистую рубашку."
+world.choice.tv_crew.a,Go on air,Вийти в ефір,Выйти в эфир
+world.choice.tv_crew.b,Decline and keep studying,Відмовитися й далі вчитися,Отказаться и учиться дальше
+world.choice.bug_letter.title,A hole in the shop's system,Дірка в системі крамниці,Дыра в системе магазина
+world.choice.bug_letter.body,You notice that any order can cost one cent.,"Ти помічаєш, що будь-яке замовлення може коштувати цент.","Ты замечаешь, что любой заказ может стоить цент."
+world.choice.bug_letter.a,Quietly use it,Тихцем скористатися,Втихую воспользоваться
+world.choice.bug_letter.b,Report it to the owner,Повідомити власника,Сообщить владельцу
+world.choice.free_library.title,Your code could help strangers,Твій код міг би допомогти незнайомцям,Твой код мог бы помочь незнакомцам
+world.choice.free_library.body,A small tool of yours is useful. Someone asks to publish it.,Твій маленький інструмент корисний. Хтось просить його оприлюднити.,Твой маленький инструмент полезен. Кто-то просит его опубликовать.
+world.choice.free_library.a,Polish and publish it,Довести до ладу й викласти,Довести до ума и выложить
+world.choice.free_library.b,Sell it to one client,Продати одному клієнту,Продать одному клиенту
+world.choice.cousin_site.title,A relative needs a site,Родичу потрібен сайт,Родственнику нужен сайт
+world.choice.cousin_site.body,"It must be modern, cheap, and ready yesterday. With falling snow.","Має бути сучасно, дешево й учора. І щоб падав сніг.","Нужно современно, дёшево и вчера. И чтобы падал снег."
+world.choice.cousin_site.a,"Make it, with snow","Зробити, зі снігом","Сделать, со снегом"
+world.choice.cousin_site.b,Teach the relative to do it,Навчити родича робити самому,Научить родственника делать самому
+world.choice.startup_share.title,A desk in a startup,Стіл у стартапі,Стол в стартапе
+world.choice.startup_share.body,"They offer a seat among geniuses, but everyone chips in for the rent.","Дають місце серед геніїв, але за оренду скидаються всі.","Дают место среди гениев, но за аренду скидываются все."
+world.choice.startup_share.a,Chip in and join,Скинутися й приєднатися,Скинуться и присоединиться
+world.choice.startup_share.b,Set up their network for pay,Налаштувати мережу за гроші,Настроить сеть за деньги
+world.choice.review_offer.title,"""We need five stars""",«Нам потрібно п'ять зірок»,«Нам нужно пять звёзд»
+world.choice.review_offer.body,A firm pays for praise of a gadget nobody has switched on.,"Фірма платить за похвалу пристрою, якого ніхто не вмикав.","Фирма платит за похвалу устройству, которое никто не включал."
+world.choice.review_offer.a,Praise it,Похвалити,Похвалить
+world.choice.review_offer.b,Test it and write honestly,Випробувати й написати чесно,Испытать и написать честно
+world.choice.hackathon.title,Two days without sleep,Дві доби без сну,Двое суток без сна
+world.choice.hackathon.body,"A hackathon with a prize, pizza and very hard chairs.","Хакатон із призом, піцою і дуже твердими стільцями.","Хакатон с призом, пиццей и очень жёсткими стульями."
+world.choice.hackathon.a,Compete,Змагатися,Соревноваться
+world.choice.hackathon.b,Get some sleep instead,Краще виспатися,Лучше выспаться
+world.choice.model_secret.title,A machine did your homework,Машина зробила твою роботу,Машина сделала твою работу
+world.choice.model_secret.body,The model finished an order in a minute. The client praises your diligence.,Модель виконала замовлення за хвилину. Клієнт хвалить твою старанність.,Модель выполнила заказ за минуту. Клиент хвалит твоё усердие.
+world.choice.model_secret.a,Bill for the full week,Виставити рахунок за тиждень,Выставить счёт за неделю
+world.choice.model_secret.b,Tell the truth and study its work,Сказати правду й розібрати роботу,Сказать правду и разобрать работу
+world.choice.robot_request.title,The robot asks not to be switched off,Робот просить не вимикати його,Робот просит не выключать его
+world.choice.robot_request.body,Its owner wants a full reset. The robot wants to finish a book.,Власник хоче повного скидання. Робот хоче дочитати книжку.,Владелец хочет полный сброс. Робот хочет дочитать книгу.
+world.choice.robot_request.a,Reset it,Скинути,Сбросить
+world.choice.robot_request.b,Find what is really wrong,"З'ясувати, що насправді не так","Выяснить, что на самом деле не так"
+world.choice.orbit_shift.title,A shift in orbit,Зміна на орбіті,Смена на орбите
+world.choice.orbit_shift.body,A station needs hands for one day. The view is included.,Станції на один день потрібні руки. Краєвид входить у ціну.,Станции на один день нужны руки. Вид включён в цену.
+world.choice.orbit_shift.a,Fly up,Летіти,Лететь
+world.choice.orbit_shift.b,Guide the crew from Earth,Керувати екіпажем із Землі,Направлять экипаж с Земли
+room.time.year,"{0} · Day {1}, {2:D2}:{3:D2}","{0} · День {1}, {2:D2}:{3:D2}","{0} · День {1}, {2:D2}:{3:D2}"
+room.news.title,News of the times,Новини часу,Новости времени
+room.news.open,Open the news,Відкрити новини,Открыть новости
+room.news.quiet,Quiet day: no headlines yet,Тихий день: заголовків ще немає,Тихий день: заголовков пока нет
+room.news.choice,Your move,Твій хід,Твой ход
+room.news.choice.badge,Choice: {0},Вибір: {0},Выбор: {0}
+room.news.choice.days,Days left to decide: {0},Днів на рішення: {0},Дней на решение: {0}
+room.news.choice.done,Decided. A new crossroads will come soon.,Вирішено. Скоро буде нова розвилка.,Решено. Скоро будет новая развилка.
+room.news.trends,What is in demand,На що є попит,На что есть спрос
+room.news.trends.hint,Demand changes pay for side jobs and temporary work,Попит змінює оплату підробітків і тимчасової роботи,Спрос меняет оплату подработок и временной работы
+room.news.vacancies,Open temporary work,Відкрита тимчасова робота,Открытая временная работа
+room.news.vacancies.days,New offers in days: {0},Нові пропозиції через днів: {0},Новые предложения через дней: {0}
+room.news.go,To work,До роботи,К работе
+room.news.feed,Headlines,Заголовки,Заголовки
+room.news.effect,{0}: {1},{0}: {1},{0}: {1}
+room.news.no_effect,No consequences,Без наслідків,Без последствий
+room.demand,Demand {0},Попит {0},Спрос {0}
+room.vacancy,Temporary,Тимчасово,Временно
+world.kind.technology,Technology,Технології,Технологии
+world.kind.market,Market,Ринок,Рынок
+world.kind.fad,Craze,Мода,Мода
+world.kind.society,Society,Суспільство,Общество
+world.topic.hardware,Hardware,Техніка,Техника
+world.topic.software,Software,Програми,Программы
+world.topic.networks,Networks,Мережі,Сети
+world.topic.games,Games,Ігри,Игры
+world.topic.data,Data,Дані,Данные
+world.topic.security,Security,Безпека,Безопасность

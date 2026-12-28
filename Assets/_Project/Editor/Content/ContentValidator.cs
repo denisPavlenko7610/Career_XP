@@ -115,6 +115,7 @@ namespace CareerXP.Editor.Content
 			try
 			{
 				new ClassicCatalogLoader(path => Read(root, path)).Load();
+				new WorldCatalogLoader(path => Read(root, path)).Load();
 				StartingConfigLoader.Load(path => Read(root, path));
 				GameCalendarLoader.Load(path => Read(root, path));
 				NeedsConfigLoader.Load(path => Read(root, path));

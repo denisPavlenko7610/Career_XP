@@ -17,6 +17,8 @@ namespace CareerXP.Presentation
 		public const string EnergyName = "room-energy";
 		public const string MenuButtonName = "room-menu";
 		public const string PrimaryButtonName = "room-primary";
+		public const string NewsButtonName = "room-news-open";
+		public const string HeadlineName = "room-news-headline";
 
 		private const float TopInset = 72f;
 		private const float BottomGap = 10f;
@@ -26,6 +28,10 @@ namespace CareerXP.Presentation
 		private readonly RoomSceneView _scene;
 		private readonly RoomSectionView _section;
 		private readonly RoomDockView _dock;
+		private readonly RoomNewsView _news;
+		private readonly Button _headline;
+		private readonly Label _headlineText;
+		private readonly VisualElement _headlineBadge;
 		private readonly RoomGoalView _goal;
 		private readonly Label _money;
 		private readonly Label _income;
@@ -60,6 +66,10 @@ namespace CareerXP.Presentation
 			_scene.EnableCatPetting();
 
 			_bottom = RoomElements.CreateElement(_root, "room-bottom");
+			_headline = RoomElements.CreateButton(_bottom, NewsButtonName, "room-headline", OpenNews);
+			RoomElements.AddIcon(_headline, "news");
+			_headlineText = RoomElements.CreateLabel(_headline, HeadlineName, "room-headline-text");
+			_headlineBadge = RoomElements.CreateElement(_headline, "room-headline-badge");
 			_goal = new RoomGoalView(localization, () => ProfileRequested?.Invoke(), OnGoalStepSelected);
 			_bottom.Add(_goal);
 			_primary = RoomElements.CreateButton(_bottom, PrimaryButtonName, "room-cta", OnPrimaryClicked);
@@ -68,6 +78,11 @@ namespace CareerXP.Presentation
 
 			_section = new RoomSectionView(localization, Submit, Open, OnSolutionRequested, OnMoreRequested);
 			_root.Add(_section);
+			_news = new RoomNewsView(
+				localization,
+				command => WorldChoiceSubmitted?.Invoke(command),
+				() => Open(RoomOptionKind.Work));
+			_root.Add(_news);
 
 			_top = RoomElements.CreateElement(_root, "room-top");
 			VisualElement wallet = RoomElements.CreateElement(_top, "room-wallet");
@@ -113,9 +128,13 @@ namespace CareerXP.Presentation
 
 		public event Action StudyRequested;
 
+		public event Action TournamentRequested;
+
 		public event Action PcRequested;
 
 		public event Action SoftwareRequested;
+
+		public event Action<WorldChoiceCommand> WorldChoiceSubmitted;
 
 		public VisualElement Root
 		{
@@ -154,14 +173,32 @@ namespace CareerXP.Presentation
 			_scene.style.display = DisplayStyle.None;
 			_bottom.style.display = DisplayStyle.None;
 			_dock.Select(CurrentSection);
+			_news.Close();
 			_section.Open(_projection, kind);
 			_section.SetBusy(IsBusy);
+		}
+
+		public void OpenNews()
+		{
+			if (_disposed || _projection?.World == null)
+			{
+				return;
+			}
+
+			CurrentSection = RoomSection.News;
+			_section.Close();
+			_scene.style.display = DisplayStyle.None;
+			_bottom.style.display = DisplayStyle.None;
+			_dock.Select(CurrentSection);
+			_news.Open(_projection.World);
+			_news.SetBusy(IsBusy);
 		}
 
 		public void ShowHome()
 		{
 			CurrentSection = RoomSection.Home;
 			_section.Close();
+			_news.Close();
 			_scene.style.display = DisplayStyle.Flex;
 			_bottom.style.display = DisplayStyle.Flex;
 			_dock.Select(RoomSection.Home);
@@ -235,6 +272,7 @@ namespace CareerXP.Presentation
 			_bottom.style.marginBottom = insets.bottom;
 			_dock.style.marginBottom = insets.bottom;
 			_section.SetSafeBottom(insets.bottom);
+			_news.SetSafeArea(insets.top, insets.bottom);
 			UpdateInsets();
 		}
 
@@ -266,8 +304,10 @@ namespace CareerXP.Presentation
 			BusinessRequested = null;
 			ProfileRequested = null;
 			StudyRequested = null;
+			TournamentRequested = null;
 			PcRequested = null;
 			SoftwareRequested = null;
+			WorldChoiceSubmitted = null;
 			_root.RemoveFromHierarchy();
 		}
 
@@ -281,6 +321,7 @@ namespace CareerXP.Presentation
 				_time.text = string.Empty;
 				_primary.text = string.Empty;
 				_primary.SetEnabled(false);
+				_headline.style.display = DisplayStyle.None;
 
 				return;
 			}
@@ -294,7 +335,10 @@ namespace CareerXP.Presentation
 			long incomeMinor = _projection.Business == null ? 0 : _projection.Business.OwnedNetPerMinuteMinor;
 			_income.style.display = incomeMinor > 0 ? DisplayStyle.Flex : DisplayStyle.None;
 			_income.text = _localization.Get("room.per_minute", "+" + RoomText.FormatMoney(incomeMinor, culture));
-			_time.text = _localization.Get("room.time", day, hour, minuteOfDay % GameCalendar.MinutesPerHour);
+			int minute = minuteOfDay % GameCalendar.MinutesPerHour;
+			_time.text = _projection.World == null
+				? _localization.Get("room.time", day, hour, minute)
+				: _localization.Get("room.time.year", _projection.World.Year, day, hour, minute);
 			_scene.SetHour(hour);
 			_scene.SetStage(RoomSceneView.GetStage(GetRankIndex()));
 			_satietyRing.SetValue(snapshot.Satiety);
@@ -311,6 +355,7 @@ namespace CareerXP.Presentation
 			}
 
 			_section.Display(_projection);
+			RefreshNews();
 			RefreshBusy();
 		}
 
@@ -318,6 +363,37 @@ namespace CareerXP.Presentation
 		{
 			_primary.SetEnabled(_projection != null && !IsBusy);
 			_section.SetBusy(IsBusy);
+			_news.SetBusy(IsBusy);
+		}
+
+		private void RefreshNews()
+		{
+			WorldProjection world = _projection.World;
+			_headline.style.display = world == null ? DisplayStyle.None : DisplayStyle.Flex;
+
+			if (world == null)
+			{
+				if (CurrentSection == RoomSection.News)
+				{
+					ShowHome();
+				}
+
+				return;
+			}
+
+			bool hasChoice = world.Choice != null && !world.Choice.IsResolved;
+			_headlineBadge.style.display = hasChoice ? DisplayStyle.Flex : DisplayStyle.None;
+
+			if (hasChoice)
+			{
+				_headlineText.text = _localization.Get("room.news.choice.badge", _localization.Get(world.Choice.TitleKey));
+			}
+			else
+			{
+				_headlineText.text = _localization.Get(world.News.Count == 0 ? "room.news.quiet" : world.News[0].TitleKey);
+			}
+
+			_news.Display(world);
 		}
 
 		private int GetRankIndex()
@@ -371,6 +447,8 @@ namespace CareerXP.Presentation
 						: _localization.Get("room.buy.course", money);
 				case RoomOptionKind.Part:
 					return _localization.Get("room.upgrade", money);
+				case RoomOptionKind.Tournament:
+					return _localization.Get("room.tournament", money);
 				default:
 					return _localization.Get("room.earn", money);
 			}
@@ -416,7 +494,7 @@ namespace CareerXP.Presentation
 
 					break;
 				case RoomGoalStepKind.Tournament:
-					StudyRequested?.Invoke();
+					TournamentRequested?.Invoke();
 
 					break;
 				default:
@@ -496,6 +574,10 @@ namespace CareerXP.Presentation
 					return;
 				case RoomOptionKind.BusinessUpgrade:
 					BusinessRequested?.Invoke(new BusinessPanelAction(BusinessPanelActionType.Upgrade, option.Id));
+
+					return;
+				case RoomOptionKind.Tournament:
+					TournamentRequested?.Invoke();
 
 					return;
 				case RoomOptionKind.Gig:

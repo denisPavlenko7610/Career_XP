@@ -32,6 +32,7 @@ namespace CareerXP.Presentation
 			_panels.Property.ActionSubmitted += OnPropertyActionSubmitted;
 			_panels.Business.ActionSubmitted += OnBusinessActionSubmitted;
 			_panels.Room.BankTransferSubmitted += OnBankTransferSubmitted;
+			_panels.Room.WorldChoiceSubmitted += OnWorldChoiceSubmitted;
 		}
 
 		public event Action<PerformActionCommand> ActionSubmitted;
@@ -56,6 +57,8 @@ namespace CareerXP.Presentation
 
 		public event Action<BankTransferCommand> BankTransferSubmitted;
 
+		public event Action<WorldChoiceCommand> WorldChoiceSubmitted;
+
 		public void SetActionCommandBusy(Guid operationId, bool busy)
 		{
 			if (_disposed || operationId == Guid.Empty)
@@ -70,6 +73,16 @@ namespace CareerXP.Presentation
 		}
 
 		public void SetGigCommandBusy(bool busy)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			_panels.Room.SetCommandBusy(busy);
+		}
+
+		public void SetWorldChoiceBusy(bool busy)
 		{
 			if (_disposed)
 			{
@@ -308,6 +321,7 @@ namespace CareerXP.Presentation
 			_panels.Property.ActionSubmitted -= OnPropertyActionSubmitted;
 			_panels.Business.ActionSubmitted -= OnBusinessActionSubmitted;
 			_panels.Room.BankTransferSubmitted -= OnBankTransferSubmitted;
+			_panels.Room.WorldChoiceSubmitted -= OnWorldChoiceSubmitted;
 			ActionSubmitted = null;
 			GigSubmitted = null;
 			PromotionSubmitted = null;
@@ -319,6 +333,7 @@ namespace CareerXP.Presentation
 			PropertyActionSubmitted = null;
 			BusinessActionSubmitted = null;
 			BankTransferSubmitted = null;
+			WorldChoiceSubmitted = null;
 		}
 
 		private void OnActionSubmitted(PerformActionCommand command)
@@ -374,6 +389,11 @@ namespace CareerXP.Presentation
 		private void OnBankTransferSubmitted(BankTransferCommand command)
 		{
 			BankTransferSubmitted?.Invoke(command);
+		}
+
+		private void OnWorldChoiceSubmitted(WorldChoiceCommand command)
+		{
+			WorldChoiceSubmitted?.Invoke(command);
 		}
 
 		private void OnSoftwareRetryRequested()

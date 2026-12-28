@@ -64,7 +64,7 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 |---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Junie Lite / Luna` | X01, X02, JL-001–JL-124                                                                                                                                                                                                                                                                                                                                                        |
 | `Sonnet / Sol`      | X03, A01.07, A16.02, A16.03, A16.04, A16.05, A16.06, A16.07, UI-A01.03, UI-A04.06, UI-A07.02, UI-A07.03, UI-A07.04, UI-A07.05, UI-A07.06, UI-A08.01, UI-A08.02, UI-A08.03, UI-A08.04, UI-A08.05, UI-A09.01, UI-A09.02, UI-A09.03, UI-A09.04, UI-A09.05, UI-A09.06, UI-A10.04, UI-A10.05, UI-A10.06, UI-A11.01, UI-A11.02, UI-A11.03, UI-A11.04, UI-A11.05, UI-A11.06, X05, X06 |
-| `Opus / Astra`      | A15.04, A15.06, A15.07, A16.08, UI-R01, UI-R03, UI-R04, UI-R05, UI-R06, UI-R14, UI-R15, UI-R16, UI-A10.01, UI-A10.02, UI-A10.03, UI-A11.07, X08, X09, X10                                                                                                                                                                                                                      |
+| `Opus / Astra`      | A15.06, A15.07, A16.08, UI-R01, UI-R03, UI-R04, UI-R05, UI-R06, UI-R14, UI-R15, UI-R16, UI-A10.01, UI-A10.02, UI-A10.03, UI-A11.07                                                                                                                                                                                                                                             |
 
 ### Задачи по аудиту 23.12.2026
 
@@ -214,40 +214,12 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
 - [x] **JL-100 — Тесты `GameSessionSaveData`.**
 - [x] **JL-101 — Тесты `GameSessionState`.**
 - [x] **JL-102 — Тесты `SessionTransitionResult`.**
-- [ ] `Sonnet / Sol` `Medium` **JL-103 — Тесты `AddressablesTextSource`.**
-  Код: `Assets/_Project/Runtime/Infrastructure/Content/AddressablesTextSource.cs`. Тесты:
-  `AddressablesTextSourceTests.cs` (создать).
-  Отказы: `ReadTextAsync(string path)`: `handle.Status != AsyncOperationStatus.Succeeded || asset == null` →
-  `CatalogImportException`.
-  Unity-проверка заблокирована: `unity command asset refresh --wait --project-path . --timeout 120` превысила тайм-аут; тесты и свежая Console-проверка не запускались.
+- [x] **JL-103 — Тесты `AddressablesTextSource`.**
 - [x] **JL-104 — Тесты `CatalogRow`.**
-- [ ] `Sonnet / Sol` `Medium` **JL-105 — Тесты `ClassicCatalogLoader`.**
-  Код: `Assets/_Project/Runtime/Infrastructure/Content/ClassicCatalogLoader.cs`. Тесты: `ClassicCatalogTests.cs`.
-  Отказы: конструктор `ClassicCatalogLoader(Func<string, string> readText)`: `readText == null` →
-  `ArgumentNullException`.
-  Осталось подтвердить Unity EditMode-тест: `test run` завершился тайм-аутом через 120 секунд (exit 14), `test status` показал `running`, `test cancel` также завершился тайм-аутом через 40 секунд.
-- [ ] `Sonnet / Sol` `Medium` **JL-106 — Тесты `ClassicGameSessionFactory`.**
-  Код: `Assets/_Project/Runtime/Infrastructure/Content/ClassicGameSessionFactory.cs`. Тесты:
-  `ClassicGameSessionFactoryTests.cs`.
-  Отказы: конструктор `ClassicGameSessionFactory(ICatalogTextSource source, ClassicCatalogProvider catalogProvider)`:
-  `source == null` → `ArgumentNullException`; `catalogProvider == null` → `ArgumentNullException`.
-  `RestoreAsync(GameSessionSaveData data, CancellationToken cancellationToken)`: `data == null` →
-  `ArgumentNullException`; `equipmentSnapshot != null && state.PcRating != data.PcRating` → `InvalidOperationException`
-  ("The saved PC rating does not match the saved equipment loadout").
-  Unity-проверка заблокирована: `unity command script recompile --project-path .` превысила тайм-аут 60 секунд;
-  `unity command editor status --project-path . --format json` превысила тайм-аут 45 секунд. Тесты не запускались.
-- [ ] `Sonnet / Sol` `Medium` **JL-107 — Тесты `DefinitionJson`.**
-  Код: `Assets/_Project/Runtime/Infrastructure/Content/DefinitionJson.cs`. Тесты: `DefinitionJsonTests.cs`.
-  Отказы: `WritePcPresets(ContentCatalog<PcPresetDefinition> catalog)`: `catalog == null` → `ArgumentNullException`.
-  `WriteRequirements(ContentCatalog<RequirementDefinition> catalog)`: `catalog == null` → `ArgumentNullException`.
-  Unity-проверка заблокирована: `unity status --project-path . --format json` обнаружила Editor проекта, но он недоступен (`STATUS_ALL_UNREACHABLE`); тесты не запускались.
-- [ ] `Sonnet / Sol` `Medium` **JL-108 — Тесты `GameSessionSavePortAdapter`.**
-  Код: `Assets/_Project/Runtime/Infrastructure/Persistence/GameSessionSavePortAdapter.cs`. Тесты:
-  `GameSessionSavePortAdapterTests.cs`.
-  Отказы: конструктор `GameSessionSavePortAdapter(ISavePort<SaveData> savePort)`: `savePort == null` →
-  `ArgumentNullException`.
-  Правка сделана, осталось: Unity EditMode-проверка; `asset refresh --wait` завершился тайм-аутом через 120 секунд,
-  `editor status` — через 60 секунд.
+- [x] **JL-105 — Тесты `ClassicCatalogLoader`.**
+- [x] **JL-106 — Тесты `ClassicGameSessionFactory`.**
+- [x] **JL-107 — Тесты `DefinitionJson`.**
+- [x] **JL-108 — Тесты `GameSessionSavePortAdapter`.**
 - [x] **JL-109 — Тесты `WebSavePort`.**
 - [x] **JL-110 — Перевод объяснений викторины: испанский.**
 - [ ] `Sonnet / Sol` `Medium` **JL-111 — Перевод объяснений викторины: бразильский португальский.**
@@ -258,55 +230,20 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
   Проверка: в столбце `pt-BR` нет пустых ячеек, `git diff --stat` показывает один файл и 30 строк.
   Эскалирована после двух неуспешных проверок: обнаружено неожиданное изменение `de` в строке 18 и нарушение структуры CSV.
 - [x] **JL-112 — Перевод объяснений викторины: немецкий.**
-- [ ] `Junie Lite / Luna` **JL-113 — Перевод объяснений викторины: французский.**
+- [ ] `Sonnet / Sol` `Medium` **JL-113 — Перевод объяснений викторины: французский.**
   Файл: `Assets/_Project/Content/GameData/Localization/Strings.csv`. В строках `classic.quiz.01.explanation` …
   `classic.quiz.30.explanation` пуст столбец `fr`.
   Перевести 30 текстов со столбца `en`, термины взять из вопросов и ответов того же номера. Другие столбцы, порядок
   строк и переводы строк файла не менять; текст с запятой — в кавычках.
   Проверка: в столбце `fr` нет пустых ячеек, `git diff --stat` показывает один файл и 30 строк.
-- [ ] `Junie Lite / Luna` **JL-114 — Перевод объяснений викторины: польский.**
-  Файл: `Assets/_Project/Content/GameData/Localization/Strings.csv`. В строках `classic.quiz.01.explanation` …
-  `classic.quiz.30.explanation` пуст столбец `pl`.
-  Перевести 30 текстов со столбца `en`, термины взять из вопросов и ответов того же номера. Другие столбцы, порядок
-  строк и переводы строк файла не менять; текст с запятой — в кавычках.
-  Проверка: в столбце `pl` нет пустых ячеек, `git diff --stat` показывает один файл и 30 строк.
-- [ ] `Junie Lite / Luna` **JL-115 — Перевод объяснений викторины: турецкий.**
-  Файл: `Assets/_Project/Content/GameData/Localization/Strings.csv`. В строках `classic.quiz.01.explanation` …
-  `classic.quiz.30.explanation` пуст столбец `tr`.
-  Перевести 30 текстов со столбца `en`, термины взять из вопросов и ответов того же номера. Другие столбцы, порядок
-  строк и переводы строк файла не менять; текст с запятой — в кавычках.
-  Проверка: в столбце `tr` нет пустых ячеек, `git diff --stat` показывает один файл и 30 строк.
-- [ ] `Junie Lite / Luna` **JL-116 — Перевод объяснений викторины: японский.**
-  Файл: `Assets/_Project/Content/GameData/Localization/Strings.csv`. В строках `classic.quiz.01.explanation` …
-  `classic.quiz.30.explanation` пуст столбец `ja`.
-  Перевести 30 текстов со столбца `en`, термины взять из вопросов и ответов того же номера. Другие столбцы, порядок
-  строк и переводы строк файла не менять; текст с запятой — в кавычках.
-  Проверка: в столбце `ja` нет пустых ячеек, `git diff --stat` показывает один файл и 30 строк.
-- [ ] `Junie Lite / Luna` **JL-117 — Перевод объяснений викторины: корейский.**
-  Файл: `Assets/_Project/Content/GameData/Localization/Strings.csv`. В строках `classic.quiz.01.explanation` …
-  `classic.quiz.30.explanation` пуст столбец `ko`.
-  Перевести 30 текстов со столбца `en`, термины взять из вопросов и ответов того же номера. Другие столбцы, порядок
-  строк и переводы строк файла не менять; текст с запятой — в кавычках.
-  Проверка: в столбце `ko` нет пустых ячеек, `git diff --stat` показывает один файл и 30 строк.
-- [ ] `Junie Lite / Luna` **JL-118 — Перевод объяснений викторины: упрощённый китайский.**
-  Файл: `Assets/_Project/Content/GameData/Localization/Strings.csv`. В строках `classic.quiz.01.explanation` …
-  `classic.quiz.30.explanation` пуст столбец `zh-Hans`.
-  Перевести 30 текстов со столбца `en`, термины взять из вопросов и ответов того же номера. Другие столбцы, порядок
-  строк и переводы строк файла не менять; текст с запятой — в кавычках.
-  Проверка: в столбце `zh-Hans` нет пустых ячеек, `git diff --stat` показывает один файл и 30 строк.
-- [ ] `Junie Lite / Luna` **JL-119 — Перевод объяснений викторины: итальянский.**
-  Файл: `Assets/_Project/Content/GameData/Localization/Strings.csv`. В строках `classic.quiz.01.explanation` …
-  `classic.quiz.30.explanation` пуст столбец `it`.
-  Перевести 30 текстов со столбца `en`, термины взять из вопросов и ответов того же номера. Другие столбцы, порядок
-  строк и переводы строк файла не менять; текст с запятой — в кавычках.
-  Проверка: в столбце `it` нет пустых ячеек, `git diff --stat` показывает один файл и 30 строк.
-- [ ] `Sonnet / Sol` `Low` **JL-120 — Неиспользуемые стили.**
-  Файлы: `UI/Screens/SessionShell.uss` (`.shell-page-title`), `UI/Theme/SharedStyles.uss` (`.text-accent`,
-  `.text-display`, `.text-negative`).
-  Для каждого имени выполнить `git grep -n "ИМЯ" -- Assets/_Project`. Найдено только в этом `.uss` — удалить правило
-  целиком, иначе оставить и назвать.
-  Проверка: повторный поиск пуст, в Console нет ошибок импорта USS.
-  Правка сделана, осталось: подтвердить актуальный импорт USS в Unity Console после тайм-аута `asset refresh`.
+  Эскалирована после двух неудачных проверок: валидатор сообщил о нарушении структуры CSV, отдельная диагностика не запустилась из-за ошибки кавычек команды; собственные изменения откачены.
+- [x] **JL-114 — Перевод объяснений викторины: польский.**
+- [x] **JL-115 — Перевод объяснений викторины: турецкий.**
+- [x] **JL-116 — Перевод объяснений викторины: японский.**
+- [x] **JL-117 — Перевод объяснений викторины: корейский.**
+- [x] **JL-118 — Перевод объяснений викторины: упрощённый китайский.**
+- [x] **JL-119 — Перевод объяснений викторины: итальянский.**
+- [x] **JL-120 — Неиспользуемые стили.**
 - [x] **JL-121 — Неиспользуемые свойства экранов.**
 - [ ] `Junie Lite / Luna` **JL-122 — Старые SVG без ссылок.**
   Папка `Assets/_Project/UI/Icons`: `art-accent`, `art-avatar`, `art-background`, `art-button`, `art-glass`, `art-hero`,
@@ -331,26 +268,9 @@ https://www.dicebear.com/styles/lorelei/?utm_source=chatgpt.com - пробуй �
       проверяет вызывающий тип.
     - **Приёмка:** EditMode проходит, каждая удалённая проверка названа в ответе.
 - [x] **X07 — Подсказка ведёт к новому рангу**
-- [ ] `Opus / Astra` **X08 — Подсказка к рангу 10**
-    - Для ранга 10 нужна победа в турнире, но главная кнопка бесконечно советует работу. Решить, когда вести игрока к
-      турниру, сначала GDD §11.
-    - **Приёмка:** `RoomRecommendationPathTests` доходит до ранга 10 с настоящим турниром, без отказов и выданных
-      наград.
-- [ ] `Opus / Astra` **X09 — Слишком быстрые первые ранги**
-    - Замер A15.03: первый апгрейд доступен сразу ($37,50 из $150), ранг 3 — за 14 нажатий, Junior — за 56. Цели GDD §7:
-      апгрейд 5–15 минут, Junior 15–30.
-      Решить вместе с A15.06, менять ли стартовые деньги, пороги XP и награды курсов.
-    - **Приёмка:** новые числа сначала в GDD, затем в каталогах; повторены стратегии A15.02 и замер A15.03, отметки
-      попадают в цели.
-    - **Сделано 23.12.2026:** старт $20, новые пороги XP и турниров (GDD §7). Стратегии повторены без тупиков, Junior —
-      113 нажатий, первая деталь — 57.
-      EditMode 903/903, PlayMode 58 из 96 прошли; осталось прогнать `SessionShellSceneTests` (38): прогон прервало окно
-      лицензии Unity.
-- [ ] `Opus / Astra` **X10 — Долгая смена почти без энергии**
-    - Работа 4 часа стоит 32 энергии, но доступна при 15: недостающее не списывается, и смена выходит дешевле. Решить
-      правило, сначала GDD §3.
-    - **Приёмка:** тест на границе энергии проходит для смен 1, 2 и 4 часа; игрок не попадает в тупик; повторён прогон
-      баланса.
+- [x] **X08 — Подсказка к рангу 10**
+- [x] **X09 — Слишком быстрые первые ранги**
+- [x] **X10 — Долгая смена почти без энергии**
 
 ## Рабочие правила для Codex
 
@@ -819,17 +739,14 @@ World, Eras, Technology, Legacy, Content/Eras — только внутри со
 
 - [x] **A15.03 — Темп первых минут**
 
-- [ ] `Opus / Astra` **A15.04 — Темп поздней игры**
-    - Измерить достижение Expert, первого бизнеса и корпорации. Учесть шкалу действий и капающий доход (GDD §02, §06,
-      §07): по симулятору корпорация достигается за 164–222 мин при 8–16 с на команду; осталось подтвердить темп
-      активной игрой и решить, не рано ли открывается первый бизнес (8–17 мин при цели 30–60).
-    - **Приёмка:** Цель полного цикла 2–4 часа активной игры проверена; капитал $1 млн не предполагается достижимым без
-      теста.
+- [x] **A15.04 — Темп поздней игры**
 
 - [x] **A15.05 — Проверка эксплойтов**
 
 - [ ] `Opus / Astra` **A15.06 — Перебалансировка**
     - Менять XP/цены/доходы пакетно в Content/Balance, вести журнал до/после.
+    - По замеру GDD §07 «Темп активной игры»: поднять требуемый ранг первых бизнесов (сейчас первый — на 5–16 мин при
+      цели 30–60) и проверить ранний Expert на маршруте без бизнесов (53 мин при цели 90–150).
     - **Приёмка:** После правки повторены стратегии; отсутствуют обязательные рекламные ускорители.
 
 - [ ] `Opus / Astra` **A15.07 — Тест новичков**

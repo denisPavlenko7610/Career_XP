@@ -48,6 +48,7 @@ namespace CareerXP.Presentation
 				case RoomOptionKind.Gig:
 					return RoomOptionKind.Work;
 				case RoomOptionKind.CourseBuy:
+				case RoomOptionKind.Tournament:
 					return RoomOptionKind.Course;
 				case RoomOptionKind.Withdraw:
 					return RoomOptionKind.Deposit;

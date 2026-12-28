@@ -301,6 +301,20 @@ namespace CareerXP.Presentation
 				return;
 			}
 
+			if (option.IsTemporary)
+			{
+				AddFact(facts, null, _localization.Get("room.vacancy"), true);
+			}
+
+			if (option.DemandBps != RewardCalculator.NeutralMultiplierBps)
+			{
+				AddFact(
+					facts,
+					null,
+					_localization.Get("room.demand", RoomText.FormatDemand(option.DemandBps, culture)),
+					option.DemandBps > RewardCalculator.NeutralMultiplierBps);
+			}
+
 			if (!option.IsAvailable && option.MoneyDeltaMinor != 0)
 			{
 				string sign = option.MoneyDeltaMinor > 0 ? "+" : string.Empty;

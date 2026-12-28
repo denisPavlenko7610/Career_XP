@@ -17,7 +17,8 @@ namespace CareerXP.Presentation
 		Transport,
 		TransportSale,
 		Business,
-		BusinessUpgrade
+		BusinessUpgrade,
+		Tournament
 	}
 
 	public sealed class RoomOption
@@ -43,8 +44,12 @@ namespace CareerXP.Presentation
 			int level = 0,
 			int maxLevel = 0,
 			string actionKey = null,
-			int requiredRating = 0)
+			int requiredRating = 0,
+			int demandBps = RewardCalculator.NeutralMultiplierBps,
+			bool isTemporary = false)
 		{
+			DemandBps = demandBps;
+			IsTemporary = isTemporary;
 			MonthlyMinor = monthlyMinor;
 			EffectBps = effectBps;
 			Level = level;
@@ -109,5 +114,9 @@ namespace CareerXP.Presentation
 		public string ActionKey { get; }
 
 		public int RequiredRating { get; }
+
+		public int DemandBps { get; }
+
+		public bool IsTemporary { get; }
 	}
 }

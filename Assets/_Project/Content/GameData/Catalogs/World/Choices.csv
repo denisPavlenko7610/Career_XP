@@ -1,0 +1,17 @@
+id,fromYear,toYear,aMoneyHours,aXpHours,aEnergy,aKarma,bMoneyHours,bXpHours,bEnergy,bKarma
+world.choice.night_machine,1970,1990,0,6,-15,0,1,0,0,0
+world.choice.burnt_board,1970,2005,2,0,0,-1,0,3,-8,1
+world.choice.club_lecture,1970,2100,0,2,-8,2,1,0,0,0
+world.choice.old_professor,1970,2010,-2,8,0,0,0,1,0,1
+world.choice.garage_partner,1975,1995,-3,9,0,1,1,1,0,0
+world.choice.copy_disks,1980,1998,3,0,0,-3,0,2,0,2
+world.choice.tv_crew,1977,2030,2,0,-10,0,0,2,0,0
+world.choice.bug_letter,1985,2100,4,0,0,-4,1,3,0,2
+world.choice.free_library,1990,2100,0,7,-14,3,2,0,0,0
+world.choice.cousin_site,1995,2020,2,1,-10,0,0,0,0,1
+world.choice.startup_share,1996,2100,-4,12,0,0,2,0,0,0
+world.choice.review_offer,2003,2100,3,0,0,-3,0,2,0,1
+world.choice.hackathon,2005,2100,2,6,-25,0,0,0,15,0
+world.choice.model_secret,2023,2100,4,0,0,-3,0,4,0,1
+world.choice.robot_request,2032,2100,3,0,0,-1,0,5,-10,3
+world.choice.orbit_shift,2038,2100,5,2,-30,0,0,3,0,0

@@ -12,14 +12,17 @@ namespace CareerXP.Bootstrap
 		{
 			builder.Register<GameSession>(Lifetime.Scoped);
 			builder.Register<GameSessionSnapshotQueryService>(Lifetime.Scoped);
+			builder.Register<SessionWorldMarketProvider>(Lifetime.Scoped);
 			builder.RegisterFactory<GameSessionProjectionQueryService>(resolver =>
 			{
 				GameSession session = resolver.Resolve<GameSession>();
 				ClassicCatalogProvider catalogProvider = resolver.Resolve<ClassicCatalogProvider>();
+				SessionWorldMarketProvider marketProvider = resolver.Resolve<SessionWorldMarketProvider>();
 
 				return new GameSessionProjectionQueryService(
 					session,
-					() => catalogProvider.IsLoaded ? catalogProvider.Catalog : null);
+					() => catalogProvider.IsLoaded ? catalogProvider.Catalog : null,
+					marketProvider.GetMarket);
 			}, Lifetime.Scoped);
 			builder.Register<SessionActionCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionActionCommandHandlerProvider>();
 			builder.Register<SessionGigWorkCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionGigWorkCommandHandlerProvider>();
@@ -39,6 +42,7 @@ namespace CareerXP.Bootstrap
 			builder.Register<SessionTournamentPlayCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionTournamentPlayCommandHandlerProvider>();
 			builder.Register<SessionBankTransferCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionBankTransferCommandHandlerProvider>();
 			builder.Register<SessionAdRewardCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionAdRewardCommandHandlerProvider>();
+			builder.Register<SessionWorldChoiceCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionWorldChoiceCommandHandlerProvider>();
 			builder.Register<RewardedAdService>(Lifetime.Scoped);
 			builder.Register<GameSessionSavePortAdapter>(Lifetime.Scoped).As<IGameSessionSavePort>();
 			builder.Register<AutoSaveCommandService>(Lifetime.Scoped);

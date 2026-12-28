@@ -278,7 +278,7 @@ namespace CareerXP.Presentation
 						gig.Id,
 						RoomOptionKind.Gig,
 						gig.NameKey,
-						GigPictures.TryGetValue(gig.Id.Value, out string picture) ? picture : "gig-code",
+						GetGigPicture(gig),
 						gig.DurationMinutes,
 						gig.RewardMinor,
 						gig.RewardXp,
@@ -286,7 +286,9 @@ namespace CareerXP.Presentation
 						0,
 						isAvailable,
 						gig.IsAvailable ? needFailure : gig.Failure,
-						requiredRating: gig.MinPcRating));
+						requiredRating: gig.MinPcRating,
+						demandBps: gig.DemandBps,
+						isTemporary: gig.IsVacancy));
 				}
 			}
 
@@ -294,6 +296,30 @@ namespace CareerXP.Presentation
 			available.AddRange(locked);
 
 			return available.AsReadOnly();
+		}
+
+		private static string GetGigPicture(CareerGigProjection gig)
+		{
+			if (!gig.IsVacancy)
+			{
+				return GigPictures.TryGetValue(gig.Id.Value, out string picture) ? picture : "gig-code";
+			}
+
+			switch (gig.Topic)
+			{
+				case WorldTopic.Hardware:
+					return "gig-tool";
+				case WorldTopic.Networks:
+					return "gig-server";
+				case WorldTopic.Games:
+					return "gig-game";
+				case WorldTopic.Data:
+					return "gig-doc";
+				case WorldTopic.Security:
+					return "gig-test";
+				default:
+					return "gig-code";
+			}
 		}
 
 		public static IReadOnlyList<RoomOption> GetFood(GameSessionProjection projection)
@@ -580,7 +606,46 @@ namespace CareerXP.Presentation
 				}
 			}
 
-			return next.PcRatingRequirementMet ? null : GetPartStep(projection);
+			if (!next.PcRatingRequirementMet)
+			{
+				RoomOption part = GetPartStep(projection);
+
+				if (part != null)
+				{
+					return part;
+				}
+			}
+
+			return next.TournamentWinsRequirementMet ? null : GetTournamentStep(projection);
+		}
+
+		private static RoomOption GetTournamentStep(GameSessionProjection projection)
+		{
+			if (projection.Tournaments == null)
+			{
+				return null;
+			}
+
+			foreach (TournamentCardProjection tournament in projection.Tournaments.Tournaments)
+			{
+				if (tournament.CanPlayForReward)
+				{
+					return new RoomOption(
+						tournament.Id,
+						RoomOptionKind.Tournament,
+						tournament.NameKey,
+						"city-house",
+						0,
+						tournament.RewardMinor,
+						tournament.RewardXp,
+						0,
+						0,
+						true,
+						RequirementFailure.None);
+				}
+			}
+
+			return null;
 		}
 
 		private static RoomOption GetCourseStep(GameSessionProjection projection, ContentId requiredCourseId)

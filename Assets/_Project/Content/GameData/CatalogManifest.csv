@@ -22,6 +22,12 @@ Catalogs/Programmer/Perks.csv,5,1,draft
 Catalogs/Programmer/ProductScopes.csv,3,1,draft
 Catalogs/Programmer/ProductTypes.csv,10,1,draft
 Catalogs/Programmer/Skills.csv,15,1,draft
+Catalogs/World/Choices.csv,16,1,draft
+Catalogs/World/GigEras.csv,51,1,draft
+Catalogs/World/Incidents.csv,25,1,draft
+Catalogs/World/Milestones.csv,44,1,draft
+Catalogs/World/Timeline.csv,2,1,draft
+Catalogs/World/Vacancies.csv,26,1,draft
 Eras/classical/CareerRanks.csv,12,1,draft
 Eras/classical/Goals.csv,3,1,draft
 Eras/classical/NewsTemplates.csv,3,1,draft

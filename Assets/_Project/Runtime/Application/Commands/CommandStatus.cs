@@ -47,6 +47,7 @@ namespace CareerXP
 		BusinessAtMaximumLevel,
 		CorporationAlreadyCreated,
 		CorporationBusinessRequirementNotMet,
-		CorporationCapitalRequirementNotMet
+		CorporationCapitalRequirementNotMet,
+		UnknownWorldChoice
 	}
 }

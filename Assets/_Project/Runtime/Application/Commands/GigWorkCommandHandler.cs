@@ -13,6 +13,7 @@ namespace CareerXP
 		private readonly ContentCatalog<TransportDefinition> _transports;
 		private readonly ContentCatalog<HousingDefinition> _housing;
 		private readonly OperationLedger _ledger;
+		private readonly WorldMarket _market;
 
 		public GigWorkCommandHandler(
 			GameState state,
@@ -20,13 +21,15 @@ namespace CareerXP
 			ContentCatalog<CareerRankDefinition> ranks,
 			OperationLedger ledger = null,
 			ContentCatalog<TransportDefinition> transports = null,
-			ContentCatalog<HousingDefinition> housing = null)
+			ContentCatalog<HousingDefinition> housing = null,
+			WorldMarket market = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_gigs = gigs ?? throw new ArgumentNullException(nameof(gigs));
 			_ranks = ranks ?? throw new ArgumentNullException(nameof(ranks));
 			_transports = transports;
 			_housing = housing;
+			_market = market;
 			_ledger = ledger ?? new OperationLedger(_state);
 		}
 
@@ -76,7 +79,7 @@ namespace CareerXP
 
 		private CommandResult Process(PerformGigCommand command)
 		{
-			if (!_gigs.TryGet(command.GigId, out GigDefinition gig))
+			if (!TryGetGig(command.GigId, out GigDefinition gig))
 			{
 				return Refuse(CommandStatus.UnknownGig, RequirementFailure.None, command.GigId);
 			}
@@ -157,6 +160,30 @@ namespace CareerXP
 			long xpDelta = _state.Character.Xp - before.Character.Xp;
 
 			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, xpDelta);
+		}
+
+		private bool TryGetGig(ContentId gigId, out GigDefinition gig)
+		{
+			if (_gigs.TryGet(gigId, out gig))
+			{
+				if (_market != null)
+				{
+					gig = _market.GetOffer(gig, _state.Clock.TotalMinutes).Gig;
+				}
+
+				return true;
+			}
+
+			if (_market == null
+				|| !_ranks.TryGet(_state.Career.CurrentRankId, out CareerRankDefinition rank)
+				|| !_market.TryGetVacancy(gigId, rank, _state.Clock.TotalMinutes, out WorldGigOffer vacancy))
+			{
+				return false;
+			}
+
+			gig = vacancy.Gig;
+
+			return true;
 		}
 
 		private CommandResult Refuse(CommandStatus status, RequirementFailure failure, ContentId reference)

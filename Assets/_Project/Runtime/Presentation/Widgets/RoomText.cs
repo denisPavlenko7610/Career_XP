@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using RD.Localization;
 
@@ -59,6 +60,14 @@ namespace CareerXP.Presentation
 			numberFormat.CurrencyNegativePattern = 1;
 
 			return (minorUnits / 100m).ToString(minorUnits % 100 == 0 ? "C0" : "C2", numberFormat);
+		}
+
+		public static string FormatDemand(int demandBps, CultureInfo culture)
+		{
+			int delta = demandBps - RewardCalculator.NeutralMultiplierBps;
+			string sign = delta < 0 ? "−" : "+";
+
+			return delta == 0 ? "0%" : sign + (Math.Abs(delta) / 100m).ToString("0.#", culture) + "%";
 		}
 
 		public static CultureInfo GetCulture(string locale)

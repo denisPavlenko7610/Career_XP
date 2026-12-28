@@ -9,17 +9,20 @@ namespace CareerXP
 		private readonly ContentCatalog<CareerRankDefinition> _ranks;
 		private readonly ContentCatalog<GigDefinition> _gigs;
 		private readonly ContentCatalog<TransportDefinition> _transports;
+		private readonly WorldMarket _market;
 
 		public CareerWorkProjectionQueryService(
 			GameState state,
 			ContentCatalog<CareerRankDefinition> ranks,
 			ContentCatalog<GigDefinition> gigs,
-			ContentCatalog<TransportDefinition> transports = null)
+			ContentCatalog<TransportDefinition> transports = null,
+			WorldMarket market = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_ranks = ranks ?? throw new ArgumentNullException(nameof(ranks));
 			_gigs = gigs ?? throw new ArgumentNullException(nameof(gigs));
 			_transports = transports;
+			_market = market;
 		}
 
 		public CareerWorkProjection GetProjection()
@@ -75,8 +78,9 @@ namespace CareerXP
 
 			List<CareerGigProjection> gigProjections = new List<CareerGigProjection>(_gigs.Count);
 
-			foreach (GigDefinition gig in _gigs.All)
+			foreach (WorldGigOffer offer in GetOffers(currentRank))
 			{
+				GigDefinition gig = offer.Gig;
 				RequirementResult gigRequirement = RequirementEvaluator.Evaluate(RequirementEvaluator.ForGig(gig), context);
 
 				if (gigRequirement.IsMet && _state.Character.Energy < gig.EnergyCost)
@@ -97,7 +101,10 @@ namespace CareerXP
 					_state.PcRating,
 					_state.Character.Energy,
 					gigRequirement,
-					effectiveDurationMinutes));
+					effectiveDurationMinutes,
+					offer.Topic,
+					offer.DemandBps,
+					offer.IsVacancy));
 			}
 
 			return new CareerWorkProjection(
@@ -106,6 +113,25 @@ namespace CareerXP
 				_state.Character.Xp,
 				rankProjections,
 				gigProjections);
+		}
+
+		private IReadOnlyList<WorldGigOffer> GetOffers(CareerRankDefinition currentRank)
+		{
+			List<WorldGigOffer> offers = new List<WorldGigOffer>();
+
+			if (_market != null)
+			{
+				offers.AddRange(_market.GetVacancies(currentRank, _state.Clock.TotalMinutes));
+			}
+
+			foreach (GigDefinition gig in _gigs.All)
+			{
+				offers.Add(_market == null
+					? new WorldGigOffer(gig, null, RewardCalculator.NeutralMultiplierBps, false)
+					: _market.GetOffer(gig, _state.Clock.TotalMinutes));
+			}
+
+			return offers.AsReadOnly();
 		}
 
 		private CareerRankDefinition FindRank(int rankNumber)

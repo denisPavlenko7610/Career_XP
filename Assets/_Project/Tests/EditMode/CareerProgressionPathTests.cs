@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using CareerXP.Infrastructure.Content;
 using CareerXP.Infrastructure.Persistence;
+using CareerXP.Presentation;
 using NUnit.Framework;
 
 namespace CareerXP.Tests
@@ -16,7 +17,7 @@ namespace CareerXP.Tests
 		private const int MinimumSatietyForWork = 30;
 		private const long StrategySeed = 20261219L;
 		private const int GigStrategyWorkCommandCount = 20;
-		private const double DefaultSecondsPerCommand = 12d;
+		private const double DefaultDecisionSeconds = 6d;
 		private const double GigCommandShare = 0.7d;
 
 		private enum SimulationStrategy
@@ -32,22 +33,26 @@ namespace CareerXP.Tests
 			private readonly Dictionary<string, long> _milestoneMinutes = new Dictionary<string, long>(StringComparer.Ordinal);
 			private readonly Dictionary<string, double> _milestoneSeconds = new Dictionary<string, double>(StringComparer.Ordinal);
 			private readonly long _startingMinute;
-			private readonly double _secondsPerCommand;
+			private readonly double _decisionSeconds;
 			private readonly BusinessIncomeCommandHandler _businessIncome;
 			private double _pendingSeconds;
+			private long _observedMinute;
 
-			public RunMetrics(long startingMinute, double secondsPerCommand = DefaultSecondsPerCommand, BusinessIncomeCommandHandler businessIncome = null)
+			public RunMetrics(long startingMinute, double decisionSeconds = DefaultDecisionSeconds, BusinessIncomeCommandHandler businessIncome = null)
 			{
 				_startingMinute = startingMinute;
-				_secondsPerCommand = secondsPerCommand;
+				_decisionSeconds = decisionSeconds;
+				_observedMinute = startingMinute;
 				_businessIncome = businessIncome;
 			}
 
 			public double RealSeconds { get; private set; }
 
-			public double SecondsPerCommand
+			public double GetCommandSeconds(long gameMinutes)
 			{
-				get { return _secondsPerCommand; }
+				return gameMinutes > 0
+					? _decisionSeconds + ActivityRunner.GetSeconds(checked((int)gameMinutes))
+					: _decisionSeconds;
 			}
 
 			public void ApplyBusinessIncome()
@@ -102,8 +107,11 @@ namespace CareerXP.Tests
 
 			public void Observe(GameState state)
 			{
-				RealSeconds += _secondsPerCommand;
-				_pendingSeconds += _secondsPerCommand;
+				double commandSeconds = GetCommandSeconds(state.Clock.TotalMinutes - _observedMinute);
+				_observedMinute = state.Clock.TotalMinutes;
+				RealSeconds += commandSeconds;
+				_pendingSeconds += commandSeconds;
+
 				IReadOnlyList<FinancialTransactionSnapshot> entries = state.FinancialJournal.Capture().Entries;
 
 				for (int index = 0; index < entries.Count; index++)
@@ -279,9 +287,12 @@ namespace CareerXP.Tests
 		{
 			List<string> reports = new List<string>();
 
-			foreach (double secondsPerCommand in new[] { 8d, DefaultSecondsPerCommand, 16d })
+			foreach (bool includeLateGame in new[] { false, true })
 			{
-				reports.Add(await RunCareerPath(true, StrategySeed, secondsPerCommand));
+				foreach (double decisionSeconds in new[] { 2d, DefaultDecisionSeconds, 12d })
+				{
+					reports.Add(await RunCareerPath(includeLateGame, StrategySeed, decisionSeconds));
+				}
 			}
 
 			Assert.Pass(string.Join(Environment.NewLine, reports));
@@ -327,7 +338,7 @@ namespace CareerXP.Tests
 			}
 		}
 
-		private static async Task<string> RunCareerPath(bool includeLateGame, long seed, double secondsPerCommand = DefaultSecondsPerCommand)
+		private static async Task<string> RunCareerPath(bool includeLateGame, long seed, double decisionSeconds = DefaultDecisionSeconds)
 		{
 			GameDataTextSource source = new GameDataTextSource();
 			ClassicCatalogProvider catalogProvider = new ClassicCatalogProvider(source);
@@ -338,7 +349,7 @@ namespace CareerXP.Tests
 			long startingMinute = state.Clock.TotalMinutes;
 			RunMetrics metrics = new RunMetrics(
 				startingMinute,
-				secondsPerCommand,
+				decisionSeconds,
 				new BusinessIncomeCommandHandler(state, catalog.Businesses));
 
 			ActionCommandHandler actionHandler = new ActionCommandHandler(
@@ -391,11 +402,6 @@ namespace CareerXP.Tests
 				courseStudyHandler,
 				metrics);
 			Promote(promotionHandler, state, rankTwo, metrics);
-
-			if (includeLateGame)
-			{
-				PurchaseBusiness(1, state, catalog, gigHandler, actionHandler, businessPurchaseHandler, metrics);
-			}
 
 			for (int rankNumber = 3; rankNumber <= 10; rankNumber++)
 			{
@@ -465,13 +471,9 @@ namespace CareerXP.Tests
 
 				Promote(promotionHandler, state, targetRank, metrics);
 
-				if (includeLateGame && (targetRank.Rank == 3 || targetRank.Rank == 4))
+				if (includeLateGame)
 				{
-					PurchaseBusiness(targetRank.Rank - 1, state, catalog, gigHandler, actionHandler, businessPurchaseHandler, metrics);
-				}
-
-				if (includeLateGame && targetRank.Rank >= 5)
-				{
+					PurchaseUnlockedCorporationBusinesses(state, catalog, gigHandler, actionHandler, businessPurchaseHandler, metrics);
 					InvestInBusinesses(state, catalog, businessPurchaseHandler, businessUpgradeHandler, metrics);
 				}
 
@@ -546,7 +548,7 @@ namespace CareerXP.Tests
 
 			return string.Format(
 				CultureInfo.InvariantCulture,
-				"Strategy report: seed={0}; strategy={1}; elapsedGameMinutes={2}; commandCount={3}; cumulativeIncomeMinor={4}; availableCapitalMinor={5}; ownedBusinesses={6}; deadEnds={7}; milestones={8}; secondsPerCommand={9}; realMinutes={10:F1}",
+				"Strategy report: seed={0}; strategy={1}; elapsedGameMinutes={2}; commandCount={3}; cumulativeIncomeMinor={4}; availableCapitalMinor={5}; ownedBusinesses={6}; deadEnds={7}; milestones={8}; decisionSeconds={9}; realMinutes={10:F1}",
 				seed,
 				includeLateGame ? "business_investment" : "career_progression",
 				elapsedMinutes,
@@ -556,7 +558,7 @@ namespace CareerXP.Tests
 				state.Businesses.OwnedBusinesses.Count,
 				metrics.DeadEndCount,
 				metrics.DescribeMilestones(),
-				secondsPerCommand,
+				decisionSeconds,
 				metrics.RealSeconds / 60d);
 		}
 
@@ -1015,8 +1017,7 @@ namespace CareerXP.Tests
 			CollectionAssert.AreEqual(expected.ProcessedOperationIds, actual.ProcessedOperationIds);
 		}
 
-		private static void PurchaseBusiness(
-			int businessNumber,
+		private static void PurchaseUnlockedCorporationBusinesses(
 			GameState state,
 			ClassicCatalog catalog,
 			GigWorkCommandHandler gigHandler,
@@ -1024,17 +1025,26 @@ namespace CareerXP.Tests
 			BusinessPurchaseCommandHandler businessPurchaseHandler,
 			RunMetrics metrics)
 		{
-			ContentId businessId = ContentId.Create("classic.business." + businessNumber.ToString("00", CultureInfo.InvariantCulture));
-			BusinessDefinition business = catalog.Businesses.Get(businessId);
-			EarnMoneyUntil(state, catalog, gigHandler, actionHandler, business.SetupCostMinor, metrics);
-			CommandResult purchase = businessPurchaseHandler.Handle(new PurchaseBusinessCommand(businessId, Guid.NewGuid()));
-			metrics.Observe(state);
+			int currentRank = catalog.Ranks.Get(state.Career.CurrentRankId).Rank;
+			int visited = 0;
 
-			Assert.IsTrue(purchase.Succeeded, purchase.ToString());
-			Assert.IsTrue(state.Businesses.Owns(businessId));
-
-			if (state.Businesses.OwnedBusinesses.Count == 1)
+			foreach (BusinessDefinition business in catalog.Businesses.All)
 			{
+				if (visited++ >= catalog.CorporationRequirements.MinimumBusinessCount)
+				{
+					return;
+				}
+
+				if (state.Businesses.Owns(business.Id) || catalog.Ranks.Get(business.RequiredRankId).Rank > currentRank)
+				{
+					continue;
+				}
+
+				EarnMoneyUntil(state, catalog, gigHandler, actionHandler, business.SetupCostMinor, metrics);
+				CommandResult purchase = businessPurchaseHandler.Handle(new PurchaseBusinessCommand(business.Id, Guid.NewGuid()));
+				metrics.Observe(state);
+
+				Assert.IsTrue(purchase.Succeeded, purchase.ToString());
 				metrics.RecordMilestone("first_business", state);
 			}
 		}
@@ -1048,7 +1058,7 @@ namespace CareerXP.Tests
 		{
 			long targetMinor = catalog.CorporationRequirements.MinimumCapitalMinor;
 			GigDefinition gig = FindBestAvailableGig(state, catalog, true);
-			double gigPerMinuteMinor = gig.RewardMinor * 60d / metrics.SecondsPerCommand * GigCommandShare;
+			double gigPerMinuteMinor = gig.RewardMinor * 60d / metrics.GetCommandSeconds(gig.DurationMinutes) * GigCommandShare;
 
 			while (true)
 			{

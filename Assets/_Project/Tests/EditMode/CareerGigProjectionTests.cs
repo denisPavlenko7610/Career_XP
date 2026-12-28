@@ -40,7 +40,10 @@ namespace CareerXP.Tests
 					typeof(int),
 					typeof(int),
 					typeof(RequirementResult),
-					typeof(int)
+					typeof(int),
+					typeof(WorldTopic?),
+					typeof(int),
+					typeof(bool)
 				},
 				null);
 			Assert.IsNotNull(constructor, "CareerGigProjection constructor was not found");
@@ -53,7 +56,10 @@ namespace CareerXP.Tests
 				currentPcRating,
 				currentEnergy,
 				requirement,
-				durationMinutes
+				durationMinutes,
+				null,
+				RewardCalculator.NeutralMultiplierBps,
+				false
 			});
 		}
 

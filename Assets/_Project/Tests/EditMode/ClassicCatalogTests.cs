@@ -1267,6 +1267,7 @@ namespace CareerXP.Tests
 			long[] expectedGrossPerMinuteMinor = { 8000, 24000, 64000, 120000, 240000, 480000, 960000, 2000000, 4000000 };
 			long[] expectedUpkeepPerMinuteMinor = { 3000, 9000, 24000, 45000, 90000, 180000, 360000, 750000, 1500000 };
 			long[] expectedUpgradeBaseCostsMinor = { 10000, 30000, 80000, 150000, 300000, 600000, 1200000, 2500000, 5000000 };
+			int[] expectedRequiredRanks = { 7, 7, 8, 8, 8, 8, 8, 9, 10 };
 
 			Assert.AreEqual(9, catalog.Businesses.Count);
 
@@ -1280,7 +1281,7 @@ namespace CareerXP.Tests
 				Assert.AreEqual(expectedUpgradeBaseCostsMinor[index], business.UpgradeBaseCostMinor);
 				Assert.AreEqual(1000, business.IncomeGrowthBpsPerLevel);
 				Assert.AreEqual(700, business.MaxNetReturnBps);
-				Assert.AreEqual(ContentId.Create("classic.rank." + (index + 2).ToString("00")), business.RequiredRankId);
+				Assert.AreEqual(ContentId.Create("classic.rank." + expectedRequiredRanks[index].ToString("00")), business.RequiredRankId);
 				Assert.AreEqual(5, business.MaxLevel);
 			}
 		}
