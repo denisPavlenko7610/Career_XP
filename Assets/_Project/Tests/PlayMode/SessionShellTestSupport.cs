@@ -187,7 +187,9 @@ namespace CareerXP.Tests
 			yield return null;
 			ClassicCatalogProvider catalogProvider = scope.Container.Resolve<ClassicCatalogProvider>();
 
-			for (int attempt = 0; attempt < 120 && !catalogProvider.IsLoaded; attempt++)
+			float deadline = Time.realtimeSinceStartup + 20f;
+
+			while (!catalogProvider.IsLoaded && Time.realtimeSinceStartup < deadline)
 			{
 				yield return null;
 			}

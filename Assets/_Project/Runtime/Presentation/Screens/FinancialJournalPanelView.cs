@@ -91,6 +91,18 @@ namespace CareerXP.Presentation
 				VisualElement card = new VisualElement();
 				card.name = "financial-journal-entry-" + transaction.OperationId;
 				card.AddToClassList("financial-journal-entry");
+				long totalDeltaCents = transaction.WalletDeltaCents + transaction.DepositDeltaCents;
+
+				Label source = new Label(_localization.Get(transaction.SourceKey));
+				source.AddToClassList("financial-journal-entry-source");
+
+				Label amount = new Label(totalDeltaCents == 0
+					? FormatMoney(transaction.AmountCents, culture)
+					: FormatMoneyDelta(totalDeltaCents, culture));
+				amount.AddToClassList("financial-journal-entry-amount");
+				amount.EnableInClassList("financial-journal-entry-amount--positive", totalDeltaCents > 0);
+				amount.EnableInClassList("financial-journal-entry-amount--negative", totalDeltaCents < 0);
+
 				Label detail = new Label();
 				detail.name = card.name + "-detail";
 				detail.AddToClassList("financial-journal-entry-detail");
@@ -101,14 +113,16 @@ namespace CareerXP.Presentation
 				detail.text = _localization.Get(
 					"finance.journal.entry",
 					_localization.Get(GetTypeKey(transaction.Type)),
-					_localization.Get(transaction.SourceKey),
-					FormatMoney(transaction.AmountCents, culture),
-					FormatMoneyDelta(transaction.WalletDeltaCents, culture),
-					FormatMoneyDelta(transaction.DepositDeltaCents, culture),
 					day.ToString("N0", culture),
 					hour.ToString("D2", culture),
 					minute.ToString("D2", culture));
-				card.Add(detail);
+
+				VisualElement info = new VisualElement();
+				info.AddToClassList("financial-journal-entry-info");
+				info.Add(source);
+				info.Add(detail);
+				card.Add(info);
+				card.Add(amount);
 				_entries.Add(card);
 			}
 		}
@@ -134,22 +148,14 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long cents, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return (cents / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(cents, culture);
 		}
 
 		private static string FormatMoneyDelta(long cents, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
 			string sign = cents > 0 ? "+" : cents < 0 ? "−" : string.Empty;
-			decimal amount = Math.Abs((decimal)cents) / 100m;
 
-			return sign + amount.ToString("C2", numberFormat);
+			return sign + RoomText.FormatMoney(Math.Abs(cents), culture);
 		}
 
 		private static CultureInfo GetCulture(string locale)

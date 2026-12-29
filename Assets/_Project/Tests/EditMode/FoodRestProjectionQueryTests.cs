@@ -119,8 +119,8 @@ namespace CareerXP.Tests
 			FoodRestOptionProjection sandwich = Find(projection.Food, "classic.food.2");
 			FoodRestOptionProjection sleep = Find(projection.Rest, "classic.rest.2");
 
-			Assert.AreEqual(8, projection.Food.Count);
-			Assert.AreEqual(6, projection.Rest.Count);
+			Assert.AreEqual(14, projection.Food.Count);
+			Assert.AreEqual(12, projection.Rest.Count);
 			Assert.AreEqual(200, sandwich.CostMinor);
 			Assert.AreEqual(15, sandwich.DurationMinutes);
 			Assert.IsTrue(sandwich.IsAvailable);
@@ -174,8 +174,8 @@ namespace CareerXP.Tests
 
 				Assert.IsTrue(hasProjection);
 				Assert.IsNotNull(projection.FoodRest);
-				Assert.AreEqual(8, projection.FoodRest.Food.Count);
-				Assert.AreEqual(6, projection.FoodRest.Rest.Count);
+				Assert.AreEqual(14, projection.FoodRest.Food.Count);
+				Assert.AreEqual(12, projection.FoodRest.Rest.Count);
 			}
 		}
 

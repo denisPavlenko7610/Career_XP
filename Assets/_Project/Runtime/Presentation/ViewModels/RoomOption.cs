@@ -10,6 +10,7 @@ namespace CareerXP.Presentation
 		CourseBuy,
 		Part,
 		Software,
+		Promotion,
 		Deposit,
 		Withdraw,
 		Housing,
@@ -18,7 +19,8 @@ namespace CareerXP.Presentation
 		TransportSale,
 		Business,
 		BusinessUpgrade,
-		Tournament
+		Tournament,
+		Goods
 	}
 
 	public sealed class RoomOption
@@ -46,8 +48,18 @@ namespace CareerXP.Presentation
 			string actionKey = null,
 			int requiredRating = 0,
 			int demandBps = RewardCalculator.NeutralMultiplierBps,
-			bool isTemporary = false)
+			bool isTemporary = false,
+			bool isOwned = false,
+			string groupKey = null,
+			int tier = 0,
+			int fromYear = 0,
+			int unlockCount = 0)
 		{
+			IsOwned = isOwned;
+			GroupKey = groupKey;
+			Tier = tier;
+			FromYear = fromYear;
+			UnlockCount = unlockCount;
 			DemandBps = demandBps;
 			IsTemporary = isTemporary;
 			MonthlyMinor = monthlyMinor;
@@ -118,5 +130,15 @@ namespace CareerXP.Presentation
 		public int DemandBps { get; }
 
 		public bool IsTemporary { get; }
+
+		public bool IsOwned { get; }
+
+		public string GroupKey { get; }
+
+		public int Tier { get; }
+
+		public int FromYear { get; }
+
+		public int UnlockCount { get; }
 	}
 }

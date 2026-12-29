@@ -29,6 +29,7 @@ namespace CareerXP.Bootstrap
 			builder.Register<SessionPromotionCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionPromotionCommandHandlerProvider>();
 			builder.Register<SessionPcEquipmentTradeCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionPcEquipmentTradeCommandHandlerProvider>();
 			builder.Register<SessionSoftwarePurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionSoftwarePurchaseCommandHandlerProvider>();
+			builder.Register<SessionGoodsPurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionGoodsPurchaseCommandHandlerProvider>();
 			builder.Register<SessionCoursePurchaseCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionCoursePurchaseCommandHandlerProvider>();
 			builder.Register<SessionCourseStudyCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionCourseStudyCommandHandlerProvider>();
 			builder.Register<SessionHousingChangeCommandHandlerProvider>(Lifetime.Scoped).As<IGameSessionHousingChangeCommandHandlerProvider>();

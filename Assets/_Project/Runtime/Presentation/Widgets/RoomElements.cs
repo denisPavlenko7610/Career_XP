@@ -36,6 +36,19 @@ namespace CareerXP.Presentation
 			return label;
 		}
 
+		public static void AddFact(VisualElement parent, RoomOptionFact fact)
+		{
+			VisualElement element = CreateElement(parent, "room-fact");
+			element.EnableInClassList("room-fact--gain", fact.IsGain);
+
+			if (fact.Icon != null)
+			{
+				AddIcon(element, fact.Icon);
+			}
+
+			CreateLabel(element, null, "room-fact-text").text = fact.Text;
+		}
+
 		public static void AddIcon(VisualElement parent, string icon)
 		{
 			VisualElement element = CreateElement(parent, "room-icon");

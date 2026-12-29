@@ -150,12 +150,22 @@
 	background-repeat: no-repeat;
 }
 
+.confirmation-dialog-picture--item {
+	height: 132px;
+	background-size: contain;
+	border-radius: 0;
+}
+
 .confirmation-dialog-picture--rest {
 	background-image: url("project://database/Assets/_Project/Art/Room/scene-house.png");
 }
 
 .confirmation-dialog-picture--gig {
 	background-image: url("project://database/Assets/_Project/Art/Room/scene-transport.png");
+}
+
+.confirmation-dialog-picture--promotion {
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-study.png");
 }
 
 .confirmation-dialog-picture--business {

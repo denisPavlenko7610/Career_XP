@@ -1,0 +1,611 @@
+.room-item--bank-all {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-bank-all.png");
+}
+
+.room-item--bank-large {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-bank-large.png");
+}
+
+.room-item--bank-small {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-bank-small.png");
+}
+
+.room-item--bank-take {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-bank-take.png");
+}
+
+.room-item--business-01 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-business-01.png");
+}
+
+.room-item--business-02 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-business-02.png");
+}
+
+.room-item--business-03 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-business-03.png");
+}
+
+.room-item--business-04 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-business-04.png");
+}
+
+.room-item--business-05 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-business-05.png");
+}
+
+.room-item--business-06 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-business-06.png");
+}
+
+.room-item--business-07 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-business-07.png");
+}
+
+.room-item--business-08 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-business-08.png");
+}
+
+.room-item--business-09 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-business-09.png");
+}
+
+.room-item--course-algorithms {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-algorithms.png");
+}
+
+.room-item--course-basics {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-basics.png");
+}
+
+.room-item--course-cpp {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-cpp.png");
+}
+
+.room-item--course-crypto {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-crypto.png");
+}
+
+.room-item--course-csharp {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-csharp.png");
+}
+
+.room-item--course-english {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-english.png");
+}
+
+.room-item--course-graphics {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-graphics.png");
+}
+
+.room-item--course-js {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-js.png");
+}
+
+.room-item--course-management {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-management.png");
+}
+
+.room-item--course-math {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-math.png");
+}
+
+.room-item--course-networks {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-networks.png");
+}
+
+.room-item--course-python {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-python.png");
+}
+
+.room-item--course-sql {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-sql.png");
+}
+
+.room-item--course-testing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-testing.png");
+}
+
+.room-item--course-typing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-course-typing.png");
+}
+
+.room-item--food-10 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-food-10.png");
+}
+
+.room-item--food-11 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-food-11.png");
+}
+
+.room-item--food-12 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-food-12.png");
+}
+
+.room-item--food-13 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-food-13.png");
+}
+
+.room-item--food-14 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-food-14.png");
+}
+
+.room-item--food-9 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-food-9.png");
+}
+
+.room-item--gig-01 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-01.png");
+}
+
+.room-item--gig-02 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-02.png");
+}
+
+.room-item--gig-03 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-03.png");
+}
+
+.room-item--gig-04 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-04.png");
+}
+
+.room-item--gig-05 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-05.png");
+}
+
+.room-item--gig-06 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-06.png");
+}
+
+.room-item--gig-07 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-07.png");
+}
+
+.room-item--gig-08 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-08.png");
+}
+
+.room-item--gig-09 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-09.png");
+}
+
+.room-item--gig-10 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-10.png");
+}
+
+.room-item--gig-11 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-11.png");
+}
+
+.room-item--gig-12 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-12.png");
+}
+
+.room-item--gig-13 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-13.png");
+}
+
+.room-item--gig-14 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-14.png");
+}
+
+.room-item--gig-15 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-15.png");
+}
+
+.room-item--gig-16 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-16.png");
+}
+
+.room-item--gig-17 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-17.png");
+}
+
+.room-item--gig-18 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-18.png");
+}
+
+.room-item--gig-19 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-19.png");
+}
+
+.room-item--gig-20 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-20.png");
+}
+
+.room-item--gig-21 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-21.png");
+}
+
+.room-item--gig-22 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-22.png");
+}
+
+.room-item--gig-23 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-23.png");
+}
+
+.room-item--gig-24 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-24.png");
+}
+
+.room-item--gig-25 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-25.png");
+}
+
+.room-item--gig-26 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-26.png");
+}
+
+.room-item--gig-27 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-27.png");
+}
+
+.room-item--gig-28 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-28.png");
+}
+
+.room-item--gig-29 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-29.png");
+}
+
+.room-item--gig-30 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-gig-30.png");
+}
+
+.room-item--good-aquarium {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-aquarium.png");
+}
+
+.room-item--good-blanket {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-blanket.png");
+}
+
+.room-item--good-blender {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-blender.png");
+}
+
+.room-item--good-bonsai {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-bonsai.png");
+}
+
+.room-item--good-bookcase {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-bookcase.png");
+}
+
+.room-item--good-cactus {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-cactus.png");
+}
+
+.room-item--good-camera {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-camera.png");
+}
+
+.room-item--good-chair {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-chair.png");
+}
+
+.room-item--good-chess {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-chess.png");
+}
+
+.room-item--good-cinema {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-cinema.png");
+}
+
+.room-item--good-coffee {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-coffee.png");
+}
+
+.room-item--good-console {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-console.png");
+}
+
+.room-item--good-dishwasher {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-dishwasher.png");
+}
+
+.room-item--good-exercise {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-exercise.png");
+}
+
+.room-item--good-ficus {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-ficus.png");
+}
+
+.room-item--good-fridge {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-fridge.png");
+}
+
+.room-item--good-garden {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-garden.png");
+}
+
+.room-item--good-guitar {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-guitar.png");
+}
+
+.room-item--good-herbs {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-herbs.png");
+}
+
+.room-item--good-lamp {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-lamp.png");
+}
+
+.room-item--good-massage {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-massage.png");
+}
+
+.room-item--good-mattress {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-mattress.png");
+}
+
+.room-item--good-meteorite {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-meteorite.png");
+}
+
+.room-item--good-microwave {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-microwave.png");
+}
+
+.room-item--good-moonrock {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-moonrock.png");
+}
+
+.room-item--good-mug {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-mug.png");
+}
+
+.room-item--good-painting {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-painting.png");
+}
+
+.room-item--good-parrot {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-parrot.png");
+}
+
+.room-item--good-piano {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-piano.png");
+}
+
+.room-item--good-pinball {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-pinball.png");
+}
+
+.room-item--good-planetarium {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-planetarium.png");
+}
+
+.room-item--good-player {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-player.png");
+}
+
+.room-item--good-poster {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-poster.png");
+}
+
+.room-item--good-printer {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-printer.png");
+}
+
+.room-item--good-radio {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-radio.png");
+}
+
+.room-item--good-retro {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-retro.png");
+}
+
+.room-item--good-rug {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-rug.png");
+}
+
+.room-item--good-sculpture {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-sculpture.png");
+}
+
+.room-item--good-sofa {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-sofa.png");
+}
+
+.room-item--good-speaker {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-speaker.png");
+}
+
+.room-item--good-telescope {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-telescope.png");
+}
+
+.room-item--good-terrarium {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-terrarium.png");
+}
+
+.room-item--good-toaster {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-toaster.png");
+}
+
+.room-item--good-turntable {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-turntable.png");
+}
+
+.room-item--good-tv {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-tv.png");
+}
+
+.room-item--good-vacuum {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-vacuum.png");
+}
+
+.room-item--good-vinyl {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-vinyl.png");
+}
+
+.room-item--good-vr {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-good-vr.png");
+}
+
+.room-item--housing-01 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-01.png");
+}
+
+.room-item--housing-02 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-02.png");
+}
+
+.room-item--housing-03 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-03.png");
+}
+
+.room-item--housing-04 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-04.png");
+}
+
+.room-item--housing-05 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-05.png");
+}
+
+.room-item--housing-06 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-06.png");
+}
+
+.room-item--housing-07 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-07.png");
+}
+
+.room-item--housing-08 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-08.png");
+}
+
+.room-item--housing-09 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-09.png");
+}
+
+.room-item--housing-10 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-housing-10.png");
+}
+
+.room-item--rest-10 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-rest-10.png");
+}
+
+.room-item--rest-11 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-rest-11.png");
+}
+
+.room-item--rest-12 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-rest-12.png");
+}
+
+.room-item--rest-7 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-rest-7.png");
+}
+
+.room-item--rest-8 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-rest-8.png");
+}
+
+.room-item--rest-9 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-rest-9.png");
+}
+
+.room-item--software-database {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-software-database.png");
+}
+
+.room-item--software-editor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-software-editor.png");
+}
+
+.room-item--software-graphics {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-software-graphics.png");
+}
+
+.room-item--software-ide {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-software-ide.png");
+}
+
+.room-item--software-office {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-software-office.png");
+}
+
+.room-item--software-security {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-software-security.png");
+}
+
+.room-item--software-server {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-software-server.png");
+}
+
+.room-item--software-testing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-software-testing.png");
+}
+
+.room-item--tournament-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-tournament-1.png");
+}
+
+.room-item--tournament-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-tournament-2.png");
+}
+
+.room-item--tournament-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-tournament-3.png");
+}
+
+.room-item--transport-01 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-01.png");
+}
+
+.room-item--transport-02 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-02.png");
+}
+
+.room-item--transport-03 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-03.png");
+}
+
+.room-item--transport-04 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-04.png");
+}
+
+.room-item--transport-05 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-05.png");
+}
+
+.room-item--transport-06 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-06.png");
+}
+
+.room-item--transport-07 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-07.png");
+}
+
+.room-item--transport-08 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-08.png");
+}
+
+.room-item--transport-09 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-09.png");
+}
+
+.room-item--transport-10 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-transport-10.png");
+}
+
+.room-item--work-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-work-1.png");
+}
+
+.room-item--work-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-work-2.png");
+}
+
+.room-item--work-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-work-4.png");
+}
+
+.room-item--work-report {
+	background-image: url("project://database/Assets/_Project/Art/Room/Items/item-work-report.png");
+}

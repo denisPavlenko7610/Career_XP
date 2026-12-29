@@ -92,9 +92,12 @@ namespace CareerXP
 			long upkeepPerMinuteMinor,
 			long investmentMinor,
 			long nextUpgradeCostMinor,
-			long paybackMinutes)
+			long paybackMinutes,
+			string nameKey = null)
 		{
 			Definition = definition ?? throw new ArgumentNullException(nameof(definition));
+			NameKey = nameKey ?? definition.NameKey;
+
 			if (currentLevel < 0 || currentLevel > definition.MaxLevel)
 			{
 				throw new ArgumentOutOfRangeException(nameof(currentLevel), currentLevel, "currentLevel is outside the business level range");
@@ -137,6 +140,8 @@ namespace CareerXP
 		}
 
 		public BusinessDefinition Definition { get; }
+
+		public string NameKey { get; }
 
 		public bool IsOwnedByPlayer { get; }
 

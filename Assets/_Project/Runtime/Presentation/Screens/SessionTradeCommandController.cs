@@ -17,6 +17,7 @@ namespace CareerXP.Presentation
 		private readonly IGameSessionPromotionCommandHandlerProvider _promotionHandlers;
 		private readonly IGameSessionPcEquipmentTradeCommandHandlerProvider _equipmentTradeHandlers;
 		private readonly IGameSessionSoftwarePurchaseCommandHandlerProvider _softwarePurchaseHandlers;
+		private readonly IGameSessionGoodsPurchaseCommandHandlerProvider _goodsPurchaseHandlers;
 		private readonly IGameSessionTournamentPlayCommandHandlerProvider _tournamentPlayHandlers;
 		private readonly IGameSessionHousingChangeCommandHandlerProvider _housingChangeHandlers;
 		private readonly IGameSessionHousingPurchaseCommandHandlerProvider _housingPurchaseHandlers;
@@ -29,6 +30,7 @@ namespace CareerXP.Presentation
 		private SessionShellView _view;
 		private bool _equipmentPurchaseBusy;
 		private bool _softwarePurchaseBusy;
+		private bool _goodsPurchaseBusy;
 		private bool _promotionCommandBusy;
 		private bool _tournamentCommandBusy;
 		private bool _propertyCommandBusy;
@@ -46,6 +48,7 @@ namespace CareerXP.Presentation
 			IGameSessionPromotionCommandHandlerProvider promotionHandlers,
 			IGameSessionPcEquipmentTradeCommandHandlerProvider equipmentTradeHandlers,
 			IGameSessionSoftwarePurchaseCommandHandlerProvider softwarePurchaseHandlers,
+			IGameSessionGoodsPurchaseCommandHandlerProvider goodsPurchaseHandlers,
 			IGameSessionTournamentPlayCommandHandlerProvider tournamentPlayHandlers,
 			IGameSessionHousingChangeCommandHandlerProvider housingChangeHandlers,
 			IGameSessionHousingPurchaseCommandHandlerProvider housingPurchaseHandlers,
@@ -66,6 +69,7 @@ namespace CareerXP.Presentation
 			_promotionHandlers = promotionHandlers ?? throw new ArgumentNullException(nameof(promotionHandlers));
 			_equipmentTradeHandlers = equipmentTradeHandlers ?? throw new ArgumentNullException(nameof(equipmentTradeHandlers));
 			_softwarePurchaseHandlers = softwarePurchaseHandlers ?? throw new ArgumentNullException(nameof(softwarePurchaseHandlers));
+			_goodsPurchaseHandlers = goodsPurchaseHandlers ?? throw new ArgumentNullException(nameof(goodsPurchaseHandlers));
 			_tournamentPlayHandlers = tournamentPlayHandlers ?? throw new ArgumentNullException(nameof(tournamentPlayHandlers));
 			_housingChangeHandlers = housingChangeHandlers ?? throw new ArgumentNullException(nameof(housingChangeHandlers));
 			_housingPurchaseHandlers = housingPurchaseHandlers ?? throw new ArgumentNullException(nameof(housingPurchaseHandlers));
@@ -88,6 +92,7 @@ namespace CareerXP.Presentation
 			_view.Commands.PromotionSubmitted += OnPromotionSubmitted;
 			_view.Commands.EquipmentPurchaseSubmitted += OnEquipmentPurchaseSubmitted;
 			_view.Commands.SoftwarePurchaseSubmitted += OnSoftwarePurchaseSubmitted;
+			_view.Commands.GoodsPurchaseSubmitted += OnGoodsPurchaseSubmitted;
 			_view.Commands.TournamentPlaySubmitted += OnTournamentPlaySubmitted;
 			_view.Commands.PropertyActionSubmitted += OnPropertyActionSubmitted;
 			_view.Commands.BusinessActionSubmitted += OnBusinessActionSubmitted;
@@ -105,6 +110,7 @@ namespace CareerXP.Presentation
 			_view.Commands.PromotionSubmitted -= OnPromotionSubmitted;
 			_view.Commands.EquipmentPurchaseSubmitted -= OnEquipmentPurchaseSubmitted;
 			_view.Commands.SoftwarePurchaseSubmitted -= OnSoftwarePurchaseSubmitted;
+			_view.Commands.GoodsPurchaseSubmitted -= OnGoodsPurchaseSubmitted;
 			_view.Commands.TournamentPlaySubmitted -= OnTournamentPlaySubmitted;
 			_view.Commands.PropertyActionSubmitted -= OnPropertyActionSubmitted;
 			_view.Commands.BusinessActionSubmitted -= OnBusinessActionSubmitted;
@@ -174,6 +180,35 @@ namespace CareerXP.Presentation
 				});
 		}
 
+		private void OnGoodsPurchaseSubmitted(ContentId goodsId)
+		{
+			if (_goodsPurchaseBusy)
+			{
+				return;
+			}
+
+			if (!_session.HasState || !_goodsPurchaseHandlers.TryGetHandler(out GoodsPurchaseCommandHandler handler))
+			{
+				return;
+			}
+
+			_goodsPurchaseBusy = true;
+			_view.Commands.SetGoodsPurchasesBusy(true);
+			_ = _runner.RunAsync(
+				async () =>
+				{
+					GoodsPurchaseCommand command = new GoodsPurchaseCommand(goodsId, Guid.NewGuid());
+					AutoSaveCommandResult result = await _autoSave.HandleAsync(_session, handler, command, CancellationToken.None);
+					_runner.ShowRoomResult(_view, result);
+				},
+				null,
+				() =>
+				{
+					_goodsPurchaseBusy = false;
+					_view.Commands.SetGoodsPurchasesBusy(false);
+				});
+		}
+
 		private void OnPromotionSubmitted(ContentId targetRankId)
 		{
 			if (_promotionCommandBusy)
@@ -193,10 +228,15 @@ namespace CareerXP.Presentation
 			_ = _runner.RunAsync(
 				async () =>
 				{
+					GameState promotedState = _session.State;
 					PromoteCareerCommand command = new PromoteCareerCommand(targetRankId, Guid.NewGuid());
 					AutoSaveCommandResult result = await _autoSave.HandleAsync(_session, handler, command, CancellationToken.None);
 					_view.RefreshProjection();
 					_view.Commands.ShowPromotionCommandResult(result.CommandResult);
+					if (result.CommandResult.Succeeded && !result.CommandResult.IsReplay && ReferenceEquals(_session.State, promotedState))
+					{
+						_view.ShowPromotionScene(targetRankId);
+					}
 					ShowPromotionSaveWarning(result);
 				},
 				_view.Commands.ShowPromotionCommandError,

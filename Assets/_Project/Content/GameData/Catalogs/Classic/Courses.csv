@@ -9,3 +9,8 @@ classic.course.algorithms,classic.course.algorithms.name,20000,480,300,classic.c
 classic.course.networks,classic.course.networks.name,9000,300,140,classic.course.basics,60
 classic.course.testing,classic.course.testing.name,6500,240,120,classic.course.basics,60
 classic.course.management,classic.course.management.name,25000,360,200,classic.course.basics,60
+classic.course.typing,classic.course.typing.name,1500,120,45,,60
+classic.course.math,classic.course.math.name,6000,300,150,classic.course.basics,60
+classic.course.english,classic.course.english.name,5000,240,110,classic.course.basics,60
+classic.course.crypto,classic.course.crypto.name,18000,420,250,classic.course.math,60
+classic.course.graphics,classic.course.graphics.name,12000,360,180,classic.course.math,60

@@ -104,7 +104,8 @@ namespace CareerXP.Tests
 					typeof(long),
 					typeof(long),
 					typeof(long),
-					typeof(long)
+					typeof(long),
+					typeof(string)
 				},
 				null);
 			Assert.IsNotNull(constructor, "BusinessOptionProjection constructor was not found");
@@ -125,7 +126,8 @@ namespace CareerXP.Tests
 				upkeepPerMinuteMinor,
 				investmentMinor,
 				nextUpgradeCostMinor,
-				paybackMinutes
+				paybackMinutes,
+				null
 			});
 		}
 

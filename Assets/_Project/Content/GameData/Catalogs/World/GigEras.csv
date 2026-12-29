@@ -50,3 +50,12 @@ world.gig.20_1980,classic.gig.20,games,1980,world.gig.20_1980.name
 world.gig.20_1995,classic.gig.20,games,1995,classic.gig.20.name
 world.gig.21_1970,classic.gig.21,hardware,1970,world.gig.21_1970.name
 world.gig.21_1995,classic.gig.21,software,1995,classic.gig.21.name
+world.gig.22_base,classic.gig.22,data,1970,classic.gig.22.name
+world.gig.23_base,classic.gig.23,software,1970,classic.gig.23.name
+world.gig.24_base,classic.gig.24,data,1970,classic.gig.24.name
+world.gig.25_base,classic.gig.25,data,1970,classic.gig.25.name
+world.gig.26_base,classic.gig.26,data,1970,classic.gig.26.name
+world.gig.27_base,classic.gig.27,games,1970,classic.gig.27.name
+world.gig.28_base,classic.gig.28,security,1970,classic.gig.28.name
+world.gig.29_base,classic.gig.29,data,1970,classic.gig.29.name
+world.gig.30_base,classic.gig.30,hardware,1970,classic.gig.30.name

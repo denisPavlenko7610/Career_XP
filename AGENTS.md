@@ -51,7 +51,7 @@ Localization: EN, UK, RU.
   a container, `new` a service or use a static `Instance` outside Bootstrap and tests. No service locator.
 - Few large assemblies per layer, not one asmdef per mechanic. No heavy singletons. No Domain layer, ECS, global event bus
   or network server without an ADR.
-- Stage D adds `World`, `Eras`, `Technology` and `Legacy` inside Gameplay and `Content/Eras/<era_id>` inside Content
+- `Gameplay/World` already holds the Classic living world (GDD section 21). Stage D extends it and adds `Eras`, `Technology` and `Legacy` inside Gameplay and `Content/Eras/<era_id>` inside Content
   (GDD section 12). It extends the existing tree and never replaces a layer.
 
 ## Simulation rules
@@ -92,7 +92,6 @@ Localization: EN, UK, RU.
 
 ## Testing
 
-- Do not run tests for now; wait until explicitly asked to resume running them.
 - Pure C# rules get EditMode tests. See [Assets/_Project/Tests/AGENTS.md](Assets/_Project/Tests/AGENTS.md).
 - During development, check compilation on the active Editor/target. Defer the full Android build
   check until the end of development; run it earlier only when a change directly affects the platform or an active blocker requires it.

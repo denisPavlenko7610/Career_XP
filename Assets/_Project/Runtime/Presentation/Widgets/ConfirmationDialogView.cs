@@ -23,6 +23,7 @@ namespace CareerXP.Presentation
 		private readonly VisualElement _comparison;
 		private readonly Button _confirmButton;
 		private readonly Button _cancelButton;
+		private readonly bool _singleAction;
 		private VisualElement _returnFocus;
 		private string _titleKey;
 		private string _messageKey;
@@ -42,13 +43,15 @@ namespace CareerXP.Presentation
 			string cancelButtonName,
 			bool destructiveConfirm = false,
 			string confirmLabelKey = null,
-			string cancelLabelKey = null
+			string cancelLabelKey = null,
+			bool singleAction = false
 		)
 		{
 			_host = host ?? throw new ArgumentNullException(nameof(host));
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
 			_confirmKey = confirmLabelKey ?? DefaultConfirmKey;
 			_cancelKey = cancelLabelKey ?? DefaultCancelKey;
+			_singleAction = singleAction;
 			_root = new VisualElement();
 			_root.name = rootName;
 			_root.AddToClassList(OverlayClassName);
@@ -78,7 +81,10 @@ namespace CareerXP.Presentation
 			_cancelButton.AddToClassList("button-secondary");
 			_cancelButton.AddToClassList("confirmation-dialog-button");
 			actions.Add(_confirmButton);
-			actions.Add(_cancelButton);
+			if (!_singleAction)
+			{
+				actions.Add(_cancelButton);
+			}
 			panel.Add(actions);
 			_root.Add(panel);
 			_root.style.display = DisplayStyle.None;
@@ -90,6 +96,8 @@ namespace CareerXP.Presentation
 			_localization.LocaleChanged += OnLocaleChanged;
 			RefreshLocalizedText();
 		}
+
+		public bool IsOpen => _isOpen;
 
 		public void Show(string titleKey, string messageKey, Action confirmed, Action cancelled, params object[] messageArguments)
 		{
@@ -109,7 +117,13 @@ namespace CareerXP.Presentation
 			_isOpen = true;
 			_root.style.display = DisplayStyle.Flex;
 			RefreshLocalizedText();
-			_cancelButton.Focus();
+			(_singleAction ? _confirmButton : _cancelButton).Focus();
+		}
+
+		public void SetItemPicture(string picture)
+		{
+			SetPicture("item");
+			_picture.AddToClassList("room-item--" + picture);
 		}
 
 		public void SetPicture(string theme)
@@ -292,7 +306,7 @@ namespace CareerXP.Presentation
 				? null
 				: _host.focusController.focusedElement;
 
-			if (focusedElement == _cancelButton)
+			if (_singleAction || focusedElement == _cancelButton)
 			{
 				_confirmButton.Focus();
 			}

@@ -21,7 +21,8 @@ namespace CareerXP
 			ContentCatalog<TournamentDefinition> tournaments,
 			ContentCatalog<TransportDefinition> transports,
 			ContentCatalog<BusinessDefinition> businesses,
-			CorporationRequirements corporationRequirements)
+			CorporationRequirements corporationRequirements,
+			ContentCatalog<GoodsDefinition> goods = null)
 		{
 			Actions = actions ?? throw new ArgumentNullException(nameof(actions));
 			Food = food ?? throw new ArgumentNullException(nameof(food));
@@ -39,6 +40,7 @@ namespace CareerXP
 			Transports = transports ?? throw new ArgumentNullException(nameof(transports));
 			Businesses = businesses ?? throw new ArgumentNullException(nameof(businesses));
 			CorporationRequirements = corporationRequirements ?? throw new ArgumentNullException(nameof(corporationRequirements));
+			Goods = goods ?? new ContentCatalog<GoodsDefinition>(Array.Empty<GoodsDefinition>());
 
 			StartingEducation = ValidateEducation(Education);
 			ValidateHousing(Housing);
@@ -95,6 +97,8 @@ namespace CareerXP
 		public ContentCatalog<BusinessDefinition> Businesses { get; }
 
 		public CorporationRequirements CorporationRequirements { get; }
+
+		public ContentCatalog<GoodsDefinition> Goods { get; }
 
 		public EducationDefinition StartingEducation { get; }
 

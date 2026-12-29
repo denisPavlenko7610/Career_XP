@@ -365,7 +365,7 @@ namespace CareerXP.Tests
 				Assert.IsTrue(afterPurchase.IsAvailable, software.Id.Value);
 			}
 
-			Assert.AreEqual(5, catalog.Software.Count);
+			Assert.AreEqual(8, catalog.Software.Count);
 		}
 
 		[Test]

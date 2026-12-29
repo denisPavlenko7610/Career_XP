@@ -6,6 +6,8 @@ namespace CareerXP.Presentation
 {
 	internal static class RoomText
 	{
+		private const long WholeDollarsFromMinor = 10000;
+
 		public static string GetReasonKey(RequirementFailure failure)
 		{
 			switch (failure)
@@ -59,7 +61,25 @@ namespace CareerXP.Presentation
 			numberFormat.CurrencyPositivePattern = 0;
 			numberFormat.CurrencyNegativePattern = 1;
 
+			if (Math.Abs(minorUnits) >= WholeDollarsFromMinor)
+			{
+				minorUnits -= minorUnits % 100;
+			}
+
 			return (minorUnits / 100m).ToString(minorUnits % 100 == 0 ? "C0" : "C2", numberFormat);
+		}
+
+		public static string FormatPrice(long minorUnits, CultureInfo culture)
+		{
+			long remainder = minorUnits % 100;
+			bool isRoundedUp = minorUnits >= WholeDollarsFromMinor && remainder > 0;
+
+			return FormatMoney(isRoundedUp ? minorUnits + 100 - remainder : minorUnits, culture);
+		}
+
+		public static string FormatPercent(int basisPoints, CultureInfo culture)
+		{
+			return (basisPoints / 100m).ToString("0.##", culture) + "%";
 		}
 
 		public static string FormatDemand(int demandBps, CultureInfo culture)

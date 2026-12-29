@@ -124,8 +124,8 @@ namespace CareerXP.Infrastructure.Persistence
 					data.businessIncome.closedPeriods,
 					data.businessIncome.elapsedMilliseconds,
 					data.businessIncome.grossUnits,
-					data.businessIncome.upkeepUnits));
-
+					data.businessIncome.upkeepUnits),
+				new GoodsSnapshot(ToContentIds(data.ownedGoodsIds)));
 
 			return SaveResult<GameSessionSaveData>.Success(sessionData);
 		}
@@ -158,6 +158,7 @@ namespace CareerXP.Infrastructure.Persistence
 					}
 					: null,
 				ownedSoftwareIds = ToSoftwareIdStrings(data.Software),
+				ownedGoodsIds = ToGoodsIdStrings(data.Goods),
 				ownedCourseIds = ToOwnedCourseIdStrings(data.Courses),
 				hasCourseProgress = data.Courses != null && data.Courses.HasStudyProgress,
 				courseProgress = ToCourseProgressData(data.Courses),
@@ -368,6 +369,18 @@ namespace CareerXP.Infrastructure.Persistence
 			for (int index = 0; index < software.OwnedSoftwareIds.Count; index++)
 			{
 				ids[index] = software.OwnedSoftwareIds[index].Value;
+			}
+
+			return ids;
+		}
+
+		private static string[] ToGoodsIdStrings(GoodsSnapshot goods)
+		{
+			string[] ids = new string[goods.OwnedGoodsIds.Count];
+
+			for (int index = 0; index < goods.OwnedGoodsIds.Count; index++)
+			{
+				ids[index] = goods.OwnedGoodsIds[index].Value;
 			}
 
 			return ids;

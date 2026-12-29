@@ -25,6 +25,7 @@ namespace CareerXP.Tests
 		private ActivityRunner _activities;
 		private VisualElement _root;
 		private ClassicCatalog _catalog;
+		private string _bestJobName;
 
 		[UnityTest]
 		public IEnumerator Room_ReplacesTabsOnlyWhileASessionExists()
@@ -120,7 +121,11 @@ namespace CareerXP.Tests
 			yield return OpenMain();
 			yield return StartSession(15000, 80, 85);
 
-			StringAssert.StartsWith("1970 · Day 1", _root.Q<Label>(RoomView.TimeName).text);
+			Assert.AreEqual("1970", _root.Q<Label>(RoomView.YearName).text);
+			Assert.AreEqual("1", _root.Q<Label>(RoomView.DayName).text);
+			Assert.AreEqual("08:00", _root.Q<Label>(RoomView.TimeName).text);
+			Assert.IsTrue(_shell.View.CurrentEra == "mainframe" && _root.Q<VisualElement>(RoomView.RootName).ClassListContains(RoomEra.ClassPrefix + "mainframe"));
+			Assert.IsTrue(_root.Q<VisualElement>(className: "shell-root").ClassListContains(RoomEra.ClassPrefix + "mainframe"));
 			Assert.AreEqual("Queues at the computing centre", _root.Q<Label>(RoomView.HeadlineName).text);
 
 			Submit(RoomView.NewsButtonName);
@@ -239,12 +244,12 @@ namespace CareerXP.Tests
 		}
 
 		[UnityTest]
-		public IEnumerator Room_PrimaryButtonPerformsTheRecommendedJob()
+		public IEnumerator Room_JobButtonInWorkPerformsTheBestJob()
 		{
 			yield return OpenMain();
 			yield return StartSession(15000, 80, 85);
 
-			Submit(RoomView.PrimaryButtonName);
+			SubmitBestJob();
 			yield return null;
 			yield return null;
 
@@ -259,7 +264,7 @@ namespace CareerXP.Tests
 			_activities.Speed = 1d;
 			long startingMinute = _session.State.Clock.TotalMinutes;
 
-			Submit(RoomView.PrimaryButtonName);
+			SubmitBestJob();
 			yield return null;
 			yield return null;
 
@@ -267,7 +272,7 @@ namespace CareerXP.Tests
 			Assert.IsTrue(_activities.IsRunning);
 			Assert.AreEqual(DisplayStyle.Flex, bar.resolvedStyle.display);
 			Assert.IsNotEmpty(_root.Q<Label>(ActivityProgressView.TitleName).text);
-			Assert.IsFalse(_root.Q<Button>(RoomView.PrimaryButtonName).enabledSelf);
+			Assert.IsFalse(_root.Q<Button>(_bestJobName).enabledSelf);
 			Assert.AreEqual(15000, _session.State.Character.Wallet.Balance.Cents);
 			Assert.AreEqual(startingMinute, _session.State.Clock.TotalMinutes);
 
@@ -296,7 +301,7 @@ namespace CareerXP.Tests
 			_activities.Speed = 1d;
 			long startingMinute = _session.State.Clock.TotalMinutes;
 
-			Submit(RoomView.PrimaryButtonName);
+			SubmitBestJob();
 			yield return null;
 			Assert.IsTrue(_activities.IsRunning);
 			string runningNameKey = _activities.NameKey;
@@ -319,7 +324,7 @@ namespace CareerXP.Tests
 			yield return StartSession(15000, 80, 85);
 			_activities.Speed = 1d;
 
-			Submit(RoomView.PrimaryButtonName);
+			SubmitBestJob();
 			yield return null;
 			Assert.IsTrue(_activities.IsRunning);
 
@@ -327,12 +332,13 @@ namespace CareerXP.Tests
 
 			Assert.IsFalse(_activities.IsRunning);
 			Assert.AreEqual(20000, _session.State.Character.Wallet.Balance.Cents);
-			Assert.IsTrue(_root.Q<Button>(RoomView.PrimaryButtonName).enabledSelf);
+			Submit(RoomDockView.WorkButtonName);
+			Assert.IsTrue(_root.Q<Button>(_bestJobName).enabledSelf);
 		}
 
 		[UnityTest]
 		[Timeout(300000)]
-		public IEnumerator Room_PrimaryButtonAloneReachesJunior()
+		public IEnumerator Room_RecommendedStepsReachJunior()
 		{
 			const int JuniorRank = 5;
 			const int MaximumPresses = 160;
@@ -347,17 +353,31 @@ namespace CareerXP.Tests
 			while (rank < JuniorRank && steps.Count < MaximumPresses)
 			{
 				Assert.IsTrue(_projectionQuery.TryGetProjection(out GameSessionProjection before));
-				string label = _root.Q<Button>(RoomView.PrimaryButtonName).text;
+				RoomOption step = RoomOptionBuilder.GetPromotion(before) ?? RoomOptionBuilder.GetRecommended(before);
+				Assert.IsNotNull(step, "The room must always offer a next step");
+				string label = step.Id.Value;
 
-				Submit(RoomView.PrimaryButtonName);
+				OpenOption(step);
+				string optionName = RoomSectionView.OptionName(step);
+				yield return WaitUntil(() => _root.Q<Button>(optionName).enabledSelf);
+
+				Submit(optionName);
 				GameSessionProjection after = before;
 				yield return WaitUntil(() =>
 					_projectionQuery.TryGetProjection(out after)
 					&& after.Revision > before.Revision
-					&& _root.Q<Button>(RoomView.PrimaryButtonName).enabledSelf);
+					&& !_activities.IsRunning);
 
-				Assert.Greater(after.Revision, before.Revision, "The main button did nothing: " + label);
+				Assert.Greater(after.Revision, before.Revision, "The option did nothing: " + label + ", activity running: " + _activities.IsRunning);
 				rank = after.CareerWork.CurrentRank.Rank;
+				if (step.Kind == RoomOptionKind.Promotion)
+				{
+					VisualElement promotionScene = _root.Q<VisualElement>(SessionShellView.PromotionSceneName);
+					yield return WaitUntil(() => promotionScene.style.display.value == DisplayStyle.Flex);
+					Assert.AreEqual(DisplayStyle.Flex, promotionScene.style.display.value);
+					Submit(SessionShellView.PromotionSceneContinueName);
+				}
+
 				steps.Add(string.Format(
 					"{0}. {1} | rank {2}, XP {3}, {4} cents, minute {5}, real {6:F1} s",
 					steps.Count + 1,
@@ -388,7 +408,7 @@ namespace CareerXP.Tests
 			Assert.IsFalse(_shell.View.TryNavigateBack(), "Back from the room leaves it to the menu");
 
 			Submit(RoomDockView.CityButtonName);
-			Submit(RoomSectionView.TabName(RoomOptionKind.Housing));
+			Submit(RoomSectionView.TabName(RoomOptionKind.Business));
 			Submit(RoomSectionView.MoreButtonName);
 			yield return null;
 			yield return null;
@@ -677,19 +697,110 @@ namespace CareerXP.Tests
 				Assert.IsFalse(program.IsAvailable, program.Id.Value);
 			}
 
-			Assert.IsNotNull(_root.Q<Button>(RoomSectionView.MoreButtonName));
+			Assert.IsNull(_root.Q<Button>(RoomSectionView.MoreButtonName));
+		}
 
-			Submit(RoomSectionView.MoreButtonName);
-			yield return null;
-			yield return null;
+		[UnityTest]
+		public IEnumerator Room_PurchasesUpdateTheSceneAndContinueRestoresIt()
+		{
+			string saveVariable = ApplicationInstaller.SaveDirectoryVariable;
+			string previousSaveDirectory = System.Environment.GetEnvironmentVariable(saveVariable);
+			string saveDirectory = Path.Combine(Path.GetTempPath(), "CareerXP.RoomLook." + System.Guid.NewGuid().ToString("N"));
+			System.Environment.SetEnvironmentVariable(saveVariable, saveDirectory);
 
-			Assert.IsFalse(_shell.View.IsRoomVisible);
-			Assert.AreEqual("classic.software", _shell.View.CurrentTabId);
+			try
+			{
+				yield return OpenMain();
+				yield return StartSession(500000, 80, 85);
+
+				RoomSceneView scene = FindScene();
+				VisualElement desk = scene.Q<VisualElement>(RoomSceneView.ObjectPrefix + "desk");
+				long minute = _session.State.Clock.TotalMinutes;
+				Assert.IsFalse(desk.ClassListContains("room-desk--1"));
+				Assert.IsFalse(scene.ClassListContains("room-look--purchased-rug"));
+				Assert.IsFalse(scene.ClassListContains("room-finish--warm"));
+
+				Assert.IsTrue(_projectionQuery.TryGetProjection(out GameSessionProjection projection));
+				RoomOption monitor = FindOption(RoomOptionBuilder.GetParts(projection), "classic.pc.monitor.2");
+				yield return SubmitAvailableRoomPurchase(monitor);
+				yield return WaitUntil(() => desk.ClassListContains("room-desk--1"));
+				Assert.IsTrue(desk.ClassListContains("room-desk--1"));
+
+				Assert.IsTrue(_projectionQuery.TryGetProjection(out projection));
+				RoomOption rug = FindOption(RoomOptionBuilder.GetGoods(projection), "classic.goods.rug");
+				yield return SubmitAvailableRoomPurchase(rug);
+				yield return WaitUntil(() => scene.ClassListContains("room-look--purchased-rug"));
+				Assert.IsTrue(scene.ClassListContains("room-look--purchased-rug"));
+
+				Assert.IsTrue(_projectionQuery.TryGetProjection(out projection));
+				RoomOption housing = FindOption(RoomOptionBuilder.GetHousing(projection), "classic.housing.03");
+				yield return SubmitAvailableRoomPurchase(housing);
+				yield return WaitUntil(() => scene.ClassListContains("room-finish--warm"));
+				Assert.IsTrue(scene.ClassListContains("room-finish--warm"));
+				Assert.AreEqual(minute, _session.State.Clock.TotalMinutes);
+
+				Assert.IsTrue(_projectionQuery.TryGetProjection(out projection));
+				RoomOption nextMonitor = FindOption(RoomOptionBuilder.GetParts(projection), "classic.pc.monitor.3");
+				OpenOption(nextMonitor);
+				string nextMonitorButton = RoomSectionView.OptionName(nextMonitor);
+				yield return WaitUntil(() => _root.Q<Button>(nextMonitorButton)?.enabledInHierarchy == true);
+				Assert.IsTrue(_root.Q<Button>(nextMonitorButton)?.enabledInHierarchy == true);
+
+				SessionLifetimeScope scope = Object.FindObjectsByType<SessionLifetimeScope>()[0];
+				GameSessionLifecycleService lifecycle = scope.Container.Resolve<GameSessionLifecycleService>();
+				yield return StartSession(0, 80, 85);
+				Assert.IsFalse(scene.ClassListContains("room-look--purchased-rug"));
+
+				System.Threading.Tasks.Task<SessionTransitionResult> continued = lifecycle.ContinueAsync();
+				yield return WaitUntil(() => continued.IsCompleted);
+				Assert.IsTrue(continued.IsCompleted, "Continue must load the saved session");
+				Assert.IsTrue(continued.GetAwaiter().GetResult().Succeeded);
+				yield return WaitUntil(() => scene.ClassListContains("room-finish--warm"));
+
+				Assert.IsTrue(desk.ClassListContains("room-desk--1"));
+				Assert.IsTrue(scene.ClassListContains("room-look--purchased-rug"));
+				Assert.IsTrue(scene.ClassListContains("room-finish--warm"));
+				Assert.AreEqual(minute, _session.State.Clock.TotalMinutes);
+			}
+			finally
+			{
+				System.Environment.SetEnvironmentVariable(saveVariable, previousSaveDirectory);
+				if (Directory.Exists(saveDirectory))
+				{
+					Directory.Delete(saveDirectory, true);
+				}
+			}
+		}
+
+		private IEnumerator SubmitAvailableRoomPurchase(RoomOption option)
+		{
+			OpenOption(option);
+			string name = RoomSectionView.OptionName(option);
+			yield return WaitUntil(() => _root.Q<Button>(name)?.enabledInHierarchy == true);
+			Assert.IsTrue(_root.Q<Button>(name)?.enabledInHierarchy == true, name);
+			Submit(name);
+		}
+
+		private static RoomOption FindOption(IReadOnlyList<RoomOption> options, string id)
+		{
+			foreach (RoomOption option in options)
+			{
+				if (option.Id.Value == id)
+				{
+					Assert.IsTrue(option.IsAvailable, id);
+
+					return option;
+				}
+			}
+
+			throw new AssertionException("Missing room option " + id);
 		}
 
 		private static IEnumerator WaitUntil(System.Func<bool> condition)
 		{
-			for (int frame = 0; frame < 120 && !condition(); frame++)
+			float deadline = Time.realtimeSinceStartup + 5f;
+
+			for (int frame = 0; !condition() && (frame < 120 || Time.realtimeSinceStartup < deadline); frame++)
 			{
 				yield return null;
 			}
@@ -779,6 +890,74 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void RoomScene_ReplacesOwnedFurnitureAndRewardsWhenLookChanges()
+		{
+			RoomSceneView scene = new RoomSceneView();
+			VisualElement desk = scene.Q<VisualElement>("room-object-desk");
+			VisualElement diploma = scene.Q<VisualElement>("room-object-diploma-second");
+			VisualElement trophy = scene.Q<VisualElement>(className: "room-trophy");
+
+			scene.SetLook(new RoomLook(2, 2, true, false, true, RoomFinish.Light), true);
+
+			Assert.IsTrue(desk.ClassListContains("room-desk--2"));
+			Assert.AreEqual(Visibility.Visible, diploma.style.visibility.value);
+			Assert.AreEqual(DisplayStyle.Flex, trophy.style.display.value);
+			Assert.IsTrue(scene.ClassListContains("room-finish--light"));
+			Assert.IsTrue(scene.ClassListContains("room-look--purchased-rug"));
+
+			scene.SetLook(default, false);
+
+			Assert.IsFalse(desk.ClassListContains("room-desk--2"));
+			Assert.AreEqual(Visibility.Hidden, diploma.style.visibility.value);
+			Assert.AreEqual(DisplayStyle.None, trophy.style.display.value);
+			Assert.IsFalse(scene.ClassListContains("room-finish--light"));
+			Assert.IsFalse(scene.ClassListContains("room-look--purchased-rug"));
+		}
+
+		[UnityTest]
+		public IEnumerator Room_SectionScenesFollowTheRoomPhaseAcrossMidnight()
+		{
+			yield return OpenMain();
+			yield return StartSession(10000, 80, 85);
+
+			RoomSceneView room = FindScene();
+			VisualElement shade = _root.Q<VisualElement>(RoomSectionView.SceneName)
+				.Q<VisualElement>(className: "room-section-shade");
+			string[] docks =
+			{
+				RoomDockView.WorkButtonName,
+				RoomDockView.StudyButtonName,
+				RoomDockView.PcButtonName,
+				RoomDockView.LifeButtonName,
+				RoomDockView.CityButtonName
+			};
+			int[] hours = { 16, 17, 20, 21, 24, 29, 30 };
+			string[] phases = { "day", "evening", "evening", "night", "night", "night", "day" };
+			float[] opacities = { 0f, 0.22f, 0.22f, 0.46f, 0.46f, 0.46f, 0f };
+			int hour = 8;
+
+			Submit(docks[0]);
+			for (int index = 0; index < hours.Length; index++)
+			{
+				_session.State.Clock.Advance((hours[index] - hour) * GameCalendar.MinutesPerHour);
+				_shell.View.RefreshProjection();
+				hour = hours[index];
+				yield return null;
+
+				Assert.AreEqual(phases[index], room.Phase);
+				Assert.AreEqual(opacities[index], shade.resolvedStyle.backgroundColor.a, 0.005f);
+				foreach (string dock in docks)
+				{
+					Submit(dock);
+					yield return null;
+
+					Assert.IsTrue(shade.ClassListContains("room-shade--" + room.Phase), dock);
+					Assert.AreEqual(opacities[index], shade.resolvedStyle.backgroundColor.a, 0.005f, dock);
+				}
+			}
+		}
+
+		[Test]
 		public void RoomScene_PicksTheSkyFromTheGameHour()
 		{
 			Assert.AreEqual("night", RoomSceneView.GetPhase(5));
@@ -803,7 +982,9 @@ namespace CareerXP.Tests
 
 			ClassicCatalogProvider catalogProvider = scope.Container.Resolve<ClassicCatalogProvider>();
 
-			for (int attempt = 0; attempt < 120 && !catalogProvider.IsLoaded; attempt++)
+			float deadline = Time.realtimeSinceStartup + 20f;
+
+			while (!catalogProvider.IsLoaded && Time.realtimeSinceStartup < deadline)
 			{
 				yield return null;
 			}
@@ -921,6 +1102,40 @@ namespace CareerXP.Tests
 			}
 
 			return texts;
+		}
+
+		private void SubmitBestJob()
+		{
+			Assert.IsTrue(_projectionQuery.TryGetProjection(out GameSessionProjection projection));
+			RoomOption job = RoomOptionBuilder.GetBestJob(projection);
+			Assert.IsNotNull(job);
+			_bestJobName = RoomSectionView.OptionName(job);
+			SubmitOption(job);
+		}
+
+		private void SubmitOption(RoomOption option)
+		{
+			OpenOption(option);
+			Submit(RoomSectionView.OptionName(option));
+		}
+
+		private void OpenOption(RoomOption option)
+		{
+			Dictionary<RoomSection, string> docks = new Dictionary<RoomSection, string>
+			{
+				{ RoomSection.Work, RoomDockView.WorkButtonName },
+				{ RoomSection.Study, RoomDockView.StudyButtonName },
+				{ RoomSection.Pc, RoomDockView.PcButtonName },
+				{ RoomSection.Life, RoomDockView.LifeButtonName },
+				{ RoomSection.City, RoomDockView.CityButtonName }
+			};
+			Submit(docks[RoomSectionMap.GetSection(option.Kind)]);
+			RoomOptionKind listKind = RoomSectionMap.GetListKind(option.Kind);
+
+			if (_root.Q<Button>(RoomSectionView.TabName(listKind)) != null)
+			{
+				Submit(RoomSectionView.TabName(listKind));
+			}
 		}
 
 		private void Submit(string buttonName)

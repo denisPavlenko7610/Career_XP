@@ -18,7 +18,7 @@ namespace CareerXP
 		{
 		}
 
-		internal GameSnapshot(GameStateSnapshot state, Guid sessionId, long revision)
+		internal GameSnapshot(GameStateSnapshot state, Guid sessionId, long revision, WorldMarket market = null)
 		{
 			SessionId = sessionId;
 			Revision = revision;
@@ -30,7 +30,7 @@ namespace CareerXP
 			SatietyRemainder = state.Character.SatietyRemainder;
 			Energy = state.Character.Energy;
 			PcRating = state.PcRating;
-			FinancialJournal = state.FinancialJournal;
+			FinancialJournal = ItemEraNameResolver.Resolve(market, state.FinancialJournal);
 			KarmaStatus = GetKarmaStatus(Karma);
 		}
 

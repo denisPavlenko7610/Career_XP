@@ -99,6 +99,7 @@ namespace CareerXP.Presentation
 			_housingList = CreateList(_root, HousingListName, "property-list");
 			_street = new ScrollView(ScrollViewMode.Horizontal);
 			_street.name = StreetName;
+			_street.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
 			_street.AddToClassList("property-street");
 			_root.Add(_street);
 			_transportTitle = CreateLabel(_root, "property-transport-title", "property-section-title");
@@ -203,7 +204,7 @@ namespace CareerXP.Presentation
 				string key = action.Type == PropertyPanelActionType.SellHousing
 					? "finance.property.confirm.sell_housing"
 					: "finance.property.confirm.purchase_housing";
-				RequestConfirmation(action, key, _localization.Get(option.Definition.NameKey));
+				RequestConfirmation(action, key, _localization.Get(option.NameKey));
 
 				return;
 			}
@@ -218,7 +219,7 @@ namespace CareerXP.Presentation
 				string key = action.Type == PropertyPanelActionType.SellTransport
 					? "finance.property.confirm.sell_transport"
 					: "finance.property.confirm.purchase_transport";
-				RequestConfirmation(action, key, _localization.Get(option.Definition.NameKey));
+				RequestConfirmation(action, key, _localization.Get(option.NameKey));
 
 				return;
 			}
@@ -345,8 +346,8 @@ namespace CareerXP.Presentation
 		{
 			HousingDefinition definition = option.Definition;
 			VisualElement card = CreateCard(_housingList, "property-housing-card-" + definition.Id.Value);
-			CreateLabel(card, "property-housing-name-" + definition.Id.Value, "property-item-title").text = _localization.Get(definition.NameKey);
-			CreateLabel(card, "property-housing-status-" + definition.Id.Value, "property-detail").text = GetHousingStatus(option);
+			SharedUiComponents.AddItemPicture(card, RoomOptionBuilder.GetPicture("housing", definition.Id));
+			CreateLabel(card, "property-housing-name-" + definition.Id.Value, "property-item-title").text = _localization.Get(option.NameKey);
 			CreateLabel(card, "property-housing-price-" + definition.Id.Value, "property-detail").text = GetHousingPrice(option, culture);
 			if (definition.OwnershipType == HousingOwnershipType.Purchase)
 			{
@@ -359,7 +360,10 @@ namespace CareerXP.Presentation
 				"finance.property.housing.effect",
 				FormatPercent(_projection.CurrentHousingEffectBps, culture),
 				FormatPercent(option.EffectBps, culture));
-			CreateLabel(card, "property-housing-cost-" + definition.Id.Value, "property-detail").text = GetHousingMonthlyCost(option, culture);
+
+			Label cost = CreateLabel(card, "property-housing-cost-" + definition.Id.Value, "property-detail");
+			cost.text = GetHousingMonthlyCost(option, culture);
+			SharedUiComponents.SetVisible(cost, definition.OwnershipType == HousingOwnershipType.Purchase);
 			CreateLabel(card, HousingForecastName(definition.Id), "property-detail").text = _localization.Get(
 				"finance.property.comparison.monthly",
 				FormatMoney(_projection.CurrentMonthlyExpensesMinor, culture),
@@ -372,7 +376,7 @@ namespace CareerXP.Presentation
 					card,
 					HousingSellName(definition.Id),
 					"property-action",
-					() => RequestConfirmation(new PropertyPanelAction(PropertyPanelActionType.SellHousing, definition.Id), "finance.property.confirm.sell_housing", _localization.Get(definition.NameKey)));
+					() => RequestConfirmation(new PropertyPanelAction(PropertyPanelActionType.SellHousing, definition.Id), "finance.property.confirm.sell_housing", _localization.Get(option.NameKey)));
 				sellButton.text = _localization.Get("finance.property.action.sell");
 			}
 
@@ -390,7 +394,7 @@ namespace CareerXP.Presentation
 			house.EnableInClassList("property-house--active", option.IsActive);
 			house.Add(new HouseView(_houses.Count));
 
-			Label title = new Label(_localization.Get(definition.NameKey));
+			Label title = new Label(_localization.Get(option.NameKey));
 			title.AddToClassList("property-house-name");
 			house.Add(title);
 
@@ -448,8 +452,8 @@ namespace CareerXP.Presentation
 		{
 			TransportDefinition definition = option.Definition;
 			VisualElement card = CreateCard(_transportList, "property-transport-card-" + definition.Id.Value);
-			CreateLabel(card, "property-transport-name-" + definition.Id.Value, "property-item-title").text = _localization.Get(definition.NameKey);
-			CreateLabel(card, "property-transport-status-" + definition.Id.Value, "property-detail").text = GetTransportStatus(option);
+			SharedUiComponents.AddItemPicture(card, RoomOptionBuilder.GetPicture("transport", definition.Id));
+			CreateLabel(card, "property-transport-name-" + definition.Id.Value, "property-item-title").text = _localization.Get(option.NameKey);
 			CreateLabel(card, "property-transport-price-" + definition.Id.Value, "property-detail").text = _localization.Get(
 				"finance.property.price.purchase",
 				FormatMoney(definition.PriceMinor, culture));
@@ -475,7 +479,7 @@ namespace CareerXP.Presentation
 					card,
 					TransportSellName(definition.Id),
 					"property-action",
-					() => RequestConfirmation(new PropertyPanelAction(PropertyPanelActionType.SellTransport, definition.Id), "finance.property.confirm.sell_transport", _localization.Get(definition.NameKey)));
+					() => RequestConfirmation(new PropertyPanelAction(PropertyPanelActionType.SellTransport, definition.Id), "finance.property.confirm.sell_transport", _localization.Get(option.NameKey)));
 				sellButton.text = _localization.Get("finance.property.action.sell");
 			}
 
@@ -547,7 +551,7 @@ namespace CareerXP.Presentation
 				() => RequestConfirmation(
 					new PropertyPanelAction(PropertyPanelActionType.PurchaseTransport, option.Definition.Id),
 					"finance.property.confirm.purchase_transport",
-					_localization.Get(option.Definition.NameKey)));
+					_localization.Get(option.NameKey)));
 			actionButton.text = buttonText;
 			actionButton.SetEnabled(isEnabled);
 		}
@@ -559,7 +563,7 @@ namespace CareerXP.Presentation
 				RequestConfirmation(
 					new PropertyPanelAction(PropertyPanelActionType.PurchaseHousing, option.Definition.Id),
 					"finance.property.confirm.purchase_housing",
-					_localization.Get(option.Definition.NameKey));
+					_localization.Get(option.NameKey));
 
 				return;
 			}
@@ -608,7 +612,7 @@ namespace CareerXP.Presentation
 					after += "\n" + GetRestText(option.EffectBps, culture);
 				}
 
-				_confirmationDialog.SetPicture("rest");
+				_confirmationDialog.SetItemPicture(RoomOptionBuilder.GetPicture("housing", option.Definition.Id));
 				ShowColumns(before, after);
 
 				return;
@@ -622,7 +626,7 @@ namespace CareerXP.Presentation
 				}
 
 				bool isSale = action.Type == PropertyPanelActionType.SellTransport;
-				_confirmationDialog.SetPicture("gig");
+				_confirmationDialog.SetItemPicture(RoomOptionBuilder.GetPicture("transport", option.Definition.Id));
 				ShowColumns(
 					GetExpensesText(_projection.CurrentMonthlyExpensesMinor, culture),
 					GetExpensesText(
@@ -669,21 +673,6 @@ namespace CareerXP.Presentation
 			_hasPendingAction = false;
 		}
 
-		private string GetHousingStatus(HousingOptionProjection option)
-		{
-			if (option.IsActive)
-			{
-				return _localization.Get("finance.property.status.active");
-			}
-
-			return _localization.Get(option.IsOwned ? "finance.property.status.owned" : "finance.property.status.available");
-		}
-
-		private string GetTransportStatus(TransportOptionProjection option)
-		{
-			return _localization.Get(option.IsActive ? "finance.property.status.active" : "finance.property.status.available");
-		}
-
 		private string GetHousingPrice(HousingOptionProjection option, CultureInfo culture)
 		{
 			HousingDefinition definition = option.Definition;
@@ -726,11 +715,7 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long cents, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return (cents / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(cents, culture);
 		}
 
 		private static string FormatPercent(int basisPoints, CultureInfo culture)

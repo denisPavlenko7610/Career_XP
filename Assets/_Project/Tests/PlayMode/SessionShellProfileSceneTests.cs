@@ -42,8 +42,8 @@ namespace CareerXP.Tests
 			Assert.AreEqual("IT XP: 0", root.Q<Label>(ProfilePanelView.XpName).text);
 			Assert.AreEqual("Karma: 0 — Citizen", root.Q<Label>(ProfilePanelView.KarmaName).text);
 			Assert.AreEqual("PC rating: 10", root.Q<Label>(ProfilePanelView.PcRatingName).text);
-			Assert.AreEqual("Balance: $150.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
-			Assert.AreEqual("Day 1, 08:00", root.Q<Label>(SessionShellView.TimeName).text);
+			Assert.AreEqual("Balance: $150", root.Q<Label>(ProfilePanelView.MoneyName).text);
+			Assert.AreEqual("1970 · Day 1, 08:00", root.Q<Label>(SessionShellView.TimeName).text);
 
 			Task<AutoSaveCommandResult> commandTask = autoSave.HandleAsync(
 				session,
@@ -58,11 +58,11 @@ namespace CareerXP.Tests
 			Assert.IsTrue(commandTask.Result.CommandResult.Succeeded);
 			Assert.AreEqual(SaveStatus.Succeeded, commandTask.Result.SaveStatus);
 			Assert.AreEqual(1, savePort.SaveCalls);
-			Assert.AreEqual("$155.00", root.Q<Label>(SessionShellView.MoneyName).text);
-			Assert.AreEqual("Day 1, 09:00", root.Q<Label>(SessionShellView.TimeName).text);
+			Assert.AreEqual("$155", root.Q<Label>(SessionShellView.MoneyName).text);
+			Assert.AreEqual("1970 · Day 1, 09:00", root.Q<Label>(SessionShellView.TimeName).text);
 			Assert.AreEqual("IT XP: 25", root.Q<Label>(ProfilePanelView.XpName).text);
 			Assert.AreEqual("PC rating: 10", root.Q<Label>(ProfilePanelView.PcRatingName).text);
-			Assert.AreEqual("Balance: $155.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
+			Assert.AreEqual("Balance: $155", root.Q<Label>(ProfilePanelView.MoneyName).text);
 			Assert.AreEqual(77f, root.Q<ProgressBar>(ProfilePanelView.SatietyBarName).value);
 			Assert.AreEqual(75f, root.Q<ProgressBar>(ProfilePanelView.EnergyBarName).value);
 			Assert.AreEqual("77/100", root.Q<Label>(ProfilePanelView.SatietyValueName).text);
@@ -99,13 +99,13 @@ namespace CareerXP.Tests
 			Assert.AreEqual(CommandStatus.InvalidDuration, commandTask.Result.CommandResult.Status);
 			Assert.AreEqual(0, savePort.SaveCalls);
 			Assert.AreEqual("IT XP: 0", root.Q<Label>(ProfilePanelView.XpName).text);
-			Assert.AreEqual("Balance: $150.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
+			Assert.AreEqual("Balance: $150", root.Q<Label>(ProfilePanelView.MoneyName).text);
 			Assert.AreEqual("Career status", root.Q<Label>(ProfilePanelView.CareerSectionHeadingName).text);
 			Assert.AreEqual("Money", root.Q<Label>(ProfilePanelView.MoneySectionHeadingName).text);
 			Assert.AreEqual("Needs", root.Q<Label>(ProfilePanelView.NeedsSectionHeadingName).text);
 			Assert.AreEqual(80f, root.Q<ProgressBar>(ProfilePanelView.SatietyBarName).value);
 			Assert.AreEqual(85f, root.Q<ProgressBar>(ProfilePanelView.EnergyBarName).value);
-			Assert.AreEqual("Day 1, 08:00", root.Q<Label>(SessionShellView.TimeName).text);
+			Assert.AreEqual("1970 · Day 1, 08:00", root.Q<Label>(SessionShellView.TimeName).text);
 		}
 
 		[UnityTest]
@@ -189,8 +189,8 @@ namespace CareerXP.Tests
 			Assert.AreEqual(1, savePort.SaveCalls);
 			Assert.AreEqual(25, state.PcRating);
 			Assert.AreEqual("PC rating: 25", root.Q<Label>(ProfilePanelView.PcRatingName).text);
-			Assert.AreEqual("Balance: $0.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
-			Assert.AreEqual("Day 1, 08:05", root.Q<Label>(SessionShellView.TimeName).text);
+			Assert.AreEqual("Balance: $0", root.Q<Label>(ProfilePanelView.MoneyName).text);
+			Assert.AreEqual("1970 · Day 1, 08:05", root.Q<Label>(SessionShellView.TimeName).text);
 			Assert.IsTrue(query.TryGetProjection(out GameSessionProjection after));
 			Assert.AreEqual(before.Revision + 1, after.Revision);
 			bool actionIsUnavailable = false;
@@ -402,7 +402,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Кар'єрний статус", root.Q<Label>(ProfilePanelView.CareerSectionHeadingName).text);
 			Assert.AreEqual("Гроші", root.Q<Label>(ProfilePanelView.MoneySectionHeadingName).text);
 			Assert.AreEqual("Потреби", root.Q<Label>(ProfilePanelView.NeedsSectionHeadingName).text);
-			Assert.AreEqual("День 1, 08:00", root.Q<Label>(SessionShellView.TimeName).text);
+			Assert.AreEqual("1970 · День 1, 08:00", root.Q<Label>(SessionShellView.TimeName).text);
 
 			yield return localization.SetLocaleAsync("ru");
 			yield return null;
@@ -415,7 +415,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Карьерный статус", root.Q<Label>(ProfilePanelView.CareerSectionHeadingName).text);
 			Assert.AreEqual("Деньги", root.Q<Label>(ProfilePanelView.MoneySectionHeadingName).text);
 			Assert.AreEqual("Потребности", root.Q<Label>(ProfilePanelView.NeedsSectionHeadingName).text);
-			Assert.AreEqual("День 1, 08:00", root.Q<Label>(SessionShellView.TimeName).text);
+			Assert.AreEqual("1970 · День 1, 08:00", root.Q<Label>(SessionShellView.TimeName).text);
 		}
 	}
 }

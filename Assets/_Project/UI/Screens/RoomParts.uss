@@ -1,0 +1,959 @@
+.room-item--part-cpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-1.png");
+}
+
+.room-item--part-cpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-2.png");
+}
+
+.room-item--part-cpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-3.png");
+}
+
+.room-item--part-cpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-4.png");
+}
+
+.room-item--part-cpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-5.png");
+}
+
+.room-item--part-gpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-1.png");
+}
+
+.room-item--part-gpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-2.png");
+}
+
+.room-item--part-gpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-3.png");
+}
+
+.room-item--part-gpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-4.png");
+}
+
+.room-item--part-gpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-5.png");
+}
+
+.room-item--part-ram-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-1.png");
+}
+
+.room-item--part-ram-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-2.png");
+}
+
+.room-item--part-ram-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-3.png");
+}
+
+.room-item--part-ram-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-4.png");
+}
+
+.room-item--part-ram-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-5.png");
+}
+
+.room-item--part-ssd-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-1.png");
+}
+
+.room-item--part-ssd-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-2.png");
+}
+
+.room-item--part-ssd-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-3.png");
+}
+
+.room-item--part-ssd-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-4.png");
+}
+
+.room-item--part-ssd-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-5.png");
+}
+
+.room-item--part-monitor-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-1.png");
+}
+
+.room-item--part-monitor-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-2.png");
+}
+
+.room-item--part-monitor-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-3.png");
+}
+
+.room-item--part-monitor-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-4.png");
+}
+
+.room-item--part-monitor-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-5.png");
+}
+
+.room-item--part-internet-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-1.png");
+}
+
+.room-item--part-internet-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-2.png");
+}
+
+.room-item--part-internet-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-3.png");
+}
+
+.room-item--part-internet-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-4.png");
+}
+
+.room-item--part-internet-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-5.png");
+}
+
+.room-era--mainframe .room-item--part-cpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-1-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-cpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-2-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-cpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-3-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-cpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-4-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-cpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-5-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-gpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-1-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-gpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-2-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-gpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-3-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-gpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-4-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-gpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-5-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ram-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-1-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ram-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-2-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ram-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-3-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ram-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-4-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ram-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-5-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ssd-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-1-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ssd-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-2-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ssd-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-3-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ssd-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-4-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-ssd-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-5-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-monitor-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-1-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-monitor-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-2-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-monitor-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-3-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-monitor-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-4-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-monitor-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-5-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-internet-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-1-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-internet-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-2-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-internet-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-3-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-internet-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-4-mainframe.png");
+}
+
+.room-era--mainframe .room-item--part-internet-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-5-mainframe.png");
+}
+
+.room-era--home_computer .room-item--part-cpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-1-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-cpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-2-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-cpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-3-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-cpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-4-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-cpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-5-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-gpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-1-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-gpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-2-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-gpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-3-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-gpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-4-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-gpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-5-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ram-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-1-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ram-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-2-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ram-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-3-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ram-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-4-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ram-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-5-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ssd-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-1-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ssd-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-2-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ssd-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-3-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ssd-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-4-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-ssd-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-5-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-monitor-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-1-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-monitor-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-2-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-monitor-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-3-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-monitor-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-4-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-monitor-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-5-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-internet-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-1-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-internet-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-2-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-internet-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-3-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-internet-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-4-home_computer.png");
+}
+
+.room-era--home_computer .room-item--part-internet-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-5-home_computer.png");
+}
+
+.room-era--early_internet .room-item--part-cpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-1-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-cpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-2-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-cpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-3-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-cpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-4-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-cpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-5-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-gpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-1-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-gpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-2-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-gpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-3-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-gpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-4-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-gpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-5-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ram-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-1-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ram-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-2-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ram-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-3-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ram-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-4-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ram-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-5-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ssd-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-1-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ssd-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-2-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ssd-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-3-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ssd-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-4-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-ssd-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-5-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-monitor-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-1-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-monitor-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-2-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-monitor-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-3-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-monitor-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-4-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-monitor-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-5-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-internet-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-1-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-internet-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-2-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-internet-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-3-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-internet-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-4-early_internet.png");
+}
+
+.room-era--early_internet .room-item--part-internet-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-5-early_internet.png");
+}
+
+.room-era--web_era .room-item--part-cpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-1-web_era.png");
+}
+
+.room-era--web_era .room-item--part-cpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-2-web_era.png");
+}
+
+.room-era--web_era .room-item--part-cpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-3-web_era.png");
+}
+
+.room-era--web_era .room-item--part-cpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-4-web_era.png");
+}
+
+.room-era--web_era .room-item--part-cpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-5-web_era.png");
+}
+
+.room-era--web_era .room-item--part-gpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-1-web_era.png");
+}
+
+.room-era--web_era .room-item--part-gpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-2-web_era.png");
+}
+
+.room-era--web_era .room-item--part-gpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-3-web_era.png");
+}
+
+.room-era--web_era .room-item--part-gpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-4-web_era.png");
+}
+
+.room-era--web_era .room-item--part-gpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-5-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ram-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-1-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ram-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-2-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ram-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-3-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ram-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-4-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ram-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-5-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ssd-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-1-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ssd-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-2-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ssd-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-3-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ssd-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-4-web_era.png");
+}
+
+.room-era--web_era .room-item--part-ssd-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-5-web_era.png");
+}
+
+.room-era--web_era .room-item--part-monitor-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-1-web_era.png");
+}
+
+.room-era--web_era .room-item--part-monitor-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-2-web_era.png");
+}
+
+.room-era--web_era .room-item--part-monitor-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-3-web_era.png");
+}
+
+.room-era--web_era .room-item--part-monitor-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-4-web_era.png");
+}
+
+.room-era--web_era .room-item--part-monitor-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-5-web_era.png");
+}
+
+.room-era--web_era .room-item--part-internet-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-1-web_era.png");
+}
+
+.room-era--web_era .room-item--part-internet-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-2-web_era.png");
+}
+
+.room-era--web_era .room-item--part-internet-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-3-web_era.png");
+}
+
+.room-era--web_era .room-item--part-internet-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-4-web_era.png");
+}
+
+.room-era--web_era .room-item--part-internet-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-5-web_era.png");
+}
+
+.room-era--mobile_cloud .room-item--part-cpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-1-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-cpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-2-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-cpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-3-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-cpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-4-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-cpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-5-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-gpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-1-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-gpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-2-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-gpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-3-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-gpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-4-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-gpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-5-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ram-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-1-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ram-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-2-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ram-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-3-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ram-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-4-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ram-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-5-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ssd-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-1-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ssd-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-2-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ssd-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-3-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ssd-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-4-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ssd-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-5-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-monitor-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-1-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-monitor-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-2-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-monitor-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-3-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-monitor-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-4-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-monitor-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-5-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-internet-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-1-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-internet-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-2-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-internet-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-3-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-internet-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-4-mobile_cloud.png");
+}
+
+.room-era--mobile_cloud .room-item--part-internet-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-5-mobile_cloud.png");
+}
+
+.room-era--near_future .room-item--part-cpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-1-near_future.png");
+}
+
+.room-era--near_future .room-item--part-cpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-2-near_future.png");
+}
+
+.room-era--near_future .room-item--part-cpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-3-near_future.png");
+}
+
+.room-era--near_future .room-item--part-cpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-4-near_future.png");
+}
+
+.room-era--near_future .room-item--part-cpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-5-near_future.png");
+}
+
+.room-era--near_future .room-item--part-gpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-1-near_future.png");
+}
+
+.room-era--near_future .room-item--part-gpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-2-near_future.png");
+}
+
+.room-era--near_future .room-item--part-gpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-3-near_future.png");
+}
+
+.room-era--near_future .room-item--part-gpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-4-near_future.png");
+}
+
+.room-era--near_future .room-item--part-gpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-5-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ram-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-1-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ram-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-2-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ram-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-3-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ram-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-4-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ram-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-5-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ssd-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-1-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ssd-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-2-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ssd-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-3-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ssd-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-4-near_future.png");
+}
+
+.room-era--near_future .room-item--part-ssd-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-5-near_future.png");
+}
+
+.room-era--near_future .room-item--part-monitor-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-1-near_future.png");
+}
+
+.room-era--near_future .room-item--part-monitor-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-2-near_future.png");
+}
+
+.room-era--near_future .room-item--part-monitor-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-3-near_future.png");
+}
+
+.room-era--near_future .room-item--part-monitor-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-4-near_future.png");
+}
+
+.room-era--near_future .room-item--part-monitor-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-5-near_future.png");
+}
+
+.room-era--near_future .room-item--part-internet-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-1-near_future.png");
+}
+
+.room-era--near_future .room-item--part-internet-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-2-near_future.png");
+}
+
+.room-era--near_future .room-item--part-internet-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-3-near_future.png");
+}
+
+.room-era--near_future .room-item--part-internet-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-4-near_future.png");
+}
+
+.room-era--near_future .room-item--part-internet-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-5-near_future.png");
+}
+
+.room-era--far_future .room-item--part-cpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-1-far_future.png");
+}
+
+.room-era--far_future .room-item--part-cpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-2-far_future.png");
+}
+
+.room-era--far_future .room-item--part-cpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-3-far_future.png");
+}
+
+.room-era--far_future .room-item--part-cpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-4-far_future.png");
+}
+
+.room-era--far_future .room-item--part-cpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-cpu-5-far_future.png");
+}
+
+.room-era--far_future .room-item--part-gpu-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-1-far_future.png");
+}
+
+.room-era--far_future .room-item--part-gpu-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-2-far_future.png");
+}
+
+.room-era--far_future .room-item--part-gpu-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-3-far_future.png");
+}
+
+.room-era--far_future .room-item--part-gpu-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-4-far_future.png");
+}
+
+.room-era--far_future .room-item--part-gpu-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-gpu-5-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ram-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-1-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ram-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-2-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ram-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-3-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ram-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-4-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ram-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ram-5-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ssd-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-1-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ssd-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-2-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ssd-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-3-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ssd-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-4-far_future.png");
+}
+
+.room-era--far_future .room-item--part-ssd-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-ssd-5-far_future.png");
+}
+
+.room-era--far_future .room-item--part-monitor-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-1-far_future.png");
+}
+
+.room-era--far_future .room-item--part-monitor-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-2-far_future.png");
+}
+
+.room-era--far_future .room-item--part-monitor-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-3-far_future.png");
+}
+
+.room-era--far_future .room-item--part-monitor-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-4-far_future.png");
+}
+
+.room-era--far_future .room-item--part-monitor-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-monitor-5-far_future.png");
+}
+
+.room-era--far_future .room-item--part-internet-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-1-far_future.png");
+}
+
+.room-era--far_future .room-item--part-internet-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-2-far_future.png");
+}
+
+.room-era--far_future .room-item--part-internet-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-3-far_future.png");
+}
+
+.room-era--far_future .room-item--part-internet-4 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-4-far_future.png");
+}
+
+.room-era--far_future .room-item--part-internet-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Parts/item-part-internet-5-far_future.png");
+}

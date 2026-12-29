@@ -143,7 +143,7 @@ namespace CareerXP.Presentation
 			_result = result;
 			CultureInfo culture = GetCulture(_localization.CurrentLocale);
 			_title.text = localizedName;
-			_time.text = _localization.Get("action.card.time", result.DurationMinutes.ToString("N0", culture));
+			_time.text = _localization.Get("action.card.time", RoomText.FormatDuration(_localization, result.DurationMinutes));
 			_cost.text = _localization.Get("action.card.cost", FormatMoney(result.CostMinor, culture));
 			_reward.text = _localization.Get("action.card.reward", FormatMoney(result.RewardMinor, culture));
 			_xp.text = _localization.Get("action.card.xp", FormatSigned(result.RewardXp, culture));
@@ -296,11 +296,7 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long minorUnits, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return ((decimal)minorUnits / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(minorUnits, culture);
 		}
 
 		private static string FormatSigned(int value, CultureInfo culture)

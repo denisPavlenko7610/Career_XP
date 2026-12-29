@@ -158,12 +158,11 @@
 }
 
 .shell-root .shell-header {
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 }
 
 .shell-root .shell-header .shell-chip--money {
-	max-width: 100%;
-	white-space: normal;
+	white-space: nowrap;
 }
 
 .rewarded-offers {

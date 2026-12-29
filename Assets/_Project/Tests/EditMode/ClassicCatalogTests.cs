@@ -291,13 +291,15 @@ namespace CareerXP.Tests
 			ClassicCatalog catalog = loader.Load();
 
 			Assert.AreEqual(24, catalog.Actions.Count);
-			Assert.AreEqual(8, catalog.Food.Count);
-			Assert.AreEqual(6, catalog.Rest.Count);
+			Assert.AreEqual(14, catalog.Food.Count);
+			Assert.AreEqual(12, catalog.Rest.Count);
 			Assert.AreEqual(10, catalog.Ranks.Count);
-			Assert.AreEqual(21, catalog.Gigs.Count);
+			Assert.AreEqual(30, catalog.Gigs.Count);
 			Assert.AreEqual(30, catalog.Equipment.Count);
 			Assert.AreEqual(5, catalog.Presets.Count);
-			Assert.AreEqual(10, catalog.Courses.Count);
+			Assert.AreEqual(15, catalog.Courses.Count);
+			Assert.AreEqual(8, catalog.Software.Count);
+			Assert.AreEqual(48, catalog.Goods.Count);
 			Assert.AreEqual(30, catalog.QuizQuestions.Count);
 			Assert.AreEqual(3, catalog.Tournaments.Count);
 		}
@@ -335,7 +337,7 @@ namespace CareerXP.Tests
 			int[] expectedSatietyGains = { 35, 18, 30, 25, 40, 42, 65, 90 };
 			long minimumPriceMinor = long.MaxValue;
 
-			Assert.AreEqual(8, catalog.Food.Count);
+			Assert.AreEqual(14, catalog.Food.Count);
 
 			for (int index = 0; index < foodIds.Length; index++)
 			{
@@ -368,7 +370,7 @@ namespace CareerXP.Tests
 			int[] expectedDurations = { 120, 480, 60, 60, 120, 60 };
 			int[] expectedEnergyGains = { 25, 85, 12, 15, 35, 10 };
 
-			Assert.AreEqual(6, catalog.Rest.Count);
+			Assert.AreEqual(12, catalog.Rest.Count);
 
 			for (int index = 0; index < restIds.Length; index++)
 			{
@@ -944,9 +946,9 @@ namespace CareerXP.Tests
 				index++;
 			}
 
-			Assert.AreEqual(22, index);
-			Assert.AreEqual(21, ids.Count);
-			Assert.AreEqual(21, catalog.Gigs.Count);
+			Assert.AreEqual(31, index);
+			Assert.AreEqual(30, ids.Count);
+			Assert.AreEqual(30, catalog.Gigs.Count);
 
 			string[] lateGigIds = { "classic.gig.15", "classic.gig.16", "classic.gig.17", "classic.gig.18", "classic.gig.19", "classic.gig.20", "classic.gig.21" };
 

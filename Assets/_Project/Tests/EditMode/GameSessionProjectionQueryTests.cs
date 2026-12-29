@@ -206,7 +206,8 @@ namespace CareerXP.Tests
 					typeof(int),
 					typeof(long),
 					typeof(long),
-					typeof(long)
+					typeof(long),
+					typeof(string)
 				},
 				null);
 			Assert.IsNotNull(constructor, "HousingOptionProjection constructor was not found");
@@ -222,7 +223,8 @@ namespace CareerXP.Tests
 				effectBps,
 				monthlyCostMinor,
 				projectedMonthlyExpensesMinor,
-				projectedMonthlyExpensesAfterSaleMinor
+				projectedMonthlyExpensesAfterSaleMinor,
+				null
 			});
 		}
 

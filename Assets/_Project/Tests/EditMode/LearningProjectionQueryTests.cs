@@ -297,7 +297,7 @@ namespace CareerXP.Tests
 			LearningProjection projection = query.GetProjection();
 
 			Assert.AreEqual(4, projection.EducationLevels.Count);
-			Assert.AreEqual(10, projection.Courses.Count);
+			Assert.AreEqual(15, projection.Courses.Count);
 			Assert.AreEqual(1, projection.EducationLevels[0].Level);
 			Assert.IsTrue(projection.EducationLevels[0].IsStarting);
 			Assert.AreEqual(4, projection.EducationLevels[3].Level);
@@ -388,7 +388,7 @@ namespace CareerXP.Tests
 				Assert.IsTrue(hasProjection);
 				Assert.IsNotNull(projection.Learning);
 				Assert.AreEqual(4, projection.Learning.EducationLevels.Count);
-				Assert.AreEqual(10, projection.Learning.Courses.Count);
+				Assert.AreEqual(15, projection.Learning.Courses.Count);
 			}
 		}
 	}

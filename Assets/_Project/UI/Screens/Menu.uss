@@ -248,7 +248,3 @@
 .shell-root--tablet #session-menu-main > .session-menu-action {
 	max-width: 440px;
 }
-
-.shell-root--tablet .session-menu-rank-name {
-	display: flex;
-}

@@ -50,8 +50,8 @@ namespace CareerXP.Tests
 			session.ReplaceState(new GameSessionState(state, 17, 1));
 			VisualElement root = FindShell().GetComponent<UIDocument>().rootVisualElement;
 
-			Assert.AreEqual("$150.00", root.Q<Label>(SessionShellView.MoneyName).text);
-			Assert.AreEqual("Balance: $150.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
+			Assert.AreEqual("$150", root.Q<Label>(SessionShellView.MoneyName).text);
+			Assert.AreEqual("Balance: $150", root.Q<Label>(ProfilePanelView.MoneyName).text);
 			Assert.AreEqual("IT XP: 0", root.Q<Label>(ProfilePanelView.XpName).text);
 
 			FakeSessionSavePort savePort = new FakeSessionSavePort();
@@ -75,8 +75,8 @@ namespace CareerXP.Tests
 			Assert.AreEqual(session.Revision, projection.Revision);
 			Assert.AreEqual(16200, projection.Snapshot.MoneyMinor);
 			Assert.AreEqual(10, projection.Snapshot.Xp);
-			Assert.AreEqual("$162.00", root.Q<Label>(SessionShellView.MoneyName).text);
-			Assert.AreEqual("Balance: $162.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
+			Assert.AreEqual("$162", root.Q<Label>(SessionShellView.MoneyName).text);
+			Assert.AreEqual("Balance: $162", root.Q<Label>(ProfilePanelView.MoneyName).text);
 			Assert.AreEqual("IT XP: 10", root.Q<Label>(ProfilePanelView.XpName).text);
 
 			Notification success = null;
@@ -90,7 +90,7 @@ namespace CareerXP.Tests
 			}
 
 			Assert.IsNotNull(success);
-			Assert.AreEqual("Money: +$12.00; XP: +10", success.Message);
+			Assert.AreEqual("Money: +$12; XP: +10", success.Message);
 
 			GameState refusedState = CreateProfileState(80, 0);
 			session.ReplaceState(new GameSessionState(refusedState, 17, 1));
@@ -112,8 +112,8 @@ namespace CareerXP.Tests
 			Assert.AreEqual(0, refusedState.Character.Xp);
 			Assert.IsTrue(new GameSessionProjectionQueryService(session, actions).TryGetProjection(out projection));
 			Assert.AreEqual(session.Revision, projection.Revision);
-			Assert.AreEqual("$150.00", root.Q<Label>(SessionShellView.MoneyName).text);
-			Assert.AreEqual("Balance: $150.00", root.Q<Label>(ProfilePanelView.MoneyName).text);
+			Assert.AreEqual("$150", root.Q<Label>(SessionShellView.MoneyName).text);
+			Assert.AreEqual("Balance: $150", root.Q<Label>(ProfilePanelView.MoneyName).text);
 			Assert.AreEqual("IT XP: 0", root.Q<Label>(ProfilePanelView.XpName).text);
 			Assert.AreEqual(1, success.Count);
 
@@ -222,7 +222,7 @@ namespace CareerXP.Tests
 
 				Assert.IsNotNull(success);
 				Assert.AreEqual(NotificationKind.Success, success.Kind);
-				Assert.AreEqual("Money: +$12.00; XP: +10", success.Message);
+				Assert.AreEqual("Money: +$12; XP: +10", success.Message);
 				Assert.AreEqual(2, success.Count);
 				VisualElement notificationRoot = FindShell()
 					.GetComponent<UIDocument>()

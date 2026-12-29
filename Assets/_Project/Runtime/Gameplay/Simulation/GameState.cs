@@ -75,6 +75,8 @@ namespace CareerXP
 
 		public BusinessIncomeState BusinessIncome { get; } = new BusinessIncomeState();
 
+		public GoodsState Goods { get; } = new GoodsState();
+
 		public PcEquipmentState Equipment
 		{
 			get { return _equipment; }

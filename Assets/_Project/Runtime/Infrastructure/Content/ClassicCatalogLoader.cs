@@ -15,13 +15,14 @@ namespace CareerXP.Infrastructure.Content
 		public const string GigsPath = "Catalogs/Classic/Gigs.csv";
 		public const string EquipmentPath = "Catalogs/Classic/Equipment.csv";
 		public const string SoftwarePath = "Catalogs/Classic/Software.csv";
+		public const string GoodsPath = "Catalogs/Classic/Goods.csv";
 		public const string EducationPath = "Catalogs/Classic/Education.csv";
 		public const string CoursesPath = "Catalogs/Classic/Courses.csv";
 		public const string QuizQuestionsPath = "Catalogs/Classic/QuizQuestions.csv";
 		public const string TournamentsPath = "Catalogs/Classic/Tournaments.csv";
 		public const string PresetsPath = DefinitionJson.PcPresetsPath;
 
-		public static readonly string[] Paths = { ActionsPath, FoodPath, RestPath, HousingPath, TransportPath, RanksPath, GigsPath, EquipmentPath, SoftwarePath, EducationPath, CoursesPath, QuizQuestionsPath, TournamentsPath, BusinessesPath, PresetsPath, StartingConfigLoader.BalancePath };
+		public static readonly string[] Paths = { ActionsPath, FoodPath, RestPath, HousingPath, TransportPath, RanksPath, GigsPath, EquipmentPath, SoftwarePath, GoodsPath, EducationPath, CoursesPath, QuizQuestionsPath, TournamentsPath, BusinessesPath, PresetsPath, StartingConfigLoader.BalancePath };
 
 		private readonly Func<string, string> _readText;
 
@@ -161,6 +162,13 @@ namespace CareerXP.Infrastructure.Content
 				row.GetString("nameKey"),
 				SoftwareCategoryValue(row.GetString("category")),
 				row.GetLong("priceMinor")));
+			ContentCatalog<GoodsDefinition> goods = Build(GoodsPath, row => new GoodsDefinition(
+				Id(row, "id"),
+				row.GetString("nameKey"),
+				GoodsCategoryValue(row.GetString("category")),
+				row.GetLong("priceMinor"),
+				row.GetInt("comfort"),
+				row.GetInt("fromYear")));
 			ContentCatalog<EducationDefinition> education = Build(EducationPath, row => new EducationDefinition(
 				Id(row, "id"),
 				row.GetString("nameKey"),
@@ -202,7 +210,7 @@ namespace CareerXP.Infrastructure.Content
 
 			try
 			{
-				return new ClassicCatalog(actions, food, rest, housing, ranks, gigs, equipment, presets, software, education, courses, quizQuestions, tournaments, transports, businesses, corporationRequirements);
+				return new ClassicCatalog(actions, food, rest, housing, ranks, gigs, equipment, presets, software, education, courses, quizQuestions, tournaments, transports, businesses, corporationRequirements, goods);
 			}
 			catch (ArgumentException exception)
 			{
@@ -324,6 +332,20 @@ namespace CareerXP.Infrastructure.Content
 			}
 		}
 
+		private static GoodsCategory GoodsCategoryValue(string value)
+		{
+			switch (value)
+			{
+				case "comfort": return GoodsCategory.Comfort;
+				case "kitchen": return GoodsCategory.Kitchen;
+				case "hobby": return GoodsCategory.Hobby;
+				case "tech": return GoodsCategory.Tech;
+				case "nature": return GoodsCategory.Nature;
+				case "collection": return GoodsCategory.Collection;
+				default: throw new ArgumentException("Unknown goods category '" + value + "'", nameof(value));
+			}
+		}
+
 		private static SoftwareCategory SoftwareCategoryValue(string value)
 		{
 			switch (value)
@@ -333,6 +355,9 @@ namespace CareerXP.Infrastructure.Content
 				case "testing": return SoftwareCategory.Testing;
 				case "graphics": return SoftwareCategory.Graphics;
 				case "server": return SoftwareCategory.Server;
+				case "database": return SoftwareCategory.Database;
+				case "security": return SoftwareCategory.Security;
+				case "office": return SoftwareCategory.Office;
 				default: throw new ArgumentException("Unknown software category '" + value + "'", nameof(value));
 			}
 		}

@@ -118,12 +118,12 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Open required course", courseSolution.text);
 
 			VisualElement gigs = root.Q<VisualElement>(CareerWorkPanelView.GigListName);
-			Assert.AreEqual(21, gigs.childCount);
-			Assert.AreEqual("Required software: Code editor", root.Q<Label>(CareerWorkPanelView.GigCardPrefix + "classic.gig.07-software").text);
+			Assert.AreEqual(24, gigs.childCount);
+			Assert.AreEqual("Required software: Line editor", root.Q<Label>(CareerWorkPanelView.GigCardPrefix + "classic.gig.07-software").text);
 			string firstGigName = CareerWorkPanelView.GigCardPrefix + "classic.gig.01";
-			Assert.AreEqual("Reward: $12.00", root.Q<Label>(firstGigName + "-reward").text);
+			Assert.AreEqual("Reward: $13.20", root.Q<Label>(firstGigName + "-reward").text);
 			Assert.AreEqual("XP: 10", root.Q<Label>(firstGigName + "-xp").text);
-			Assert.AreEqual("Time: 60 min", root.Q<Label>(firstGigName + "-duration").text);
+			Assert.AreEqual("Time: 1 h", root.Q<Label>(firstGigName + "-duration").text);
 			Assert.AreEqual("Energy: 8", root.Q<Label>(firstGigName + "-energy").text);
 			Assert.AreEqual("Required rank: Beginner", root.Q<Label>(firstGigName + "-rank").text);
 			Assert.AreEqual("Minimum PC rating: 10", root.Q<Label>(firstGigName + "-pc").text);
@@ -152,7 +152,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(localization.Get("career.work.orders.empty"), root.Q<Label>("career-work-orders-empty").text);
 			search.value = string.Empty;
 			yield return null;
-			Assert.AreEqual(21, gigs.childCount);
+			Assert.AreEqual(24, gigs.childCount);
 			string lockedGigName = CareerWorkPanelView.GigCardPrefix + "classic.gig.04";
 			Assert.AreEqual("Rank: Beginner / Self-taught", root.Q<Label>(lockedGigName + "-rank-progress").text);
 			Button rankSolution = root.Q<Button>(lockedGigName + "-solution");
@@ -296,7 +296,7 @@ namespace CareerXP.Tests
 			Submit(filter);
 			yield return null;
 
-			Assert.AreEqual(3, gigs.childCount);
+			Assert.AreEqual(6, gigs.childCount);
 			Assert.IsNotNull(root.Q<VisualElement>(CareerWorkPanelView.GigCardPrefix + "classic.gig.01"));
 			Assert.IsNull(root.Q<VisualElement>(CareerWorkPanelView.GigCardPrefix + "classic.gig.04"));
 			Assert.AreEqual("Show all orders", filter.text);
@@ -306,7 +306,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(localization.Get("career.work.orders.empty"), root.Q<Label>("career-work-orders-empty").text);
 			search.value = string.Empty;
 			yield return null;
-			Assert.AreEqual(3, gigs.childCount);
+			Assert.AreEqual(6, gigs.childCount);
 			catalogProjection = new CareerWorkProjectionQueryService(
 				state,
 				catalogProvider.Catalog.Ranks,
@@ -318,7 +318,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(startingRank, state.Career.CurrentRankId);
 			Submit(filter);
 			yield return null;
-			Assert.AreEqual(21, gigs.childCount);
+			Assert.AreEqual(24, gigs.childCount);
 
 			yield return localization.SetLocaleAsync("uk");
 			yield return null;
@@ -361,8 +361,8 @@ namespace CareerXP.Tests
 				"classic.action.work_2",
 				"classic.action.work_4"
 			};
-			string[] expectedTimes = { "Time: 60 min", "Time: 120 min", "Time: 240 min" };
-			string[] expectedRewards = { "Reward: $8.00", "Reward: $16.00", "Reward: $32.00" };
+			string[] expectedTimes = { "Time: 1 h", "Time: 2 h", "Time: 4 h" };
+			string[] expectedRewards = { "Reward: $8", "Reward: $16", "Reward: $32" };
 			string[] expectedXp = { "XP: +10", "XP: +20", "XP: +40" };
 			string[] expectedEnergy = { "Energy: \u22128", "Energy: \u221216", "Energy: \u221232" };
 
@@ -397,7 +397,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(startingMinute + 120, state.Clock.TotalMinutes);
 			Assert.AreEqual(startingEnergy - 16, state.Character.Energy);
 			Assert.AreEqual(startingSatiety - 6, state.Character.Satiety);
-			Assert.AreEqual("$166.00", root.Q<Label>(SessionShellView.MoneyName).text);
+			Assert.AreEqual("$166", root.Q<Label>(SessionShellView.MoneyName).text);
 		}
 
 		[UnityTest]
@@ -446,6 +446,25 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Promoted to Self-taught", root.Q<Label>("career-work-promotion-feedback").text);
 			Assert.AreEqual(startingMoney, state.Character.MoneyMinor);
 			Assert.AreEqual(startingXp, state.Character.Xp);
+			Assert.AreEqual(startingMinute, state.Clock.TotalMinutes);
+
+			VisualElement scene = root.Q<VisualElement>(SessionShellView.PromotionSceneName);
+			Assert.AreEqual(DisplayStyle.Flex, scene.style.display.value);
+			Assert.AreEqual("Self-taught", scene.Q<Label>(SessionShellView.PromotionSceneTitleName).text);
+			StringAssert.Contains("Hourly pay:", scene.Q<Label>("promotion-scene-details").text);
+			Assert.AreEqual(1, scene.Query<Button>().ToList().Count);
+
+			Submit(scene.Q<Button>(SessionShellView.PromotionSceneContinueName));
+			yield return null;
+
+			Assert.AreEqual(DisplayStyle.None, scene.style.display.value);
+			Assert.AreEqual(startingMinute, state.Clock.TotalMinutes);
+
+			shell.View.RefreshProjection();
+			session.ReplaceState(new GameSessionState(state, 17, 1));
+			yield return null;
+
+			Assert.AreEqual(DisplayStyle.None, scene.style.display.value);
 			Assert.AreEqual(startingMinute, state.Clock.TotalMinutes);
 		}
 
@@ -499,6 +518,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("classic.rank.01", state.Career.CurrentRankId.Value);
 			Assert.AreEqual("Current rank: Beginner", root.Q<Label>(CareerWorkPanelView.CurrentRankName).text);
 			StringAssert.StartsWith("Promotion refused:", root.Q<Label>("career-work-promotion-feedback").text);
+			Assert.AreEqual(DisplayStyle.None, root.Q<VisualElement>(SessionShellView.PromotionSceneName).style.display.value);
 			Assert.IsFalse(promotionButton.enabledSelf, "The stale button must be disabled after refusal refreshes the projection");
 			Assert.AreEqual(startingMoney, state.Character.MoneyMinor);
 			Assert.AreEqual(startingXp, state.Character.Xp);
@@ -692,7 +712,7 @@ namespace CareerXP.Tests
 			Button solution = root.Q<Button>(gigName + "-solution");
 
 			Assert.IsNotNull(softwareProgress);
-			Assert.AreEqual("Software: not owned / Code editor", softwareProgress.text);
+			Assert.AreEqual("Software: not owned / Line editor", softwareProgress.text);
 			Assert.IsNotEmpty(root.Q<Label>(gigName + "-status").text);
 			Assert.IsNotNull(solution);
 			Assert.AreEqual("Browse programs", solution.text);

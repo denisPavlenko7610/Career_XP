@@ -53,6 +53,7 @@ namespace CareerXP.Presentation
 			}
 
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
+			_locale = localization.CurrentLocale;
 			_root = new VisualElement();
 			_root.name = RootName;
 			_root.AddToClassList("life-recovery-panel");
@@ -286,7 +287,7 @@ namespace CareerXP.Presentation
 			card.Add(cost);
 
 			Label time = CreateLabel(TimeName(option.Id), "text-body");
-			time.text = _localization.Get("life.recovery.time", option.DurationMinutes.ToString("N0", culture));
+			time.text = _localization.Get("life.recovery.time", RoomText.FormatDuration(_localization, option.DurationMinutes));
 			card.Add(time);
 
 			Label satiety = CreateLabel(SatietyName(option.Id), "text-body");
@@ -361,11 +362,7 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long minorUnits, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return ((decimal)minorUnits / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(minorUnits, culture);
 		}
 
 		private static CultureInfo GetCulture(string locale)

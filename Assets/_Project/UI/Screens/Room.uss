@@ -203,9 +203,96 @@
 	background-color: rgb(255, 236, 200);
 }
 
+.room-spinner {
+	background-size: contain;
+}
+
+.room-machine-light {
+	border-radius: 2px;
+}
+
+.room-shade--day {
+	background-color: rgba(0, 0, 0, 0);
+}
+
+.room-shade--evening {
+	background-color: rgba(96, 40, 70, 0.22);
+}
+
+.room-shade--night {
+	background-color: rgba(14, 14, 52, 0.46);
+}
+
+.room-era--modern .room-shade {
+	background-color: rgba(0, 0, 0, 0);
+}
+
+.room-wall,
+.room-floor {
+	background-size: cover;
+	background-position-x: center;
+	background-position-y: bottom;
+}
+
+.room-era--modern .room-wall,
+.room-era--modern .room-floor {
+	background-size: 100% 100%;
+}
+
 .room-rug {
 	background-color: var(--room-rug);
 	border-radius: 50%;
+}
+
+.room-finish--warm .room-wall {
+	-unity-background-image-tint-color: rgb(239, 211, 185);
+}
+
+.room-finish--warm .room-floor {
+	-unity-background-image-tint-color: rgb(244, 207, 171);
+}
+
+.room-finish--light .room-wall,
+.room-finish--light .room-floor {
+	background-color: rgba(255, 238, 211, 0.16);
+	-unity-background-image-tint-color: rgb(255, 247, 230);
+}
+
+.room-look--purchased-rug .room-rug {
+	background-color: rgb(159, 91, 75);
+}
+
+.room-scene .room-decor.room-decor--poster,
+.room-scene .room-decor.room-decor--neon {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-code.svg");
+	background-repeat: no-repeat;
+	background-size: 55% 55%;
+	background-position-x: center;
+	background-position-y: center;
+}
+
+.room-scene .room-decor.room-decor--poster {
+	-unity-background-image-tint-color: rgb(196, 160, 118);
+}
+
+.room-scene .room-decor.room-decor--neon {
+	-unity-background-image-tint-color: rgb(124, 213, 243);
+}
+
+.room-diploma {
+	background-color: rgb(226, 202, 153);
+	border-width: 2px;
+	border-color: rgb(110, 74, 50);
+	background-size: 65% 65%;
+	background-position-x: center;
+	background-position-y: center;
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-study.svg");
+	-unity-background-image-tint-color: rgb(97, 66, 62);
+}
+
+.room-trophy {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-trophy.svg");
+	-unity-background-image-tint-color: rgb(255, 199, 102);
 }
 
 .room Button {
@@ -279,11 +366,11 @@
 
 .room-top {
 	position: absolute;
-	left: 14px;
-	right: 14px;
-	top: 12px;
+	left: 12px;
+	right: 12px;
+	top: 10px;
 	flex-direction: row;
-	align-items: center;
+	align-items: flex-start;
 }
 
 .room-top-spacer {
@@ -291,39 +378,82 @@
 }
 
 .room-wallet {
-	padding: 6px 16px;
-	border-radius: 18px;
-	background-color: var(--room-panel);
+	align-self: flex-start;
+	flex-shrink: 1;
+	min-height: 40px;
+	margin-left: 8px;
+	padding: 4px 12px;
+	justify-content: center;
+	border-width: 2px;
+	border-color: var(--note-ink);
+	border-radius: var(--thing-radius);
+	background-color: var(--note);
+	rotate: -1.5deg;
 }
 
 .room .room-money {
 	font-size: 20px;
-	color: var(--room-accent);
+	-unity-text-align: middle-center;
+	color: var(--note-ink);
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
 .room .room-income {
-	font-size: 14px;
-	color: var(--room-accent);
+	font-size: 12px;
+	-unity-text-align: middle-center;
+	color: var(--note-ink);
 }
 
 .room .room-time {
-	font-size: 14px;
-	color: var(--color-text-secondary);
+	padding: 0 4px 3px 4px;
+	font-size: 13px;
+	-unity-text-align: middle-center;
+	color: var(--paper-muted);
 }
 
 .room .room-need,
 .room .room-menu {
 	width: 48px;
 	height: 58px;
-	margin-left: 6px;
-	padding: 4px;
+	margin-left: 5px;
+	padding: 3px;
 	align-items: center;
 	justify-content: center;
 	border-width: 2px;
-	border-color: transparent;
-	border-radius: 18px;
-	background-color: var(--room-panel);
+	border-color: var(--paper-border);
+	border-radius: 24px;
+	background-color: var(--paper);
+}
+
+.room-top .room-icon {
+	-unity-background-image-tint-color: var(--paper-ink);
+}
+
+.room-calendar {
+	flex-shrink: 0;
+	width: 62px;
+	border-width: 1px;
+	border-color: var(--paper-border);
+	border-radius: var(--thing-radius);
+	overflow: hidden;
+	background-color: var(--paper);
+}
+
+.room .room-year {
+	padding: 1px 0;
+	font-size: 13px;
+	-unity-text-align: middle-center;
+	color: var(--paper-strip-ink);
+	background-color: var(--paper-strip);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.room .room-day {
+	margin: -4px 0 -6px 0;
+	font-size: 24px;
+	-unity-text-align: middle-center;
+	color: var(--paper-ink);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
 .room .room-need:hover,
@@ -338,6 +468,16 @@
 	height: 34px;
 	align-items: center;
 	justify-content: center;
+	--need-ring-track: var(--ring-track);
+	--need-ring-low: var(--ring-low);
+}
+
+.need-ring--food {
+	--need-ring-color: var(--ring-food);
+}
+
+.need-ring--energy {
+	--need-ring-color: var(--ring-energy);
 }
 
 .need-ring > .room-icon {
@@ -346,35 +486,10 @@
 }
 
 .room .room-need-value {
+	color: var(--paper-ink);
 	font-size: 13px;
 	-unity-text-align: middle-center;
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
-}
-
-.room .room-cta {
-	min-height: 56px;
-	min-width: 240px;
-	padding: 6px 18px;
-	flex-shrink: 0;
-	font-size: 19px;
-	border-width: 2px;
-	border-color: transparent;
-	border-radius: 18px;
-	color: var(--color-on-accent);
-	background-color: var(--room-accent);
-}
-
-.room .room-cta:hover {
-	background-color: var(--color-accent-hover);
-}
-
-.room .room-cta:focus {
-	border-color: var(--color-text-primary);
-}
-
-.room .room-cta:disabled {
-	color: var(--color-text-secondary);
-	background-color: var(--room-track);
 }
 
 .room-option-picture {
@@ -383,6 +498,15 @@
 	width: 56px;
 	height: 56px;
 	margin-right: 10px;
+}
+
+.room .unity-scroller--vertical .unity-base-slider__dragger {
+	background-color: var(--room-track);
+}
+
+.room-option--promotion {
+	border-width: 2px;
+	border-color: var(--room-accent);
 }
 
 .room-option--locked > .room-option-picture {
@@ -689,22 +813,19 @@
 
 .room-dock {
 	position: absolute;
-	bottom: 12px;
-	height: 72px;
+	bottom: 0;
+	height: 84px;
 	flex-direction: row;
-	padding: 4px;
-	border-width: 4px;
-	border-color: var(--room-panel);
-	border-radius: 26px;
-	background-color: var(--room-raised);
-	left: 10px;
-	right: 10px;
+	padding: 6px 6px 8px 6px;
+	background-color: var(--dock);
+	left: 0;
+	right: 0;
 }
 
 .room .room-dock-button {
 	flex-grow: 1;
-	flex-basis: 0;
-	min-width: 0;
+	flex-basis: auto;
+	min-width: 48px;
 	padding: 4px 0;
 	align-items: center;
 	justify-content: center;
@@ -720,35 +841,31 @@
 }
 
 .room-dock-button > .room-icon {
-	width: 22px;
-	height: 22px;
-	margin-bottom: 2px;
-	-unity-background-image-tint-color: var(--color-text-secondary);
+	width: 30px;
+	height: 30px;
+	margin-bottom: 1px;
+	-unity-background-image-tint-color: rgb(255, 255, 255);
 }
 
 .room .room-dock-label {
 	font-size: 12px;
 	white-space: nowrap;
 	-unity-text-align: middle-center;
-	color: var(--color-text-secondary);
+	color: var(--dock-ink);
 }
 
 .room .room-dock-button--selected,
 .room .room-dock-button--selected:hover {
-	background-color: var(--room-accent);
+	background-color: var(--dock-selected);
 }
 
 .room .room-dock-button--selected:focus {
-	border-color: var(--color-text-primary);
-	background-color: var(--room-accent);
-}
-
-.room-dock-button--selected > .room-icon {
-	-unity-background-image-tint-color: var(--color-on-accent);
+	border-color: var(--room-accent);
+	background-color: var(--dock-selected);
 }
 
 .room .room-dock-button--selected > .room-dock-label {
-	color: var(--color-on-accent);
+	color: var(--dock-selected-ink);
 }
 
 .room-dock-badge {
@@ -766,95 +883,108 @@
 
 .room-bottom {
 	position: absolute;
-	bottom: 94px;
-	padding: 10px;
-	border-radius: 26px;
-	background-color: var(--room-panel);
-	left: 14px;
-	right: 14px;
+	bottom: 84px;
+	padding: 10px 12px 12px 12px;
+	border-top-width: 6px;
+	border-top-color: var(--table-edge);
+	background-color: var(--table-top);
+	left: 0;
+	right: 0;
+}
+
+.room-papers {
+	flex-direction: row;
+	align-items: stretch;
+	margin-bottom: 10px;
 }
 
 .room .room-goal {
-	flex-direction: row;
-	justify-content: space-between;
-	padding: 2px 8px 4px 8px;
-	border-radius: 12px;
-	background-color: transparent;
+	flex-grow: 2;
+	flex-basis: 0;
+	min-width: 0;
+	min-height: 76px;
+	margin: 0 0 0 12px;
+	padding: 6px 10px;
+	align-items: stretch;
+	justify-content: center;
+	border-width: 2px;
+	border-color: transparent;
+	border-bottom-right-radius: 14px;
+	background-color: var(--sticker);
+	rotate: 1.5deg;
 }
 
 .room .room-goal:hover,
 .room .room-goal:focus {
-	background-color: var(--room-raised);
+	border-color: var(--sticker-ink);
 }
 
 .room .room-goal-title {
-	flex-shrink: 1;
-	font-size: 16px;
+	font-size: 15px;
 	white-space: normal;
+	-unity-text-align: middle-left;
+	color: var(--sticker-ink);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
 .room .room-goal-value {
-	flex-shrink: 0;
-	margin-left: 8px;
-	font-size: 16px;
-	color: var(--room-accent);
+	margin-top: 2px;
+	font-size: 14px;
+	-unity-text-align: middle-left;
+	color: var(--sticker-ink);
 }
 
 .room-goal-steps {
 	flex-direction: row;
-	margin: 4px -3px 8px -3px;
+	padding: 4px;
+	border-width: 1px;
+	border-color: var(--paper-border);
+	border-radius: var(--thing-radius);
+	background-color: var(--card);
 }
 
 .room .room-goal-step {
 	flex-grow: 1;
 	flex-basis: 0;
 	min-width: 0;
-	min-height: 48px;
-	margin: 0 3px;
-	padding: 4px 8px 6px 8px;
+	min-height: 54px;
+	padding: 3px 7px 5px 7px;
 	align-items: stretch;
 	border-width: 2px;
 	border-color: transparent;
-	border-radius: 13px;
-	background-color: var(--room-raised);
+	border-radius: var(--thing-radius);
+	background-color: transparent;
 }
 
 .room .room-goal-step:hover,
 .room .room-goal-step:focus {
-	border-color: var(--room-accent);
+	border-color: var(--card-ink);
 }
 
 .room .room-goal-step-title {
 	font-size: 12px;
 	-unity-text-align: middle-left;
-	color: var(--color-text-secondary);
+	color: var(--card-muted);
 }
 
 .room .room-goal-step-value {
-	margin-bottom: 4px;
+	margin-bottom: 3px;
 	font-size: 14px;
 	-unity-text-align: middle-left;
+	color: var(--card-ink);
 }
 
-.room .room-goal-step--done .room-goal-step-value {
-	color: var(--color-positive);
-}
-
-.room-goal-track {
-	height: 5px;
-	border-radius: 3px;
-	overflow: hidden;
-	background-color: var(--room-track);
+.goal-meter {
+	height: 10px;
+	--goal-meter-shape: var(--meter-shape);
+	--goal-meter-on: var(--meter-on);
+	--goal-meter-off: var(--meter-off);
 }
 
 .room-goal-fill {
 	height: 100%;
 	border-radius: 3px;
 	background-color: var(--room-accent);
-}
-
-.room-goal-step--done .room-goal-fill {
-	background-color: var(--color-positive);
 }
 
 .room-section {
@@ -876,14 +1006,15 @@
 	background-position-x: center;
 	background-position-y: bottom;
 	left: 0;
-	height: 38%;
+	height: 33%;
 }
 
 .room-section-scene--work {
 	background-image: url("project://database/Assets/_Project/Art/Room/scene-study.png");
 }
 
-.room-section-scene--course {
+.room-section-scene--course,
+.room-section-scene--tournament {
 	background-image: url("project://database/Assets/_Project/Art/Room/scene-college.png");
 }
 
@@ -899,7 +1030,8 @@
 	background-image: url("project://database/Assets/_Project/Art/Room/scene-food.png");
 }
 
-.room-section-scene--rest {
+.room-section-scene--rest,
+.room-section-scene--goods {
 	background-image: url("project://database/Assets/_Project/Art/Room/scene-rest.png");
 }
 
@@ -925,7 +1057,7 @@
 	background-color: var(--room-panel);
 	left: 0;
 	right: 0;
-	top: 32%;
+	top: 27%;
 	bottom: 0;
 	padding: 14px 14px 88px 14px;
 	border-bottom-left-radius: 0;
@@ -953,11 +1085,13 @@
 
 .room .room-tab {
 	flex-grow: 1;
-	flex-basis: auto;
-	min-height: 44px;
+	flex-basis: 0;
+	flex-shrink: 1;
+	margin: 0;
+	min-height: 48px;
 	padding: 2px;
 	font-size: 14px;
-	white-space: nowrap;
+	white-space: normal;
 	border-width: 2px;
 	border-color: transparent;
 	border-radius: 14px;
@@ -994,11 +1128,11 @@
 .room .room-option-action {
 	flex-shrink: 0;
 	min-width: 90px;
-	max-width: 130px;
+	max-width: 142px;
 	min-height: 48px;
 	margin-left: 8px;
-	padding: 2px 10px;
-	font-size: 16px;
+	padding: 2px 8px;
+	font-size: 15px;
 	border-width: 2px;
 	border-color: transparent;
 	border-radius: 16px;
@@ -1035,7 +1169,7 @@
 .room .room-more {
 	min-height: 48px;
 	flex-shrink: 0;
-	margin: 4px 0 0 0;
+	margin: 8px 4px 0 4px;
 	font-size: 15px;
 	border-width: 2px;
 	border-color: transparent;
@@ -1052,13 +1186,25 @@
 	bottom: 94px;
 }
 
-.shell-root--tablet .room-dock,
-.shell-root--tablet .room-bottom,
 .shell-root--tablet > .activity-progress {
 	left: 50%;
 	right: auto;
 	width: 560px;
 	translate: -50% 0;
+}
+
+.shell-root--tablet .room-dock {
+	padding-left: 80px;
+	padding-right: 80px;
+}
+
+.shell-root--tablet .room-bottom {
+	align-items: center;
+}
+
+.shell-root--tablet .room-bottom > * {
+	width: 100%;
+	max-width: 600px;
 }
 
 .shell-root--tablet .room-sheet {
@@ -1071,39 +1217,53 @@
 }
 
 .room .room-headline {
-	flex-direction: row;
-	align-items: center;
-	min-height: 48px;
-	margin: 0 0 8px 0;
-	padding: 4px 12px;
+	flex-grow: 3;
+	flex-basis: 0;
+	min-width: 0;
+	min-height: 76px;
+	padding: 5px 10px 6px 10px;
+	align-items: stretch;
+	justify-content: flex-start;
 	border-width: 2px;
-	border-color: transparent;
-	border-radius: 16px;
-	background-color: var(--room-night);
+	border-color: var(--paper-border);
+	border-radius: var(--thing-radius);
+	background-color: var(--paper);
+	rotate: -1deg;
 }
 
 .room .room-headline:hover,
 .room .room-headline:focus {
-	border-color: var(--room-accent);
+	border-color: var(--paper-strip);
+}
+
+.room .room-headline-title {
+	margin-bottom: 3px;
+	padding: 1px 6px;
+	font-size: 12px;
+	-unity-text-align: middle-center;
+	color: var(--paper-strip-ink);
+	background-color: var(--paper-strip);
 }
 
 .room .room-headline-text {
 	flex-grow: 1;
-	flex-shrink: 1;
-	flex-basis: 0;
-	margin-left: 10px;
 	font-size: 15px;
 	white-space: normal;
 	-unity-text-align: middle-left;
+	color: var(--paper-ink);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
 .room-headline-badge {
-	flex-shrink: 0;
-	width: 12px;
-	height: 12px;
-	margin-left: 8px;
-	border-radius: 6px;
-	background-color: var(--room-accent);
+	position: absolute;
+	top: -5px;
+	right: -5px;
+	width: 14px;
+	height: 14px;
+	border-width: 2px;
+	border-color: var(--paper);
+	border-radius: 7px;
+	background-color: var(--paper-strip);
 }
 
 .room-news {

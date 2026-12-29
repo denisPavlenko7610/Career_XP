@@ -19,8 +19,8 @@ namespace CareerXP.Bootstrap
 
 		public override async Awaitable StartAsync(CancellationToken cancellationToken = default)
 		{
-			await _provider.LoadAsync();
 			await _worldProvider.LoadAsync();
+			await _provider.LoadAsync();
 		}
 	}
 }

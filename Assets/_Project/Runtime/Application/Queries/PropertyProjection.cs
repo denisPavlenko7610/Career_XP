@@ -66,9 +66,11 @@ namespace CareerXP
 			int effectBps,
 			long monthlyCostMinor,
 			long projectedMonthlyExpensesMinor,
-			long projectedMonthlyExpensesAfterSaleMinor)
+			long projectedMonthlyExpensesAfterSaleMinor,
+			string nameKey = null)
 		{
 			Definition = definition ?? throw new ArgumentNullException(nameof(definition));
+			NameKey = nameKey ?? definition.NameKey;
 			IsOwned = isOwned;
 			IsActive = isActive;
 			CanActivate = canActivate;
@@ -81,6 +83,8 @@ namespace CareerXP
 		}
 
 		public HousingDefinition Definition { get; }
+
+		public string NameKey { get; }
 
 		public bool IsOwned { get; }
 
@@ -109,9 +113,11 @@ namespace CareerXP
 			bool canPurchase,
 			bool canSell,
 			long projectedMonthlyExpensesMinor,
-			long projectedMonthlyExpensesAfterSaleMinor)
+			long projectedMonthlyExpensesAfterSaleMinor,
+			string nameKey = null)
 		{
 			Definition = definition ?? throw new ArgumentNullException(nameof(definition));
+			NameKey = nameKey ?? definition.NameKey;
 			IsActive = isActive;
 			CanPurchase = canPurchase;
 			CanSell = canSell;
@@ -120,6 +126,8 @@ namespace CareerXP
 		}
 
 		public TransportDefinition Definition { get; }
+
+		public string NameKey { get; }
 
 		public bool IsActive { get; }
 

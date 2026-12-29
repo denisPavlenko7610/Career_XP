@@ -60,6 +60,7 @@ namespace CareerXP.Infrastructure.Content
 				data.ProcessedOperationIds));
 			state.AdRewards.Restore(data.AdRewards);
 			state.BusinessIncome.Restore(data.BusinessIncome);
+			state.Goods.Restore(data.Goods, _catalogProvider.Catalog.Goods);
 
 			if (equipmentSnapshot != null && state.PcRating != data.PcRating)
 			{

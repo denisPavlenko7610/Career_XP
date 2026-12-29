@@ -14,18 +14,23 @@ namespace CareerXP.Presentation
 
 		private readonly ILocalizationService _localization;
 		private readonly Action<RoomGoalStepKind> _stepSelected;
+		private readonly VisualElement _header;
 		private readonly Label _title;
 		private readonly Label _value;
 		private readonly VisualElement _steps;
 
-		public RoomGoalView(ILocalizationService localization, Action headerSelected, Action<RoomGoalStepKind> stepSelected)
+		public RoomGoalView(
+			ILocalizationService localization,
+			VisualElement headerParent,
+			Action headerSelected,
+			Action<RoomGoalStepKind> stepSelected)
 		{
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
 			_stepSelected = stepSelected ?? throw new ArgumentNullException(nameof(stepSelected));
 			AddToClassList("room-goal-panel");
-			Button header = RoomElements.CreateButton(this, HeaderName, "room-goal", headerSelected);
-			_title = RoomElements.CreateLabel(header, "room-goal-title", "room-goal-title");
-			_value = RoomElements.CreateLabel(header, ValueName, "room-goal-value");
+			_header = RoomElements.CreateButton(headerParent, HeaderName, "room-goal", headerSelected);
+			_title = RoomElements.CreateLabel(_header, "room-goal-title", "room-goal-title");
+			_value = RoomElements.CreateLabel(_header, ValueName, "room-goal-value");
 			_steps = RoomElements.CreateElement(this, "room-goal-steps");
 		}
 
@@ -39,7 +44,8 @@ namespace CareerXP.Presentation
 			CareerWorkProjection career = projection.CareerWork;
 			CareerRankProjection next = career?.NextRank;
 			_steps.Clear();
-			_steps.style.display = next == null ? DisplayStyle.None : DisplayStyle.Flex;
+			style.display = next == null ? DisplayStyle.None : DisplayStyle.Flex;
+			_header.EnableInClassList("room-goal--ready", next != null && next.IsAvailable);
 
 			if (next == null)
 			{
@@ -57,8 +63,10 @@ namespace CareerXP.Presentation
 				completed += step.IsDone ? 1 : 0;
 			}
 
-			_title.text = _localization.Get("room.goal", _localization.Get(next.NameKey));
-			_value.text = _localization.Get("room.goal.count", completed, steps.Count);
+			_title.text = _localization.Get(next.IsAvailable ? "room.promote" : "room.goal", _localization.Get(next.NameKey));
+			_value.text = next.IsAvailable
+				? _localization.Get("room.goal.ready")
+				: _localization.Get("room.goal.count", completed, steps.Count);
 
 			foreach (RoomGoalStep step in RoomGoalBuilder.GetVisibleSteps(steps))
 			{
@@ -72,9 +80,7 @@ namespace CareerXP.Presentation
 			button.EnableInClassList("room-goal-step--done", step.IsDone);
 			RoomElements.CreateLabel(button, button.name + "-title", "room-goal-step-title").text = _localization.Get(GetTitleKey(step.Kind));
 			RoomElements.CreateLabel(button, button.name + "-value", "room-goal-step-value").text = GetValue(step, culture);
-			VisualElement track = RoomElements.CreateElement(button, "room-goal-track");
-			VisualElement fill = RoomElements.CreateElement(track, "room-goal-fill");
-			fill.style.width = Length.Percent(100f * step.Progress);
+			button.Add(new GoalMeterView(step.Progress));
 		}
 
 		private string GetValue(RoomGoalStep step, CultureInfo culture)

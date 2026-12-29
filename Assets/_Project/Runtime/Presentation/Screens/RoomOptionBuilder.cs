@@ -5,13 +5,12 @@ namespace CareerXP.Presentation
 {
 	public static class RoomOptionBuilder
 	{
-		public const string ProgramPicturePrefix = "program-";
-
 		private const string WorkActionPrefix = "classic.action.work_";
+		private const string WorkActionKeyPrefix = "room.act.";
 		private const string FoodAidActionId = "classic.action.food_aid";
 		private const string HumorActionId = "classic.action.humor";
+		private const string KarmaActionId = "classic.action.report_project_risk";
 		private const int VisibleLockedGigs = 2;
-		private const int CourseCovers = 4;
 		private const long SmallDepositMinor = 10_000;
 		private const long LargeDepositMinor = 100_000;
 
@@ -33,7 +32,15 @@ namespace CareerXP.Presentation
 			{ "classic.gig.18", "gig-test" },
 			{ "classic.gig.19", "gig-server" },
 			{ "classic.gig.20", "gig-game" },
-			{ "classic.gig.21", "gig-doc" }
+			{ "classic.gig.21", "gig-doc" },
+			{ "classic.gig.22", "gig-doc" },
+			{ "classic.gig.23", "gig-teach" },
+			{ "classic.gig.24", "gig-doc" },
+			{ "classic.gig.25", "gig-server" },
+			{ "classic.gig.26", "gig-tool" },
+			{ "classic.gig.27", "gig-draw" },
+			{ "classic.gig.29", "gig-doc" },
+			{ "classic.gig.30", "gig-server" }
 		};
 
 		public static IReadOnlyList<RoomOption> GetBank(GameSessionProjection projection)
@@ -78,8 +85,8 @@ namespace CareerXP.Presentation
 				options.Add(new RoomOption(
 					definition.Id,
 					RoomOptionKind.Housing,
-					definition.NameKey,
-					"city-house",
+					option.NameKey,
+					"housing-" + GetSuffix(definition.Id),
 					0,
 					isPurchase ? -definition.PurchaseMinor : 0L,
 					0,
@@ -90,15 +97,16 @@ namespace CareerXP.Presentation
 					reasonKey: option.IsActive ? "finance.property.here" : null,
 					monthlyMinor: -option.MonthlyCostMinor,
 					effectBps: option.EffectBps,
-					actionKey: actionKey));
+					actionKey: actionKey,
+					isOwned: option.IsActive));
 
 				if (option.CanSell)
 				{
 					options.Add(new RoomOption(
 						definition.Id,
 						RoomOptionKind.HousingSale,
-						definition.NameKey,
-						"city-house",
+						option.NameKey,
+						"housing-" + GetSuffix(definition.Id),
 						0,
 						definition.GetResaleValueMinor(),
 						0,
@@ -135,8 +143,8 @@ namespace CareerXP.Presentation
 					options.Add(new RoomOption(
 						definition.Id,
 						RoomOptionKind.TransportSale,
-						definition.NameKey,
-						"city-garage",
+						option.NameKey,
+						"transport-" + GetSuffix(definition.Id),
 						0,
 						definition.GetResaleValueMinor(),
 						0,
@@ -145,7 +153,8 @@ namespace CareerXP.Presentation
 						true,
 						RequirementFailure.None,
 						monthlyMinor: -definition.MaintenanceMinorMonthly,
-						effectBps: definition.TravelTimeReductionBps));
+						effectBps: definition.TravelTimeReductionBps,
+						isOwned: true));
 
 					continue;
 				}
@@ -154,8 +163,8 @@ namespace CareerXP.Presentation
 				options.Add(new RoomOption(
 					definition.Id,
 					RoomOptionKind.Transport,
-					definition.NameKey,
-					"city-garage",
+					option.NameKey,
+					"transport-" + GetSuffix(definition.Id),
 					0,
 					-definition.PriceMinor,
 					0,
@@ -198,8 +207,8 @@ namespace CareerXP.Presentation
 				options.Add(new RoomOption(
 					definition.Id,
 					isOwned ? RoomOptionKind.BusinessUpgrade : RoomOptionKind.Business,
-					definition.NameKey,
-					"city-shop",
+					option.NameKey,
+					"business-" + GetSuffix(definition.Id),
 					0,
 					isOwned ? -option.NextUpgradeCostMinor : -definition.SetupCostMinor,
 					0,
@@ -210,7 +219,8 @@ namespace CareerXP.Presentation
 					reasonKey: reasonKey,
 					monthlyMinor: option.NetPerMinuteMinor,
 					level: isOwned ? option.CurrentLevel : 0,
-					maxLevel: definition.MaxLevel));
+					maxLevel: definition.MaxLevel,
+					isOwned: isOwned));
 			}
 
 			return options;
@@ -224,7 +234,7 @@ namespace CareerXP.Presentation
 				ContentId.Create(id),
 				kind,
 				nameKey,
-				"city-bank",
+				"bank-" + GetBankPicture(id),
 				0,
 				isDeposit ? -amountMinor : amountMinor,
 				0,
@@ -233,6 +243,70 @@ namespace CareerXP.Presentation
 				isAvailable,
 				RequirementFailure.NotEnoughMoney,
 				reasonKey: isDeposit ? null : "room.bank.empty");
+		}
+
+		private static string GetBankPicture(string id)
+		{
+			switch (id)
+			{
+				case "classic.bank.put_small":
+					return "small";
+				case "classic.bank.put_large":
+					return "large";
+				case "classic.bank.put_all":
+					return "all";
+				default:
+					return "take";
+			}
+		}
+
+		public static string GetPicture(string prefix, ContentId id)
+		{
+			return prefix + "-" + GetSuffix(id);
+		}
+
+		private static string GetSuffix(ContentId id)
+		{
+			return id.Value.Substring(id.Value.LastIndexOf('.') + 1);
+		}
+
+		public static RoomOption GetPromotion(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			CareerRankProjection next = projection.CareerWork?.NextRank;
+
+			return next == null || !next.IsAvailable
+				? null
+				: new RoomOption(
+					next.Id,
+					RoomOptionKind.Promotion,
+					next.NameKey,
+					"promotion",
+					0,
+					0,
+					0,
+					0,
+					0,
+					true,
+					RequirementFailure.None,
+					actionKey: WorkActionKeyPrefix + "promotion");
+		}
+
+		public static RoomOption GetBestJob(GameSessionProjection projection)
+		{
+			foreach (RoomOption option in GetWork(projection))
+			{
+				if (option.Id.Value != KarmaActionId && option.IsAvailable && projection.Snapshot.Energy + option.EnergyDelta >= 0)
+				{
+					return option;
+				}
+			}
+
+			return null;
 		}
 
 		public static IReadOnlyList<RoomOption> GetWork(GameSessionProjection projection)
@@ -253,7 +327,11 @@ namespace CareerXP.Presentation
 					continue;
 				}
 
-				(action.IsAvailable ? available : locked).Add(CreateAction(action, RoomOptionKind.Work, "work"));
+				(action.IsAvailable ? available : locked).Add(CreateAction(
+					action,
+					RoomOptionKind.Work,
+					"work-" + action.ActionId.Value.Substring(WorkActionPrefix.Length),
+					WorkActionKeyPrefix + "work"));
 
 				if (!action.IsAvailable && IsNeedFailure(action.Failure))
 				{
@@ -267,6 +345,8 @@ namespace CareerXP.Presentation
 			{
 				foreach (CareerGigProjection gig in projection.CareerWork.Gigs)
 				{
+					string category = GetGigPicture(gig);
+					string picture = gig.IsVacancy ? category : "gig-" + GetSuffix(gig.Id);
 					bool isAvailable = gig.IsAvailable && needFailure == RequirementFailure.None;
 
 					if (!gig.IsAvailable && ++lockedGigs > VisibleLockedGigs)
@@ -278,7 +358,7 @@ namespace CareerXP.Presentation
 						gig.Id,
 						RoomOptionKind.Gig,
 						gig.NameKey,
-						GetGigPicture(gig),
+						picture,
 						gig.DurationMinutes,
 						gig.RewardMinor,
 						gig.RewardXp,
@@ -286,6 +366,7 @@ namespace CareerXP.Presentation
 						0,
 						isAvailable,
 						gig.IsAvailable ? needFailure : gig.Failure,
+						actionKey: WorkActionKeyPrefix + category,
 						requiredRating: gig.MinPcRating,
 						demandBps: gig.DemandBps,
 						isTemporary: gig.IsVacancy));
@@ -294,6 +375,12 @@ namespace CareerXP.Presentation
 
 			available.Sort(CompareWork);
 			available.AddRange(locked);
+			RoomOption karmaStep = GetKarmaStep(projection);
+
+			if (karmaStep != null)
+			{
+				available.Insert(0, karmaStep);
+			}
 
 			return available.AsReadOnly();
 		}
@@ -380,11 +467,9 @@ namespace CareerXP.Presentation
 
 			if (projection.Learning != null)
 			{
-				int index = 0;
-
 				foreach (LearningCourseProjection course in projection.Learning.Courses)
 				{
-					string picture = "course-" + (index++ % CourseCovers);
+					string picture = "course-" + GetSuffix(course.Id);
 
 					if (course.IsCompleted)
 					{
@@ -446,8 +531,6 @@ namespace CareerXP.Presentation
 					}
 				}
 
-				string picture = "part-" + slot.Slot.ToString().ToLowerInvariant();
-
 				if (next == null)
 				{
 					if (slot.CurrentItemId.HasValue)
@@ -456,7 +539,7 @@ namespace CareerXP.Presentation
 							slot.CurrentItemId.Value,
 							RoomOptionKind.Part,
 							slot.CurrentItemNameKey,
-							picture,
+							GetPartPicture(slot.Slot, slot.CurrentItemTier),
 							0,
 							0,
 							0,
@@ -464,30 +547,121 @@ namespace CareerXP.Presentation
 							0,
 							false,
 							RequirementFailure.None,
-							reasonKey: "room.best"));
+							reasonKey: "room.best",
+							isOwned: true,
+							groupKey: GetSlotKey(slot.Slot),
+							tier: slot.CurrentItemTier));
 					}
 
 					continue;
 				}
 
-				options.Add(new RoomOption(
-					next.Id,
-					RoomOptionKind.Part,
-					next.NameKey,
-					picture,
-					0,
-					-next.NetCostMinor,
-					0,
-					0,
-					0,
-					next.CanPurchase,
-					RequirementFailure.None,
-					reasonKey: next.CanPurchase ? null : "room.need.money",
-					ratingBefore: next.CurrentPcRating,
-					ratingAfter: next.ProjectedPcRating));
+				options.Add(CreatePart(next, slot.Slot));
 			}
 
 			return MoveLockedToEnd(options);
+		}
+
+		public static IReadOnlyList<RoomOption> GetSlotParts(GameSessionProjection projection, string groupKey)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+
+			if (projection.PcEquipment == null)
+			{
+				return options.AsReadOnly();
+			}
+
+			foreach (PcEquipmentSlotProjection slot in projection.PcEquipment.Slots)
+			{
+				if (GetSlotKey(slot.Slot) != groupKey)
+				{
+					continue;
+				}
+
+				foreach (PcEquipmentItemProjection item in slot.Items)
+				{
+					if (item.IsEquipped || item.ItemRatingPoints > slot.CurrentRatingPoints)
+					{
+						options.Add(CreatePart(item, slot.Slot));
+					}
+				}
+			}
+
+			return MoveLockedToEnd(options);
+		}
+
+		public static IReadOnlyList<RoomOption> GetGoods(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> forSale = new List<RoomOption>();
+			List<RoomOption> upcoming = new List<RoomOption>();
+			List<RoomOption> owned = new List<RoomOption>();
+
+			if (projection.Goods == null)
+			{
+				return forSale.AsReadOnly();
+			}
+
+			foreach (GoodsItemProjection item in projection.Goods.Items)
+			{
+				GoodsDefinition definition = item.Definition;
+				string reasonKey = item.IsOwned
+					? "room.goods.owned"
+					: !item.IsReleased ? "room.goods.year" : item.CanPurchase ? null : "room.need.money";
+				(item.IsOwned ? owned : item.IsReleased ? forSale : upcoming).Add(new RoomOption(
+					definition.Id,
+					RoomOptionKind.Goods,
+					definition.NameKey,
+					"good-" + GetSuffix(definition.Id),
+					0,
+					-definition.PriceMinor,
+					0,
+					0,
+					0,
+					item.CanPurchase,
+					RequirementFailure.None,
+					reasonKey: reasonKey,
+					effectBps: item.RestBonusBps,
+					isOwned: item.IsOwned,
+					groupKey: "room.goods." + definition.Category.ToString().ToLowerInvariant(),
+					fromYear: definition.FromYear));
+			}
+
+			forSale.Sort(ComparePrice);
+			upcoming.Sort(CompareYear);
+			forSale.AddRange(upcoming);
+			forSale.AddRange(owned);
+
+			return forSale.AsReadOnly();
+		}
+
+		public static IReadOnlyList<RoomOption> GetTournaments(GameSessionProjection projection)
+		{
+			if (projection == null)
+			{
+				throw new ArgumentNullException(nameof(projection));
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+
+			if (projection.Tournaments != null)
+			{
+				foreach (TournamentCardProjection tournament in projection.Tournaments.Tournaments)
+				{
+					options.Add(CreateTournament(tournament));
+				}
+			}
+
+			return options.AsReadOnly();
 		}
 
 		public static IReadOnlyList<RoomOption> GetSoftware(GameSessionProjection projection)
@@ -501,15 +675,13 @@ namespace CareerXP.Presentation
 
 			if (projection.Software != null)
 			{
-				int index = 0;
-
 				foreach (SoftwareLicenseProjection license in projection.Software.Licenses)
 				{
 					options.Add(new RoomOption(
 						license.Id,
 						RoomOptionKind.Software,
 						license.NameKey,
-						ProgramPicturePrefix + index++,
+						"software-" + GetSuffix(license.Id),
 						0,
 						-license.PriceMinor,
 						0,
@@ -517,7 +689,9 @@ namespace CareerXP.Presentation
 						0,
 						!license.IsOwned && license.CanPurchase,
 						RequirementFailure.None,
-						reasonKey: license.IsOwned ? "room.installed" : license.CanPurchase ? null : "room.need.money"));
+						reasonKey: license.IsOwned ? "room.installed" : license.CanPurchase ? null : "room.need.money",
+						isOwned: license.IsOwned,
+						unlockCount: license.RelatedGigs.Count));
 				}
 			}
 
@@ -555,8 +729,11 @@ namespace CareerXP.Presentation
 				0,
 				isAvailable,
 				RequirementFailure.None,
-				isStudy && course.DurationMinutes > 0 ? 1f - (float)course.RemainingMinutes / course.DurationMinutes : -1f,
-				reasonKey);
+				isStudy && !course.IsCompleted && course.DurationMinutes > 0
+					? 1f - (float)course.RemainingMinutes / course.DurationMinutes
+					: -1f,
+				reasonKey,
+				isOwned: course.IsCompleted);
 		}
 
 		public static RoomOption GetRecommended(GameSessionProjection projection)
@@ -569,12 +746,11 @@ namespace CareerXP.Presentation
 				return goalStep;
 			}
 
-			foreach (RoomOption option in work)
+			RoomOption job = GetBestJob(projection);
+
+			if (job != null)
 			{
-				if (option.IsAvailable && projection.Snapshot.Energy + option.EnergyDelta >= 0)
-				{
-					return option;
-				}
+				return job;
 			}
 
 			bool isHungry = false;
@@ -616,7 +792,27 @@ namespace CareerXP.Presentation
 				}
 			}
 
+			if (!next.KarmaRequirementMet)
+			{
+				return GetKarmaStep(projection);
+			}
+
 			return next.TournamentWinsRequirementMet ? null : GetTournamentStep(projection);
+		}
+
+		private static RoomOption GetKarmaStep(GameSessionProjection projection)
+		{
+			CareerRankProjection next = projection.CareerWork?.NextRank;
+
+			if (next == null || next.KarmaRequirementMet)
+			{
+				return null;
+			}
+
+			List<RoomOption> options = new List<RoomOption>();
+			AddAction(options, projection, KarmaActionId, RoomOptionKind.Work, "work-report");
+
+			return options.Count == 0 ? null : options[0];
 		}
 
 		private static RoomOption GetTournamentStep(GameSessionProjection projection)
@@ -630,18 +826,7 @@ namespace CareerXP.Presentation
 			{
 				if (tournament.CanPlayForReward)
 				{
-					return new RoomOption(
-						tournament.Id,
-						RoomOptionKind.Tournament,
-						tournament.NameKey,
-						"city-house",
-						0,
-						tournament.RewardMinor,
-						tournament.RewardXp,
-						0,
-						0,
-						true,
-						RequirementFailure.None);
+					return CreateTournament(tournament);
 				}
 			}
 
@@ -723,7 +908,8 @@ namespace CareerXP.Presentation
 		private static IReadOnlyList<RoomOption> MoveLockedToEnd(List<RoomOption> options)
 		{
 			List<RoomOption> result = options.FindAll(option => option.IsAvailable);
-			result.AddRange(options.FindAll(option => !option.IsAvailable));
+			result.AddRange(options.FindAll(option => !option.IsAvailable && !option.IsOwned));
+			result.AddRange(options.FindAll(option => !option.IsAvailable && option.IsOwned));
 
 			return result.AsReadOnly();
 		}
@@ -746,7 +932,7 @@ namespace CareerXP.Presentation
 			}
 		}
 
-		private static RoomOption CreateAction(ActionQueryResult action, RoomOptionKind kind, string picture)
+		private static RoomOption CreateAction(ActionQueryResult action, RoomOptionKind kind, string picture, string actionKey = null)
 		{
 			return new RoomOption(
 				action.ActionId,
@@ -759,18 +945,92 @@ namespace CareerXP.Presentation
 				action.EnergyDelta,
 				action.SatietyDelta,
 				action.IsAvailable,
-				action.Failure);
+				action.Failure,
+				actionKey: actionKey);
+		}
+
+		private static RoomOption CreatePart(PcEquipmentItemProjection item, PcEquipmentSlot slot)
+		{
+			return new RoomOption(
+				item.Id,
+				RoomOptionKind.Part,
+				item.NameKey,
+				GetPartPicture(slot, item.Tier),
+				0,
+				item.IsEquipped ? 0 : -item.NetCostMinor,
+				0,
+				0,
+				0,
+				!item.IsEquipped && item.CanPurchase,
+				RequirementFailure.None,
+				reasonKey: item.IsEquipped ? "room.installed" : item.CanPurchase ? null : "room.need.money",
+				ratingBefore: item.CurrentPcRating,
+				ratingAfter: item.IsEquipped ? item.CurrentPcRating : item.ProjectedPcRating,
+				isOwned: item.IsEquipped,
+				groupKey: GetSlotKey(slot),
+				tier: item.Tier);
+		}
+
+		private static RoomOption CreateTournament(TournamentCardProjection tournament)
+		{
+			return new RoomOption(
+				tournament.Id,
+				RoomOptionKind.Tournament,
+				tournament.NameKey,
+				"tournament-" + GetSuffix(tournament.Id),
+				0,
+				tournament.RewardMinor,
+				tournament.RewardXp,
+				0,
+				0,
+				tournament.CanPlayForReward,
+				RequirementFailure.None,
+				reasonKey: GetTournamentReasonKey(tournament.LockReason),
+				actionKey: "room.act.compete");
+		}
+
+		private static string GetTournamentReasonKey(TournamentLockReason reason)
+		{
+			switch (reason)
+			{
+				case TournamentLockReason.None:
+					return null;
+				case TournamentLockReason.RequiredXp:
+					return "room.need.xp";
+				case TournamentLockReason.Cooldown:
+					return "room.tournament.wait";
+				default:
+					return "room.done";
+			}
+		}
+
+		private static string GetPartPicture(PcEquipmentSlot slot, int tier)
+		{
+			return "part-" + slot.ToString().ToLowerInvariant() + "-" + tier;
+		}
+
+		private static string GetSlotKey(PcEquipmentSlot slot)
+		{
+			return "pc.equipment.slot." + slot.ToString().ToLowerInvariant();
+		}
+
+		private static int ComparePrice(RoomOption left, RoomOption right)
+		{
+			return right.MoneyDeltaMinor.CompareTo(left.MoneyDeltaMinor);
+		}
+
+		private static int CompareYear(RoomOption left, RoomOption right)
+		{
+			return left.FromYear.CompareTo(right.FromYear);
 		}
 
 		private static RoomOption CreateFoodRest(FoodRestOptionProjection option, RoomOptionKind kind)
 		{
-			string number = option.Id.Value.Substring(option.Id.Value.LastIndexOf('.') + 1);
-
 			return new RoomOption(
 				option.Id,
 				kind,
 				option.NameKey,
-				(kind == RoomOptionKind.Food ? "food-" : "rest-") + number,
+				(kind == RoomOptionKind.Food ? "food-" : "rest-") + GetSuffix(option.Id),
 				option.DurationMinutes,
 				-option.CostMinor,
 				0,

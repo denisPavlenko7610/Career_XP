@@ -48,6 +48,9 @@ namespace CareerXP
 		CorporationAlreadyCreated,
 		CorporationBusinessRequirementNotMet,
 		CorporationCapitalRequirementNotMet,
-		UnknownWorldChoice
+		UnknownWorldChoice,
+		UnknownGoods,
+		GoodsAlreadyOwned,
+		GoodsNotReleased
 	}
 }

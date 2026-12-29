@@ -100,7 +100,8 @@ namespace CareerXP
 				snapshot.Corporation,
 				snapshot.ProcessedOperationIds,
 				State.AdRewards.Capture(),
-				State.BusinessIncome.Capture());
+				State.BusinessIncome.Capture(),
+				State.Goods.Capture());
 		}
 
 		public bool IsDisposed

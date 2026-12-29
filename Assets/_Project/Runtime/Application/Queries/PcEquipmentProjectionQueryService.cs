@@ -8,15 +8,18 @@ namespace CareerXP
 		private readonly GameState _state;
 		private readonly ContentCatalog<PcEquipmentDefinition> _equipment;
 		private readonly ContentCatalog<PcPresetDefinition> _presets;
+		private readonly WorldMarket _market;
 
 		public PcEquipmentProjectionQueryService(
 			GameState state,
 			ContentCatalog<PcEquipmentDefinition> equipment,
-			ContentCatalog<PcPresetDefinition> presets)
+			ContentCatalog<PcPresetDefinition> presets,
+			WorldMarket market = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_equipment = equipment ?? throw new ArgumentNullException(nameof(equipment));
 			_presets = presets ?? throw new ArgumentNullException(nameof(presets));
+			_market = market;
 		}
 
 		public PcEquipmentProjection GetProjection()
@@ -28,13 +31,14 @@ namespace CareerXP
 
 			List<PcEquipmentSlotProjection> slots = new List<PcEquipmentSlotProjection>();
 			List<PcPresetProjection> presets = new List<PcPresetProjection>();
+			long minute = _state.Clock.TotalMinutes;
 			decimal totalRatingPoints = _state.Equipment.RatingPoints;
 
 			foreach (PcPresetDefinition preset in _presets.All)
 			{
 				presets.Add(new PcPresetProjection(
 					preset.Id,
-					preset.NameKey,
+					ItemEraNameResolver.Resolve(_market, preset.Id, preset.NameKey, minute),
 					preset.Tier,
 					preset.ExpectedPriceMinor,
 					preset.ExpectedRating,
@@ -76,7 +80,7 @@ namespace CareerXP
 
 					items.Add(new PcEquipmentItemProjection(
 						item.Id,
-						item.NameKey,
+						ItemEraNameResolver.Resolve(_market, item.Id, item.NameKey, minute),
 						item.Tier,
 						item.RatingPoints,
 						currentRatingPoints,
@@ -90,7 +94,9 @@ namespace CareerXP
 						canPurchase));
 				}
 
-				string currentItemNameKey = currentItem == null ? null : currentItem.NameKey;
+				string currentItemNameKey = currentItem == null
+					? null
+					: ItemEraNameResolver.Resolve(_market, currentItem.Id, currentItem.NameKey, minute);
 				int currentItemTier = currentItem == null ? 0 : currentItem.Tier;
 				slots.Add(new PcEquipmentSlotProjection(
 					slot,

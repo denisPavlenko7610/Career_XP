@@ -73,6 +73,7 @@ namespace CareerXP.Infrastructure.Persistence
 					ReadProcessedOperationIds(root);
 					ReadAdRewards(root);
 					ReadBusinessIncome(root);
+					ReadGoodsIds(root);
 				}
 			}
 			catch (JsonException exception)
@@ -130,6 +131,7 @@ namespace CareerXP.Infrastructure.Persistence
 
 			ValidateEquipment(data.equipment, data.hasEquipmentState);
 			ValidateSoftwareIds(data.ownedSoftwareIds);
+			ValidateGoodsIds(data.ownedGoodsIds);
 			ValidateOwnedCourseIds(data.ownedCourseIds);
 			ValidateCourseProgress(data.courseProgress, data.hasCourseProgress, data.ownedCourseIds);
 
@@ -919,6 +921,49 @@ namespace CareerXP.Infrastructure.Persistence
 				if (!ContentId.IsValidValue(id) || !uniqueIds.Add(id))
 				{
 					throw new InvalidSaveDataException("Software ids must be unique valid ids.");
+				}
+			}
+		}
+
+		private static void ReadGoodsIds(JsonElement root)
+		{
+			if (!root.TryGetProperty("ownedGoodsIds", out JsonElement ids) || ids.ValueKind != JsonValueKind.Array)
+			{
+				throw new InvalidSaveDataException("Save JSON owned goods ids are missing or invalid.");
+			}
+
+			HashSet<string> uniqueIds = new HashSet<string>(StringComparer.Ordinal);
+
+			foreach (JsonElement idElement in ids.EnumerateArray())
+			{
+				if (idElement.ValueKind != JsonValueKind.String)
+				{
+					throw new InvalidSaveDataException("Save JSON goods id is invalid.");
+				}
+
+				string id = idElement.GetString();
+
+				if (!ContentId.IsValidValue(id) || !uniqueIds.Add(id))
+				{
+					throw new InvalidSaveDataException("Save JSON goods ids must be unique valid ids.");
+				}
+			}
+		}
+
+		private static void ValidateGoodsIds(string[] ids)
+		{
+			if (ids == null)
+			{
+				throw new InvalidSaveDataException("Owned goods ids are missing.");
+			}
+
+			HashSet<string> uniqueIds = new HashSet<string>(StringComparer.Ordinal);
+
+			foreach (string id in ids)
+			{
+				if (!ContentId.IsValidValue(id) || !uniqueIds.Add(id))
+				{
+					throw new InvalidSaveDataException("Goods ids must be unique valid ids.");
 				}
 			}
 		}

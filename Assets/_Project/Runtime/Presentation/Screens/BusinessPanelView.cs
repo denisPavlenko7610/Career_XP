@@ -193,7 +193,7 @@ namespace CareerXP.Presentation
 				RequestConfirmation(
 					action,
 					isUpgrade ? "finance.business.confirm.upgrade" : "finance.business.confirm.purchase",
-					option.Definition,
+					option,
 					isUpgrade ? option.NextUpgradeCostMinor : option.Definition.SetupCostMinor);
 
 				return;
@@ -303,6 +303,9 @@ namespace CareerXP.Presentation
 			{
 				BuildCard(option, culture);
 			}
+
+			SharedUiComponents.SetVisible(_ownedTitle, _ownedList.childCount > 0);
+			SharedUiComponents.SetVisible(_availableTitle, _availableList.childCount > 0);
 		}
 
 		private void BuildCard(BusinessOptionProjection option, CultureInfo culture)
@@ -312,33 +315,43 @@ namespace CareerXP.Presentation
 			VisualElement card = new VisualElement();
 			card.name = CardName(definition.Id);
 			card.AddToClassList("business-card");
-			SharedUiComponents.AddCardBanner(card, "business");
+			SharedUiComponents.AddItemPicture(card, RoomOptionBuilder.GetPicture("business", definition.Id));
 			parent.Add(card);
-			CreateLabel(card, "business-name-" + definition.Id.Value, "business-item-title").text = _localization.Get(definition.NameKey);
-			CreateLabel(card, "business-state-" + definition.Id.Value, "business-detail").text = GetBusinessStatus(option);
-			CreateLabel(card, PriceName(definition.Id), "business-detail").text = _localization.Get(
-				"finance.business.entry_cost",
-				FormatMoney(definition.SetupCostMinor, culture));
-			CreateLabel(card, GrossName(definition.Id), "business-detail").text = _localization.Get(
-				"finance.business.gross_per_minute",
-				FormatMoney(option.GrossPerMinuteMinor, culture));
-			CreateLabel(card, UpkeepName(definition.Id), "business-detail").text = _localization.Get(
-				"finance.business.upkeep_per_minute",
-				FormatMoney(option.UpkeepPerMinuteMinor, culture));
-			CreateLabel(card, NetName(definition.Id), "business-detail").text = _localization.Get(
-				"finance.business.net_per_minute",
-				FormatMoney(option.NetPerMinuteMinor, culture));
+			CreateLabel(card, "business-name-" + definition.Id.Value, "business-item-title").text = _localization.Get(option.NameKey);
+
+			Label net = CreateLabel(card, NetName(definition.Id), "business-detail");
+			net.AddToClassList("business-detail--income");
+			net.text = _localization.Get("finance.business.net_per_minute", FormatMoney(option.NetPerMinuteMinor, culture));
+
+			Label price = CreateLabel(card, PriceName(definition.Id), "business-detail");
+			price.text = _localization.Get("finance.business.entry_cost", FormatMoney(definition.SetupCostMinor, culture));
+			SharedUiComponents.SetVisible(price, !option.IsOwnedByPlayer);
+
+			Label gross = CreateLabel(card, GrossName(definition.Id), "business-detail");
+			gross.text = _localization.Get("finance.business.gross_per_minute", FormatMoney(option.GrossPerMinuteMinor, culture));
+			SharedUiComponents.SetVisible(gross, option.IsOwnedByPlayer);
+
+			Label upkeep = CreateLabel(card, UpkeepName(definition.Id), "business-detail");
+			upkeep.text = _localization.Get("finance.business.upkeep_per_minute", FormatMoney(option.UpkeepPerMinuteMinor, culture));
+			SharedUiComponents.SetVisible(upkeep, option.IsOwnedByPlayer);
 
 			string levelText = option.IsOwnedByPlayer
 				? _localization.Get("finance.business.level", option.CurrentLevel, definition.MaxLevel)
 				: _localization.Get("finance.business.level.available", definition.MaxLevel);
-			CreateLabel(card, LevelName(definition.Id), "business-detail").text = levelText;
+			Label level = CreateLabel(card, LevelName(definition.Id), "business-detail");
+			level.text = levelText;
+			SharedUiComponents.SetVisible(level, option.IsOwnedByPlayer);
 
 			string paybackText = option.PaybackMinutes > 0
 				? _localization.Get("finance.business.payback", option.PaybackMinutes.ToString("N0", culture))
 				: _localization.Get("finance.business.payback.unavailable");
-			CreateLabel(card, PaybackName(definition.Id), "business-detail").text = paybackText;
-			CreateLabel(card, RequirementName(definition.Id), "business-detail").text = _localization.Get(
+			Label payback = CreateLabel(card, PaybackName(definition.Id), "business-detail");
+			payback.text = paybackText;
+			SharedUiComponents.SetVisible(payback, option.PaybackMinutes > 0);
+
+			Label requirement = CreateLabel(card, RequirementName(definition.Id), "business-detail");
+			SharedUiComponents.SetVisible(requirement, !option.RankRequirementMet);
+			requirement.text = _localization.Get(
 				"finance.business.requirement",
 				_localization.Get(_projection.CurrentRankNameKey),
 				_projection.CurrentRank.ToString("N0", culture),
@@ -347,7 +360,7 @@ namespace CareerXP.Presentation
 
 			if (option.IsOwnedByPlayer)
 			{
-				if (option.NextUpgradeCostMinor > 0)
+				if (option.NextUpgradeCostMinor > 0 && !option.CanUpgrade)
 				{
 					CreateLabel(card, UpgradeCostName(definition.Id), "business-detail").text = _localization.Get(
 						"finance.business.next_upgrade_cost",
@@ -360,31 +373,6 @@ namespace CareerXP.Presentation
 			{
 				CreatePurchaseButton(card, option);
 			}
-		}
-
-		private string GetBusinessStatus(BusinessOptionProjection option)
-		{
-			if (option.IsOwnedByPlayer)
-			{
-				return _localization.Get("finance.business.status.owned");
-			}
-
-			if (option.IsUnavailable)
-			{
-				return _localization.Get("finance.business.status.unavailable");
-			}
-
-			if (!option.RankRequirementMet)
-			{
-				return _localization.Get("finance.business.status.rank_locked");
-			}
-
-			if (!option.CanPurchase)
-			{
-				return _localization.Get("finance.business.status.insufficient_funds");
-			}
-
-			return _localization.Get("finance.business.status.available");
 		}
 
 		private void CreatePurchaseButton(VisualElement card, BusinessOptionProjection option)
@@ -415,7 +403,7 @@ namespace CareerXP.Presentation
 				() => RequestConfirmation(
 					new BusinessPanelAction(BusinessPanelActionType.Purchase, option.Definition.Id),
 					"finance.business.confirm.purchase",
-					option.Definition,
+					option,
 					option.Definition.SetupCostMinor));
 			button.text = buttonText;
 			button.SetEnabled(option.CanPurchase);
@@ -448,7 +436,7 @@ namespace CareerXP.Presentation
 				() => RequestConfirmation(
 					new BusinessPanelAction(BusinessPanelActionType.Upgrade, option.Definition.Id),
 					"finance.business.confirm.upgrade",
-					option.Definition,
+					option,
 					option.NextUpgradeCostMinor));
 			button.text = buttonText;
 			button.SetEnabled(option.CanUpgrade && !isAtMaximumLevel);
@@ -457,7 +445,7 @@ namespace CareerXP.Presentation
 		private void RequestConfirmation(
 			BusinessPanelAction action,
 			string messageKey,
-			BusinessDefinition definition,
+			BusinessOptionProjection option,
 			long priceMinor)
 		{
 			if (_projection == null || _disposed)
@@ -468,13 +456,13 @@ namespace CareerXP.Presentation
 			_pendingAction = action;
 			_hasPendingAction = true;
 			CultureInfo culture = GetCulture(_locale);
-			_confirmationDialog.SetPicture("business");
+			_confirmationDialog.SetItemPicture(RoomOptionBuilder.GetPicture("business", option.Definition.Id));
 			_confirmationDialog.Show(
 				"ui.confirmation.title",
 				messageKey,
 				ConfirmPendingAction,
 				CancelPendingAction,
-				_localization.Get(definition.NameKey),
+				_localization.Get(option.NameKey),
 				FormatMoney(priceMinor, culture));
 		}
 
@@ -497,11 +485,7 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long cents, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return (cents / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(cents, culture);
 		}
 
 		private static CultureInfo GetCulture(string locale)

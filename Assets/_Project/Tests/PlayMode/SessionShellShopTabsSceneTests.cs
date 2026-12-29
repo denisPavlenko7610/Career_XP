@@ -56,8 +56,8 @@ namespace CareerXP.Tests
 			string secondPreset = PcEquipmentPanelView.PresetPrefix + "classic.preset.2";
 			Assert.IsNotNull(presetList);
 			Assert.AreEqual(5, presetList.childCount);
-			Assert.AreEqual(localization.Get("classic.preset.1.name"), root.Q<Label>(firstPreset + "-name").text);
-			Assert.AreEqual("Tier 1; full build price: $0.00; target rating: 10", root.Q<Label>(firstPreset + "-details").text);
+			Assert.AreEqual(localization.Get("world.item.preset_1_1970.name"), root.Q<Label>(firstPreset + "-name").text);
+			Assert.AreEqual("Tier 1; full build price: $0; target rating: 10", root.Q<Label>(firstPreset + "-details").text);
 			Assert.AreEqual("Current configuration", root.Q<Label>(firstPreset + "-current").text);
 			Assert.IsNull(root.Q<Label>(secondPreset + "-current"));
 			Assert.AreEqual(6, root.Q<VisualElement>(PcEquipmentPanelView.SlotListName).childCount);
@@ -72,7 +72,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("PC rating: 10", root.Q<Label>(PcEquipmentPanelView.RatingName).text);
 			Assert.AreEqual("Part rating: 2.5 → 6.25; total PC rating: 10 → 14", root.Q<Label>(itemName + "-comparison").text);
 			Assert.AreEqual("Price: $62.50", root.Q<Label>(itemName + "-price").text);
-			Assert.AreEqual("Trade-in: $0.00", root.Q<Label>(itemName + "-refund").text);
+			Assert.AreEqual("Trade-in: $0", root.Q<Label>(itemName + "-refund").text);
 			Assert.AreEqual("Net cost: $62.50", root.Q<Label>(itemName + "-net").text);
 			Assert.IsTrue(purchase.enabledSelf);
 			Assert.AreEqual("Purchase", purchase.text);
@@ -141,10 +141,10 @@ namespace CareerXP.Tests
 			Assert.AreEqual(
 				localization.Get(
 					"pc.equipment.confirm.purchase",
-					localization.Get(candidate.NameKey),
-					"$200.00",
-					"$25.00",
-					"$175.00",
+					localization.Get("world.item.cpu_3_1970.name"),
+					"$200",
+					"$25",
+					"$175",
 					"25",
 					"31"),
 				root.Q<Label>(PcEquipmentPanelView.ConfirmationMessageName).text);
@@ -263,7 +263,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("classic.software", shell.View.CurrentTabId);
 			Assert.AreEqual("Programs", root.Q<Label>(SoftwarePanelView.TitleName).text);
 			Assert.AreEqual("Not purchased", status.text);
-			Assert.AreEqual("Price: $15.00", root.Q<Label>(licenseName + "-price").text);
+			Assert.AreEqual("Price: $15", root.Q<Label>(licenseName + "-price").text);
 			Assert.IsTrue(purchase.enabledSelf);
 			Assert.AreEqual("Purchase", purchase.text);
 			Assert.AreEqual(localization.Get("action.card.locked.software"), linkedOrder.text);

@@ -121,7 +121,7 @@ namespace CareerXP
 
 		public ContentId Id { get; }
 
-		public string NameKey { get; }
+		public string NameKey { get; internal set; }
 
 		public long CostMinor { get; }
 

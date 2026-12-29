@@ -519,11 +519,7 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long minorUnits, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return ((decimal)minorUnits / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(minorUnits, culture);
 		}
 
 		private static CultureInfo GetCulture(string locale)

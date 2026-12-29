@@ -63,6 +63,16 @@ namespace CareerXP
 					IsRequirementMet(promotionRequirements, RequirementKind.MinKarma, context),
 					IsRequirementMet(promotionRequirements, RequirementKind.TournamentWins, context),
 					IsRequirementMet(promotionRequirements, RequirementKind.Course, context));
+
+				if (rank.RequiredCourseId.HasValue)
+				{
+					rankProjection.RequiredCourseNameKey = ItemEraNameResolver.Resolve(
+						_market,
+						rank.RequiredCourseId.Value,
+						rankProjection.RequiredCourseNameKey,
+						_state.Clock.TotalMinutes);
+				}
+
 				rankProjections.Add(rankProjection);
 
 				if (isCurrent)
@@ -94,7 +104,7 @@ namespace CareerXP
 					gig.DurationMinutes,
 					gig.RequiresTravel,
 					_transports);
-				gigProjections.Add(new CareerGigProjection(
+				CareerGigProjection gigProjection = new CareerGigProjection(
 					gig,
 					currentRank.NameKey,
 					requiredRank.NameKey,
@@ -104,7 +114,18 @@ namespace CareerXP
 					effectiveDurationMinutes,
 					offer.Topic,
 					offer.DemandBps,
-					offer.IsVacancy));
+					offer.IsVacancy);
+
+				if (gig.RequiredSoftwareId.HasValue)
+				{
+					gigProjection.RequiredSoftwareNameKey = ItemEraNameResolver.Resolve(
+						_market,
+						gig.RequiredSoftwareId.Value,
+						gigProjection.RequiredSoftwareNameKey,
+						_state.Clock.TotalMinutes);
+				}
+
+				gigProjections.Add(gigProjection);
 			}
 
 			return new CareerWorkProjection(

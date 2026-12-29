@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
@@ -33,27 +34,98 @@ namespace CareerXP.Tests
 		[Test]
 		public async Task RecommendedActions_ReachTopRankWithoutRefusals()
 		{
+			await RunPath(Seed, null);
+		}
+
+		[TestCase(1L)]
+		[TestCase(7L)]
+		[TestCase(1970L)]
+		[TestCase(Seed)]
+		[TestCase(987654321L)]
+		public async Task RecommendedActions_LivingWorldKeepsCareerPace(long seed)
+		{
+			List<string> reports = new List<string>();
+
+			foreach (WorldBalanceProbe.ChoiceGoal goal in Enum.GetValues(typeof(WorldBalanceProbe.ChoiceGoal)))
+			{
+				reports.Add(await RunPath(seed, goal));
+			}
+
+			Assert.Pass(string.Join(Environment.NewLine, reports));
+		}
+
+		[TestCase(-1, 4500L, true, true)]
+		[TestCase(-1, 4499L, true, false)]
+		[TestCase(0, 4500L, false, false)]
+		public async Task KarmaShortage_OffersFreeRiskReport(int karma, long xp, bool listed, bool recommended)
+		{
+			const string ReportId = "classic.action.report_project_risk";
 			GameDataTextSource source = new GameDataTextSource();
 			ClassicCatalogProvider catalogProvider = new ClassicCatalogProvider(source);
 			ClassicGameSessionFactory sessionFactory = new ClassicGameSessionFactory(source, catalogProvider);
 			GameSessionState sessionState = await sessionFactory.CreateNewAsync(Seed);
+			ClassicCatalog catalog = catalogProvider.Catalog;
+			GameState state = GameState.StartNew(
+				new StartingConfig(200000, xp, karma, 100, 85, 480, 50),
+				new NeedsConfig(3),
+				new GameCalendar(30),
+				Seed,
+				null,
+				new SoftwareState(catalog.Software),
+				new CourseState(catalog.Courses));
+			state.Career.Restore(new CareerProgressionSnapshot(
+				ContentId.Create("classic.rank.06"),
+				new[] { ContentId.Create("classic.course.cpp") },
+				0));
+
+			using (GameSession session = new GameSession())
+			{
+				session.ReplaceState(new GameSessionState(state, Seed, sessionState.ContentVersion));
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, catalog);
+				Assert.IsTrue(query.TryGetProjection(out GameSessionProjection projection));
+
+				IReadOnlyList<RoomOption> work = RoomOptionBuilder.GetWork(projection);
+				RoomOption recommendation = RoomOptionBuilder.GetRecommended(projection);
+
+				Assert.AreEqual(listed, work[0].Id.Value == ReportId);
+				Assert.AreEqual(recommended, recommendation.Id.Value == ReportId);
+			}
+		}
+
+		private static async Task<string> RunPath(long seed, WorldBalanceProbe.ChoiceGoal? choiceGoal)
+		{
+			GameDataTextSource source = new GameDataTextSource();
+			ClassicCatalogProvider catalogProvider = new ClassicCatalogProvider(source);
+			ClassicGameSessionFactory sessionFactory = new ClassicGameSessionFactory(source, catalogProvider);
+			GameSessionState sessionState = await sessionFactory.CreateNewAsync(seed);
 
 			using (GameSession session = new GameSession())
 			{
 				session.ReplaceState(sessionState);
 				ClassicCatalog catalog = catalogProvider.Catalog;
-				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, catalog);
-				Func<RoomOption, CommandResult> perform = CreatePerformer(session.State, catalog);
+				WorldBalanceProbe world = choiceGoal.HasValue
+					? await WorldBalanceProbe.CreateAsync(source, session.State, catalog.Ranks, seed, choiceGoal.Value)
+					: null;
+				WorldMarket market = world?.Market;
+				GameSessionProjectionQueryService query = new GameSessionProjectionQueryService(session, () => catalog, () => market);
+				Func<RoomOption, CommandResult> perform = CreatePerformer(session.State, catalog, market);
 				PromotionCommandHandler promotion = new PromotionCommandHandler(session.State, catalog.Ranks);
 				List<string> steps = new List<string>();
 				int juniorPresses = 0;
 				int rank = 1;
 				int tournamentSteps = 0;
+				int vacancySteps = 0;
 				double realSeconds = 0d;
+				double juniorMinutes = 0d;
 				double firstBusinessRankMinutes = 0d;
 
 				while (rank < TopRank && steps.Count < MaximumPresses)
 				{
+					if (world != null && world.TryTakeChoice())
+					{
+						realSeconds += DecisionSeconds;
+					}
+
 					Assert.IsTrue(query.TryGetProjection(out GameSessionProjection projection));
 					CareerRankProjection next = projection.CareerWork.NextRank;
 					RoomOption option = next.IsAvailable ? null : RoomOptionBuilder.GetRecommended(projection);
@@ -79,6 +151,7 @@ namespace CareerXP.Tests
 					else
 					{
 						result = perform(option);
+						vacancySteps += option.IsTemporary ? 1 : 0;
 					}
 
 					string step = option == null ? "Promotion " + next.Id.Value : option.Kind + " " + option.Id.Value;
@@ -98,16 +171,34 @@ namespace CareerXP.Tests
 					if (rank == JuniorRank && juniorPresses == 0)
 					{
 						juniorPresses = steps.Count;
+						juniorMinutes = realSeconds / 60d;
 					}
 				}
 
-				Assert.AreEqual(TopRank, rank);
-				Assert.AreEqual(1, tournamentSteps, string.Join("\n", steps));
-				Assert.GreaterOrEqual(juniorPresses, MinimumJuniorPresses, string.Join("\n", steps));
-				Assert.LessOrEqual(juniorPresses, MaximumJuniorPresses, string.Join("\n", steps));
+				string report = string.Format(
+					CultureInfo.InvariantCulture,
+					"seed={0}; choices={1}/{2}; presses={3}; juniorPresses={4}; vacancies={5}; day={6}; junior={7:F1}; business={8:F1}; expert={9:F1}; karma={10}",
+					seed,
+					choiceGoal,
+					world?.ChoiceCount,
+					steps.Count,
+					juniorPresses,
+					vacancySteps,
+					session.State.Clock.TotalMinutes / GameCalendar.MinutesPerDay,
+					juniorMinutes,
+					firstBusinessRankMinutes,
+					realSeconds / 60d,
+					session.State.Character.Karma);
+				string details = report + Environment.NewLine + string.Join(Environment.NewLine, steps);
+
+				Assert.AreEqual(TopRank, rank, details);
+				Assert.AreEqual(1, tournamentSteps, details);
+				Assert.That(juniorPresses, Is.InRange(MinimumJuniorPresses, MaximumJuniorPresses), report);
 				StringAssert.StartsWith(RoomOptionKind.Gig.ToString(), steps[0]);
-				Assert.That(firstBusinessRankMinutes, Is.InRange(30d, 60d), "Minutes until the first business unlocks");
-				Assert.That(realSeconds / 60d, Is.InRange(90d, 150d), "Minutes until the top rank");
+				Assert.That(firstBusinessRankMinutes, Is.InRange(30d, 60d), "Minutes until the first business unlocks: " + report);
+				Assert.That(realSeconds / 60d, Is.InRange(90d, 150d), "Minutes until the top rank: " + report);
+
+				return report;
 			}
 		}
 
@@ -154,7 +245,7 @@ namespace CareerXP.Tests
 			return handler.Handle(new TournamentPlayCommand(option.Id, answers, Guid.NewGuid(), false));
 		}
 
-		private static Func<RoomOption, CommandResult> CreatePerformer(GameState state, ClassicCatalog catalog)
+		private static Func<RoomOption, CommandResult> CreatePerformer(GameState state, ClassicCatalog catalog, WorldMarket market)
 		{
 			ActionCommandHandler actions = new ActionCommandHandler(
 				state,
@@ -169,7 +260,8 @@ namespace CareerXP.Tests
 				catalog.Gigs,
 				catalog.Ranks,
 				transports: catalog.Transports,
-				housing: catalog.Housing);
+				housing: catalog.Housing,
+				market: market);
 			CoursePurchaseCommandHandler coursePurchase = new CoursePurchaseCommandHandler(state, catalog.Courses);
 			CourseStudyCommandHandler courseStudy = new CourseStudyCommandHandler(
 				state,

@@ -180,13 +180,9 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoneyDelta(long minorUnits, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
 			string sign = minorUnits > 0 ? "+" : minorUnits < 0 ? "−" : string.Empty;
-			decimal amount = Math.Abs((decimal)minorUnits) / 100m;
 
-			return sign + amount.ToString("C2", numberFormat);
+			return sign + RoomText.FormatMoney(Math.Abs(minorUnits), culture);
 		}
 
 		private static string FormatSigned(long value, CultureInfo culture)

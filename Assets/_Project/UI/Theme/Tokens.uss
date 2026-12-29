@@ -114,6 +114,13 @@
 	--room-panel: rgb(20, 28, 54);
 	--room-raised: rgb(33, 44, 82);
 	--room-track: rgb(58, 72, 116);
+	--room-owned: rgb(126, 211, 160);
+	--room-badge: rgb(126, 211, 160);
+	--room-badge-ink: rgb(18, 28, 48);
+	--room-tier-1: rgb(176, 190, 214);
+	--room-tier-2: rgb(126, 200, 236);
+	--room-tier-3: rgb(190, 158, 240);
+	--room-tier-4: rgb(255, 214, 102);
 	--room-accent: rgb(243, 189, 118);
 	--room-night: rgb(39, 48, 90);
 	--room-rug: rgba(164, 86, 106, 0.55);

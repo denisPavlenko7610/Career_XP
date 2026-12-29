@@ -158,6 +158,7 @@ namespace CareerXP.Tests
 		[TestCase("room.need.pc", RoomSection.Pc)]
 		[TestCase("room.need.software", RoomSection.Pc)]
 		[TestCase("room.need.course", RoomSection.Study)]
+		[TestCase("room.need.tournament", RoomSection.Study)]
 		[TestCase("room.need.rank", RoomSection.Home)]
 		public void TryGetSolution_SolvableReason_NamesTheSection(string reasonKey, RoomSection expected)
 		{

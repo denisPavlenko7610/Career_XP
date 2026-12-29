@@ -42,6 +42,6 @@ Assets/
 - One assembly per layer. A folder under `Runtime` equals one assembly.
 - Dependencies: Presentation to Application to Gameplay. Infrastructure implements Application ports. Bootstrap
   references everything. `ArchitectureTests` enforces this.
-- Create folders for stage B, C and D (`World`, `Eras`, `Technology`, `Legacy`, `Content/Eras`) only when that stage starts.
+- Create folders for stage B, C and D (`Eras`, `Technology`, `Legacy`, `Content/Eras`) only when that stage starts.
 - Move assets inside the Unity Editor, or together with their `.meta` files.
 - Role-based assets are reached through ScriptableObject catalogs in `Settings`, not through `Resources` or paths.

@@ -7,11 +7,13 @@ namespace CareerXP
 	{
 		private readonly GameState _state;
 		private readonly ClassicCatalog _catalog;
+		private readonly WorldMarket _market;
 
-		public FoodRestProjectionQueryService(GameState state, ClassicCatalog catalog)
+		public FoodRestProjectionQueryService(GameState state, ClassicCatalog catalog, WorldMarket market = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+			_market = market;
 		}
 
 		public FoodRestProjection GetProjection()
@@ -58,7 +60,7 @@ namespace CareerXP
 
 			return new FoodRestOptionProjection(
 				action.Id,
-				action.NameKey,
+				ItemEraNameResolver.Resolve(_market, action.Id, action.NameKey, _state.Clock.TotalMinutes),
 				action.CostMinor,
 				action.DurationMinutes,
 				forecast.Before,

@@ -1,0 +1,2104 @@
+.room-era--mainframe .room-wall {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/wall.png");
+}
+
+.room-era--mainframe .room-floor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/floor.png");
+}
+
+.room-era--mainframe .room-desk {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/desk-0.png");
+}
+
+.room-era--mainframe .room-desk--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/desk-1.png");
+}
+
+.room-era--mainframe .room-desk--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/desk-2.png");
+}
+
+.room-era--mainframe .room-decor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/decor-0.png");
+}
+
+.room-era--mainframe .room-decor--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/decor-1.png");
+}
+
+.room-era--mainframe .room-decor--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/decor-2.png");
+}
+
+.room-era--mainframe .room-shelf {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/shelf.png");
+}
+
+.room-era--mainframe .room-fridge {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/fridge.png");
+}
+
+.room-era--mainframe .room-machine {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/machine.png");
+}
+
+.room-era--mainframe .room-spinner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/spinner.png");
+}
+
+.room-era--mainframe .room-curtain-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/curtain-left.png");
+}
+
+.room-era--mainframe .room-curtain-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/curtain-right.png");
+}
+
+.room-era--mainframe .room-hero-body {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/hero-body.png");
+}
+
+.room-era--mainframe .room-hero-arm-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/hero-arm-left.png");
+}
+
+.room-era--mainframe .room-hero-arm-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/hero-arm-right.png");
+}
+
+.room-era--mainframe .room-hero-chair {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/hero-chair.png");
+}
+
+.room-era--mainframe .room-hero-head {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/hero-head.png");
+}
+
+.room-era--mainframe .room-bed {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/bed.png");
+}
+
+.room-era--mainframe .room-dock-button > .room-icon--city {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/dock-city.png");
+}
+
+.room-era--mainframe .room-dock-button > .room-icon--home {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/dock-home.png");
+}
+
+.room-era--mainframe .room-dock-button > .room-icon--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/dock-life.png");
+}
+
+.room-era--mainframe .room-dock-button > .room-icon--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/dock-pc.png");
+}
+
+.room-era--mainframe .room-dock-button > .room-icon--study {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/dock-study.png");
+}
+
+.room-era--mainframe .room-dock-button > .room-icon--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/dock-work.png");
+}
+
+.room-era--mainframe .room-item--city-bank {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-city-bank.png");
+}
+
+.room-era--mainframe .room-item--city-garage {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-city-garage.png");
+}
+
+.room-era--mainframe .room-item--city-house {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-city-house.png");
+}
+
+.room-era--mainframe .room-item--city-shop {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-city-shop.png");
+}
+
+.room-era--mainframe .room-item--course-0 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-course-0.png");
+}
+
+.room-era--mainframe .room-item--course-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-course-1.png");
+}
+
+.room-era--mainframe .room-item--course-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-course-2.png");
+}
+
+.room-era--mainframe .room-item--course-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-course-3.png");
+}
+
+.room-era--mainframe .room-item--food-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-food-5.png");
+}
+
+.room-era--mainframe .room-item--gig-code {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-gig-code.png");
+}
+
+.room-era--mainframe .room-item--gig-doc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-gig-doc.png");
+}
+
+.room-era--mainframe .room-item--gig-game {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-gig-game.png");
+}
+
+.room-era--mainframe .room-item--gig-server {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-gig-server.png");
+}
+
+.room-era--mainframe .room-item--gig-test {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-gig-test.png");
+}
+
+.room-era--mainframe .room-item--gig-tool {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-gig-tool.png");
+}
+
+.room-era--mainframe .room-item--gig-web {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-gig-web.png");
+}
+
+.room-era--mainframe .room-item--part-cpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-part-cpu.png");
+}
+
+.room-era--mainframe .room-item--part-gpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-part-gpu.png");
+}
+
+.room-era--mainframe .room-item--part-internet {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-part-internet.png");
+}
+
+.room-era--mainframe .room-item--part-monitor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-part-monitor.png");
+}
+
+.room-era--mainframe .room-item--part-ram {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-part-ram.png");
+}
+
+.room-era--mainframe .room-item--part-ssd {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-part-ssd.png");
+}
+
+.room-era--mainframe .room-item--rest-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-rest-3.png");
+}
+
+.room-era--mainframe .room-item--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/item-work.png");
+}
+
+.room-era--mainframe .room-section-scene--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-bank.png");
+}
+
+.room-era--mainframe .room-section-scene--course,
+.room-era--mainframe .room-section-scene--tournament {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-course.png");
+}
+
+.room-era--mainframe .room-section-scene--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-food.png");
+}
+
+.room-era--mainframe .room-section-scene--housing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-house.png");
+}
+
+.room-era--mainframe .room-section-scene--part,
+.room-era--mainframe .room-section-scene--software {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-part.png");
+}
+
+.room-era--mainframe .room-section-scene--rest,
+.room-era--mainframe .room-section-scene--goods {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-rest.png");
+}
+
+.room-era--mainframe .room-section-scene--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-shop.png");
+}
+
+.room-era--mainframe .room-section-scene--transport {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-transport.png");
+}
+
+.room-era--mainframe .room-section-scene--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-work.png");
+}
+
+.room-era--home_computer .room-wall {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/wall.png");
+}
+
+.room-era--home_computer .room-floor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/floor.png");
+}
+
+.room-era--home_computer .room-desk {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/desk-0.png");
+}
+
+.room-era--home_computer .room-desk--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/desk-1.png");
+}
+
+.room-era--home_computer .room-desk--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/desk-2.png");
+}
+
+.room-era--home_computer .room-decor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/decor-0.png");
+}
+
+.room-era--home_computer .room-decor--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/decor-1.png");
+}
+
+.room-era--home_computer .room-decor--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/decor-2.png");
+}
+
+.room-era--home_computer .room-shelf {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/shelf.png");
+}
+
+.room-era--home_computer .room-fridge {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/fridge.png");
+}
+
+.room-era--home_computer .room-machine {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/machine.png");
+}
+
+.room-era--home_computer .room-spinner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/spinner.png");
+}
+
+.room-era--home_computer .room-curtain-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/curtain-left.png");
+}
+
+.room-era--home_computer .room-curtain-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/curtain-right.png");
+}
+
+.room-era--home_computer .room-hero-body {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/hero-body.png");
+}
+
+.room-era--home_computer .room-hero-arm-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/hero-arm-left.png");
+}
+
+.room-era--home_computer .room-hero-arm-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/hero-arm-right.png");
+}
+
+.room-era--home_computer .room-hero-chair {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/hero-chair.png");
+}
+
+.room-era--home_computer .room-hero-head {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/hero-head.png");
+}
+
+.room-era--home_computer .room-bed {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/bed.png");
+}
+
+.room-era--home_computer .room-dock-button > .room-icon--city {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/dock-city.png");
+}
+
+.room-era--home_computer .room-dock-button > .room-icon--home {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/dock-home.png");
+}
+
+.room-era--home_computer .room-dock-button > .room-icon--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/dock-life.png");
+}
+
+.room-era--home_computer .room-dock-button > .room-icon--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/dock-pc.png");
+}
+
+.room-era--home_computer .room-dock-button > .room-icon--study {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/dock-study.png");
+}
+
+.room-era--home_computer .room-dock-button > .room-icon--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/dock-work.png");
+}
+
+.room-era--home_computer .room-item--city-bank {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-city-bank.png");
+}
+
+.room-era--home_computer .room-item--city-garage {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-city-garage.png");
+}
+
+.room-era--home_computer .room-item--city-house {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-city-house.png");
+}
+
+.room-era--home_computer .room-item--city-shop {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-city-shop.png");
+}
+
+.room-era--home_computer .room-item--course-0 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-course-0.png");
+}
+
+.room-era--home_computer .room-item--course-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-course-1.png");
+}
+
+.room-era--home_computer .room-item--course-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-course-2.png");
+}
+
+.room-era--home_computer .room-item--course-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-course-3.png");
+}
+
+.room-era--home_computer .room-item--food-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-food-5.png");
+}
+
+.room-era--home_computer .room-item--gig-code {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-gig-code.png");
+}
+
+.room-era--home_computer .room-item--gig-doc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-gig-doc.png");
+}
+
+.room-era--home_computer .room-item--gig-game {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-gig-game.png");
+}
+
+.room-era--home_computer .room-item--gig-server {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-gig-server.png");
+}
+
+.room-era--home_computer .room-item--gig-test {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-gig-test.png");
+}
+
+.room-era--home_computer .room-item--gig-tool {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-gig-tool.png");
+}
+
+.room-era--home_computer .room-item--gig-web {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-gig-web.png");
+}
+
+.room-era--home_computer .room-item--part-cpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-part-cpu.png");
+}
+
+.room-era--home_computer .room-item--part-gpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-part-gpu.png");
+}
+
+.room-era--home_computer .room-item--part-internet {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-part-internet.png");
+}
+
+.room-era--home_computer .room-item--part-monitor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-part-monitor.png");
+}
+
+.room-era--home_computer .room-item--part-ram {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-part-ram.png");
+}
+
+.room-era--home_computer .room-item--part-ssd {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-part-ssd.png");
+}
+
+.room-era--home_computer .room-item--rest-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-rest-3.png");
+}
+
+.room-era--home_computer .room-item--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/item-work.png");
+}
+
+.room-era--home_computer .room-section-scene--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-bank.png");
+}
+
+.room-era--home_computer .room-section-scene--course,
+.room-era--home_computer .room-section-scene--tournament {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-course.png");
+}
+
+.room-era--home_computer .room-section-scene--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-food.png");
+}
+
+.room-era--home_computer .room-section-scene--housing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-house.png");
+}
+
+.room-era--home_computer .room-section-scene--part,
+.room-era--home_computer .room-section-scene--software {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-part.png");
+}
+
+.room-era--home_computer .room-section-scene--rest,
+.room-era--home_computer .room-section-scene--goods {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-rest.png");
+}
+
+.room-era--home_computer .room-section-scene--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-shop.png");
+}
+
+.room-era--home_computer .room-section-scene--transport {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-transport.png");
+}
+
+.room-era--home_computer .room-section-scene--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-work.png");
+}
+
+.room-era--early_internet .room-wall {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/wall.png");
+}
+
+.room-era--early_internet .room-floor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/floor.png");
+}
+
+.room-era--early_internet .room-desk {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/desk-0.png");
+}
+
+.room-era--early_internet .room-desk--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/desk-1.png");
+}
+
+.room-era--early_internet .room-desk--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/desk-2.png");
+}
+
+.room-era--early_internet .room-decor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/decor-0.png");
+}
+
+.room-era--early_internet .room-decor--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/decor-1.png");
+}
+
+.room-era--early_internet .room-decor--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/decor-2.png");
+}
+
+.room-era--early_internet .room-shelf {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/shelf.png");
+}
+
+.room-era--early_internet .room-fridge {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/fridge.png");
+}
+
+.room-era--early_internet .room-machine {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/machine.png");
+}
+
+.room-era--early_internet .room-spinner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/spinner.png");
+}
+
+.room-era--early_internet .room-curtain-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/curtain-left.png");
+}
+
+.room-era--early_internet .room-curtain-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/curtain-right.png");
+}
+
+.room-era--early_internet .room-hero-body {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/hero-body.png");
+}
+
+.room-era--early_internet .room-hero-arm-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/hero-arm-left.png");
+}
+
+.room-era--early_internet .room-hero-arm-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/hero-arm-right.png");
+}
+
+.room-era--early_internet .room-hero-chair {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/hero-chair.png");
+}
+
+.room-era--early_internet .room-hero-head {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/hero-head.png");
+}
+
+.room-era--early_internet .room-bed {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/bed.png");
+}
+
+.room-era--early_internet .room-dock-button > .room-icon--city {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/dock-city.png");
+}
+
+.room-era--early_internet .room-dock-button > .room-icon--home {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/dock-home.png");
+}
+
+.room-era--early_internet .room-dock-button > .room-icon--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/dock-life.png");
+}
+
+.room-era--early_internet .room-dock-button > .room-icon--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/dock-pc.png");
+}
+
+.room-era--early_internet .room-dock-button > .room-icon--study {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/dock-study.png");
+}
+
+.room-era--early_internet .room-dock-button > .room-icon--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/dock-work.png");
+}
+
+.room-era--early_internet .room-item--city-bank {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-city-bank.png");
+}
+
+.room-era--early_internet .room-item--city-garage {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-city-garage.png");
+}
+
+.room-era--early_internet .room-item--city-house {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-city-house.png");
+}
+
+.room-era--early_internet .room-item--city-shop {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-city-shop.png");
+}
+
+.room-era--early_internet .room-item--course-0 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-course-0.png");
+}
+
+.room-era--early_internet .room-item--course-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-course-1.png");
+}
+
+.room-era--early_internet .room-item--course-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-course-2.png");
+}
+
+.room-era--early_internet .room-item--course-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-course-3.png");
+}
+
+.room-era--early_internet .room-item--food-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-food-5.png");
+}
+
+.room-era--early_internet .room-item--gig-code {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-gig-code.png");
+}
+
+.room-era--early_internet .room-item--gig-doc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-gig-doc.png");
+}
+
+.room-era--early_internet .room-item--gig-game {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-gig-game.png");
+}
+
+.room-era--early_internet .room-item--gig-server {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-gig-server.png");
+}
+
+.room-era--early_internet .room-item--gig-test {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-gig-test.png");
+}
+
+.room-era--early_internet .room-item--gig-tool {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-gig-tool.png");
+}
+
+.room-era--early_internet .room-item--gig-web {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-gig-web.png");
+}
+
+.room-era--early_internet .room-item--part-cpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-part-cpu.png");
+}
+
+.room-era--early_internet .room-item--part-gpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-part-gpu.png");
+}
+
+.room-era--early_internet .room-item--part-internet {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-part-internet.png");
+}
+
+.room-era--early_internet .room-item--part-monitor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-part-monitor.png");
+}
+
+.room-era--early_internet .room-item--part-ram {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-part-ram.png");
+}
+
+.room-era--early_internet .room-item--part-ssd {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-part-ssd.png");
+}
+
+.room-era--early_internet .room-item--rest-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-rest-3.png");
+}
+
+.room-era--early_internet .room-item--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/item-work.png");
+}
+
+.room-era--early_internet .room-section-scene--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-bank.png");
+}
+
+.room-era--early_internet .room-section-scene--course,
+.room-era--early_internet .room-section-scene--tournament {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-course.png");
+}
+
+.room-era--early_internet .room-section-scene--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-food.png");
+}
+
+.room-era--early_internet .room-section-scene--housing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-house.png");
+}
+
+.room-era--early_internet .room-section-scene--part,
+.room-era--early_internet .room-section-scene--software {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-part.png");
+}
+
+.room-era--early_internet .room-section-scene--rest,
+.room-era--early_internet .room-section-scene--goods {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-rest.png");
+}
+
+.room-era--early_internet .room-section-scene--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-shop.png");
+}
+
+.room-era--early_internet .room-section-scene--transport {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-transport.png");
+}
+
+.room-era--early_internet .room-section-scene--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-work.png");
+}
+
+.room-era--web_era .room-wall {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/wall.png");
+}
+
+.room-era--web_era .room-floor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/floor.png");
+}
+
+.room-era--web_era .room-desk {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/desk-0.png");
+}
+
+.room-era--web_era .room-desk--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/desk-1.png");
+}
+
+.room-era--web_era .room-desk--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/desk-2.png");
+}
+
+.room-era--web_era .room-decor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/decor-0.png");
+}
+
+.room-era--web_era .room-decor--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/decor-1.png");
+}
+
+.room-era--web_era .room-decor--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/decor-2.png");
+}
+
+.room-era--web_era .room-shelf {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/shelf.png");
+}
+
+.room-era--web_era .room-fridge {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/fridge.png");
+}
+
+.room-era--web_era .room-machine {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/machine.png");
+}
+
+.room-era--web_era .room-spinner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/spinner.png");
+}
+
+.room-era--web_era .room-curtain-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/curtain-left.png");
+}
+
+.room-era--web_era .room-curtain-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/curtain-right.png");
+}
+
+.room-era--web_era .room-hero-body {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/hero-body.png");
+}
+
+.room-era--web_era .room-hero-arm-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/hero-arm-left.png");
+}
+
+.room-era--web_era .room-hero-arm-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/hero-arm-right.png");
+}
+
+.room-era--web_era .room-hero-chair {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/hero-chair.png");
+}
+
+.room-era--web_era .room-hero-head {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/hero-head.png");
+}
+
+.room-era--web_era .room-bed {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/bed.png");
+}
+
+.room-era--web_era .room-dock-button > .room-icon--city {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/dock-city.png");
+}
+
+.room-era--web_era .room-dock-button > .room-icon--home {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/dock-home.png");
+}
+
+.room-era--web_era .room-dock-button > .room-icon--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/dock-life.png");
+}
+
+.room-era--web_era .room-dock-button > .room-icon--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/dock-pc.png");
+}
+
+.room-era--web_era .room-dock-button > .room-icon--study {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/dock-study.png");
+}
+
+.room-era--web_era .room-dock-button > .room-icon--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/dock-work.png");
+}
+
+.room-era--web_era .room-item--city-bank {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-city-bank.png");
+}
+
+.room-era--web_era .room-item--city-garage {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-city-garage.png");
+}
+
+.room-era--web_era .room-item--city-house {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-city-house.png");
+}
+
+.room-era--web_era .room-item--city-shop {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-city-shop.png");
+}
+
+.room-era--web_era .room-item--course-0 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-course-0.png");
+}
+
+.room-era--web_era .room-item--course-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-course-1.png");
+}
+
+.room-era--web_era .room-item--course-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-course-2.png");
+}
+
+.room-era--web_era .room-item--course-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-course-3.png");
+}
+
+.room-era--web_era .room-item--food-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-food-5.png");
+}
+
+.room-era--web_era .room-item--gig-code {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-gig-code.png");
+}
+
+.room-era--web_era .room-item--gig-doc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-gig-doc.png");
+}
+
+.room-era--web_era .room-item--gig-game {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-gig-game.png");
+}
+
+.room-era--web_era .room-item--gig-server {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-gig-server.png");
+}
+
+.room-era--web_era .room-item--gig-test {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-gig-test.png");
+}
+
+.room-era--web_era .room-item--gig-tool {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-gig-tool.png");
+}
+
+.room-era--web_era .room-item--gig-web {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-gig-web.png");
+}
+
+.room-era--web_era .room-item--part-cpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-part-cpu.png");
+}
+
+.room-era--web_era .room-item--part-gpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-part-gpu.png");
+}
+
+.room-era--web_era .room-item--part-internet {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-part-internet.png");
+}
+
+.room-era--web_era .room-item--part-monitor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-part-monitor.png");
+}
+
+.room-era--web_era .room-item--part-ram {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-part-ram.png");
+}
+
+.room-era--web_era .room-item--part-ssd {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-part-ssd.png");
+}
+
+.room-era--web_era .room-item--rest-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-rest-3.png");
+}
+
+.room-era--web_era .room-item--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/item-work.png");
+}
+
+.room-era--web_era .room-section-scene--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-bank.png");
+}
+
+.room-era--web_era .room-section-scene--course,
+.room-era--web_era .room-section-scene--tournament {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-course.png");
+}
+
+.room-era--web_era .room-section-scene--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-food.png");
+}
+
+.room-era--web_era .room-section-scene--housing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-house.png");
+}
+
+.room-era--web_era .room-section-scene--part,
+.room-era--web_era .room-section-scene--software {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-part.png");
+}
+
+.room-era--web_era .room-section-scene--rest,
+.room-era--web_era .room-section-scene--goods {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-rest.png");
+}
+
+.room-era--web_era .room-section-scene--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-shop.png");
+}
+
+.room-era--web_era .room-section-scene--transport {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-transport.png");
+}
+
+.room-era--web_era .room-section-scene--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-work.png");
+}
+
+.room-era--mobile_cloud .room-wall {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/wall.png");
+}
+
+.room-era--mobile_cloud .room-floor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/floor.png");
+}
+
+.room-era--mobile_cloud .room-desk {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/desk-0.png");
+}
+
+.room-era--mobile_cloud .room-desk--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/desk-1.png");
+}
+
+.room-era--mobile_cloud .room-desk--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/desk-2.png");
+}
+
+.room-era--mobile_cloud .room-decor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/decor-0.png");
+}
+
+.room-era--mobile_cloud .room-decor--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/decor-1.png");
+}
+
+.room-era--mobile_cloud .room-decor--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/decor-2.png");
+}
+
+.room-era--mobile_cloud .room-shelf {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/shelf.png");
+}
+
+.room-era--mobile_cloud .room-fridge {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/fridge.png");
+}
+
+.room-era--mobile_cloud .room-machine {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/machine.png");
+}
+
+.room-era--mobile_cloud .room-spinner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/spinner.png");
+}
+
+.room-era--mobile_cloud .room-curtain-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/curtain-left.png");
+}
+
+.room-era--mobile_cloud .room-curtain-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/curtain-right.png");
+}
+
+.room-era--mobile_cloud .room-hero-body {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/hero-body.png");
+}
+
+.room-era--mobile_cloud .room-hero-arm-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/hero-arm-left.png");
+}
+
+.room-era--mobile_cloud .room-hero-arm-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/hero-arm-right.png");
+}
+
+.room-era--mobile_cloud .room-hero-chair {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/hero-chair.png");
+}
+
+.room-era--mobile_cloud .room-hero-head {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/hero-head.png");
+}
+
+.room-era--mobile_cloud .room-bed {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/bed.png");
+}
+
+.room-era--mobile_cloud .room-dock-button > .room-icon--city {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/dock-city.png");
+}
+
+.room-era--mobile_cloud .room-dock-button > .room-icon--home {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/dock-home.png");
+}
+
+.room-era--mobile_cloud .room-dock-button > .room-icon--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/dock-life.png");
+}
+
+.room-era--mobile_cloud .room-dock-button > .room-icon--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/dock-pc.png");
+}
+
+.room-era--mobile_cloud .room-dock-button > .room-icon--study {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/dock-study.png");
+}
+
+.room-era--mobile_cloud .room-dock-button > .room-icon--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/dock-work.png");
+}
+
+.room-era--mobile_cloud .room-item--city-bank {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-city-bank.png");
+}
+
+.room-era--mobile_cloud .room-item--city-garage {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-city-garage.png");
+}
+
+.room-era--mobile_cloud .room-item--city-house {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-city-house.png");
+}
+
+.room-era--mobile_cloud .room-item--city-shop {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-city-shop.png");
+}
+
+.room-era--mobile_cloud .room-item--course-0 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-course-0.png");
+}
+
+.room-era--mobile_cloud .room-item--course-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-course-1.png");
+}
+
+.room-era--mobile_cloud .room-item--course-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-course-2.png");
+}
+
+.room-era--mobile_cloud .room-item--course-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-course-3.png");
+}
+
+.room-era--mobile_cloud .room-item--food-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-food-5.png");
+}
+
+.room-era--mobile_cloud .room-item--gig-code {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-gig-code.png");
+}
+
+.room-era--mobile_cloud .room-item--gig-doc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-gig-doc.png");
+}
+
+.room-era--mobile_cloud .room-item--gig-game {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-gig-game.png");
+}
+
+.room-era--mobile_cloud .room-item--gig-server {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-gig-server.png");
+}
+
+.room-era--mobile_cloud .room-item--gig-test {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-gig-test.png");
+}
+
+.room-era--mobile_cloud .room-item--gig-tool {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-gig-tool.png");
+}
+
+.room-era--mobile_cloud .room-item--gig-web {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-gig-web.png");
+}
+
+.room-era--mobile_cloud .room-item--part-cpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-part-cpu.png");
+}
+
+.room-era--mobile_cloud .room-item--part-gpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-part-gpu.png");
+}
+
+.room-era--mobile_cloud .room-item--part-internet {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-part-internet.png");
+}
+
+.room-era--mobile_cloud .room-item--part-monitor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-part-monitor.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ram {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-part-ram.png");
+}
+
+.room-era--mobile_cloud .room-item--part-ssd {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-part-ssd.png");
+}
+
+.room-era--mobile_cloud .room-item--rest-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-rest-3.png");
+}
+
+.room-era--mobile_cloud .room-item--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/item-work.png");
+}
+
+.room-era--mobile_cloud .room-section-scene--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-bank.png");
+}
+
+.room-era--mobile_cloud .room-section-scene--course,
+.room-era--mobile_cloud .room-section-scene--tournament {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-course.png");
+}
+
+.room-era--mobile_cloud .room-section-scene--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-food.png");
+}
+
+.room-era--mobile_cloud .room-section-scene--housing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-house.png");
+}
+
+.room-era--mobile_cloud .room-section-scene--part,
+.room-era--mobile_cloud .room-section-scene--software {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-part.png");
+}
+
+.room-era--mobile_cloud .room-section-scene--rest,
+.room-era--mobile_cloud .room-section-scene--goods {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-rest.png");
+}
+
+.room-era--mobile_cloud .room-section-scene--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-shop.png");
+}
+
+.room-era--mobile_cloud .room-section-scene--transport {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-transport.png");
+}
+
+.room-era--mobile_cloud .room-section-scene--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-work.png");
+}
+
+.room-era--modern .room-machine {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/modern/machine.png");
+}
+
+.room-era--modern .room-spinner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/modern/spinner.png");
+}
+
+.room-era--modern .room-dock-button > .room-icon--city {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/modern/dock-city.png");
+}
+
+.room-era--modern .room-dock-button > .room-icon--home {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/modern/dock-home.png");
+}
+
+.room-era--modern .room-dock-button > .room-icon--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/modern/dock-life.png");
+}
+
+.room-era--modern .room-dock-button > .room-icon--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/modern/dock-pc.png");
+}
+
+.room-era--modern .room-dock-button > .room-icon--study {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/modern/dock-study.png");
+}
+
+.room-era--modern .room-dock-button > .room-icon--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/modern/dock-work.png");
+}
+
+.room-era--near_future .room-wall {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/wall.png");
+}
+
+.room-era--near_future .room-floor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/floor.png");
+}
+
+.room-era--near_future .room-desk {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/desk-0.png");
+}
+
+.room-era--near_future .room-desk--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/desk-1.png");
+}
+
+.room-era--near_future .room-desk--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/desk-2.png");
+}
+
+.room-era--near_future .room-decor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/decor-0.png");
+}
+
+.room-era--near_future .room-decor--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/decor-1.png");
+}
+
+.room-era--near_future .room-decor--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/decor-2.png");
+}
+
+.room-era--near_future .room-shelf {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/shelf.png");
+}
+
+.room-era--near_future .room-fridge {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/fridge.png");
+}
+
+.room-era--near_future .room-machine {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/machine.png");
+}
+
+.room-era--near_future .room-spinner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/spinner.png");
+}
+
+.room-era--near_future .room-curtain-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/curtain-left.png");
+}
+
+.room-era--near_future .room-curtain-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/curtain-right.png");
+}
+
+.room-era--near_future .room-hero-body {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/hero-body.png");
+}
+
+.room-era--near_future .room-hero-arm-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/hero-arm-left.png");
+}
+
+.room-era--near_future .room-hero-arm-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/hero-arm-right.png");
+}
+
+.room-era--near_future .room-hero-chair {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/hero-chair.png");
+}
+
+.room-era--near_future .room-hero-head {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/hero-head.png");
+}
+
+.room-era--near_future .room-bed {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/bed.png");
+}
+
+.room-era--near_future .room-dock-button > .room-icon--city {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/dock-city.png");
+}
+
+.room-era--near_future .room-dock-button > .room-icon--home {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/dock-home.png");
+}
+
+.room-era--near_future .room-dock-button > .room-icon--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/dock-life.png");
+}
+
+.room-era--near_future .room-dock-button > .room-icon--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/dock-pc.png");
+}
+
+.room-era--near_future .room-dock-button > .room-icon--study {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/dock-study.png");
+}
+
+.room-era--near_future .room-dock-button > .room-icon--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/dock-work.png");
+}
+
+.room-era--near_future .room-item--city-bank {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-city-bank.png");
+}
+
+.room-era--near_future .room-item--city-garage {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-city-garage.png");
+}
+
+.room-era--near_future .room-item--city-house {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-city-house.png");
+}
+
+.room-era--near_future .room-item--city-shop {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-city-shop.png");
+}
+
+.room-era--near_future .room-item--course-0 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-course-0.png");
+}
+
+.room-era--near_future .room-item--course-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-course-1.png");
+}
+
+.room-era--near_future .room-item--course-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-course-2.png");
+}
+
+.room-era--near_future .room-item--course-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-course-3.png");
+}
+
+.room-era--near_future .room-item--food-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-food-5.png");
+}
+
+.room-era--near_future .room-item--gig-code {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-gig-code.png");
+}
+
+.room-era--near_future .room-item--gig-doc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-gig-doc.png");
+}
+
+.room-era--near_future .room-item--gig-game {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-gig-game.png");
+}
+
+.room-era--near_future .room-item--gig-server {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-gig-server.png");
+}
+
+.room-era--near_future .room-item--gig-test {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-gig-test.png");
+}
+
+.room-era--near_future .room-item--gig-tool {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-gig-tool.png");
+}
+
+.room-era--near_future .room-item--gig-web {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-gig-web.png");
+}
+
+.room-era--near_future .room-item--part-cpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-part-cpu.png");
+}
+
+.room-era--near_future .room-item--part-gpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-part-gpu.png");
+}
+
+.room-era--near_future .room-item--part-internet {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-part-internet.png");
+}
+
+.room-era--near_future .room-item--part-monitor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-part-monitor.png");
+}
+
+.room-era--near_future .room-item--part-ram {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-part-ram.png");
+}
+
+.room-era--near_future .room-item--part-ssd {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-part-ssd.png");
+}
+
+.room-era--near_future .room-item--rest-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-rest-3.png");
+}
+
+.room-era--near_future .room-item--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/item-work.png");
+}
+
+.room-era--near_future .room-section-scene--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-bank.png");
+}
+
+.room-era--near_future .room-section-scene--course,
+.room-era--near_future .room-section-scene--tournament {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-course.png");
+}
+
+.room-era--near_future .room-section-scene--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-food.png");
+}
+
+.room-era--near_future .room-section-scene--housing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-house.png");
+}
+
+.room-era--near_future .room-section-scene--part,
+.room-era--near_future .room-section-scene--software {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-part.png");
+}
+
+.room-era--near_future .room-section-scene--rest,
+.room-era--near_future .room-section-scene--goods {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-rest.png");
+}
+
+.room-era--near_future .room-section-scene--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-shop.png");
+}
+
+.room-era--near_future .room-section-scene--transport {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-transport.png");
+}
+
+.room-era--near_future .room-section-scene--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-work.png");
+}
+
+.room-era--near_future .room-window-front--day {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/window-front-day.png");
+}
+
+.room-era--near_future .room-window-front--evening {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/window-front-evening.png");
+}
+
+.room-era--near_future .room-window-front--night {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/window-front-night.png");
+}
+
+.room-era--far_future .room-wall {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/wall.png");
+}
+
+.room-era--far_future .room-floor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/floor.png");
+}
+
+.room-era--far_future .room-desk {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/desk-0.png");
+}
+
+.room-era--far_future .room-desk--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/desk-1.png");
+}
+
+.room-era--far_future .room-desk--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/desk-2.png");
+}
+
+.room-era--far_future .room-decor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/decor-0.png");
+}
+
+.room-era--far_future .room-decor--1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/decor-1.png");
+}
+
+.room-era--far_future .room-decor--2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/decor-2.png");
+}
+
+.room-era--far_future .room-shelf {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/shelf.png");
+}
+
+.room-era--far_future .room-fridge {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/fridge.png");
+}
+
+.room-era--far_future .room-machine {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/machine.png");
+}
+
+.room-era--far_future .room-spinner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/spinner.png");
+}
+
+.room-era--far_future .room-curtain-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/curtain-left.png");
+}
+
+.room-era--far_future .room-curtain-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/curtain-right.png");
+}
+
+.room-era--far_future .room-hero-body {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/hero-body.png");
+}
+
+.room-era--far_future .room-hero-arm-left {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/hero-arm-left.png");
+}
+
+.room-era--far_future .room-hero-arm-right {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/hero-arm-right.png");
+}
+
+.room-era--far_future .room-hero-chair {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/hero-chair.png");
+}
+
+.room-era--far_future .room-hero-head {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/hero-head.png");
+}
+
+.room-era--far_future .room-bed {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/bed.png");
+}
+
+.room-era--far_future .room-dock-button > .room-icon--city {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/dock-city.png");
+}
+
+.room-era--far_future .room-dock-button > .room-icon--home {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/dock-home.png");
+}
+
+.room-era--far_future .room-dock-button > .room-icon--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/dock-life.png");
+}
+
+.room-era--far_future .room-dock-button > .room-icon--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/dock-pc.png");
+}
+
+.room-era--far_future .room-dock-button > .room-icon--study {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/dock-study.png");
+}
+
+.room-era--far_future .room-dock-button > .room-icon--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/dock-work.png");
+}
+
+.room-era--far_future .room-item--city-bank {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-city-bank.png");
+}
+
+.room-era--far_future .room-item--city-garage {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-city-garage.png");
+}
+
+.room-era--far_future .room-item--city-house {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-city-house.png");
+}
+
+.room-era--far_future .room-item--city-shop {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-city-shop.png");
+}
+
+.room-era--far_future .room-item--course-0 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-course-0.png");
+}
+
+.room-era--far_future .room-item--course-1 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-course-1.png");
+}
+
+.room-era--far_future .room-item--course-2 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-course-2.png");
+}
+
+.room-era--far_future .room-item--course-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-course-3.png");
+}
+
+.room-era--far_future .room-item--food-5 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-food-5.png");
+}
+
+.room-era--far_future .room-item--gig-code {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-gig-code.png");
+}
+
+.room-era--far_future .room-item--gig-doc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-gig-doc.png");
+}
+
+.room-era--far_future .room-item--gig-game {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-gig-game.png");
+}
+
+.room-era--far_future .room-item--gig-server {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-gig-server.png");
+}
+
+.room-era--far_future .room-item--gig-test {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-gig-test.png");
+}
+
+.room-era--far_future .room-item--gig-tool {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-gig-tool.png");
+}
+
+.room-era--far_future .room-item--gig-web {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-gig-web.png");
+}
+
+.room-era--far_future .room-item--part-cpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-part-cpu.png");
+}
+
+.room-era--far_future .room-item--part-gpu {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-part-gpu.png");
+}
+
+.room-era--far_future .room-item--part-internet {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-part-internet.png");
+}
+
+.room-era--far_future .room-item--part-monitor {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-part-monitor.png");
+}
+
+.room-era--far_future .room-item--part-ram {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-part-ram.png");
+}
+
+.room-era--far_future .room-item--part-ssd {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-part-ssd.png");
+}
+
+.room-era--far_future .room-item--rest-3 {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-rest-3.png");
+}
+
+.room-era--far_future .room-item--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/item-work.png");
+}
+
+.room-era--far_future .room-section-scene--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-bank.png");
+}
+
+.room-era--far_future .room-section-scene--course,
+.room-era--far_future .room-section-scene--tournament {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-course.png");
+}
+
+.room-era--far_future .room-section-scene--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-food.png");
+}
+
+.room-era--far_future .room-section-scene--housing {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-house.png");
+}
+
+.room-era--far_future .room-section-scene--part,
+.room-era--far_future .room-section-scene--software {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-part.png");
+}
+
+.room-era--far_future .room-section-scene--rest,
+.room-era--far_future .room-section-scene--goods {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-rest.png");
+}
+
+.room-era--far_future .room-section-scene--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-shop.png");
+}
+
+.room-era--far_future .room-section-scene--transport {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-transport.png");
+}
+
+.room-era--far_future .room-section-scene--work {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-work.png");
+}
+
+.room-era--far_future .room-window-front--day {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/window-front-day.png");
+}
+
+.room-era--far_future .room-window-front--evening {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/window-front-evening.png");
+}
+
+.room-era--far_future .room-window-front--night {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/window-front-night.png");
+}
+
+.room-era--far_future .room-sky--day {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/window-sky-day.png");
+}
+
+.room-era--far_future .room-sky--evening {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/window-sky-evening.png");
+}
+
+.room-era--far_future .room-sky--night {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/window-sky-night.png");
+}
+
+.room-era--near_future .room-city-light {
+	visibility: hidden;
+}
+
+.room-era--far_future .room-city-light {
+	visibility: hidden;
+}
+
+.room-era--mainframe .room-machine-light {
+	background-color: rgb(246, 193, 75);
+}
+
+.room-era--mainframe .room-machine-light--second {
+	background-color: rgb(232, 98, 44);
+}
+
+.room-era--home_computer .room-machine-light {
+	background-color: rgb(240, 89, 139);
+}
+
+.room-era--home_computer .room-machine-light--second {
+	background-color: rgb(125, 243, 255);
+}
+
+.room-era--early_internet .room-machine-light {
+	background-color: rgb(111, 191, 91);
+}
+
+.room-era--early_internet .room-machine-light--second {
+	background-color: rgb(242, 160, 61);
+}
+
+.room-era--web_era .room-machine-light {
+	background-color: rgb(74, 163, 232);
+}
+
+.room-era--web_era .room-machine-light--second {
+	background-color: rgb(140, 198, 63);
+}
+
+.room-era--mobile_cloud .room-machine-light {
+	background-color: rgb(90, 209, 192);
+}
+
+.room-era--mobile_cloud .room-machine-light--second {
+	background-color: rgb(244, 140, 127);
+}
+
+.room-era--modern .room-machine-light {
+	background-color: rgb(127, 224, 214);
+}
+
+.room-era--modern .room-machine-light--second {
+	background-color: rgb(243, 189, 118);
+}
+
+.room-era--near_future .room-machine-light {
+	background-color: rgb(95, 227, 240);
+}
+
+.room-era--near_future .room-machine-light--second {
+	background-color: rgb(255, 178, 122);
+}
+
+.room-era--far_future .room-machine-light {
+	background-color: rgb(125, 240, 208);
+}
+
+.room-era--far_future .room-machine-light--second {
+	background-color: rgb(255, 159, 208);
+}
+
+.room-era--mainframe .profile-hero-backdrop,
+.room-era--mainframe .education-level-1 > .ui-card-banner,
+.room-era--mainframe .education-level-2 > .ui-card-banner,
+.room-era--mainframe .education-level-3 > .ui-card-banner,
+.room-era--mainframe .education-level-4 > .ui-card-banner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-course.png");
+}
+
+.room-era--mainframe .split-picture--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-food.png");
+}
+
+.room-era--mainframe .split-picture--rest,
+.room-era--mainframe .finance-section .property-list {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-rest.png");
+}
+
+.room-era--mainframe .split-picture--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-part.png");
+}
+
+.room-era--mainframe .finance-card-picture--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-bank.png");
+}
+
+.room-era--mainframe .finance-card-picture--housing,
+.room-era--mainframe .confirmation-dialog-picture--rest {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-house.png");
+}
+
+.room-era--mainframe .finance-card-picture--transport,
+.room-era--mainframe .confirmation-dialog-picture--gig {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-transport.png");
+}
+
+.room-era--mainframe .finance-card-picture--business,
+.room-era--mainframe .confirmation-dialog-picture--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mainframe/scene-shop.png");
+}
+
+.room-era--home_computer .profile-hero-backdrop,
+.room-era--home_computer .education-level-1 > .ui-card-banner,
+.room-era--home_computer .education-level-2 > .ui-card-banner,
+.room-era--home_computer .education-level-3 > .ui-card-banner,
+.room-era--home_computer .education-level-4 > .ui-card-banner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-course.png");
+}
+
+.room-era--home_computer .split-picture--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-food.png");
+}
+
+.room-era--home_computer .split-picture--rest,
+.room-era--home_computer .finance-section .property-list {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-rest.png");
+}
+
+.room-era--home_computer .split-picture--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-part.png");
+}
+
+.room-era--home_computer .finance-card-picture--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-bank.png");
+}
+
+.room-era--home_computer .finance-card-picture--housing,
+.room-era--home_computer .confirmation-dialog-picture--rest {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-house.png");
+}
+
+.room-era--home_computer .finance-card-picture--transport,
+.room-era--home_computer .confirmation-dialog-picture--gig {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-transport.png");
+}
+
+.room-era--home_computer .finance-card-picture--business,
+.room-era--home_computer .confirmation-dialog-picture--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/home_computer/scene-shop.png");
+}
+
+.room-era--early_internet .profile-hero-backdrop,
+.room-era--early_internet .education-level-1 > .ui-card-banner,
+.room-era--early_internet .education-level-2 > .ui-card-banner,
+.room-era--early_internet .education-level-3 > .ui-card-banner,
+.room-era--early_internet .education-level-4 > .ui-card-banner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-course.png");
+}
+
+.room-era--early_internet .split-picture--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-food.png");
+}
+
+.room-era--early_internet .split-picture--rest,
+.room-era--early_internet .finance-section .property-list {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-rest.png");
+}
+
+.room-era--early_internet .split-picture--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-part.png");
+}
+
+.room-era--early_internet .finance-card-picture--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-bank.png");
+}
+
+.room-era--early_internet .finance-card-picture--housing,
+.room-era--early_internet .confirmation-dialog-picture--rest {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-house.png");
+}
+
+.room-era--early_internet .finance-card-picture--transport,
+.room-era--early_internet .confirmation-dialog-picture--gig {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-transport.png");
+}
+
+.room-era--early_internet .finance-card-picture--business,
+.room-era--early_internet .confirmation-dialog-picture--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/early_internet/scene-shop.png");
+}
+
+.room-era--web_era .profile-hero-backdrop,
+.room-era--web_era .education-level-1 > .ui-card-banner,
+.room-era--web_era .education-level-2 > .ui-card-banner,
+.room-era--web_era .education-level-3 > .ui-card-banner,
+.room-era--web_era .education-level-4 > .ui-card-banner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-course.png");
+}
+
+.room-era--web_era .split-picture--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-food.png");
+}
+
+.room-era--web_era .split-picture--rest,
+.room-era--web_era .finance-section .property-list {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-rest.png");
+}
+
+.room-era--web_era .split-picture--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-part.png");
+}
+
+.room-era--web_era .finance-card-picture--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-bank.png");
+}
+
+.room-era--web_era .finance-card-picture--housing,
+.room-era--web_era .confirmation-dialog-picture--rest {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-house.png");
+}
+
+.room-era--web_era .finance-card-picture--transport,
+.room-era--web_era .confirmation-dialog-picture--gig {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-transport.png");
+}
+
+.room-era--web_era .finance-card-picture--business,
+.room-era--web_era .confirmation-dialog-picture--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/web_era/scene-shop.png");
+}
+
+.room-era--mobile_cloud .profile-hero-backdrop,
+.room-era--mobile_cloud .education-level-1 > .ui-card-banner,
+.room-era--mobile_cloud .education-level-2 > .ui-card-banner,
+.room-era--mobile_cloud .education-level-3 > .ui-card-banner,
+.room-era--mobile_cloud .education-level-4 > .ui-card-banner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-course.png");
+}
+
+.room-era--mobile_cloud .split-picture--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-food.png");
+}
+
+.room-era--mobile_cloud .split-picture--rest,
+.room-era--mobile_cloud .finance-section .property-list {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-rest.png");
+}
+
+.room-era--mobile_cloud .split-picture--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-part.png");
+}
+
+.room-era--mobile_cloud .finance-card-picture--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-bank.png");
+}
+
+.room-era--mobile_cloud .finance-card-picture--housing,
+.room-era--mobile_cloud .confirmation-dialog-picture--rest {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-house.png");
+}
+
+.room-era--mobile_cloud .finance-card-picture--transport,
+.room-era--mobile_cloud .confirmation-dialog-picture--gig {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-transport.png");
+}
+
+.room-era--mobile_cloud .finance-card-picture--business,
+.room-era--mobile_cloud .confirmation-dialog-picture--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/mobile_cloud/scene-shop.png");
+}
+
+.room-era--near_future .profile-hero-backdrop,
+.room-era--near_future .education-level-1 > .ui-card-banner,
+.room-era--near_future .education-level-2 > .ui-card-banner,
+.room-era--near_future .education-level-3 > .ui-card-banner,
+.room-era--near_future .education-level-4 > .ui-card-banner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-course.png");
+}
+
+.room-era--near_future .split-picture--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-food.png");
+}
+
+.room-era--near_future .split-picture--rest,
+.room-era--near_future .finance-section .property-list {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-rest.png");
+}
+
+.room-era--near_future .split-picture--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-part.png");
+}
+
+.room-era--near_future .finance-card-picture--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-bank.png");
+}
+
+.room-era--near_future .finance-card-picture--housing,
+.room-era--near_future .confirmation-dialog-picture--rest {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-house.png");
+}
+
+.room-era--near_future .finance-card-picture--transport,
+.room-era--near_future .confirmation-dialog-picture--gig {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-transport.png");
+}
+
+.room-era--near_future .finance-card-picture--business,
+.room-era--near_future .confirmation-dialog-picture--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/near_future/scene-shop.png");
+}
+
+.room-era--far_future .profile-hero-backdrop,
+.room-era--far_future .education-level-1 > .ui-card-banner,
+.room-era--far_future .education-level-2 > .ui-card-banner,
+.room-era--far_future .education-level-3 > .ui-card-banner,
+.room-era--far_future .education-level-4 > .ui-card-banner {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-course.png");
+}
+
+.room-era--far_future .split-picture--food {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-food.png");
+}
+
+.room-era--far_future .split-picture--rest,
+.room-era--far_future .finance-section .property-list {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-rest.png");
+}
+
+.room-era--far_future .split-picture--pc {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-part.png");
+}
+
+.room-era--far_future .finance-card-picture--deposit {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-bank.png");
+}
+
+.room-era--far_future .finance-card-picture--housing,
+.room-era--far_future .confirmation-dialog-picture--rest {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-house.png");
+}
+
+.room-era--far_future .finance-card-picture--transport,
+.room-era--far_future .confirmation-dialog-picture--gig {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-transport.png");
+}
+
+.room-era--far_future .finance-card-picture--business,
+.room-era--far_future .confirmation-dialog-picture--business {
+	background-image: url("project://database/Assets/_Project/Art/Room/Eras/far_future/scene-shop.png");
+}
+
+.room-era--mainframe .split-picture,
+.room-era--early_internet .split-picture,
+.room-era--web_era .split-picture,
+.room-era--mobile_cloud .split-picture,
+.room-era--near_future .split-picture {
+	--color-text-primary: rgb(248, 241, 230);
+	--color-text-secondary: rgb(230, 234, 246);
+	--color-accent: rgb(255, 208, 140);
+	--color-accent-line: rgba(255, 208, 140, 0.6);
+	--color-track: rgb(72, 80, 112);
+}

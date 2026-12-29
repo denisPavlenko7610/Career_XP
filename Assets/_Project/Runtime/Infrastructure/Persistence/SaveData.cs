@@ -6,7 +6,7 @@ namespace CareerXP.Infrastructure.Persistence
 	[Serializable]
 	public sealed class SaveData
 	{
-		public const int CurrentSchemaVersion = 20;
+		public const int CurrentSchemaVersion = 21;
 
 		public int schemaVersion = CurrentSchemaVersion;
 		public int contentVersion;
@@ -19,6 +19,7 @@ namespace CareerXP.Infrastructure.Persistence
 		public bool hasEquipmentState;
 		public bool hasCourseProgress;
 		public string[] ownedSoftwareIds = new string[0];
+		public string[] ownedGoodsIds = new string[0];
 		public string[] ownedCourseIds = new string[0];
 		public SaveCourseProgressData[] courseProgress = new SaveCourseProgressData[0];
 		public SaveClockData clock;

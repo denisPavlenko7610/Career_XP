@@ -11,7 +11,8 @@ namespace CareerXP
 			ContentCatalog<WorldEventDefinition> incidents,
 			ContentCatalog<WorldVacancyDefinition> vacancies,
 			ContentCatalog<WorldChoiceDefinition> choices,
-			ContentCatalog<WorldGigEraDefinition> gigEras)
+			ContentCatalog<WorldGigEraDefinition> gigEras,
+			ContentCatalog<WorldItemEraDefinition> itemEras)
 		{
 			if (startYear <= 0)
 			{
@@ -30,6 +31,7 @@ namespace CareerXP
 			Vacancies = vacancies ?? throw new ArgumentNullException(nameof(vacancies));
 			Choices = choices ?? throw new ArgumentNullException(nameof(choices));
 			GigEras = gigEras ?? throw new ArgumentNullException(nameof(gigEras));
+			ItemEras = itemEras ?? throw new ArgumentNullException(nameof(itemEras));
 
 			foreach (WorldEventDefinition milestone in Milestones.All)
 			{
@@ -53,5 +55,7 @@ namespace CareerXP
 		public ContentCatalog<WorldChoiceDefinition> Choices { get; }
 
 		public ContentCatalog<WorldGigEraDefinition> GigEras { get; }
+
+		public ContentCatalog<WorldItemEraDefinition> ItemEras { get; }
 	}
 }

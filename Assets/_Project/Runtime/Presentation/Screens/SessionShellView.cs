@@ -19,6 +19,9 @@ namespace CareerXP.Presentation
 		public const string SelectedTabClass = "shell-tab--selected";
 		public const string ActionCardsName = "shell-action-cards";
 		public const string RoomButtonName = "shell-room";
+		public const string PromotionSceneName = "promotion-scene";
+		public const string PromotionSceneTitleName = "promotion-scene-title";
+		public const string PromotionSceneContinueName = "promotion-scene-continue";
 		public const string RoomClass = "shell-root--room";
 
 		private readonly ILocalizationService _localization;
@@ -34,6 +37,7 @@ namespace CareerXP.Presentation
 		private readonly ProgressBar _rankXp;
 		private readonly VisualElement _notificationContainer;
 		private readonly NotificationView _notificationView;
+		private readonly ConfirmationDialogView _promotionScene;
 		private GameSessionProjection _projection;
 		private Guid _displayedSessionId;
 		private bool _hasProjection;
@@ -87,6 +91,10 @@ namespace CareerXP.Presentation
 			_panels.CareerWork.CourseRouteRequested += OnCourseRouteRequested;
 			_panels.CareerWork.SolutionRouteRequested += OnSolutionRouteRequested;
 			Commands = new SessionShellCommandView(_panels, RefreshProjection);
+			_promotionScene = new ConfirmationDialogView(
+				_layoutRoot, localization, PromotionSceneName, PromotionSceneTitleName, "promotion-scene-details",
+				PromotionSceneContinueName, null, confirmLabelKey: "menu.continue", singleAction: true);
+			_promotionScene.SetPicture("promotion");
 			_goal = new VisualElement();
 			_goal.AddToClassList("shell-goal");
 			_nextRank = new Label();
@@ -112,7 +120,6 @@ namespace CareerXP.Presentation
 			_panels.Room.StudyRequested += OnRoomStudyRequested;
 			_panels.Room.TournamentRequested += OnRoomTournamentRequested;
 			_panels.Room.PcRequested += OnRoomPcRequested;
-			_panels.Room.SoftwareRequested += OnRoomSoftwareRequested;
 			VisualElement navigationBar = SessionShellElements.RequireClass(root, "shell-navigation");
 			_layoutRoot.Insert(_layoutRoot.hierarchy.IndexOf(navigationBar) + 1, _panels.Room.Root);
 			HideRoom();
@@ -165,6 +172,11 @@ namespace CareerXP.Presentation
 
 		public bool IsRoomVisible { get; private set; }
 
+		public string CurrentEra
+		{
+			get { return _panels.Room.Era; }
+		}
+
 		public void ShowRoom()
 		{
 			if (_disposed || !_hasProjection)
@@ -178,10 +190,52 @@ namespace CareerXP.Presentation
 			_layoutRoot.AddToClassList(RoomClass);
 		}
 
+		public void ShowPromotionScene(ContentId rankId)
+		{
+			CareerWorkProjection career = _projection?.CareerWork;
+			if (_disposed || career == null || career.CurrentRank.Id != rankId)
+			{
+				return;
+			}
+
+			CareerRankProjection rank = career.CurrentRank;
+			int unlockedJobs = 0;
+			foreach (CareerGigProjection gig in career.Gigs)
+			{
+				if (gig.RequiredRankId == rankId)
+				{
+					unlockedJobs++;
+				}
+			}
+
+			string pay = RoomText.FormatMoney(rank.PayMinorPerHour, RoomText.GetCulture(_localization.CurrentLocale));
+			switch (rank.Rank)
+			{
+				case RoomLookBuilder.PosterRank:
+					_promotionScene.Show(rank.NameKey, "room.promotion.poster", null, null, pay, unlockedJobs);
+					break;
+
+				case RoomLookBuilder.NeonSignRank:
+					_promotionScene.Show(rank.NameKey, "room.promotion.neon", null, null, pay, unlockedJobs);
+					break;
+
+				default:
+					_promotionScene.Show(rank.NameKey, "room.promotion.details", null, null, pay, unlockedJobs);
+					break;
+			}
+		}
+
 		public bool TryNavigateBack()
 		{
 			if (_disposed)
 			{
+				return true;
+			}
+
+			if (_promotionScene.IsOpen)
+			{
+				_promotionScene.Cancel();
+
 				return true;
 			}
 
@@ -275,6 +329,7 @@ namespace CareerXP.Presentation
 			_panels.Profile.StudyRequested -= OnProfileStudyRequested;
 			_panels.CareerWork.CourseRouteRequested -= OnCourseRouteRequested;
 			_panels.CareerWork.SolutionRouteRequested -= OnSolutionRouteRequested;
+			_promotionScene.Dispose();
 			Commands.Dispose();
 			_panels.Dispose();
 			_notificationView?.Dispose();
@@ -329,6 +384,7 @@ namespace CareerXP.Presentation
 
 			if (_displayedSessionId != projection.SessionId)
 			{
+				_promotionScene.Dismiss();
 				_panels.ResetPages();
 				_displayedSessionId = projection.SessionId;
 			}
@@ -337,6 +393,7 @@ namespace CareerXP.Presentation
 			_nextPriceMinor = NextPriceQuery.Find(projection);
 			_hasProjection = true;
 			_panels.Room.Display(projection);
+			RoomEra.Apply(_layoutRoot, _panels.Room.Era);
 
 			if (isNewSession)
 			{
@@ -380,9 +437,11 @@ namespace CareerXP.Presentation
 
 		private void ClearProjection()
 		{
+			_promotionScene.Dismiss();
 			_projection = null;
 			_hasProjection = false;
 			HideRoom();
+			RoomEra.Apply(_layoutRoot, null);
 			_panels.Clear();
 			_money.text = _localization.Get("shell.header.money");
 			_time.text = _localization.Get("shell.header.time");
@@ -424,11 +483,6 @@ namespace CareerXP.Presentation
 		private void OnRoomPcRequested()
 		{
 			_navigation.OpenTab(SessionShellNavigation.PcRouteId);
-		}
-
-		private void OnRoomSoftwareRequested()
-		{
-			_navigation.OpenTab(SessionShellNavigation.SoftwareRouteId);
 		}
 
 		private void OnProfileWorkRequested()

@@ -1,0 +1,321 @@
+.room-icon--check {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-check.svg");
+}
+
+.room-icon--lock {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-lock.svg");
+}
+
+.room-icon--trophy {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-trophy.svg");
+}
+
+.room-summary {
+	flex-shrink: 0;
+	margin: 0 4px 10px 4px;
+}
+
+.room-summary-line {
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.room .room-summary-text {
+	flex-shrink: 1;
+	margin: 0 8px 0 0;
+	padding: 0;
+	font-size: 15px;
+	white-space: normal;
+	color: var(--color-text-secondary);
+}
+
+.room .room-summary-value {
+	flex-shrink: 0;
+	margin: 0;
+	padding: 0;
+	font-size: 16px;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.room-filters {
+	flex-grow: 0;
+	flex-shrink: 0;
+	margin-bottom: 8px;
+}
+
+.room-filters .unity-scroll-view__content-container {
+	flex-direction: row;
+}
+
+.room .room-filter {
+	flex-direction: row;
+	align-items: center;
+	flex-shrink: 0;
+	min-height: 48px;
+	margin: 0 6px 0 0;
+	padding: 4px 14px 4px 10px;
+	border-width: 2px;
+	border-color: transparent;
+	border-radius: 24px;
+	background-color: var(--room-raised);
+}
+
+.room .room-filter:hover,
+.room .room-filter:focus {
+	border-color: var(--room-accent);
+}
+
+.room .room-filter--selected {
+	border-color: var(--room-accent);
+	background-color: var(--room-night);
+}
+
+.room-filter-picture {
+	width: 32px;
+	height: 32px;
+	margin-right: 8px;
+	background-size: contain;
+}
+
+.room .room-filter-text {
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+	color: var(--color-text-primary);
+}
+
+.room .room-filter--selected > .room-filter-text {
+	color: var(--room-accent);
+}
+
+.room-cards {
+	flex-direction: row;
+	flex-wrap: wrap;
+	flex-shrink: 0;
+}
+
+.room-card-cell {
+	width: 49.5%;
+	padding: 4px;
+}
+
+.shell-root--tablet .room-card-cell {
+	width: 33%;
+}
+
+.room-card {
+	flex-grow: 1;
+	padding: 10px 8px;
+	border-width: 2px;
+	border-color: transparent;
+	border-radius: 20px;
+	background-color: var(--room-raised);
+}
+
+.room-card--owned {
+	border-color: var(--room-owned);
+}
+
+.room-card-art {
+	flex-shrink: 0;
+	height: 100px;
+	margin-bottom: 8px;
+	align-items: center;
+	justify-content: center;
+}
+
+.room-card-picture {
+	width: 96px;
+	height: 96px;
+	background-size: contain;
+	background-repeat: no-repeat;
+}
+
+.room-card--locked .room-card-picture {
+	opacity: 0.55;
+}
+
+.room-card-badge {
+	position: absolute;
+	left: -4px;
+	top: -4px;
+	flex-direction: row;
+	align-items: center;
+	min-height: 26px;
+	padding: 2px 9px;
+	border-radius: 13px;
+	background-color: var(--room-badge);
+}
+
+.room-card-badge > .room-icon {
+	width: 15px;
+	height: 15px;
+	margin-right: 4px;
+	-unity-background-image-tint-color: var(--room-badge-ink);
+}
+
+.room .room-card-badge-text {
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	color: var(--room-badge-ink);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.room-card-mark {
+	position: absolute;
+	right: -4px;
+	top: -4px;
+	width: 28px;
+	height: 28px;
+	align-items: center;
+	justify-content: center;
+	border-radius: 14px;
+	background-color: var(--room-track);
+}
+
+.room-card--owned .room-card-mark {
+	background-color: var(--room-owned);
+}
+
+.room-card-mark > .room-icon {
+	width: 16px;
+	height: 16px;
+	-unity-background-image-tint-color: var(--color-text-primary);
+}
+
+.room-card--owned .room-card-mark > .room-icon {
+	-unity-background-image-tint-color: var(--room-badge-ink);
+}
+
+.room-card-pips {
+	position: absolute;
+	bottom: 0;
+	flex-direction: row;
+	padding: 3px 5px;
+	border-radius: 7px;
+	background-color: var(--room-shade);
+}
+
+.room-card-pip {
+	width: 7px;
+	height: 7px;
+	margin: 0 1px;
+	border-radius: 4px;
+	background-color: var(--room-accent);
+}
+
+.room-card--tier-1 .room-card-pip {
+	background-color: var(--room-tier-1);
+}
+
+.room-card--tier-2 .room-card-pip {
+	background-color: var(--room-tier-2);
+}
+
+.room-card--tier-3 .room-card-pip {
+	background-color: var(--room-tier-3);
+}
+
+.room-card--tier-4 .room-card-pip {
+	background-color: var(--room-tier-4);
+}
+
+.room .room-card-title {
+	flex-shrink: 0;
+	margin: 0 0 4px 0;
+	padding: 0;
+	font-size: 15px;
+	white-space: normal;
+	-unity-text-align: upper-left;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.room-card-facts {
+	flex-direction: row;
+	flex-wrap: wrap;
+	flex-shrink: 0;
+}
+
+.room-card-footer {
+	flex-grow: 1;
+	flex-shrink: 0;
+	justify-content: flex-end;
+	margin-top: 8px;
+}
+
+.room .room-card-price {
+	margin: 0 0 4px 0;
+	padding: 0;
+	font-size: 16px;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.room .room-card-reason {
+	min-height: 48px;
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+	white-space: normal;
+	-unity-text-align: middle-left;
+	color: var(--color-text-secondary);
+}
+
+.room .room-card--owned .room-card-reason {
+	color: var(--color-positive);
+}
+
+.room .room-card-action,
+.room .room-card-action:hover {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding: 4px 8px;
+	white-space: normal;
+}
+
+.room-card-footer > .room-option-track {
+	margin: 0 0 8px 0;
+}
+
+.room .room-card-action--sell {
+	margin-top: 6px;
+	color: var(--color-text-primary);
+	background-color: var(--room-track);
+}
+
+.room .room-card-action--sell:hover {
+	margin-top: 6px;
+	color: var(--color-text-primary);
+	background-color: var(--room-night);
+}
+
+.room-tags {
+	flex-direction: row;
+	flex-wrap: wrap;
+	margin-bottom: 2px;
+}
+
+.room .room-tag {
+	margin: 0 5px 3px 0;
+	padding: 1px 8px;
+	font-size: 13px;
+	border-radius: 9px;
+	color: var(--room-badge-ink);
+	background-color: var(--room-badge);
+}
+
+.room .room-tag--best {
+	color: var(--color-on-accent);
+	background-color: var(--room-accent);
+}
+
+.room .room-tag--temporary {
+	background-color: var(--room-tier-2);
+}
+
+.room .room-tag--down {
+	color: var(--color-text-primary);
+	background-color: var(--room-track);
+}

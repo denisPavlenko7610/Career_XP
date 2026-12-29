@@ -9,17 +9,20 @@ namespace CareerXP
 		private readonly ContentCatalog<EducationDefinition> _education;
 		private readonly ContentCatalog<CourseDefinition> _courses;
 		private readonly ContentCatalog<CareerRankDefinition> _ranks;
+		private readonly WorldMarket _market;
 
 		public LearningProjectionQueryService(
 			GameState state,
 			ContentCatalog<EducationDefinition> education,
 			ContentCatalog<CourseDefinition> courses,
-			ContentCatalog<CareerRankDefinition> ranks)
+			ContentCatalog<CareerRankDefinition> ranks,
+			WorldMarket market = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_education = education ?? throw new ArgumentNullException(nameof(education));
 			_courses = courses ?? throw new ArgumentNullException(nameof(courses));
 			_ranks = ranks ?? throw new ArgumentNullException(nameof(ranks));
+			_market = market;
 		}
 
 		public LearningProjection GetProjection()
@@ -66,7 +69,7 @@ namespace CareerXP
 
 				if (course.PrerequisiteCourseId.HasValue && _courses.TryGet(course.PrerequisiteCourseId.Value, out CourseDefinition prerequisiteCourse))
 				{
-					prerequisiteNameKey = prerequisiteCourse.NameKey;
+					prerequisiteNameKey = ResolveName(prerequisiteCourse);
 				}
 
 				List<string> requiredRankNameKeys = new List<string>();
@@ -86,10 +89,18 @@ namespace CareerXP
 					isCompleted,
 					remainingMinutes,
 					canPurchase,
-					requiredRankNameKeys));
+					requiredRankNameKeys)
+				{
+					NameKey = ResolveName(course)
+				});
 			}
 
 			return new LearningProjection(educationLevels, courses);
+		}
+
+		private string ResolveName(CourseDefinition course)
+		{
+			return ItemEraNameResolver.Resolve(_market, course.Id, course.NameKey, _state.Clock.TotalMinutes);
 		}
 	}
 }

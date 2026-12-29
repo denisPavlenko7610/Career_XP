@@ -11,8 +11,18 @@ namespace CareerXP.Infrastructure.Content
 		public const string VacanciesPath = "Catalogs/World/Vacancies.csv";
 		public const string ChoicesPath = "Catalogs/World/Choices.csv";
 		public const string GigErasPath = "Catalogs/World/GigEras.csv";
+		public const string ItemErasPath = "Catalogs/World/ItemEras.csv";
 
-		public static readonly string[] Paths = { TimelinePath, MilestonesPath, IncidentsPath, VacanciesPath, ChoicesPath, GigErasPath };
+		public static readonly string[] Paths =
+		{
+			TimelinePath,
+			MilestonesPath,
+			IncidentsPath,
+			VacanciesPath,
+			ChoicesPath,
+			GigErasPath,
+			ItemErasPath
+		};
 
 		private readonly Func<string, string> _readText;
 
@@ -68,6 +78,11 @@ namespace CareerXP.Infrastructure.Content
 				EnumValue<WorldTopic>(row, "topic"),
 				row.GetInt("fromYear"),
 				row.GetString("text")));
+			ContentCatalog<WorldItemEraDefinition> itemEras = Build(ItemErasPath, row => new WorldItemEraDefinition(
+				Id(row, "id"),
+				Id(row, "itemId"),
+				row.GetInt("fromYear"),
+				row.GetString("text")));
 
 			try
 			{
@@ -78,7 +93,8 @@ namespace CareerXP.Infrastructure.Content
 					incidents,
 					vacancies,
 					choices,
-					gigEras);
+					gigEras,
+					itemEras);
 			}
 			catch (ArgumentException exception)
 			{

@@ -235,6 +235,7 @@ namespace CareerXP.Infrastructure.Persistence
 				hasEquipmentState = data.hasEquipmentState,
 				hasCourseProgress = data.hasCourseProgress,
 				ownedSoftwareIds = data.ownedSoftwareIds == null ? null : (string[])data.ownedSoftwareIds.Clone(),
+				ownedGoodsIds = data.ownedGoodsIds == null ? null : (string[])data.ownedGoodsIds.Clone(),
 				ownedCourseIds = data.ownedCourseIds == null ? null : (string[])data.ownedCourseIds.Clone(),
 				courseProgress = courseProgress,
 				clock = clock,

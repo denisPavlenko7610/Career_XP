@@ -8,15 +8,18 @@ namespace CareerXP
 		private readonly GameState _state;
 		private readonly ContentCatalog<HousingDefinition> _housing;
 		private readonly ContentCatalog<TransportDefinition> _transport;
+		private readonly WorldMarket _market;
 
 		public PropertyProjectionQueryService(
 			GameState state,
 			ContentCatalog<HousingDefinition> housing,
-			ContentCatalog<TransportDefinition> transport)
+			ContentCatalog<TransportDefinition> transport,
+			WorldMarket market = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_housing = housing ?? throw new ArgumentNullException(nameof(housing));
 			_transport = transport ?? throw new ArgumentNullException(nameof(transport));
+			_market = market;
 		}
 
 		public PropertyProjection GetProjection()
@@ -66,7 +69,8 @@ namespace CareerXP
 					GetHousingEffect(definition),
 					monthlyCostMinor,
 					projectedMonthlyExpensesMinor,
-					projectedMonthlyExpensesAfterSaleMinor));
+					projectedMonthlyExpensesAfterSaleMinor,
+					ItemEraNameResolver.Resolve(_market, definition.Id, definition.NameKey, _state.Clock.TotalMinutes)));
 			}
 
 			foreach (TransportDefinition definition in _transport.All)
@@ -88,7 +92,8 @@ namespace CareerXP
 					canPurchase,
 					isActive,
 					projectedMonthlyExpensesMinor,
-					projectedMonthlyExpensesAfterSaleMinor));
+					projectedMonthlyExpensesAfterSaleMinor,
+					ItemEraNameResolver.Resolve(_market, definition.Id, definition.NameKey, _state.Clock.TotalMinutes)));
 			}
 
 			return new PropertyProjection(

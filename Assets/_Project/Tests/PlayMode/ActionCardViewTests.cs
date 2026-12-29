@@ -99,9 +99,9 @@ namespace CareerXP.Tests
 			{
 				Assert.IsTrue(queryResult.IsAvailable);
 				Assert.AreEqual("Test action", profilePage.Q<Label>(ActionCardView.TitleName).text);
-				Assert.AreEqual("Time: 60 min", profilePage.Q<Label>(ActionCardView.TimeName).text);
-				Assert.AreEqual("Cost: $5.00", profilePage.Q<Label>(ActionCardView.CostName).text);
-				Assert.AreEqual("Reward: $12.00", profilePage.Q<Label>(ActionCardView.RewardName).text);
+				Assert.AreEqual("Time: 1 h", profilePage.Q<Label>(ActionCardView.TimeName).text);
+				Assert.AreEqual("Cost: $5", profilePage.Q<Label>(ActionCardView.CostName).text);
+				Assert.AreEqual("Reward: $12", profilePage.Q<Label>(ActionCardView.RewardName).text);
 				Assert.AreEqual("XP: +10", profilePage.Q<Label>(ActionCardView.XpName).text);
 				Assert.AreEqual("Energy: −8", profilePage.Q<Label>(ActionCardView.EnergyName).text);
 				Assert.AreEqual("Satiety: −3", profilePage.Q<Label>(ActionCardView.SatietyName).text);

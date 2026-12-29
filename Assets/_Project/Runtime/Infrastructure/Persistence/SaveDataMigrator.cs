@@ -101,6 +101,10 @@ namespace CareerXP.Infrastructure.Persistence
 				{
 					payload = MigrateNineteenToTwenty(payload);
 				}
+				else if (version == 20)
+				{
+					payload = MigrateTwentyToTwentyOne(payload);
+				}
 				else
 				{
 					throw new InvalidSaveDataException("The save schema version has no migration path.");
@@ -1104,6 +1108,46 @@ namespace CareerXP.Infrastructure.Persistence
 						writer.WriteNumber("grossUnits", 0);
 						writer.WriteNumber("upkeepUnits", 0);
 						writer.WriteEndObject();
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
+		}
+
+		private static string MigrateTwentyToTwentyOne(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 21);
+							}
+							else if (property.Name != "ownedGoodsIds")
+							{
+								property.WriteTo(writer);
+							}
+						}
+
+						writer.WriteStartArray("ownedGoodsIds");
+						writer.WriteEndArray();
 						writer.WriteEndObject();
 						writer.Flush();
 					}

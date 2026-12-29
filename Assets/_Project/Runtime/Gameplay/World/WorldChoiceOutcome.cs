@@ -29,7 +29,7 @@ namespace CareerXP
 
 			return new WorldChoiceOutcome(
 				checked(option.MoneyHours * rank.PayMinorPerHour),
-				RewardCalculator.Xp(option.XpHours * (long)WorldMarket.GetXpPerHour(rank)),
+				RewardCalculator.Xp(option.XpHours * (long)WorldMarket.XpPerHour),
 				option.Energy,
 				option.Karma);
 		}

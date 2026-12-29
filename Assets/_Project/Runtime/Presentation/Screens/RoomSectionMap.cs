@@ -10,9 +10,9 @@ namespace CareerXP.Presentation
 
 		private static readonly RoomOptionKind[] HomeKinds = Array.Empty<RoomOptionKind>();
 		private static readonly RoomOptionKind[] WorkKinds = { RoomOptionKind.Work };
-		private static readonly RoomOptionKind[] StudyKinds = { RoomOptionKind.Course };
+		private static readonly RoomOptionKind[] StudyKinds = { RoomOptionKind.Course, RoomOptionKind.Tournament };
 		private static readonly RoomOptionKind[] PcKinds = { RoomOptionKind.Part, RoomOptionKind.Software };
-		private static readonly RoomOptionKind[] LifeKinds = { RoomOptionKind.Food, RoomOptionKind.Rest };
+		private static readonly RoomOptionKind[] LifeKinds = { RoomOptionKind.Food, RoomOptionKind.Rest, RoomOptionKind.Goods };
 
 		private static readonly RoomOptionKind[] CityKinds =
 		{
@@ -20,6 +20,26 @@ namespace CareerXP.Presentation
 			RoomOptionKind.Housing,
 			RoomOptionKind.Business,
 			RoomOptionKind.Transport
+		};
+
+		private static readonly string[] PartGroups =
+		{
+			"pc.equipment.slot.cpu",
+			"pc.equipment.slot.gpu",
+			"pc.equipment.slot.ram",
+			"pc.equipment.slot.ssd",
+			"pc.equipment.slot.monitor",
+			"pc.equipment.slot.internet"
+		};
+
+		private static readonly string[] GoodsGroups =
+		{
+			"room.goods.comfort",
+			"room.goods.kitchen",
+			"room.goods.hobby",
+			"room.goods.tech",
+			"room.goods.nature",
+			"room.goods.collection"
 		};
 
 		public static IReadOnlyList<RoomOptionKind> GetKinds(RoomSection section)
@@ -46,9 +66,9 @@ namespace CareerXP.Presentation
 			switch (kind)
 			{
 				case RoomOptionKind.Gig:
+				case RoomOptionKind.Promotion:
 					return RoomOptionKind.Work;
 				case RoomOptionKind.CourseBuy:
-				case RoomOptionKind.Tournament:
 					return RoomOptionKind.Course;
 				case RoomOptionKind.Withdraw:
 					return RoomOptionKind.Deposit;
@@ -70,12 +90,14 @@ namespace CareerXP.Presentation
 				case RoomOptionKind.Work:
 					return RoomSection.Work;
 				case RoomOptionKind.Course:
+				case RoomOptionKind.Tournament:
 					return RoomSection.Study;
 				case RoomOptionKind.Part:
 				case RoomOptionKind.Software:
 					return RoomSection.Pc;
 				case RoomOptionKind.Food:
 				case RoomOptionKind.Rest:
+				case RoomOptionKind.Goods:
 					return RoomSection.Life;
 				default:
 					return RoomSection.City;
@@ -92,6 +114,10 @@ namespace CareerXP.Presentation
 					return RoomOptionBuilder.GetRest(projection);
 				case RoomOptionKind.Course:
 					return RoomOptionBuilder.GetStudy(projection);
+				case RoomOptionKind.Tournament:
+					return RoomOptionBuilder.GetTournaments(projection);
+				case RoomOptionKind.Goods:
+					return RoomOptionBuilder.GetGoods(projection);
 				case RoomOptionKind.Part:
 					return RoomOptionBuilder.GetParts(projection);
 				case RoomOptionKind.Software:
@@ -105,8 +131,101 @@ namespace CareerXP.Presentation
 				case RoomOptionKind.Business:
 					return RoomOptionBuilder.GetBusinesses(projection);
 				default:
-					return RoomOptionBuilder.GetWork(projection);
+					return GetWorkRows(projection);
 			}
+		}
+
+		public static bool IsShop(RoomOptionKind kind)
+		{
+			RoomOptionKind listKind = GetListKind(kind);
+
+			return listKind != RoomOptionKind.Work && listKind != RoomOptionKind.Deposit;
+		}
+
+		public static bool TryGetMoreKey(RoomOptionKind kind, out string key)
+		{
+			switch (GetListKind(kind))
+			{
+				case RoomOptionKind.Work:
+					key = "room.more.work";
+
+					return true;
+				case RoomOptionKind.Course:
+					key = "room.more.study";
+
+					return true;
+				case RoomOptionKind.Part:
+					key = "room.more.part";
+
+					return true;
+				case RoomOptionKind.Business:
+					key = "room.more.business";
+
+					return true;
+				default:
+					key = null;
+
+					return false;
+			}
+		}
+
+		public static string GetGroupPicture(string groupKey)
+		{
+			switch (groupKey)
+			{
+				case "room.goods.comfort":
+					return "good-sofa";
+				case "room.goods.kitchen":
+					return "good-mug";
+				case "room.goods.hobby":
+					return "good-guitar";
+				case "room.goods.tech":
+					return "good-turntable";
+				case "room.goods.nature":
+					return "good-ficus";
+				case "room.goods.collection":
+					return "good-painting";
+				default:
+					return "part-" + groupKey.Substring(groupKey.LastIndexOf('.') + 1);
+			}
+		}
+
+		public static IReadOnlyList<string> GetGroupKeys(RoomOptionKind kind)
+		{
+			switch (GetListKind(kind))
+			{
+				case RoomOptionKind.Part:
+					return PartGroups;
+				case RoomOptionKind.Goods:
+					return GoodsGroups;
+				default:
+					return Array.Empty<string>();
+			}
+		}
+
+		public static IReadOnlyList<RoomOption> GetOptions(GameSessionProjection projection, RoomOptionKind kind, string groupKey)
+		{
+			if (groupKey == null)
+			{
+				return GetOptions(projection, kind);
+			}
+
+			if (GetListKind(kind) == RoomOptionKind.Part)
+			{
+				return RoomOptionBuilder.GetSlotParts(projection, groupKey);
+			}
+
+			List<RoomOption> filtered = new List<RoomOption>();
+
+			foreach (RoomOption option in GetOptions(projection, kind))
+			{
+				if (option.GroupKey == groupKey)
+				{
+					filtered.Add(option);
+				}
+			}
+
+			return filtered.AsReadOnly();
 		}
 
 		public static bool NeedsAttention(GameSessionProjection projection, RoomSection section)
@@ -118,6 +237,8 @@ namespace CareerXP.Presentation
 
 			switch (section)
 			{
+				case RoomSection.Work:
+					return RoomOptionBuilder.GetPromotion(projection) != null;
 				case RoomSection.Study:
 					return HasAvailable(RoomOptionBuilder.GetStudy(projection));
 				case RoomSection.Pc:
@@ -159,6 +280,10 @@ namespace CareerXP.Presentation
 					kind = RoomOptionKind.Software;
 
 					break;
+				case "room.need.tournament":
+					kind = RoomOptionKind.Tournament;
+
+					break;
 				case "room.need.course":
 					kind = RoomOptionKind.Course;
 
@@ -170,6 +295,22 @@ namespace CareerXP.Presentation
 			section = GetSection(kind);
 
 			return true;
+		}
+
+		private static IReadOnlyList<RoomOption> GetWorkRows(GameSessionProjection projection)
+		{
+			RoomOption promotion = RoomOptionBuilder.GetPromotion(projection);
+			IReadOnlyList<RoomOption> work = RoomOptionBuilder.GetWork(projection);
+
+			if (promotion == null)
+			{
+				return work;
+			}
+
+			List<RoomOption> rows = new List<RoomOption>(work.Count + 1) { promotion };
+			rows.AddRange(work);
+
+			return rows.AsReadOnly();
 		}
 
 		private static bool HasAvailable(IReadOnlyList<RoomOption> options)

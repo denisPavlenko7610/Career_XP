@@ -103,6 +103,6 @@
 .property-panel,
 .business-panel,
 .financial-journal-panel {
-	background-color: rgba(33, 44, 82, 0.82);
+	background-color: var(--color-surface);
 	border-color: rgba(148, 163, 184, 0.14);
 }

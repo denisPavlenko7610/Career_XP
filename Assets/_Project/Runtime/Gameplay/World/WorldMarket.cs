@@ -5,12 +5,13 @@ namespace CareerXP
 {
 	public sealed class WorldMarket
 	{
-		private const int StartingXpPerHour = 10;
-		private const int XpPerHourPerRank = 5;
+		public const int XpPerHour = 10;
 
 		private readonly WorldTimeline _timeline;
 		private readonly Dictionary<ContentId, List<WorldGigEraDefinition>> _gigEras =
 			new Dictionary<ContentId, List<WorldGigEraDefinition>>();
+		private readonly Dictionary<ContentId, List<WorldItemEraDefinition>> _itemEras =
+			new Dictionary<ContentId, List<WorldItemEraDefinition>>();
 
 		public WorldMarket(WorldTimeline timeline)
 		{
@@ -26,21 +27,22 @@ namespace CareerXP
 
 				eras.Add(era);
 			}
+
+			foreach (WorldItemEraDefinition era in timeline.Catalog.ItemEras.All)
+			{
+				if (!_itemEras.TryGetValue(era.ItemId, out List<WorldItemEraDefinition> eras))
+				{
+					eras = new List<WorldItemEraDefinition>();
+					_itemEras.Add(era.ItemId, eras);
+				}
+
+				eras.Add(era);
+			}
 		}
 
 		public WorldTimeline Timeline
 		{
 			get { return _timeline; }
-		}
-
-		public static int GetXpPerHour(CareerRankDefinition rank)
-		{
-			if (rank == null)
-			{
-				throw new ArgumentNullException(nameof(rank));
-			}
-
-			return StartingXpPerHour + XpPerHourPerRank * (rank.Rank - 1);
 		}
 
 		public WorldGigOffer GetOffer(GigDefinition gig, long minute)
@@ -73,6 +75,27 @@ namespace CareerXP
 			return new WorldGigOffer(offer, era.Topic, demandBps, false);
 		}
 
+		public string GetItemNameKey(ContentId itemId, string defaultNameKey, long minute)
+		{
+			if (!_itemEras.TryGetValue(itemId, out List<WorldItemEraDefinition> eras))
+			{
+				return defaultNameKey;
+			}
+
+			int year = _timeline.GetYear(minute);
+			WorldItemEraDefinition current = null;
+
+			foreach (WorldItemEraDefinition era in eras)
+			{
+				if (era.FromYear <= year && (current == null || era.FromYear > current.FromYear))
+				{
+					current = era;
+				}
+			}
+
+			return current == null ? defaultNameKey : current.NameKey;
+		}
+
 		public IReadOnlyList<WorldGigOffer> GetVacancies(CareerRankDefinition rank, long minute)
 		{
 			if (rank == null)
@@ -95,7 +118,7 @@ namespace CareerXP
 					vacancy.NameKey,
 					vacancy.DurationMinutes,
 					rewardMinor,
-					GetXpPerHour(rank) * hours,
+					XpPerHour * hours,
 					vacancy.EnergyCost,
 					rank.Id,
 					0,

@@ -75,6 +75,7 @@ namespace CareerXP.Presentation
 			}
 
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
+			_locale = localization.CurrentLocale;
 
 			VisualElement panel = new VisualElement();
 			panel.name = "profile-panel";
@@ -286,12 +287,7 @@ namespace CareerXP.Presentation
 
 		public string FormatMoney(long minorUnits)
 		{
-			CultureInfo culture = GetCulture(_locale);
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return ((decimal)minorUnits / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(minorUnits, GetCulture(_locale));
 		}
 
 		private void RefreshText()

@@ -79,7 +79,7 @@ namespace CareerXP.Tests
 			Assert.IsFalse(projection.Ranks[9].TournamentWinsRequirementMet);
 			Assert.Throws<System.NotSupportedException>(() => ((System.Collections.Generic.IList<CareerRankProjection>)projection.Ranks).Clear());
 			Assert.AreEqual(0, projection.CurrentXp);
-			Assert.AreEqual(21, projection.Gigs.Count);
+			Assert.AreEqual(30, projection.Gigs.Count);
 			Assert.IsTrue(projection.Gigs[0].IsAvailable);
 			Assert.AreEqual(1200, projection.Gigs[0].RewardMinor);
 			Assert.AreEqual(RequirementFailure.XpTooLow, projection.NextRank.Failure);
@@ -184,7 +184,7 @@ namespace CareerXP.Tests
 				Assert.IsTrue(hasProjection);
 				Assert.IsNotNull(projection.CareerWork);
 				Assert.AreEqual(session.SessionId, projection.SessionId);
-				Assert.AreEqual(21, projection.CareerWork.Gigs.Count);
+				Assert.AreEqual(30, projection.CareerWork.Gigs.Count);
 				Assert.AreEqual(0, projection.Revision);
 			}
 		}

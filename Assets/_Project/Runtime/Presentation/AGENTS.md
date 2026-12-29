@@ -19,8 +19,8 @@ Profile, Finance, Computer, Programs, Learning and Work, Rest and Life. Career a
 taps from Profile. Hide unopened features in stage B instead of showing dead buttons.
 
 The room is the main screen: `RoomDockView` switches Room, Work, Study, PC, Life and City in one tap, and `RoomSectionView`
-shows the scene with one-tap action rows. A locked row leads to the section that removes the lock (`RoomSectionMap`).
-The old tabs stay behind "All options".
+shows the scene with a shop window of `RoomCardView` cards; work stays as rows. `RoomSummaryBuilder` fills the line above them. A locked row leads to the section that removes the lock (`RoomSectionMap`).
+The old tabs stay behind the button at the end of a list (`RoomSectionMap.TryGetMoreKey`).
 
 ## Session shell
 

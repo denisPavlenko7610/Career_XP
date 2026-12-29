@@ -23,7 +23,7 @@ namespace CareerXP
 				return action;
 			}
 
-			int effectiveDurationMinutes = restDefinition.GetEffectiveDurationMinutes(activeHousing.Comfort);
+			int effectiveDurationMinutes = restDefinition.GetEffectiveDurationMinutes(activeHousing.Comfort, state.Goods.RestBonusBps);
 
 			if (effectiveDurationMinutes == action.DurationMinutes)
 			{

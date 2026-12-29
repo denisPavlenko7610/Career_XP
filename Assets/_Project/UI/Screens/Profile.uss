@@ -152,14 +152,20 @@
 }
 
 .shell-root .profile-section--hero {
-	min-height: 360px;
+	min-height: 0;
+	background-color: var(--color-surface);
+}
+
+.shell-root .profile-hero-backdrop {
+	bottom: auto;
+	height: 170px;
 }
 
 .shell-root .profile-section--hero .profile-section-content {
-	min-height: 360px;
-	justify-content: flex-end;
-	padding: var(--space-4);
-	background-image: url("project://database/Assets/_Project/Art/Room/scrim-bottom.png");
+	min-height: 0;
+	justify-content: flex-start;
+	padding: 186px var(--space-4) var(--space-4) var(--space-4);
+	background-image: none;
 }
 
 .shell-root .profile-rank-title {

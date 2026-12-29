@@ -68,8 +68,8 @@ namespace CareerXP.Tests
 			string englishEntry = entries[0].Q<Label>().text;
 			StringAssert.Contains("Interest", englishEntry);
 			StringAssert.Contains("Monthly interest", englishEntry);
-			StringAssert.Contains("$2.00", englishEntry);
-			StringAssert.Contains("+$2.00", englishEntry);
+			StringAssert.Contains("$2", englishEntry);
+			StringAssert.Contains("+$2", englishEntry);
 			StringAssert.Contains("Day 1", englishEntry);
 
 			yield return localization.SetLocaleAsync("uk");
@@ -120,11 +120,11 @@ namespace CareerXP.Tests
 			Assert.IsNotNull(forecast);
 			Assert.IsNotNull(nextInterest);
 			StringAssert.Contains("Monthly interest", interestRule.text);
-			StringAssert.Contains("$1000.00", interestRule.text);
-			StringAssert.Contains("$100,000.00", wallet.text);
-			StringAssert.Contains("$300,000.00", deposit.text);
-			StringAssert.Contains("$300,000.00", minimum.text);
-			StringAssert.Contains("$1,000.00", forecast.text);
+			StringAssert.Contains("$1000", interestRule.text);
+			StringAssert.Contains("$100,000", wallet.text);
+			StringAssert.Contains("$300,000", deposit.text);
+			StringAssert.Contains("$300,000", minimum.text);
+			StringAssert.Contains("$1,000", forecast.text);
 			StringAssert.Contains("Month 2", nextInterest.text);
 			StringAssert.Contains("Day 1", nextInterest.text);
 			StringAssert.Contains("00:00", nextInterest.text);
@@ -134,10 +134,10 @@ namespace CareerXP.Tests
 			shell.View.RefreshProjection();
 			yield return null;
 
-			StringAssert.Contains("$390,000.00", wallet.text);
-			StringAssert.Contains("$10,000.00", deposit.text);
-			StringAssert.Contains("$10,000.00", minimum.text);
-			StringAssert.Contains("$50.00", forecast.text);
+			StringAssert.Contains("$390,000", wallet.text);
+			StringAssert.Contains("$10,000", deposit.text);
+			StringAssert.Contains("$10,000", minimum.text);
+			StringAssert.Contains("$50", forecast.text);
 
 			yield return localization.SetLocaleAsync("uk");
 			yield return null;
@@ -333,12 +333,12 @@ namespace CareerXP.Tests
 			Assert.AreEqual(0, panel.Q<VisualElement>(BusinessPanelView.OwnedListName).childCount);
 			Assert.AreEqual(9, panel.Q<VisualElement>(BusinessPanelView.AvailableListName).childCount);
 			StringAssert.Contains("while the game is open", panel.Q<Label>(BusinessPanelView.ActiveTimeNoteName).text);
-			StringAssert.Contains("$0.00", panel.Q<Label>(BusinessPanelView.SummaryName).text);
-			StringAssert.Contains("$1,000.00", panel.Q<Label>(BusinessPanelView.PriceName(business.Id)).text);
-			StringAssert.Contains("$80.00", panel.Q<Label>(BusinessPanelView.GrossName(business.Id)).text);
-			StringAssert.Contains("$30.00", panel.Q<Label>(BusinessPanelView.UpkeepName(business.Id)).text);
-			StringAssert.Contains("$50.00", panel.Q<Label>(BusinessPanelView.NetName(business.Id)).text);
-			StringAssert.Contains("20 min of open game", panel.Q<Label>(BusinessPanelView.PaybackName(business.Id)).text);
+			StringAssert.Contains("$0", panel.Q<Label>(BusinessPanelView.SummaryName).text);
+			StringAssert.Contains("$1,000", panel.Q<Label>(BusinessPanelView.PriceName(business.Id)).text);
+			StringAssert.Contains("$80", panel.Q<Label>(BusinessPanelView.GrossName(business.Id)).text);
+			StringAssert.Contains("$30", panel.Q<Label>(BusinessPanelView.UpkeepName(business.Id)).text);
+			StringAssert.Contains("$50", panel.Q<Label>(BusinessPanelView.NetName(business.Id)).text);
+			StringAssert.Contains("in 20 min", panel.Q<Label>(BusinessPanelView.PaybackName(business.Id)).text);
 			Assert.AreEqual(startingMoney, state.Character.MoneyMinor);
 			Assert.IsEmpty(state.FinancialJournal.Capture().Entries);
 
@@ -364,7 +364,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(8, panel.Q<VisualElement>(BusinessPanelView.AvailableListName).childCount);
 			Assert.AreEqual(1, state.FinancialJournal.Capture().Entries.Count);
 			Assert.AreEqual(FinancialTransactionType.Expense, state.FinancialJournal.Capture().Entries[0].Type);
-			StringAssert.Contains("$50.00", panel.Q<Label>(BusinessPanelView.NetName(business.Id)).text);
+			StringAssert.Contains("$50", panel.Q<Label>(BusinessPanelView.NetName(business.Id)).text);
 
 			yield return localization.SetLocaleAsync("uk");
 			yield return null;
@@ -406,7 +406,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(10, propertyPanel.Q<VisualElement>(PropertyPanelView.HousingListName).childCount);
 			Assert.AreEqual(10, propertyPanel.Q<VisualElement>(PropertyPanelView.TransportListName).childCount);
 			Label monthlyExpenses = propertyPanel.Q<Label>(PropertyPanelView.CurrentMonthlyExpensesName);
-			StringAssert.Contains("$0.00", monthlyExpenses.text);
+			StringAssert.Contains("$0", monthlyExpenses.text);
 
 			int initialRestDuration = GetActionDuration(state, catalog, "classic.rest.2");
 			ContentId rentalId = ContentId.Create("classic.housing.02");
@@ -418,7 +418,7 @@ namespace CareerXP.Tests
 			}
 
 			Assert.AreEqual(rentalId, state.Housing.ActiveHousingId);
-			StringAssert.Contains("$100.00", monthlyExpenses.text);
+			StringAssert.Contains("$100", monthlyExpenses.text);
 			StringAssert.Contains("4% → 4%", propertyPanel.Q<Label>(PropertyPanelView.HousingEffectName(rentalId)).text);
 			StringAssert.Contains("4% → 2%", propertyPanel.Q<Label>(PropertyPanelView.HousingEffectName(ContentId.Create(HousingSnapshot.BasicHousingIdValue))).text);
 			int rentalRestDuration = GetActionDuration(state, catalog, "classic.rest.2");
@@ -521,7 +521,7 @@ namespace CareerXP.Tests
 			}
 
 			Assert.IsFalse(state.Transport.ActiveTransportId.HasValue);
-			StringAssert.Contains("$0.00", monthlyExpenses.text);
+			StringAssert.Contains("$0", monthlyExpenses.text);
 			Assert.AreEqual(initialGigDuration, GetGigDuration(state, catalog, "classic.gig.02"));
 
 			yield return localization.SetLocaleAsync("uk");

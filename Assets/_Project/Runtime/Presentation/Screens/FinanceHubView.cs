@@ -228,7 +228,7 @@ namespace CareerXP.Presentation
 					if (option.IsActive)
 					{
 						_housing.Show(
-							_localization.Get(option.Definition.NameKey),
+							_localization.Get(option.NameKey),
 							FormatMoney(option.MonthlyCostMinor, culture) + " " + _localization.Get("finance.overview.per-month"));
 
 						return;
@@ -248,7 +248,7 @@ namespace CareerXP.Presentation
 					if (option.IsActive)
 					{
 						_transport.Show(
-							_localization.Get(option.Definition.NameKey),
+							_localization.Get(option.NameKey),
 							FormatMoney(option.Definition.MaintenanceMinorMonthly, culture) + " " + _localization.Get("finance.overview.per-month"));
 
 						return;
@@ -271,12 +271,7 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long cents, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-			numberFormat.CurrencyNegativePattern = 1;
-
-			return (cents / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(cents, culture);
 		}
 
 		private static CultureInfo GetCulture(string locale)

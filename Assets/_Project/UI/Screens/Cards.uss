@@ -32,7 +32,7 @@
 .ui-card--bannered > .text-title,
 .ui-card--bannered > .text-primary {
 	font-size: 19px;
-	color: rgb(241, 245, 249);
+	color: var(--color-text-primary);
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 	margin-bottom: var(--space-2);
 }

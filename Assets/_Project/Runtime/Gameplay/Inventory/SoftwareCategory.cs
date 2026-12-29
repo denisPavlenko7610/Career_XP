@@ -6,6 +6,9 @@ namespace CareerXP
 		Editor,
 		Testing,
 		Graphics,
-		Server
+		Server,
+		Database,
+		Security,
+		Office
 	}
 }

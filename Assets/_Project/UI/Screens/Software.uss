@@ -33,3 +33,8 @@
 .software-order {
 	background-color: var(--color-surface-sunken);
 }
+
+#software-panel-balance,
+#pc-equipment-balance {
+	display: none;
+}

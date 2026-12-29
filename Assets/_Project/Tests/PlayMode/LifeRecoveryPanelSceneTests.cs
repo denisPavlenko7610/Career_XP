@@ -108,9 +108,9 @@ namespace CareerXP.Tests
 				Assert.IsNotNull(sandwichButton);
 				Assert.IsFalse(sandwichButton.enabledSelf);
 				Assert.AreEqual(localization.Get("action.card.locked.money"), host.Q<Label>(LifeRecoveryPanelView.FailureName(sandwichId)).text);
-				Assert.AreEqual("Cost: $2.00", host.Q<Label>(LifeRecoveryPanelView.CostName(sandwichId)).text);
+				Assert.AreEqual("Cost: $2", host.Q<Label>(LifeRecoveryPanelView.CostName(sandwichId)).text);
 				Assert.AreEqual("Time: 15 min", host.Q<Label>(LifeRecoveryPanelView.TimeName(sandwichId)).text);
-				Assert.AreEqual("Time: 471 min", host.Q<Label>(LifeRecoveryPanelView.TimeName(ContentId.Create("classic.rest.2"))).text);
+				Assert.AreEqual("Time: 7 h 51 min", host.Q<Label>(LifeRecoveryPanelView.TimeName(ContentId.Create("classic.rest.2"))).text);
 				Assert.AreEqual("Satiety after action: 80 → 80", host.Q<Label>(LifeRecoveryPanelView.SatietyName(sandwichId)).text);
 
 				yield return localization.SetLocaleAsync("uk");

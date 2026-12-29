@@ -8,15 +8,18 @@ namespace CareerXP
 		private readonly GameState _state;
 		private readonly ContentCatalog<BusinessDefinition> _businesses;
 		private readonly ContentCatalog<CareerRankDefinition> _ranks;
+		private readonly WorldMarket _market;
 
 		public BusinessProjectionQueryService(
 			GameState state,
 			ContentCatalog<BusinessDefinition> businesses,
-			ContentCatalog<CareerRankDefinition> ranks)
+			ContentCatalog<CareerRankDefinition> ranks,
+			WorldMarket market = null)
 		{
 			_state = state ?? throw new ArgumentNullException(nameof(state));
 			_businesses = businesses ?? throw new ArgumentNullException(nameof(businesses));
 			_ranks = ranks ?? throw new ArgumentNullException(nameof(ranks));
+			_market = market;
 		}
 
 		public BusinessProjection GetProjection()
@@ -86,7 +89,8 @@ namespace CareerXP
 					upkeepPerMinuteMinor,
 					investmentMinor,
 					nextUpgradeCostMinor,
-					paybackMinutes));
+					paybackMinutes,
+					ItemEraNameResolver.Resolve(_market, definition.Id, definition.NameKey, _state.Clock.TotalMinutes)));
 			}
 
 			return new BusinessProjection(

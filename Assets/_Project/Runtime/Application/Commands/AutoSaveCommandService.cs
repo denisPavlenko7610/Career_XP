@@ -241,6 +241,47 @@ namespace CareerXP
 
 		public AutoSaveCommandTicket Begin(
 			GameSession session,
+			GoodsPurchaseCommandHandler handler,
+			GoodsPurchaseCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			if (session == null)
+			{
+				throw new ArgumentNullException(nameof(session));
+			}
+
+			if (handler == null)
+			{
+				throw new ArgumentNullException(nameof(handler));
+			}
+
+			if (!session.HasState || !ReferenceEquals(session.State, handler.State))
+			{
+				throw new InvalidOperationException("The command handler must use the active session state");
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			CommandResult commandResult = handler.Handle(command);
+
+			if (!commandResult.Succeeded)
+			{
+				return new AutoSaveCommandTicket(commandResult, Task.FromResult<SaveStatus?>(null));
+			}
+
+			if (!commandResult.IsReplay)
+			{
+				session.NotifyStateChanged();
+			}
+
+			GameSessionSaveData data = session.CaptureSaveData();
+			Task<SaveStatus?> saveTask = QueueSaveAsync(data, cancellationToken);
+
+			return new AutoSaveCommandTicket(commandResult, saveTask);
+		}
+
+		public AutoSaveCommandTicket Begin(
+			GameSession session,
 			CoursePurchaseCommandHandler handler,
 			CoursePurchaseCommand command,
 			CancellationToken cancellationToken = default
@@ -718,6 +759,19 @@ namespace CareerXP
 			GameSession session,
 			SoftwarePurchaseCommandHandler handler,
 			SoftwarePurchaseCommand command,
+			CancellationToken cancellationToken = default
+		)
+		{
+			AutoSaveCommandTicket ticket = Begin(session, handler, command, cancellationToken);
+			SaveStatus? saveStatus = await ticket.SaveTask;
+
+			return new AutoSaveCommandResult(ticket.CommandResult, saveStatus);
+		}
+
+		public async Task<AutoSaveCommandResult> HandleAsync(
+			GameSession session,
+			GoodsPurchaseCommandHandler handler,
+			GoodsPurchaseCommand command,
 			CancellationToken cancellationToken = default
 		)
 		{

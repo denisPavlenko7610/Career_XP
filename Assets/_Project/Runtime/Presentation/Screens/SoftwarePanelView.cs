@@ -50,6 +50,7 @@ namespace CareerXP.Presentation
 			}
 
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
+			_locale = localization.CurrentLocale;
 			_root = new VisualElement();
 			_root.name = RootName;
 			_root.AddToClassList("software-panel");
@@ -216,7 +217,7 @@ namespace CareerXP.Presentation
 			}
 
 			CultureInfo culture = GetCulture(_locale);
-			_balance.style.display = DisplayStyle.Flex;
+			_balance.style.display = StyleKeyword.Null;
 			_balance.text = _localization.Get("software.panel.balance", FormatMoney(_projection.BalanceMinor, culture));
 
 			if (_projection.Licenses.Count == 0)
@@ -301,6 +302,7 @@ namespace CareerXP.Presentation
 			name.text = _localization.Get(license.NameKey);
 			Label status = CreateLabel(card.name + "-status", "text-secondary");
 			status.text = _localization.Get(license.IsOwned ? "software.panel.license-owned" : "software.panel.license-unowned");
+			SharedUiComponents.SetVisible(status, license.IsOwned);
 			Label price = CreateLabel(card.name + "-price", "text-secondary");
 			price.text = _localization.Get("software.panel.price", FormatMoney(license.PriceMinor, culture));
 			Button purchase = new Button();
@@ -421,11 +423,7 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long minorUnits, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return ((decimal)minorUnits / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(minorUnits, culture);
 		}
 
 		private static CultureInfo GetCulture(string locale)

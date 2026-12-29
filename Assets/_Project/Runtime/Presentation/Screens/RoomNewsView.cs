@@ -178,7 +178,7 @@ namespace CareerXP.Presentation
 
 			if (outcome.Xp != 0)
 			{
-				effects.Add("+" + _localization.Get("room.xp", outcome.Xp.ToString("N0", culture)));
+				effects.Add(_localization.Get("room.xp", outcome.Xp.ToString("N0", culture)));
 			}
 
 			AddEffect(effects, "profile.energy", outcome.Energy, culture);

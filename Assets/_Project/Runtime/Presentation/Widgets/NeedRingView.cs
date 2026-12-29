@@ -8,23 +8,35 @@ namespace CareerXP.Presentation
 		private const float LineWidth = 5f;
 		private const int LowValue = 25;
 
-		private static readonly Color TrackColor = new Color32(43, 55, 94, 255);
-		private static readonly Color LowColor = new Color32(240, 164, 154, 255);
+		private static readonly CustomStyleProperty<Color> TrackProperty = new CustomStyleProperty<Color>("--need-ring-track");
+		private static readonly CustomStyleProperty<Color> LowProperty = new CustomStyleProperty<Color>("--need-ring-low");
+		private static readonly CustomStyleProperty<Color> ColorProperty = new CustomStyleProperty<Color>("--need-ring-color");
 
-		private readonly Color _color;
+		private Color _color = Color.white;
+		private Color _track = Color.gray;
+		private Color _low = Color.red;
 		private int _value;
 
-		public NeedRingView(Color color)
+		public NeedRingView(string need)
 		{
-			_color = color;
 			AddToClassList("need-ring");
+			AddToClassList("need-ring--" + need);
 			pickingMode = PickingMode.Ignore;
+			RegisterCallback<CustomStyleResolvedEvent>(OnStyleResolved);
 			generateVisualContent += Draw;
 		}
 
 		public void SetValue(int value)
 		{
 			_value = Mathf.Clamp(value, 0, 100);
+			MarkDirtyRepaint();
+		}
+
+		private void OnStyleResolved(CustomStyleResolvedEvent resolved)
+		{
+			_color = resolved.customStyle.TryGetValue(ColorProperty, out Color color) ? color : Color.white;
+			_track = resolved.customStyle.TryGetValue(TrackProperty, out Color track) ? track : Color.gray;
+			_low = resolved.customStyle.TryGetValue(LowProperty, out Color low) ? low : Color.red;
 			MarkDirtyRepaint();
 		}
 
@@ -42,7 +54,7 @@ namespace CareerXP.Presentation
 			Painter2D painter = context.painter2D;
 			painter.lineWidth = LineWidth;
 			painter.lineCap = LineCap.Round;
-			painter.strokeColor = TrackColor;
+			painter.strokeColor = _track;
 			painter.BeginPath();
 			painter.Arc(center, radius, 0f, 360f);
 			painter.Stroke();
@@ -52,7 +64,7 @@ namespace CareerXP.Presentation
 				return;
 			}
 
-			painter.strokeColor = _value < LowValue ? LowColor : _color;
+			painter.strokeColor = _value < LowValue ? _low : _color;
 			painter.BeginPath();
 			painter.Arc(center, radius, -90f, -90f + 3.6f * _value);
 			painter.Stroke();

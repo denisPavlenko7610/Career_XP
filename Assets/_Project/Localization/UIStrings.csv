@@ -54,53 +54,46 @@ finance.bank.minimum,Current month minimum: {0},Мінімум за поточн
 finance.bank.interest_forecast,Projected interest: {0},Прогноз відсотків: {0},Прогноз процентов: {0}
 finance.bank.next_interest,Next payout: Month {0} Day {1} at {2}:{3},Наступна виплата: місяць {0} день {1} о {2}:{3},Следующая выплата: месяц {0} день {1} в {2}:{3}
 finance.property.title,Property and transport,Майно і транспорт,Имущество и транспорт
-finance.property.monthly_total,Projected monthly expenses: {0},Прогноз щомісячних витрат: {0},Прогноз ежемесячных расходов: {0}
+finance.property.monthly_total,Monthly costs: {0},Витрати на місяць: {0},Расходы в месяц: {0}
 finance.property.housing.title,Housing,Житло,Жильё
 finance.property.transport.title,Transport,Транспорт,Транспорт
-finance.property.comparison.monthly,Monthly expenses: {0} → {1},Щомісячні витрати: {0} → {1},Ежемесячные расходы: {0} → {1}
-finance.property.housing.effect,Rest-time reduction: {0} → {1},Скорочення часу відпочинку: {0} → {1},Сокращение времени отдыха: {0} → {1}
-finance.property.transport.effect,Travel-time reduction: {0} → {1},Скорочення часу поїздки: {0} → {1},Сокращение времени поездки: {0} → {1}
-finance.property.price.purchase,Purchase: {0},Купівля: {0},Покупка: {0}
+finance.property.comparison.monthly,Monthly costs: {0} → {1},Витрати: {0} → {1},Расходы: {0} → {1}
+finance.property.housing.effect,Faster rest: {0} → {1},Відпочинок швидше: {0} → {1},Отдых быстрее: {0} → {1}
+finance.property.transport.effect,Faster trips: {0} → {1},Дорога швидше: {0} → {1},Дорога быстрее: {0} → {1}
+finance.property.price.purchase,Price: {0},Ціна: {0},Цена: {0}
 finance.property.price.rent,Rent: {0}/month,Оренда: {0}/міс.,Аренда: {0}/мес.
-finance.property.price.resale,Estimated resale: {0},Орієнтовний продаж: {0},Ориентировочная продажа: {0}
+finance.property.price.resale,Resale: {0},Продаж: {0},Продажа: {0}
 finance.property.price.free,Price: Free,Ціна: безкоштовно,Цена: бесплатно
 finance.property.cost.maintenance,Maintenance: {0}/month,Обслуговування: {0}/міс.,Обслуживание: {0}/мес.
 finance.property.cost.rent,Rent: {0}/month,Оренда: {0}/міс.,Аренда: {0}/мес.
 finance.property.cost.none,Monthly cost: $0.00,Щомісячні витрати: $0.00,Ежемесячные расходы: $0.00
 finance.property.status.active,Active,Активне,Активно
-finance.property.status.owned,Owned,У власності,В собственности
-finance.property.status.available,Available,Доступне,Доступно
 finance.property.action.activate,Activate,Активувати,Активировать
 finance.property.action.buy,Buy,Купити,Купить
 finance.property.action.move_in,Move in,Переїхати,Переехать
 finance.property.action.sell,Sell,Продати,Продать
 finance.property.action.insufficient_funds,Not enough money,Недостатньо грошей,Недостаточно денег
 finance.property.action.sell_transport_first,Sell current transport first,Спочатку продайте поточний транспорт,Сначала продайте текущий транспорт
-finance.property.confirm.purchase_housing,Buy {0}? Confirm to purchase.,Купити {0}? Підтвердьте покупку.,Купить {0}? Подтвердите покупку.
-finance.property.confirm.sell_housing,Sell {0}? Confirm to sell.,Продати {0}? Підтвердьте продаж.,Продать {0}? Подтвердите продажу.
-finance.property.confirm.purchase_transport,Buy {0}? Confirm to purchase.,Купити {0}? Підтвердьте покупку.,Купить {0}? Подтвердите покупку.
-finance.property.confirm.sell_transport,Sell {0}? Confirm to sell.,Продати {0}? Підтвердьте продаж.,Продать {0}? Подтвердите продажу.
+finance.property.confirm.purchase_housing,Buy {0}?,Купити «{0}»?,Купить «{0}»?
+finance.property.confirm.sell_housing,Sell {0}?,Продати «{0}»?,Продать «{0}»?
+finance.property.confirm.purchase_transport,Buy {0}?,Купити «{0}»?,Купить «{0}»?
+finance.property.confirm.sell_transport,Sell {0}?,Продати «{0}»?,Продать «{0}»?
 finance.property.status.action_failed,The property action could not be completed.,Не вдалося виконати операцію з майном.,Не удалось выполнить операцию с имуществом.
 finance.business.title,Businesses,Бізнеси,Бизнесы
-finance.business.income_summary,Owned: {0} | Gross per minute: {1} | Upkeep: {2} | Net: {3},У власності: {0} | Валовий дохід за хвилину: {1} | Обслуговування: {2} | Чистий дохід: {3},В собственности: {0} | Валовой доход за минуту: {1} | Обслуживание: {2} | Чистый доход: {3}
-finance.business.active_time_note,Income drips in real time while the game is open; the menu and a closed game pause it.,"Дохід капає в реальному часі, поки гра відкрита; меню та закрита гра зупиняють його.","Доход капает в реальном времени, пока игра открыта; меню и закрытая игра ставят его на паузу."
-finance.business.owned.title,Owned businesses,Бізнеси у власності,Бизнесы в собственности
-finance.business.available.title,Available businesses,Доступні бізнеси,Доступные бизнесы
-finance.business.entry_cost,Entry price: {0},Ціна входу: {0},Цена входа: {0}
-finance.business.gross_per_minute,Gross per minute: {0},Валовий дохід за хвилину: {0},Валовой доход за минуту: {0}
-finance.business.upkeep_per_minute,Maintenance per minute: {0},Обслуговування за хвилину: {0},Обслуживание за минуту: {0}
-finance.business.net_per_minute,Net per minute: {0},Чистий дохід за хвилину: {0},Чистый доход за минуту: {0}
+finance.business.income_summary,Owned: {0} · Income {1} − upkeep {2} = {3} per minute,У власності: {0} · Дохід {1} − витрати {2} = {3} за хвилину,В собственности: {0} · Доход {1} − расходы {2} = {3} в минуту
+finance.business.active_time_note,Income flows while the game is open.,"Дохід іде, поки гру відкрито.","Доход идёт, пока игра открыта."
+finance.business.owned.title,Yours,Ваші,Ваши
+finance.business.available.title,For sale,Можна купити,Можно купить
+finance.business.entry_cost,Price: {0},Ціна: {0},Цена: {0}
+finance.business.gross_per_minute,Income: {0}/min,Дохід: {0}/хв,Доход: {0}/мин
+finance.business.upkeep_per_minute,Upkeep: {0}/min,Витрати: {0}/хв,Расходы: {0}/мин
+finance.business.net_per_minute,Profit: {0}/min,Прибуток: {0}/хв,Прибыль: {0}/мин
 finance.business.level,Level: {0}/{1},Рівень: {0}/{1},Уровень: {0}/{1}
 finance.business.level.available,Not owned; forecast at level 1 (max {0}),Не у власності; прогноз для рівня 1 (макс. {0}),Не в собственности; прогноз для уровня 1 (макс. {0})
-finance.business.payback,Payback: {0} min of open game,Окупність: {0} хв відкритої гри,Окупаемость: {0} мин открытой игры
+finance.business.payback,Pays back in {0} min,Окупиться за {0} хв,Окупится за {0} мин
 finance.business.payback.unavailable,No payback estimate,Немає оцінки окупності,Нет оценки окупаемости
-finance.business.requirement,Current rank: {0} ({1}); required: {2} ({3}),Поточний ранг: {0} ({1}); потрібен: {2} ({3}),Текущий ранг: {0} ({1}); требуется: {2} ({3})
+finance.business.requirement,Rank needed: {2},Потрібен ранг: {2},Нужен ранг: {2}
 finance.business.next_upgrade_cost,Next upgrade: {0},Наступне покращення: {0},Следующее улучшение: {0}
-finance.business.status.owned,Owned,У власності,В собственности
-finance.business.status.unavailable,Unavailable,Недоступний,Недоступен
-finance.business.status.rank_locked,Rank requirement not met,Ранг не відповідає вимогам,Ранг не соответствует требованиям
-finance.business.status.insufficient_funds,Insufficient funds,Недостатньо коштів,Недостаточно средств
-finance.business.status.available,Available,Доступний,Доступен
 finance.business.action.buy,Buy,Купити,Купить
 finance.business.action.upgrade,Upgrade for {0},Покращити за {0},Улучшить за {0}
 finance.business.action.rank_locked,Rank locked,Закрито за рангом,Закрыто по рангу
@@ -130,7 +123,7 @@ finance.journal.source.transport_sale,Vehicle sale,Продаж транспор
 finance.journal.source.transport_maintenance,Vehicle maintenance,Обслуговування транспорту,Обслуживание транспорта
 finance.journal.source.business_income,Business income,Дохід бізнесу,Доход бизнеса
 finance.journal.source.business_expenses,Business operating expenses,Операційні витрати бізнесу,Операционные расходы бизнеса
-finance.journal.entry,{0}: {1} — {2} | Wallet: {3} | Deposit: {4} | Day {5} {6}:{7},{0}: {1} — {2} | Гаманець: {3} | Депозит: {4} | День {5} {6}:{7},{0}: {1} — {2} | Кошелёк: {3} | Депозит: {4} | День {5} {6}:{7}
+finance.journal.entry,"{0} · Day {1}, {2}:{3}","{0} · День {1}, {2}:{3}","{0} · День {1}, {2}:{3}"
 shell.tab.pc,Computer,ПК,ПК
 shell.tab.software,Programs,Софт,Софт
 shell.tab.career,Study / Work,Навчання / робота,Учёба / работа
@@ -201,7 +194,7 @@ career.work.orders.filter-all,Show all orders,Показати всі замов
 career.work.orders.empty,No orders match this filter,Немає замовлень за цим фільтром,Нет заказов по этому фильтру
 career.work.order.reward,Reward: {0},Нагорода: {0},Награда: {0}
 career.work.order.xp,XP: {0},XP: {0},XP: {0}
-career.work.order.duration,Time: {0} min,Час: {0} хв,Время: {0} мин
+career.work.order.duration,Time: {0},Час: {0},Время: {0}
 career.work.order.energy,Energy: {0},Енергія: {0},Энергия: {0}
 career.work.order.required-rank,Required rank: {0},Потрібен ранг: {0},Требуется ранг: {0}
 career.work.order.required-pc,Minimum PC rating: {0},Мінімальний рейтинг ПК: {0},Минимальный рейтинг ПК: {0}
@@ -244,13 +237,13 @@ life.recovery.title,Food and rest,Їжа та відпочинок,Еда и о�
 life.recovery.food.title,Food,Їжа,Еда
 life.recovery.rest.title,Rest and sleep,Відпочинок і сон,Отдых и сон
 life.recovery.cost,Cost: {0},Вартість: {0},Стоимость: {0}
-life.recovery.time,Time: {0} min,Час: {0} хв,Время: {0} мин
+life.recovery.time,Time: {0},Час: {0},Время: {0}
 life.recovery.satiety,Satiety after action: {0} → {1},Ситість після дії: {0} → {1},Сытость после действия: {0} → {1}
 life.recovery.energy,Energy after action: {0} → {1},Енергія після дії: {0} → {1},Энергия после действия: {0} → {1}
 life.recovery.action.food,Eat,З'їсти,Съесть
 life.recovery.action.rest,Rest,Відпочити,Отдохнуть
 life.recovery.action.busy,Processing…,Обробка…,Обработка…
-action.card.time,Time: {0} min,Час: {0} хв,Время: {0} мин
+action.card.time,Time: {0},Час: {0},Время: {0}
 action.card.cost,Cost: {0},Вартість: {0},Стоимость: {0}
 learning.panel.education.title,Education path,Освітній шлях,Путь образования
 learning.panel.courses.title,Courses,Курси,Курсы
@@ -261,7 +254,7 @@ learning.panel.empty.available,No available courses,Немає доступни�
 learning.education.level,Level {0},Рівень {0},Уровень {0}
 learning.education.details,Details,Докладніше,Подробнее
 learning.education.collapse,Hide details,Згорнути,Свернуть
-learning.education.summary,{0}  ·  {1} min,{0}  ·  {1} хв,{0}  ·  {1} мин
+learning.education.summary,{0}  ·  {1},{0}  ·  {1},{0}  ·  {1}
 learning.education.xp,+{0} XP,+{0} XP,+{0} XP
 learning.education.description.1,Explore programming on your own with books and practice projects.,Вивчайте програмування самостійно за книгами й на практиці.,Изучайте программирование самостоятельно по книгам и на практике.
 learning.education.description.2,Study hardware and electronics in a technical workshop.,Вивчайте обладнання й електроніку в технічній майстерні.,Изучайте оборудование и электронику в технической мастерской.
@@ -271,12 +264,12 @@ shell.goal.xp,{0} / {1} XP,{0} / {1} XP,{0} / {1} XP
 learning.education.starting,Starting level,Стартовий рівень,Стартовый уровень
 learning.education.prerequisite,Previous level: {0},Попередній рівень: {0},Предыдущий уровень: {0}
 learning.course.price,Price: {0},Ціна: {0},Цена: {0}
-learning.course.duration,Duration: {0} min,Тривалість: {0} хв,Длительность: {0} мин
+learning.course.duration,Duration: {0},Тривалість: {0},Длительность: {0}
 learning.course.reward,Completion reward: {0} XP,Нагорода за завершення: {0} XP,Награда за завершение: {0} XP
 learning.course.prerequisite,Prerequisite course: {0},Попередній курс: {0},Предыдущий курс: {0}
 learning.course.required-rank,Required for rank: {0},Потрібен для рангу: {0},Нужен для ранга: {0}
 learning.course.no-required-ranks,No current rank requires this course,Жоден поточний ранг не вимагає цей курс,Ни один текущий ранг не требует этот курс
-learning.course.progress,Progress: {0} / {1} min,Прогрес: {0} / {1} хв,Прогресс: {0} / {1} мин
+learning.course.progress,Progress: {0} / {1},Прогрес: {0} / {1},Прогресс: {0} / {1}
 learning.course.status.available,Available to buy,Доступний для придбання,Доступен для покупки
 learning.course.status.in-progress,In progress,У процесі,В процессе
 learning.course.status.completed,Completed,Завершено,Завершено
@@ -304,11 +297,11 @@ pc.equipment.preset.current,Current configuration,Поточна конфігу�
 pc.equipment.empty-slot,No component installed,Компонент не встановлено,Компонент не установлен
 pc.equipment.current,Installed: {0} (tier {1}; rating {2}),Встановлено: {0} (рівень {1}; рейтинг {2}),Установлено: {0} (уровень {1}; рейтинг {2})
 pc.equipment.slot.cpu,Processor,Процесор,Процессор
-pc.equipment.slot.gpu,Graphics card,Відеокарта,Видеокарта
+pc.equipment.slot.gpu,Graphics,Графіка,Графика
 pc.equipment.slot.ram,Memory,Пам'ять,Память
 pc.equipment.slot.ssd,Storage,Накопичувач,Накопитель
-pc.equipment.slot.monitor,Monitor,Монітор,Монитор
-pc.equipment.slot.internet,Internet,Інтернет,Интернет
+pc.equipment.slot.monitor,Display,Екран,Экран
+pc.equipment.slot.internet,Connection,Зв'язок,Связь
 pc.equipment.comparison,Part rating: {0} → {1}; total PC rating: {2} → {3},Рейтинг деталі: {0} → {1}; загальний рейтинг ПК: {2} → {3},Рейтинг детали: {0} → {1}; общий рейтинг ПК: {2} → {3}
 pc.equipment.price,Price: {0},Ціна: {0},Цена: {0}
 pc.equipment.refund,Trade-in: {0},Повернення за стару деталь: {0},Возврат за старую деталь: {0}
@@ -418,13 +411,8 @@ room.city,City,Місто,Город
 room.study,Study,Навчання,Учёба
 room.pc,PC,ПК,ПК
 room.software,Programs,Програми,Программы
-room.time,"Day {0}, {1:D2}:{2:D2}","День {0}, {1:D2}:{2:D2}","День {0}, {1:D2}:{2:D2}"
 room.goal,Goal: {0},Мета: {0},Цель: {0}
 room.free,free,безкоштовно,бесплатно
-room.earn,Work · +{0},Працювати · +{0},Работать · +{0}
-room.eat,Eat · {0},З'їсти · {0},Съесть · {0}
-room.eat.free,Eat for free,З'їсти безкоштовно,Съесть бесплатно
-room.relax,Rest · {0},Відпочити · {0},Отдохнуть · {0}
 room.promote,Promotion: {0},Підвищення: {0},Повышение: {0}
 room.duration.minutes,{0} min,{0} хв,{0} мин
 room.duration.hours,{0} h,{0} год,{0} ч
@@ -443,13 +431,40 @@ room.need.xp,More XP needed,Потрібно більше досвіду,Нуж�
 room.done,Completed,Пройдено,Пройдено
 room.installed,Installed,Встановлено,Установлено
 room.best,Best installed,Встановлено найкраще,Установлено лучшее
-room.more,All options,Усі варіанти,Все варианты
+room.goods,Things,Речі,Вещи
+room.goods.comfort,Comfort,Затишок,Уют
+room.goods.kitchen,Kitchen,Кухня,Кухня
+room.goods.hobby,Hobby,Хобі,Хобби
+room.goods.tech,Tech,Техніка,Техника
+room.goods.nature,Nature,Природа,Природа
+room.goods.collection,Collection,Колекція,Коллекция
+room.goods.owned,Yours,Уже ваше,Уже ваше
+room.goods.year,From {0},З {0} року,С {0} года
+room.filter.all,All,Усі,Все
+room.courses,Courses,Курси,Курсы
+room.unlocks,Jobs: {0},Замовлень: {0},Заказов: {0}
+room.tournament.wait,Prize is on break,Приз на паузі,Приз на паузе
+room.act.compete,Compete,Змагатися,Участвовать
+room.act.put,Deposit,Покласти,Положить
+room.act.take,Withdraw,Зняти,Снять
+room.act.upgrade,Upgrade,Поліпшити,Улучшить
+room.act.gig-teach,Teach,Навчити,Обучить
+room.act.gig-draw,Draw,Намалювати,Нарисовать
+room.more.work,Career and education,Кар'єра й освіта,Карьера и образование
+room.more.study,Education and career,Освіта й кар'єра,Образование и карьера
+room.more.part,Ready PC builds,Готові комплекти ПК,Готовые комплекты ПК
+room.more.business,Corporation and ledger,Корпорація та журнал,Корпорация и журнал
+room.sum.food,Satiety,Ситість,Сытость
+room.sum.rest,Energy,Енергія,Энергия
+room.sum.goods,Rest is faster by {0},Відпочинок швидший на {0},Отдых быстрее на {0}
+room.sum.courses,Courses completed,Пройдено курсів,Пройдено курсов
+room.sum.software,Programs owned,Куплено програм,Куплено программ
+room.sum.wins,Tournament wins,Перемоги в турнірах,Победы в турнирах
+room.sum.pc,Rating for {0},Рейтинг для рангу {0},Рейтинг для ранга {0}
+room.sum.deposit,On deposit: {0},На вкладі: {0},На вкладе: {0}
+room.sum.business,Businesses: {0} of {1},Бізнеси: {0} з {1},Бизнесы: {0} из {1}
+room.sum.xp,{0} XP,{0} XP,{0} XP
 room.rating,PC {0} → {1},ПК {0} → {1},ПК {0} → {1}
-room.learn,Study · {0},Вчитися · {0},Учиться · {0}
-room.buy.course,Buy course · {0},Купити курс · {0},Купить курс · {0}
-room.upgrade,Upgrade · {0},Покращити · {0},Улучшить · {0}
-room.tournament,Tournament · +{0},Турнір · +{0},Турнир · +{0}
-room.take.course,Start course for free,Почати курс безкоштовно,Начать курс бесплатно
 room.bank,Bank,Банк,Банк
 room.housing,Housing,Житло,Жильё
 room.business,Business,Бізнес,Бизнес
@@ -516,6 +531,335 @@ world.gig.19_1970.name,Moving an archive to disks,Перенесення арх�
 world.gig.20_1970.name,Game for a lab terminal,Гра для лабораторного термінала,Игра для лабораторного терминала
 world.gig.20_1980.name,Arcade game prototype,Прототип аркадної гри,Прототип аркадной игры
 world.gig.21_1970.name,Computing centre planning,Планування обчислювального центру,Планирование вычислительного центра
+world.item.cpu_1_1970.name,Relay logic unit,Релейний логічний блок,Релейный логический блок
+world.item.cpu_1_1983.name,8-bit processor,8-бітний процесор,8-битный процессор
+world.item.cpu_1_1995.name,Used 32-bit processor,Вживаний 32-бітний процесор,Подержанный 32-битный процессор
+world.item.cpu_1_2007.name,Single-core processor,Одноядерний процесор,Одноядерный процессор
+world.item.cpu_1_2017.name,Dual-core processor,Двоядерний процесор,Двухъядерный процессор
+world.item.cpu_1_2030.name,Processor with an AI core,Процесор з ядром ШІ,Процессор с ядром ИИ
+world.item.cpu_2_1970.name,Transistor logic board,Плата на транзисторах,Плата на транзисторах
+world.item.cpu_2_1983.name,Fast 8-bit processor,Швидкий 8-бітний процесор,Быстрый 8-битный процессор
+world.item.cpu_2_1995.name,Budget 32-bit processor,Бюджетний 32-бітний процесор,Бюджетный 32-битный процессор
+world.item.cpu_2_2007.name,Dual-core processor,Двоядерний процесор,Двухъядерный процессор
+world.item.cpu_2_2017.name,Quad-core processor,Чотириядерний процесор,Четырёхъядерный процессор
+world.item.cpu_2_2030.name,Layered 3D processor,Багатошаровий 3D-процесор,Многослойный 3D-процессор
+world.item.cpu_3_1970.name,Integrated circuit board,Плата на мікросхемах,Плата на микросхемах
+world.item.cpu_3_1983.name,16-bit processor,16-бітний процесор,16-битный процессор
+world.item.cpu_3_1995.name,Superscalar processor,Суперскалярний процесор,Суперскалярный процессор
+world.item.cpu_3_2007.name,Quad-core processor,Чотириядерний процесор,Четырёхъядерный процессор
+world.item.cpu_3_2017.name,8-core processor,8-ядерний процесор,8-ядерный процессор
+world.item.cpu_3_2030.name,Photonic processor,Фотонний процесор,Фотонный процессор
+world.item.cpu_4_1970.name,Minicomputer processor,Процесор мінікомп'ютера,Процессор мини-ЭВМ
+world.item.cpu_4_1983.name,16-bit processor with maths chip,16-бітний процесор із співпроцесором,16-битный процессор с сопроцессором
+world.item.cpu_4_1995.name,Processor with a large cache,Процесор з великим кешем,Процессор с большим кэшем
+world.item.cpu_4_2007.name,Fast quad-core processor,Швидкий чотириядерний процесор,Быстрый четырёхъядерный процессор
+world.item.cpu_4_2017.name,12-core processor,12-ядерний процесор,12-ядерный процессор
+world.item.cpu_4_2030.name,Neuromorphic processor,Нейроморфний процесор,Нейроморфный процессор
+world.item.cpu_5_1970.name,Mainframe processor,Процесор великої ЕОМ,Процессор большой ЭВМ
+world.item.cpu_5_1983.name,32-bit workstation processor,32-бітний процесор робочої станції,32-битный процессор рабочей станции
+world.item.cpu_5_1995.name,Dual-processor board,Двопроцесорна плата,Двухпроцессорная плата
+world.item.cpu_5_2007.name,Two quad-core processors,Два чотириядерні процесори,Два четырёхъядерных процессора
+world.item.cpu_5_2017.name,16-core processor,16-ядерний процесор,16-ядерный процессор
+world.item.cpu_5_2030.name,Desktop quantum processor,Настільний квантовий процесор,Настольный квантовый процессор
+world.item.gpu_1_1970.name,Indicator lamp board,Плата індикаторних ламп,Плата индикаторных ламп
+world.item.gpu_1_1983.name,Text video adapter,Текстовий відеоадаптер,Текстовый видеоадаптер
+world.item.gpu_1_1995.name,Basic 2D video card,Проста 2D-відеокарта,Простая 2D-видеокарта
+world.item.gpu_1_2008.name,Integrated graphics,Вбудована графіка,Встроенная графика
+world.item.gpu_1_2030.name,Built-in neural graphics,Вбудована нейрографіка,Встроенная нейрографика
+world.item.gpu_2_1970.name,Teleprinter output board,Плата виводу на телетайп,Плата вывода на телетайп
+world.item.gpu_2_1983.name,Monochrome graphics adapter,Монохромний графічний адаптер,Монохромный графический адаптер
+world.item.gpu_2_1995.name,2D accelerator,2D-прискорювач,2D-ускоритель
+world.item.gpu_2_2008.name,Entry-level graphics card,Початкова відеокарта,Начальная видеокарта
+world.item.gpu_2_2030.name,Neural graphics card,Нейронна відеокарта,Нейронная видеокарта
+world.item.gpu_3_1970.name,Character generator,Генератор символів,Генератор символов
+world.item.gpu_3_1983.name,4-colour graphics adapter,Адаптер на 4 кольори,Адаптер на 4 цвета
+world.item.gpu_3_1995.name,Video playback accelerator,Прискорювач відео,Ускоритель видео
+world.item.gpu_3_2008.name,Gaming graphics card,Ігрова відеокарта,Игровая видеокарта
+world.item.gpu_3_2030.name,Light-field graphics card,Відеокарта світлового поля,Видеокарта светового поля
+world.item.gpu_4_1970.name,Vector display controller,Контролер векторного дисплея,Контроллер векторного дисплея
+world.item.gpu_4_1983.name,16-colour graphics adapter,Адаптер на 16 кольорів,Адаптер на 16 цветов
+world.item.gpu_4_1995.name,3D accelerator,3D-прискорювач,3D-ускоритель
+world.item.gpu_4_2008.name,Top gaming graphics card,Топова ігрова відеокарта,Топовая игровая видеокарта
+world.item.gpu_4_2030.name,Holographic graphics card,Голографічна відеокарта,Голографическая видеокарта
+world.item.gpu_5_1970.name,Graphics display processor,Процесор графічного дисплея,Процессор графического дисплея
+world.item.gpu_5_1983.name,256-colour graphics board,Графічна плата на 256 кольорів,Графическая плата на 256 цветов
+world.item.gpu_5_1995.name,Professional 3D card,Професійна 3D-карта,Профессиональная 3D-карта
+world.item.gpu_5_2008.name,Compute accelerator,Обчислювальний прискорювач,Вычислительный ускоритель
+world.item.gpu_5_2030.name,World simulation accelerator,Прискорювач симуляції світів,Ускоритель симуляции миров
+world.item.ram_1_1970.name,4 KB core memory,Феритова пам'ять 4 КБ,Ферритовая память 4 КБ
+world.item.ram_1_1983.name,64 KB memory,Пам'ять 64 КБ,Память 64 КБ
+world.item.ram_1_1990.name,1 MB memory,Пам'ять 1 МБ,Память 1 МБ
+world.item.ram_1_1996.name,8 MB memory,Пам'ять 8 МБ,Память 8 МБ
+world.item.ram_1_2003.name,256 MB memory,Пам'ять 256 МБ,Память 256 МБ
+world.item.ram_1_2013.name,4 GB memory,Пам'ять 4 ГБ,Память 4 ГБ
+world.item.ram_1_2030.name,64 GB memory,Пам'ять 64 ГБ,Память 64 ГБ
+world.item.ram_2_1970.name,8 KB core memory,Феритова пам'ять 8 КБ,Ферритовая память 8 КБ
+world.item.ram_2_1983.name,128 KB memory,Пам'ять 128 КБ,Память 128 КБ
+world.item.ram_2_1990.name,2 MB memory,Пам'ять 2 МБ,Память 2 МБ
+world.item.ram_2_1996.name,16 MB memory,Пам'ять 16 МБ,Память 16 МБ
+world.item.ram_2_2003.name,512 MB memory,Пам'ять 512 МБ,Память 512 МБ
+world.item.ram_2_2013.name,8 GB memory,Пам'ять 8 ГБ,Память 8 ГБ
+world.item.ram_2_2030.name,128 GB memory,Пам'ять 128 ГБ,Память 128 ГБ
+world.item.ram_3_1970.name,16 KB core memory,Феритова пам'ять 16 КБ,Ферритовая память 16 КБ
+world.item.ram_3_1983.name,256 KB memory,Пам'ять 256 КБ,Память 256 КБ
+world.item.ram_3_1990.name,4 MB memory,Пам'ять 4 МБ,Память 4 МБ
+world.item.ram_3_1996.name,32 MB memory,Пам'ять 32 МБ,Память 32 МБ
+world.item.ram_3_2003.name,1 GB memory,Пам'ять 1 ГБ,Память 1 ГБ
+world.item.ram_3_2013.name,16 GB memory,Пам'ять 16 ГБ,Память 16 ГБ
+world.item.ram_3_2030.name,256 GB memory,Пам'ять 256 ГБ,Память 256 ГБ
+world.item.ram_4_1970.name,32 KB core memory,Феритова пам'ять 32 КБ,Ферритовая память 32 КБ
+world.item.ram_4_1983.name,512 KB memory,Пам'ять 512 КБ,Память 512 КБ
+world.item.ram_4_1990.name,8 MB memory,Пам'ять 8 МБ,Память 8 МБ
+world.item.ram_4_1996.name,64 MB memory,Пам'ять 64 МБ,Память 64 МБ
+world.item.ram_4_2003.name,2 GB memory,Пам'ять 2 ГБ,Память 2 ГБ
+world.item.ram_4_2013.name,32 GB memory,Пам'ять 32 ГБ,Память 32 ГБ
+world.item.ram_4_2030.name,512 GB memory,Пам'ять 512 ГБ,Память 512 ГБ
+world.item.ram_5_1970.name,64 KB core memory,Феритова пам'ять 64 КБ,Ферритовая память 64 КБ
+world.item.ram_5_1983.name,1 MB memory,Пам'ять 1 МБ,Память 1 МБ
+world.item.ram_5_1990.name,16 MB memory,Пам'ять 16 МБ,Память 16 МБ
+world.item.ram_5_1996.name,128 MB memory,Пам'ять 128 МБ,Память 128 МБ
+world.item.ram_5_2003.name,4 GB memory,Пам'ять 4 ГБ,Память 4 ГБ
+world.item.ram_5_2013.name,64 GB memory,Пам'ять 64 ГБ,Память 64 ГБ
+world.item.ram_5_2030.name,1 TB memory,Пам'ять 1 ТБ,Память 1 ТБ
+world.item.ssd_1_1970.name,Punched card deck,Колода перфокарт,Колода перфокарт
+world.item.ssd_1_1983.name,Cassette recorder,Касетний магнітофон,Кассетный магнитофон
+world.item.ssd_1_1990.name,20 MB hard drive,Жорсткий диск 20 МБ,Жёсткий диск 20 МБ
+world.item.ssd_1_1996.name,500 MB hard drive,Жорсткий диск 500 МБ,Жёсткий диск 500 МБ
+world.item.ssd_1_2002.name,20 GB hard drive,Жорсткий диск 20 ГБ,Жёсткий диск 20 ГБ
+world.item.ssd_1_2011.name,500 GB hard drive,Жорсткий диск 500 ГБ,Жёсткий диск 500 ГБ
+world.item.ssd_1_2030.name,4 TB solid-state drive,SSD-накопичувач 4 ТБ,SSD-накопитель 4 ТБ
+world.item.ssd_2_1970.name,Punched paper tape,Перфострічка,Перфолента
+world.item.ssd_2_1983.name,Floppy disk drive,Дисковод для дискет,Дисковод для дискет
+world.item.ssd_2_1990.name,40 MB hard drive,Жорсткий диск 40 МБ,Жёсткий диск 40 МБ
+world.item.ssd_2_1996.name,1 GB hard drive,Жорсткий диск 1 ГБ,Жёсткий диск 1 ГБ
+world.item.ssd_2_2002.name,40 GB hard drive,Жорсткий диск 40 ГБ,Жёсткий диск 40 ГБ
+world.item.ssd_2_2011.name,1 TB hard drive,Жорсткий диск 1 ТБ,Жёсткий диск 1 ТБ
+world.item.ssd_2_2030.name,16 TB solid-state drive,SSD-накопичувач 16 ТБ,SSD-накопитель 16 ТБ
+world.item.ssd_3_1970.name,Magnetic tape reel,Бобіна магнітної стрічки,Бобина магнитной ленты
+world.item.ssd_3_1983.name,Two floppy disk drives,Два дисководи для дискет,Два дисковода для дискет
+world.item.ssd_3_1990.name,80 MB hard drive,Жорсткий диск 80 МБ,Жёсткий диск 80 МБ
+world.item.ssd_3_1996.name,2 GB hard drive,Жорсткий диск 2 ГБ,Жёсткий диск 2 ГБ
+world.item.ssd_3_2002.name,80 GB hard drive,Жорсткий диск 80 ГБ,Жёсткий диск 80 ГБ
+world.item.ssd_3_2011.name,120 GB solid-state drive,SSD-накопичувач 120 ГБ,SSD-накопитель 120 ГБ
+world.item.ssd_3_2030.name,Holographic storage,Голографічний накопичувач,Голографический накопитель
+world.item.ssd_4_1970.name,Magnetic drum,Магнітний барабан,Магнитный барабан
+world.item.ssd_4_1983.name,10 MB hard drive,Жорсткий диск 10 МБ,Жёсткий диск 10 МБ
+world.item.ssd_4_1990.name,200 MB hard drive,Жорсткий диск 200 МБ,Жёсткий диск 200 МБ
+world.item.ssd_4_1996.name,4 GB hard drive,Жорсткий диск 4 ГБ,Жёсткий диск 4 ГБ
+world.item.ssd_4_2002.name,120 GB hard drive,Жорсткий диск 120 ГБ,Жёсткий диск 120 ГБ
+world.item.ssd_4_2011.name,500 GB solid-state drive,SSD-накопичувач 500 ГБ,SSD-накопитель 500 ГБ
+world.item.ssd_4_2030.name,Crystal storage,Кристалічний накопичувач,Кристаллический накопитель
+world.item.ssd_5_1970.name,Disk pack,Пакет магнітних дисків,Пакет магнитных дисков
+world.item.ssd_5_1983.name,40 MB hard drive,Жорсткий диск 40 МБ,Жёсткий диск 40 МБ
+world.item.ssd_5_1990.name,500 MB hard drive,Жорсткий диск 500 МБ,Жёсткий диск 500 МБ
+world.item.ssd_5_1996.name,9 GB hard drive,Жорсткий диск 9 ГБ,Жёсткий диск 9 ГБ
+world.item.ssd_5_2002.name,Array of two 120 GB drives,Масив із двох дисків 120 ГБ,Массив из двух дисков 120 ГБ
+world.item.ssd_5_2011.name,1 TB solid-state drive,SSD-накопичувач 1 ТБ,SSD-накопитель 1 ТБ
+world.item.ssd_5_2030.name,DNA storage,ДНК-накопичувач,ДНК-накопитель
+world.item.monitor_1_1970.name,Teleprinter,Телетайп,Телетайп
+world.item.monitor_1_1983.name,Home TV set,Домашній телевізор,Домашний телевизор
+world.item.monitor_1_1995.name,14-inch CRT monitor,ЕПТ-монітор 14 дюймів,ЭЛТ-монитор 14 дюймов
+world.item.monitor_1_2006.name,17-inch LCD monitor,РК-монітор 17 дюймів,ЖК-монитор 17 дюймов
+world.item.monitor_1_2016.name,22-inch Full HD monitor,Монітор Full HD 22 дюйми,Монитор Full HD 22 дюйма
+world.item.monitor_1_2030.name,8K monitor,Монітор 8K,Монитор 8K
+world.item.monitor_2_1970.name,Fast teleprinter,Швидкий телетайп,Быстрый телетайп
+world.item.monitor_2_1983.name,Green-screen monitor,Монітор із зеленим екраном,Монитор с зелёным экраном
+world.item.monitor_2_1995.name,15-inch CRT monitor,ЕПТ-монітор 15 дюймів,ЭЛТ-монитор 15 дюймов
+world.item.monitor_2_2006.name,19-inch LCD monitor,РК-монітор 19 дюймів,ЖК-монитор 19 дюймов
+world.item.monitor_2_2016.name,24-inch Full HD monitor,Монітор Full HD 24 дюйми,Монитор Full HD 24 дюйма
+world.item.monitor_2_2030.name,Rollable display,Рулонний дисплей,Рулонный дисплей
+world.item.monitor_3_1970.name,Oscilloscope screen,Екран осцилографа,Экран осциллографа
+world.item.monitor_3_1983.name,Amber-screen monitor,Монітор з янтарним екраном,Монитор с янтарным экраном
+world.item.monitor_3_1995.name,17-inch CRT monitor,ЕПТ-монітор 17 дюймів,ЭЛТ-монитор 17 дюймов
+world.item.monitor_3_2006.name,22-inch LCD monitor,РК-монітор 22 дюйми,ЖК-монитор 22 дюйма
+world.item.monitor_3_2016.name,27-inch QHD monitor,Монітор QHD 27 дюймів,Монитор QHD 27 дюймов
+world.item.monitor_3_2030.name,Augmented reality glasses,Окуляри доповненої реальності,Очки дополненной реальности
+world.item.monitor_4_1970.name,Text video terminal,Текстовий відеотермінал,Текстовый видеотерминал
+world.item.monitor_4_1983.name,Colour monitor,Кольоровий монітор,Цветной монитор
+world.item.monitor_4_1995.name,20-inch CRT monitor,ЕПТ-монітор 20 дюймів,ЭЛТ-монитор 20 дюймов
+world.item.monitor_4_2006.name,24-inch LCD monitor,РК-монітор 24 дюйми,ЖК-монитор 24 дюйма
+world.item.monitor_4_2016.name,32-inch 4K monitor,Монітор 4K 32 дюйми,Монитор 4K 32 дюйма
+world.item.monitor_4_2030.name,Light-field display,Дисплей світлового поля,Дисплей светового поля
+world.item.monitor_5_1970.name,Vector graphics display,Векторний графічний дисплей,Векторный графический дисплей
+world.item.monitor_5_1983.name,High-resolution colour monitor,Кольоровий монітор високої чіткості,Цветной монитор высокой чёткости
+world.item.monitor_5_1995.name,21-inch CRT monitor,ЕПТ-монітор 21 дюйм,ЭЛТ-монитор 21 дюйм
+world.item.monitor_5_2006.name,30-inch LCD monitor,РК-монітор 30 дюймів,ЖК-монитор 30 дюймов
+world.item.monitor_5_2016.name,Two 32-inch 4K monitors,Два монітори 4K 32 дюйми,Два монитора 4K 32 дюйма
+world.item.monitor_5_2030.name,Holographic display,Голографічний дисплей,Голографический дисплей
+world.item.internet_1_1970.name,Mailing tapes by post,Надсилання стрічок поштою,Отправка лент почтой
+world.item.internet_1_1984.name,300 baud modem,Модем 300 бод,Модем 300 бод
+world.item.internet_1_1994.name,Slow dial-up internet,Повільний модемний інтернет,Медленный модемный интернет
+world.item.internet_1_2004.name,512 kbit/s DSL internet,DSL-інтернет 512 кбіт/с,DSL-интернет 512 кбит/с
+world.item.internet_1_2015.name,20 Mbit/s internet,Інтернет 20 Мбіт/с,Интернет 20 Мбит/с
+world.item.internet_1_2030.name,10 Gbit/s fibre internet,Оптика 10 Гбіт/с,Оптика 10 Гбит/с
+world.item.internet_2_1970.name,Courier with tapes,Кур'єр зі стрічками,Курьер с лентами
+world.item.internet_2_1984.name,1200 baud modem,Модем 1200 бод,Модем 1200 бод
+world.item.internet_2_1994.name,Fast dial-up internet,Швидкий модемний інтернет,Быстрый модемный интернет
+world.item.internet_2_2004.name,2 Mbit/s DSL internet,DSL-інтернет 2 Мбіт/с,DSL-интернет 2 Мбит/с
+world.item.internet_2_2015.name,100 Mbit/s internet,Інтернет 100 Мбіт/с,Интернет 100 Мбит/с
+world.item.internet_2_2030.name,Satellite mesh internet,Супутниковий інтернет-рій,Спутниковый интернет-рой
+world.item.internet_3_1970.name,Telex line,Лінія телексу,Линия телекса
+world.item.internet_3_1984.name,2400 baud modem,Модем 2400 бод,Модем 2400 бод
+world.item.internet_3_1994.name,Dial-up on a second phone line,Модем на другій телефонній лінії,Модем на второй телефонной линии
+world.item.internet_3_2004.name,8 Mbit/s DSL internet,DSL-інтернет 8 Мбіт/с,DSL-интернет 8 Мбит/с
+world.item.internet_3_2015.name,300 Mbit/s fibre internet,Оптика 300 Мбіт/с,Оптика 300 Мбит/с
+world.item.internet_3_2030.name,Terabit fibre internet,Терабітна оптика,Терабитная оптика
+world.item.internet_4_1970.name,Acoustic coupler,Акустичний модем,Акустический модем
+world.item.internet_4_1984.name,Packet network access,Доступ до пакетної мережі,Доступ к пакетной сети
+world.item.internet_4_1994.name,ISDN internet,Інтернет через ISDN,Интернет через ISDN
+world.item.internet_4_2004.name,10 Mbit/s cable internet,Кабельний інтернет 10 Мбіт/с,Кабельный интернет 10 Мбит/с
+world.item.internet_4_2015.name,1 Gbit/s fibre internet,Оптика 1 Гбіт/с,Оптика 1 Гбит/с
+world.item.internet_4_2030.name,Laser satellite link,Лазерний супутниковий канал,Лазерный спутниковый канал
+world.item.internet_5_1970.name,Leased data line,Виділена лінія даних,Выделенная линия данных
+world.item.internet_5_1984.name,Leased digital line,Виділена цифрова лінія,Выделенная цифровая линия
+world.item.internet_5_1994.name,Leased internet line,Виділена інтернет-лінія,Выделенная интернет-линия
+world.item.internet_5_2004.name,100 Mbit/s fibre internet,Оптика 100 Мбіт/с,Оптика 100 Мбит/с
+world.item.internet_5_2015.name,10 Gbit/s fibre internet,Оптика 10 Гбіт/с,Оптика 10 Гбит/с
+world.item.internet_5_2030.name,Quantum-secured link,Квантово-захищений канал,Квантово-защищённый канал
+world.item.preset_1_1970.name,Old terminal,Старий термінал,Старый терминал
+world.item.preset_1_1983.name,Old home computer,Старий домашній комп'ютер,Старый домашний компьютер
+world.item.preset_2_1970.name,Office terminal,Офісний термінал,Офисный терминал
+world.item.preset_3_1970.name,Work terminal,Робочий термінал,Рабочий терминал
+world.item.preset_4_1970.name,Minicomputer,Мінікомп'ютер,Мини-ЭВМ
+world.item.preset_5_1970.name,Computer room,Машинний зал,Машинный зал
+world.item.software_ide_1970.name,Assembler and linker,Асемблер і компонувальник,Ассемблер и компоновщик
+world.item.software_ide_1983.name,Compiler with a debugger,Компілятор із налагоджувачем,Компилятор с отладчиком
+world.item.software_ide_2030.name,AI development studio,Студія розробки з ШІ,Студия разработки с ИИ
+world.item.software_editor_1970.name,Line editor,Рядковий редактор,Строчный редактор
+world.item.software_editor_1980.name,Screen text editor,Екранний редактор тексту,Экранный редактор текста
+world.item.software_editor_2030.name,Voice code editor,Голосовий редактор коду,Голосовой редактор кода
+world.item.software_testing_1970.name,Memory dump printing,Друк дампа пам'яті,Печать дампа памяти
+world.item.software_testing_1983.name,Step-by-step debugger,Покроковий налагоджувач,Пошаговый отладчик
+world.item.software_testing_2030.name,AI tester,ШІ-тестувальник,ИИ-тестировщик
+world.item.software_graphics_1970.name,Plotter drawing routines,Підпрограми для графобудівника,Подпрограммы для графопостроителя
+world.item.software_graphics_1983.name,Pixel drawing program,Програма для піксельних малюнків,Программа для пиксельных рисунков
+world.item.software_graphics_2030.name,3D scene generator,Генератор 3D-сцен,Генератор 3D-сцен
+world.item.software_server_1970.name,Batch job scheduler,Планувальник пакетних завдань,Планировщик пакетных заданий
+world.item.software_server_1984.name,File server software,Програма файлового сервера,Программа файлового сервера
+world.item.software_server_2012.name,Cloud management tools,Засоби керування хмарою,Средства управления облаком
+world.item.software_server_2038.name,Orbital server tools,Засоби орбітальних серверів,Средства орбитальных серверов
+world.item.course_basics_1970.name,Punched card programming,Програмування на перфокартах,Программирование на перфокартах
+world.item.course_basics_2030.name,Programming with AI,Програмування разом із ШІ,Программирование вместе с ИИ
+world.item.course_csharp_1970.name,COBOL course,Курс COBOL,Курс COBOL
+world.item.course_csharp_1983.name,Pascal course,Курс Pascal,Курс Pascal
+world.item.course_csharp_1992.name,Visual programming course,Курс візуального програмування,Курс визуального программирования
+world.item.course_csharp_2035.name,AI agent development,Розробка ШІ-агентів,Разработка ИИ-агентов
+world.item.course_cpp_1970.name,Assembly language course,Курс асемблера,Курс ассемблера
+world.item.course_cpp_1980.name,C language course,Курс мови C,Курс языка C
+world.item.course_cpp_2035.name,Neural chip programming,Програмування нейрочипів,Программирование нейрочипов
+world.item.course_python_1970.name,BASIC course,Курс BASIC,Курс BASIC
+world.item.course_python_1988.name,Command script course,Курс командних скриптів,Курс командных скриптов
+world.item.course_python_2035.name,Voice programming course,Курс голосового програмування,Курс голосового программирования
+world.item.course_js_1970.name,Terminal dialogue programs,Діалогові програми для термінала,Диалоговые программы для терминала
+world.item.course_js_1983.name,Screen form programming,Програмування екранних форм,Программирование экранных форм
+world.item.course_js_1994.name,Web page markup course,Курс розмітки вебсторінок,Курс разметки веб-страниц
+world.item.course_js_2035.name,Virtual space design,Створення віртуальних просторів,Создание виртуальных пространств
+world.item.course_sql_1970.name,Tape file processing,Обробка файлів на стрічках,Обработка файлов на лентах
+world.item.course_sql_2035.name,Knowledge base design,Проєктування баз знань,Проектирование баз знаний
+world.item.course_algorithms_2035.name,Quantum algorithms,Квантові алгоритми,Квантовые алгоритмы
+world.item.course_networks_1970.name,Data transmission lines,Лінії передавання даних,Линии передачи данных
+world.item.course_networks_2038.name,Orbital networks,Орбітальні мережі,Орбитальные сети
+world.item.course_testing_1970.name,Checking programs on paper,Перевірка програм на папері,Проверка программ на бумаге
+world.item.course_testing_2035.name,AI system testing,Тестування систем ШІ,Тестирование систем ИИ
+world.item.course_management_2035.name,Managing people and AI,Керування людьми та ШІ,Управление людьми и ИИ
+world.item.food_1_2100.name,Synthesised home meal,Синтезована домашня їжа,Синтезированная домашняя еда
+world.item.food_2_2100.name,Nutrient bar,Поживний батончик,Питательный батончик
+world.item.food_3_1980.name,Instant noodles,Локшина швидкого приготування,Лапша быстрого приготовления
+world.item.food_3_2100.name,Hot algae broth,Гарячий бульйон із водоростей,Горячий бульон из водорослей
+world.item.food_5_1970.name,Canteen plate,Страва з їдальні,Блюдо из столовой
+world.item.food_5_1990.name,Pizza slice,Шматок піци,Кусок пиццы
+world.item.food_5_2000.name,Coffee and a bun,Кава з булочкою,Кофе с булочкой
+world.item.food_5_2010.name,Latte and a croissant,Лате з круасаном,Латте с круассаном
+world.item.food_5_2022.name,Noodle bowl,Миска локшини,Миска лапши
+world.item.food_5_2035.name,Nutrient smoothie,Поживний смузі,Питательный смузи
+world.item.food_5_2100.name,Lunch capsule,Капсула-обід,Капсула-обед
+world.item.food_6_2035.name,Vertical farm salad,Салат із вертикальної ферми,Салат с вертикальной фермы
+world.item.food_6_2100.name,Orbital garden salad,Салат з орбітального саду,Салат из орбитального сада
+world.item.food_7_2012.name,Delivered lunch set,Комплексний обід з доставкою,Комплексный обед с доставкой
+world.item.food_7_2035.name,Lunch from a food printer,Обід із харчового принтера,Обед из пищевого принтера
+world.item.food_8_2100.name,Dinner with a view of Saturn,Вечеря з видом на Сатурн,Ужин с видом на Сатурн
+world.item.rest_3_1970.name,Play table tennis on a screen,Пограти в теніс на екрані,Поиграть в теннис на экране
+world.item.rest_3_1977.name,Play at the arcade,Пограти в ігрові автомати,Поиграть в игровые автоматы
+world.item.rest_3_1990.name,Play on a game console,Пограти на приставці,Поиграть на приставке
+world.item.rest_3_2000.name,Play a handheld console,Пограти на портативній консолі,Поиграть на портативной консоли
+world.item.rest_3_2010.name,Play on the phone,Пограти на телефоні,Поиграть на телефоне
+world.item.rest_3_2035.name,Play in virtual reality,Пограти у віртуальній реальності,Поиграть в виртуальной реальности
+world.item.rest_3_2100.name,Play in a shared dream,Пограти у спільному сні,Поиграть в общем сне
+world.item.rest_4_2100.name,Walk under the dome,Прогулянка під куполом,Прогулка под куполом
+world.item.rest_5_1983.name,Rent a video tape,Взяти відеокасету напрокат,Взять видеокассету напрокат
+world.item.rest_5_1999.name,Rent a movie disc,Взяти диск із фільмом,Взять диск с фильмом
+world.item.rest_5_2035.name,Immersive cinema,Кіно з ефектом присутності,Кино с эффектом присутствия
+world.item.rest_5_2100.name,Holographic theatre,Голографічний театр,Голографический театр
+world.item.business_01_1970.name,Calculator and typewriter repair,Ремонт калькуляторів і друкарських машинок,Ремонт калькуляторов и пишущих машинок
+world.item.business_01_1977.name,Home computer repair,Ремонт домашніх комп'ютерів,Ремонт домашних компьютеров
+world.item.business_01_2035.name,Home robot repair,Ремонт домашніх роботів,Ремонт домашних роботов
+world.item.business_01_2100.name,Android repair,Ремонт андроїдів,Ремонт андроидов
+world.item.business_02_1970.name,Electronics by mail,Електроніка поштою,Электроника по почте
+world.item.business_02_1977.name,Computer shop,Магазин комп'ютерів,Магазин компьютеров
+world.item.business_02_2035.name,Drone delivery shop,Магазин із доставкою дронами,Магазин с доставкой дронами
+world.item.business_02_2100.name,Orbital shop,Орбітальний магазин,Орбитальный магазин
+world.item.business_03_1970.name,Card punching bureau,Бюро набивання перфокарт,Бюро набивки перфокарт
+world.item.business_03_1977.name,Home software studio,Студія домашніх програм,Студия домашних программ
+world.item.business_03_2035.name,Virtual world studio,Студія віртуальних світів,Студия виртуальных миров
+world.item.business_03_2100.name,Hologram studio,Студія голограм,Студия голограмм
+world.item.business_04_1970.name,Machine time rental,Оренда машинного часу,Аренда машинного времени
+world.item.business_04_1980.name,Dial-up bulletin board,Електронна дошка оголошень,Электронная доска объявлений
+world.item.business_04_2035.name,AI agent hosting,Хостинг ШІ-агентів,Хостинг ИИ-агентов
+world.item.business_04_2100.name,Quantum hosting,Квантовий хостинг,Квантовый хостинг
+world.item.business_05_1970.name,Computing bureau,Обчислювальне бюро,Вычислительное бюро
+world.item.business_05_1980.name,Computer consulting office,Комп'ютерна консультація,Компьютерная консультация
+world.item.business_05_2035.name,AI agency,Агенція ШІ,Агентство ИИ
+world.item.business_05_2100.name,Interplanetary IT agency,Міжпланетна ІТ-агенція,Межпланетное IT-агентство
+world.item.business_06_1970.name,Arcade machine workshop,Майстерня ігрових автоматів,Мастерская игровых автоматов
+world.item.business_06_1980.name,Cassette game studio,Студія ігор на касетах,Студия игр на кассетах
+world.item.business_06_2035.name,Virtual reality studio,Студія віртуальної реальності,Студия виртуальной реальности
+world.item.business_06_2100.name,Dream studio,Студія снів,Студия снов
+world.item.business_07_1970.name,Time-sharing service,Служба розподілу машинного часу,Служба разделения машинного времени
+world.item.business_07_1980.name,Boxed software publisher,Видавець програм у коробках,Издатель программ в коробках
+world.item.business_07_2035.name,Digital assistant service,Сервіс цифрових помічників,Сервис цифровых помощников
+world.item.business_07_2100.name,Personal mind service,Сервіс особистих розумів,Сервис личных разумов
+world.item.business_08_1970.name,Minicomputer factory,Завод мінікомп'ютерів,Завод мини-компьютеров
+world.item.business_08_1980.name,Microcomputer maker,Виробник мікрокомп'ютерів,Производитель микрокомпьютеров
+world.item.business_08_2035.name,Robotics company,Компанія робототехніки,Компания робототехники
+world.item.business_08_2100.name,Space technology corporation,Космічна технокорпорація,Космическая технокорпорация
+world.item.business_09_1970.name,Computing centre,Обчислювальний центр,Вычислительный центр
+world.item.business_09_2035.name,Quantum data center,Квантовий дата-центр,Квантовый дата-центр
+world.item.business_09_2100.name,Orbital data center,Орбітальний дата-центр,Орбитальный дата-центр
+world.item.transport_01_2035.name,Electric bicycle,Електровелосипед,Электровелосипед
+world.item.transport_01_2100.name,Hover board,Левітуюча дошка,Левитирующая доска
+world.item.transport_02_1970.name,Moped,Мопед,Мопед
+world.item.transport_02_2018.name,Electric scooter,Електроскутер,Электроскутер
+world.item.transport_02_2100.name,Jet pack,Реактивний ранець,Реактивный ранец
+world.item.transport_03_2045.name,Old electric car,Старий електромобіль,Старый электромобиль
+world.item.transport_03_2100.name,Old flyer,Старий флаєр,Старый флаер
+world.item.transport_04_2035.name,City electric car,Міський електромобіль,Городской электромобиль
+world.item.transport_04_2100.name,City flyer,Міський флаєр,Городской флаер
+world.item.transport_05_2035.name,Self-driving sedan,Безпілотний седан,Беспилотный седан
+world.item.transport_05_2100.name,Family flyer,Сімейний флаєр,Семейный флаер
+world.item.transport_06_2035.name,Self-driving wagon,Безпілотний універсал,Беспилотный универсал
+world.item.transport_06_2100.name,Cargo flyer,Вантажний флаєр,Грузовой флаер
+world.item.transport_07_1970.name,Off-road car,Позашляховик,Внедорожник
+world.item.transport_07_2035.name,Electric crossover,Електрокросовер,Электрокроссовер
+world.item.transport_07_2100.name,Moon rover,Місяцехід,Луноход
+world.item.transport_08_2035.name,Electric sports car,Електроспорткар,Электроспорткар
+world.item.transport_08_2100.name,Racing flyer,Гоночний флаєр,Гоночный флаер
+world.item.transport_09_2035.name,Self-driving limousine,Безпілотний лімузин,Беспилотный лимузин
+world.item.transport_09_2100.name,Luxury shuttle,Люкс-шатл,Люкс-шаттл
+world.item.transport_10_2035.name,Collector petrol car,Колекційне бензинове авто,Коллекционный бензиновый автомобиль
+world.item.transport_10_2100.name,Private starship,Приватний зореліт,Личный звездолёт
+world.item.housing_01_2100.name,Family module,Модуль у родини,Модуль у семьи
+world.item.housing_02_2100.name,Capsule dormitory,Капсульний гуртожиток,Капсульное общежитие
+world.item.housing_03_1970.name,Bed-sitting room,Кімната з кухнею,Комната с кухней
+world.item.housing_03_2035.name,Smart studio,Розумна студія,Умная студия
+world.item.housing_03_2100.name,Living capsule,Житлова капсула,Жилая капсула
+world.item.housing_04_2100.name,Station module,Модуль на станції,Модуль на станции
+world.item.housing_05_2100.name,Module with a view,Модуль з видом,Модуль с видом
+world.item.housing_06_2100.name,Owned module,Власний модуль,Свой модуль
+world.item.housing_07_2100.name,Large module,Великий модуль,Большой модуль
+world.item.housing_08_2035.name,Smart house,Розумний будинок,Умный дом
+world.item.housing_08_2100.name,Dome house,Купольний будинок,Купольный дом
+world.item.housing_09_2100.name,Orbital villa,Вілла на орбіті,Вилла на орбите
+world.item.housing_10_2100.name,Lunar mansion,Маєток на Місяці,Особняк на Луне
 world.milestone.punch_queue.title,Queues at the computing centre,Черги в обчислювальному центрі,Очереди в вычислительном центре
 world.milestone.punch_queue.body,Punched cards pile up faster than anyone can read them. Careful hands are in demand.,"Перфокарти накопичуються швидше, ніж їх встигають читати. Уважні руки на вагу золота.","Перфокарты копятся быстрее, чем их успевают читать. Внимательные руки на вес золота."
 world.milestone.floppy.title,A disk that bends,"Диск, що гнеться","Диск, который гнётся"
@@ -762,6 +1106,30 @@ room.news.effect,{0}: {1},{0}: {1},{0}: {1}
 room.news.no_effect,No consequences,Без наслідків,Без последствий
 room.demand,Demand {0},Попит {0},Спрос {0}
 room.vacancy,Temporary,Тимчасово,Временно
+room.calendar.day,Day,День,День
+room.calendar.time,{0:D2}:{1:D2},{0:D2}:{1:D2},{0:D2}:{1:D2}
+room.goal.ready,Ready: go to Work,Готово: до «Роботи»,Готово: в «Работу»
+room.recommended,Best now,Радимо,Советуем
+room.act.work,Start shift,На зміну,На смену
+room.act.promotion,Accept,Прийняти,Принять
+room.promotion.details,Hourly pay: {0}. Jobs unlocked by this rank: {1}.,Оплата за годину: {0}. Замовлень відкрито цим рангом: {1}.,Оплата за час: {0}. Заказов открыто этим рангом: {1}.
+room.promotion.poster,Hourly pay: {0}. Jobs unlocked by this rank: {1}. A poster is now on your wall.,Оплата за годину: {0}. Замовлень відкрито цим рангом: {1}. На стіні з’явився постер.,Оплата за час: {0}. Заказов открыто этим рангом: {1}. На стене появился постер.
+room.promotion.neon,Hourly pay: {0}. Jobs unlocked by this rank: {1}. A neon sign now lights up your room.,Оплата за годину: {0}. Замовлень відкрито цим рангом: {1}. У кімнаті засвітилася неонова вивіска.,Оплата за час: {0}. Заказов открыто этим рангом: {1}. В комнате загорелась неоновая вывеска.
+room.act.gig-doc,Prepare,Оформити,Оформить
+room.act.gig-tool,Fix,Налагодити,Наладить
+room.act.gig-code,Write code,Писати код,Писать код
+room.act.gig-web,Build,Зібрати,Собрать
+room.act.gig-server,Set up,Налаштувати,Настроить
+room.act.gig-test,Check,Перевірити,Проверить
+room.act.gig-game,Make game,Робити гру,Делать игру
+room.paper.mainframe,Evening Courier,Вечірній вісник,Вечерний вестник
+room.paper.home_computer,TELETEXT 100,ТЕЛЕТЕКСТ 100,ТЕЛЕТЕКСТ 100
+room.paper.early_internet,News page,Сторінка новин,Страница новостей
+room.paper.web_era,Blog feed,Стрічка блогів,Лента блогов
+room.paper.mobile_cloud,News · now,Новини · зараз,Новости · сейчас
+room.paper.modern,Digest of the day,Огляд дня,Сводка дня
+room.paper.near_future,Voice of the house,Голос дому,Голос дома
+room.paper.far_future,Solar System Ether,Ефір Сонячної системи,Эфир Солнечной системы
 world.kind.technology,Technology,Технології,Технологии
 world.kind.market,Market,Ринок,Рынок
 world.kind.fad,Craze,Мода,Мода

@@ -20,3 +20,12 @@ classic.gig.18,classic.gig.18.name,240,47000,200,28,classic.rank.08,50,classic.s
 classic.gig.19,classic.gig.19.name,240,58000,230,28,classic.rank.09,85,classic.software.server,false
 classic.gig.20,classic.gig.20.name,240,64000,260,28,classic.rank.09,85,classic.software.graphics,false
 classic.gig.21,classic.gig.21.name,240,85000,320,28,classic.rank.10,85,classic.software.ide,false
+classic.gig.22,classic.gig.22.name,60,1900,15,8,classic.rank.02,10,,false
+classic.gig.23,classic.gig.23.name,120,4800,33,14,classic.rank.03,10,,false
+classic.gig.24,classic.gig.24.name,120,5000,34,14,classic.rank.03,10,classic.software.office,false
+classic.gig.25,classic.gig.25.name,120,6600,44,14,classic.rank.04,25,classic.software.database,false
+classic.gig.26,classic.gig.26.name,180,14500,88,20,classic.rank.05,25,classic.software.database,false
+classic.gig.27,classic.gig.27.name,240,24000,132,28,classic.rank.06,50,classic.software.graphics,false
+classic.gig.28,classic.gig.28.name,240,35000,160,28,classic.rank.07,50,classic.software.security,false
+classic.gig.29,classic.gig.29.name,240,44000,185,28,classic.rank.08,50,classic.software.database,false
+classic.gig.30,classic.gig.30.name,240,61000,245,28,classic.rank.09,85,classic.software.ide,false

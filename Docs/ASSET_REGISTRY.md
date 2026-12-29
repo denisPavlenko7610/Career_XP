@@ -77,6 +77,21 @@ Author: juicy_fish ([profile](https://www.flaticon.com/authors/juicy-fish)), sty
 the animated layers of the hero, cat, bed, window and curtains, option pictures and the `scene-*` pictures of the tabs and dialogs), exported at three times the design size. No third-party material is used and no attribution is
 required.
 
+`Assets/_Project/Art/Room/Items/item-*.png` (153 pictures for shop cards and work rows: things for the home, housing, transport,
+businesses, courses, programs, side jobs, food, rest, bank, tournaments) and `UI/Icons/icon-check.svg`, `icon-lock.svg` are original vector artwork
+drawn for this project with Claude. No attribution is required.
+
+`Assets/_Project/Art/Room/Parts/item-part-<slot>-<tier>[-<era>].png` (240 pictures of PC parts, one per slot, tier and era; the
+modern era uses the file without a suffix) were drawn for this project from scratch with a local script. No third-party
+sources. The classes are in `UI/Screens/RoomParts.uss`.
+
+`Assets/_Project/Art/Room/Eras/<era>/*.png` (eight eras of GDD section 18: rooms, furniture, the era machine, clothes, dock icons,
+option pictures and section scenes) is original vector artwork generated for this project with Claude. The hero, curtain and bed layers
+are recoloured copies of the room layers above. No third-party material or real brand is used and no attribution is required.
+
+For UI-R15, section scenes reuse the original `scene-*.png` artwork above. The shared phase colors in
+`Assets/_Project/UI/Screens/Room.uss` provide the evening and night overlays in every era.
+
 ## App icon and store graphics
 
 `Assets/_Project/Art/Icon/*.png` and `Docs/Store/Graphics/icon-512.png` are original vector artwork drawn for this project with Claude.

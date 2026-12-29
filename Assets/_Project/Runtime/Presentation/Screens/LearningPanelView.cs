@@ -39,6 +39,7 @@ namespace CareerXP.Presentation
 			}
 
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
+			_locale = localization.CurrentLocale;
 			_root = new VisualElement();
 			_root.name = RootName;
 			_root.AddToClassList("learning-panel");
@@ -248,11 +249,7 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long cents, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return (cents / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(cents, culture);
 		}
 
 		private static string GetFailureKey(CommandStatus status)
@@ -323,7 +320,7 @@ namespace CareerXP.Presentation
 
 				Label summary = CreateLabel(card.name + "-summary", "education-summary");
 				summary.text = _localization.Get("learning.education.summary",
-					FormatMoney(education.CostMinor, culture), education.DurationMinutes.ToString("N0", culture));
+					FormatMoney(education.CostMinor, culture), RoomText.FormatDuration(_localization, education.DurationMinutes));
 				card.Add(summary);
 
 				Label reward = CreateLabel(card.name + "-reward", "education-reward");
@@ -416,7 +413,7 @@ namespace CareerXP.Presentation
 			Label price = CreateLabel(card.name + "-price", "text-secondary");
 			price.text = _localization.Get("learning.course.price", FormatMoney(course.CostMinor, culture));
 			Label duration = CreateLabel(card.name + "-duration", "text-secondary");
-			duration.text = _localization.Get("learning.course.duration", course.DurationMinutes.ToString("N0", culture));
+			duration.text = _localization.Get("learning.course.duration", RoomText.FormatDuration(_localization, course.DurationMinutes));
 			Label reward = CreateLabel(card.name + "-reward", "text-secondary");
 			reward.text = _localization.Get("learning.course.reward", course.RewardXp.ToString("N0", culture));
 			card.Add(name);
@@ -454,8 +451,8 @@ namespace CareerXP.Presentation
 			Label progressLabel = CreateLabel(card.name + "-progress-label", "text-secondary");
 			progressLabel.text = _localization.Get(
 				"learning.course.progress",
-				studiedMinutes.ToString("N0", culture),
-				course.DurationMinutes.ToString("N0", culture));
+				RoomText.FormatDuration(_localization, studiedMinutes),
+				RoomText.FormatDuration(_localization, course.DurationMinutes));
 			ProgressBar progress = new ProgressBar();
 			progress.name = card.name + "-progress";
 			progress.lowValue = 0;

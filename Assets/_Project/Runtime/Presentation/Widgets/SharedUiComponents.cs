@@ -58,6 +58,36 @@ namespace CareerXP.Presentation
 			return tab;
 		}
 
+		public static void AddItemPicture(VisualElement card, string picture)
+		{
+			if (card == null)
+			{
+				throw new ArgumentNullException(nameof(card));
+			}
+
+			if (string.IsNullOrWhiteSpace(picture))
+			{
+				throw new ArgumentException("An item picture is required", nameof(picture));
+			}
+
+			VisualElement element = new VisualElement();
+			element.pickingMode = PickingMode.Ignore;
+			element.AddToClassList("ui-item-picture");
+			element.AddToClassList("room-item--" + picture);
+			card.Add(element);
+			card.AddToClassList("ui-card--pictured");
+		}
+
+		public static void SetVisible(VisualElement element, bool isVisible)
+		{
+			if (element == null)
+			{
+				throw new ArgumentNullException(nameof(element));
+			}
+
+			element.style.display = isVisible ? StyleKeyword.Null : DisplayStyle.None;
+		}
+
 		public static void ArrangeAsRow(VisualElement card)
 		{
 			if (card == null)

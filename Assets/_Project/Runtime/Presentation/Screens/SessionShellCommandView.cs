@@ -23,6 +23,7 @@ namespace CareerXP.Presentation
 			_panels.Room.PartPurchaseSubmitted += OnEquipmentPurchaseSubmitted;
 			_panels.Software.PurchaseSubmitted += OnSoftwarePurchaseSubmitted;
 			_panels.Room.SoftwarePurchaseSubmitted += OnSoftwarePurchaseSubmitted;
+			_panels.Room.GoodsPurchaseSubmitted += OnGoodsPurchaseSubmitted;
 			_panels.Software.RetryRequested += OnSoftwareRetryRequested;
 			_panels.Learning.PurchaseSubmitted += OnCoursePurchaseSubmitted;
 			_panels.Room.CoursePurchaseSubmitted += OnCoursePurchaseSubmitted;
@@ -44,6 +45,8 @@ namespace CareerXP.Presentation
 		public event Action<ContentId> EquipmentPurchaseSubmitted;
 
 		public event Action<ContentId> SoftwarePurchaseSubmitted;
+
+		public event Action<ContentId> GoodsPurchaseSubmitted;
 
 		public event Action<ContentId> CoursePurchaseSubmitted;
 
@@ -173,6 +176,16 @@ namespace CareerXP.Presentation
 			}
 
 			_panels.Software.SetPurchaseBusy(busy);
+			_panels.Room.SetCommandBusy(busy);
+		}
+
+		public void SetGoodsPurchasesBusy(bool busy)
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
 			_panels.Room.SetCommandBusy(busy);
 		}
 
@@ -312,6 +325,7 @@ namespace CareerXP.Presentation
 			_panels.Room.PartPurchaseSubmitted -= OnEquipmentPurchaseSubmitted;
 			_panels.Software.PurchaseSubmitted -= OnSoftwarePurchaseSubmitted;
 			_panels.Room.SoftwarePurchaseSubmitted -= OnSoftwarePurchaseSubmitted;
+			_panels.Room.GoodsPurchaseSubmitted -= OnGoodsPurchaseSubmitted;
 			_panels.Software.RetryRequested -= OnSoftwareRetryRequested;
 			_panels.Learning.PurchaseSubmitted -= OnCoursePurchaseSubmitted;
 			_panels.Room.CoursePurchaseSubmitted -= OnCoursePurchaseSubmitted;
@@ -327,6 +341,7 @@ namespace CareerXP.Presentation
 			PromotionSubmitted = null;
 			EquipmentPurchaseSubmitted = null;
 			SoftwarePurchaseSubmitted = null;
+			GoodsPurchaseSubmitted = null;
 			CoursePurchaseSubmitted = null;
 			CourseStudySubmitted = null;
 			TournamentPlaySubmitted = null;
@@ -354,6 +369,11 @@ namespace CareerXP.Presentation
 		private void OnEquipmentPurchaseSubmitted(ContentId equipmentId)
 		{
 			EquipmentPurchaseSubmitted?.Invoke(equipmentId);
+		}
+
+		private void OnGoodsPurchaseSubmitted(ContentId goodsId)
+		{
+			GoodsPurchaseSubmitted?.Invoke(goodsId);
 		}
 
 		private void OnSoftwarePurchaseSubmitted(ContentId softwareId)

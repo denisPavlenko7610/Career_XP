@@ -62,6 +62,7 @@ namespace CareerXP.Presentation
 			}
 
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
+			_locale = localization.CurrentLocale;
 			_root = new VisualElement();
 			_root.name = RootName;
 			_root.AddToClassList("career-work-panel");
@@ -601,7 +602,7 @@ namespace CareerXP.Presentation
 			CultureInfo culture = GetCulture(_locale);
 			AddDetail(card, card.name + "-reward", "career.work.order.reward", FormatMoney(gig.RewardMinor, culture));
 			AddDetail(card, card.name + "-xp", "career.work.order.xp", gig.RewardXp.ToString("N0", culture));
-			AddDetail(card, card.name + "-duration", "career.work.order.duration", gig.DurationMinutes.ToString("N0", culture));
+			AddDetail(card, card.name + "-duration", "career.work.order.duration", RoomText.FormatDuration(_localization, gig.DurationMinutes));
 			AddDetail(card, card.name + "-energy", "career.work.order.energy", gig.EnergyCost.ToString("N0", culture));
 			AddDetail(card, card.name + "-rank", "career.work.order.required-rank", _localization.Get(gig.RequiredRankNameKey));
 			AddDetail(card, card.name + "-pc", "career.work.order.required-pc", gig.MinPcRating.ToString("N0", culture));
@@ -797,11 +798,7 @@ namespace CareerXP.Presentation
 
 		private string FormatMoney(long minorUnits, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return ((decimal)minorUnits / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(minorUnits, culture);
 		}
 	}
 }

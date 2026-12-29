@@ -8,7 +8,7 @@
 	flex-grow: 1;
 	flex-basis: 22%;
 	min-width: 220px;
-	min-height: 420px;
+
 	justify-content: flex-end;
 	margin: 0 var(--space-3) var(--space-3) 0;
 	padding: var(--space-4);
@@ -17,25 +17,6 @@
 	border-radius: var(--radius-large);
 	background-color: var(--color-surface);
 	overflow: hidden;
-}
-
-.learning-education-card > .ui-card-banner {
-	position: absolute;
-	left: 0;
-	right: 0;
-	top: 0;
-	bottom: 0;
-	-unity-background-scale-mode: scale-and-crop;
-}
-
-.learning-education-card .ui-card-banner-emblem {
-	position: absolute;
-	left: 0;
-	right: 0;
-	top: 0;
-	bottom: 0;
-	background-image: url("project://database/Assets/_Project/Art/Room/scrim-bottom.png");
-	-unity-background-scale-mode: stretch-to-fill;
 }
 
 .learning-education-card .ui-card-banner-icon {
@@ -71,7 +52,7 @@
 
 .shell-root .learning-education-card {
 	flex-basis: 100%;
-	min-height: 260px;
+	min-height: 0;
 	margin-right: 0;
 }
 
@@ -93,15 +74,20 @@
 
 .shell-root .learning-education-card.ui-card--bannered {
 	background-color: var(--color-surface);
-	justify-content: flex-end;
-	padding: var(--space-4);
+	padding: var(--space-3);
 }
 
 .shell-root .learning-education-card.ui-card--bannered > .ui-card-banner {
 	display: flex;
-	height: auto;
-	margin: 0;
+	height: 130px;
+	margin: 0 0 var(--space-3) 0;
 	padding: 0;
+	border-radius: var(--radius-small);
+	-unity-background-scale-mode: scale-and-crop;
+}
+
+.shell-root .learning-education-card.ui-card--bannered > .ui-card-banner > .ui-card-banner-emblem {
+	display: none;
 }
 
 .shell-root .learning-education-card.ui-card--bannered > .education-heading {
@@ -109,31 +95,4 @@
 	padding: 0;
 	min-height: 0;
 	border-width: 0;
-}
-
-.shell-root .learning-education-card .ui-card-banner .ui-card-banner-emblem {
-	display: flex;
-	position: absolute;
-	left: 0;
-	right: 0;
-	top: 0;
-	bottom: 0;
-	width: auto;
-	height: auto;
-	margin: 0;
-	border-width: 0;
-	border-radius: 0;
-	background-color: transparent;
-	background-image: url("project://database/Assets/_Project/Art/Room/scrim-bottom.png");
-	-unity-background-scale-mode: stretch-to-fill;
-	background-size: 100% 100%;
-	-unity-background-image-tint-color: rgb(255, 255, 255);
-}
-
-.shell-root .learning-education-card.ui-card--bannered > .ui-card-banner > .ui-card-banner-emblem {
-	background-color: rgba(20, 28, 54, 0.2);
-}
-
-.shell-root .learning-education-card.ui-card--bannered > .ui-card-banner > .ui-card-banner-emblem {
-	background-color: rgba(20, 28, 54, 0.76);
 }

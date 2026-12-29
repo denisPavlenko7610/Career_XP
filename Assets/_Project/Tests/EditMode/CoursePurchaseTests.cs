@@ -67,7 +67,7 @@ namespace CareerXP.Tests
 			ClassicCatalog catalog = LoadCatalog();
 			CourseDefinition csharp = catalog.Courses.Get(ContentId.Create("classic.course.csharp"));
 
-			Assert.AreEqual(10, catalog.Courses.Count);
+			Assert.AreEqual(15, catalog.Courses.Count);
 			Assert.AreEqual(4000, csharp.CostMinor);
 			Assert.AreEqual(60, csharp.BlockMinutes);
 		}

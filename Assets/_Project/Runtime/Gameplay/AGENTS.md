@@ -16,8 +16,9 @@ Assembly `CareerXP.Gameplay`. Pure C# rules and state, no `UnityEngine`.
 | `Education` | Courses and the 4 education levels |
 | `Business` | 9 businesses, corporation, passive income, upkeep |
 | `Simulation` | Time advance, need decay, period processing |
+| `World` | Classic living world: year, news, topic demand, vacancies, choices; a pure function of the game seed and clock |
 
-Stage B adds `Skills`, `Projects` and `Events`; stage D adds `World`, `Eras`, `Technology` and `Legacy`. Do not create
+Stage B adds `Skills`, `Projects` and `Events`; stage D extends `World` and adds `Eras`, `Technology` and `Legacy`. Do not create
 them before their stage starts.
 
 ## Rules

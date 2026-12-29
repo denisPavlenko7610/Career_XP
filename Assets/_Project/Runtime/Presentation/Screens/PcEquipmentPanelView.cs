@@ -64,6 +64,7 @@ namespace CareerXP.Presentation
 			}
 
 			_localization = localization ?? throw new ArgumentNullException(nameof(localization));
+			_locale = localization.CurrentLocale;
 			_root = new VisualElement();
 			_root.name = RootName;
 			_root.AddToClassList("pc-equipment-panel");
@@ -186,7 +187,7 @@ namespace CareerXP.Presentation
 
 			CultureInfo culture = GetCulture(_locale);
 			_rating.style.display = DisplayStyle.Flex;
-			_balance.style.display = DisplayStyle.Flex;
+			_balance.style.display = StyleKeyword.Null;
 			ShowPresets(_showPresets);
 			_emptyMessage.style.display = DisplayStyle.None;
 			_rating.text = _localization.Get("pc.equipment.rating", _projection.CurrentRating.ToString("N0", culture));
@@ -436,11 +437,7 @@ namespace CareerXP.Presentation
 
 		private static string FormatMoney(long minorUnits, CultureInfo culture)
 		{
-			NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
-			numberFormat.CurrencySymbol = "$";
-			numberFormat.CurrencyDecimalDigits = 2;
-
-			return ((decimal)minorUnits / 100m).ToString("C2", numberFormat);
+			return RoomText.FormatMoney(minorUnits, culture);
 		}
 
 		private static CultureInfo GetCulture(string locale)

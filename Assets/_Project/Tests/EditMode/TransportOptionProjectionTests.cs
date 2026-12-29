@@ -35,7 +35,8 @@ namespace CareerXP.Tests
 					typeof(bool),
 					typeof(bool),
 					typeof(long),
-					typeof(long)
+					typeof(long),
+					typeof(string)
 				},
 				null);
 			Assert.IsNotNull(constructor, "TransportOptionProjection constructor was not found");
@@ -47,7 +48,8 @@ namespace CareerXP.Tests
 				canPurchase,
 				canSell,
 				projectedMonthlyExpensesMinor,
-				projectedMonthlyExpensesAfterSaleMinor
+				projectedMonthlyExpensesAfterSaleMinor,
+				null
 			});
 		}
 

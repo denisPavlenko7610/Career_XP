@@ -126,12 +126,15 @@
 }
 
 .shell-root .finance-hero {
+	background-image: none;
+	background-color: var(--color-surface);
 	flex-direction: column;
 	min-height: 0;
 	padding: var(--space-3);
 }
 
 .shell-root .finance-summary {
+	background-color: transparent;
 	min-width: 0;
 	align-self: stretch;
 	padding: var(--space-3);
@@ -269,7 +272,9 @@
 	margin: 0 0 var(--space-2) 0;
 }
 
+.shell-root .finance-section .business-action,
 .shell-root .finance-section .property-action {
+	white-space: normal;
 	width: 100%;
 	max-width: 100%;
 	min-height: var(--touch-target);
@@ -280,6 +285,7 @@
 	color: var(--color-on-accent);
 }
 
+.shell-root .finance-section .business-action:disabled,
 .shell-root .finance-section .property-action:disabled {
 	border-color: var(--color-border);
 	background-color: var(--color-surface-raised);
@@ -291,5 +297,91 @@
 }
 
 .property-street .unity-scroller--horizontal {
-	height: 8px;
+	display: none;
+}
+
+.ui-item-picture {
+	position: absolute;
+	left: var(--space-3);
+	top: var(--space-3);
+	margin: 0;
+	width: 88px;
+	height: 88px;
+	background-size: contain;
+	background-position-x: center;
+	background-position-y: center;
+	background-repeat: no-repeat;
+}
+
+.shell-root .business-list > .ui-card--pictured {
+	min-height: 112px;
+	padding: var(--space-3) var(--space-3) var(--space-3) 112px;
+}
+
+.shell-root .finance-section .property-list .ui-row-info {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-items: flex-start;
+	min-height: 96px;
+	padding-left: 112px;
+}
+
+.shell-root .finance-section #property-transport-list {
+	padding: 0;
+	background-image: none;
+}
+
+.shell-root .finance-section #property-transport-list > .ui-card--bannered.ui-row {
+	padding: var(--space-3);
+	margin-bottom: var(--space-3);
+	border-width: var(--border-width);
+	border-color: var(--color-border);
+}
+
+.shell-root .finance-section .business-detail {
+	margin: 0;
+	padding: 0;
+}
+
+.shell-root .finance-section .business-detail--income {
+	color: var(--color-positive);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.shell-root .financial-journal-entry {
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.financial-journal-entry-info {
+	flex-grow: 1;
+	flex-shrink: 1;
+	flex-basis: 0;
+}
+
+.financial-journal-entry-source {
+	white-space: normal;
+	color: var(--color-text-primary);
+}
+
+.shell-root .financial-journal-entry-detail {
+	white-space: normal;
+	font-size: var(--font-size-small);
+	color: var(--color-text-secondary);
+}
+
+.financial-journal-entry-amount {
+	flex-shrink: 0;
+	margin-left: var(--space-3);
+	color: var(--color-text-primary);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+}
+
+.financial-journal-entry-amount--positive {
+	color: var(--color-positive);
+}
+
+.financial-journal-entry-amount--negative {
+	color: var(--color-negative);
 }

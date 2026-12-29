@@ -315,6 +315,43 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public async Task LoadAsync_SchemaTwentyStartsWithoutGoods()
+		{
+			string payload = new UnityJsonSaveSerializer().Serialize(CreateSaveData(1234));
+			payload = payload.Replace(",\"ownedGoodsIds\":[]", string.Empty)
+				.Replace("\"schemaVersion\":" + SaveData.CurrentSchemaVersion, "\"schemaVersion\":20");
+			StringAssert.DoesNotContain("ownedGoodsIds", payload);
+			StringAssert.Contains("\"schemaVersion\":20", payload);
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), payload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			Assert.AreEqual(1234, loaded.Data.wallet.balanceCents);
+			Assert.IsEmpty(loaded.Data.ownedGoodsIds);
+		}
+
+		[Test]
+		public async Task SaveAsync_Goods_RoundTripsAndRefusesDuplicates()
+		{
+			SaveData data = CreateSaveData(1234);
+			data.ownedGoodsIds = new[] { "classic.goods.mug", "classic.goods.cactus" };
+
+			SaveResult<SaveData> saved = await _port.SaveAsync(data);
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, saved.Status);
+			CollectionAssert.AreEqual(data.ownedGoodsIds, loaded.Data.ownedGoodsIds);
+
+			data.ownedGoodsIds = new[] { "classic.goods.mug", "classic.goods.mug" };
+			SaveResult<SaveData> refused = await _port.SaveAsync(data);
+
+			Assert.AreEqual(SaveStatus.InvalidData, refused.Status);
+		}
+
+		[Test]
 		public async Task SaveAsync_InvalidBusinessIncome_IsRefused()
 		{
 			SaveData data = CreateSaveData(1234);

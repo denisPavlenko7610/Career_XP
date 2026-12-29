@@ -46,6 +46,8 @@ namespace CareerXP.Tests
 				_businessIncome = businessIncome;
 			}
 
+			public WorldBalanceProbe World { get; set; }
+
 			public double RealSeconds { get; private set; }
 
 			public double GetCommandSeconds(long gameMinutes)
@@ -323,6 +325,27 @@ namespace CareerXP.Tests
 			Assert.Pass(string.Join(Environment.NewLine, reports));
 		}
 
+		[Test, Explicit("Long living world balance probe using the real command handlers")]
+		public async Task LivingWorld_StrategiesReachGoalsOnSeveralSeeds()
+		{
+			List<string> reports = new List<string>();
+
+			foreach (long seed in new[] { 1L, 1970L, StrategySeed })
+			{
+				foreach (WorldBalanceProbe.ChoiceGoal goal in new[] { WorldBalanceProbe.ChoiceGoal.Money, WorldBalanceProbe.ChoiceGoal.Experience })
+				{
+					foreach (bool includeLateGame in new[] { false, true })
+					{
+						string report = await RunCareerPath(includeLateGame, seed, DefaultDecisionSeconds, goal);
+						StringAssert.Contains("deadEnds=0", report);
+						reports.Add(goal + ": " + report);
+					}
+				}
+			}
+
+			Assert.Pass(string.Join(Environment.NewLine, reports));
+		}
+
 		private static Task<string> RunStrategy(SimulationStrategy strategy, long seed)
 		{
 			switch (strategy)
@@ -338,7 +361,11 @@ namespace CareerXP.Tests
 			}
 		}
 
-		private static async Task<string> RunCareerPath(bool includeLateGame, long seed, double decisionSeconds = DefaultDecisionSeconds)
+		private static async Task<string> RunCareerPath(
+			bool includeLateGame,
+			long seed,
+			double decisionSeconds = DefaultDecisionSeconds,
+			WorldBalanceProbe.ChoiceGoal? choiceGoal = null)
 		{
 			GameDataTextSource source = new GameDataTextSource();
 			ClassicCatalogProvider catalogProvider = new ClassicCatalogProvider(source);
@@ -352,6 +379,11 @@ namespace CareerXP.Tests
 				decisionSeconds,
 				new BusinessIncomeCommandHandler(state, catalog.Businesses));
 
+			if (choiceGoal.HasValue)
+			{
+				metrics.World = await WorldBalanceProbe.CreateAsync(source, state, catalog.Ranks, seed, choiceGoal.Value);
+			}
+
 			ActionCommandHandler actionHandler = new ActionCommandHandler(
 				state,
 				catalog.Actions,
@@ -364,7 +396,8 @@ namespace CareerXP.Tests
 				catalog.Gigs,
 				catalog.Ranks,
 				transports: catalog.Transports,
-				housing: catalog.Housing);
+				housing: catalog.Housing,
+				market: metrics.World?.Market);
 			CoursePurchaseCommandHandler coursePurchaseHandler = new CoursePurchaseCommandHandler(state, catalog.Courses);
 			CourseStudyCommandHandler courseStudyHandler = new CourseStudyCommandHandler(state, catalog.Courses);
 			PcEquipmentTradeCommandHandler equipmentTradeHandler = new PcEquipmentTradeCommandHandler(state, catalog.Equipment);
@@ -804,7 +837,7 @@ namespace CareerXP.Tests
 			bool prioritizeMoney,
 			RunMetrics metrics)
 		{
-			GigDefinition gig = FindBestAvailableGig(state, catalog, prioritizeMoney);
+			GigDefinition gig = FindBestAvailableGig(state, catalog, prioritizeMoney, metrics.World?.Market);
 
 			if (gig == null)
 			{
@@ -814,6 +847,18 @@ namespace CareerXP.Tests
 			Assert.IsNotNull(gig, "No career gig is available to progress the current state");
 			PrepareNeeds(state, catalog, actionHandler, Math.Max(15, gig.EnergyCost), metrics);
 
+			if (metrics.World != null)
+			{
+				GigDefinition refreshed = FindBestAvailableGig(state, catalog, prioritizeMoney, metrics.World.Market);
+
+				while (refreshed.Id != gig.Id)
+				{
+					gig = refreshed;
+					PrepareNeeds(state, catalog, actionHandler, Math.Max(15, gig.EnergyCost), metrics);
+					refreshed = FindBestAvailableGig(state, catalog, prioritizeMoney, metrics.World.Market);
+				}
+			}
+
 			CommandResult result = gigHandler.Handle(new PerformGigCommand(gig.Id, Guid.NewGuid()));
 			metrics.Observe(state);
 
@@ -821,7 +866,7 @@ namespace CareerXP.Tests
 			metrics.RecordMilestone("first_order", state);
 		}
 
-		private static GigDefinition FindBestAvailableGig(GameState state, ClassicCatalog catalog, bool prioritizeMoney)
+		private static GigDefinition FindBestAvailableGig(GameState state, ClassicCatalog catalog, bool prioritizeMoney, WorldMarket market)
 		{
 			RequirementContext context = new RequirementContext(
 				state.Character,
@@ -833,7 +878,7 @@ namespace CareerXP.Tests
 				state.Career.TournamentWins);
 			GigDefinition selected = null;
 
-			foreach (GigDefinition gig in catalog.Gigs.All)
+			foreach (GigDefinition gig in GetOffers(state, catalog, market))
 			{
 				RequirementResult requirement = RequirementEvaluator.Evaluate(RequirementEvaluator.ForGig(gig), context);
 
@@ -856,9 +901,32 @@ namespace CareerXP.Tests
 			return selected;
 		}
 
+		private static IEnumerable<GigDefinition> GetOffers(GameState state, ClassicCatalog catalog, WorldMarket market)
+		{
+			foreach (GigDefinition gig in catalog.Gigs.All)
+			{
+				yield return market == null ? gig : market.GetOffer(gig, state.Clock.TotalMinutes).Gig;
+			}
+
+			if (market == null)
+			{
+				yield break;
+			}
+
+			foreach (WorldGigOffer vacancy in market.GetVacancies(catalog.Ranks.Get(state.Career.CurrentRankId), state.Clock.TotalMinutes))
+			{
+				yield return vacancy.Gig;
+			}
+		}
+
 		private static void PrepareNeeds(GameState state, ClassicCatalog catalog, ActionCommandHandler actionHandler, int minimumEnergy, RunMetrics metrics)
 		{
 			metrics.ApplyBusinessIncome();
+
+			if (metrics.World != null && metrics.World.TryTakeChoice())
+			{
+				metrics.Observe(state);
+			}
 
 			while (state.Character.Energy < minimumEnergy)
 			{
@@ -1057,7 +1125,7 @@ namespace CareerXP.Tests
 			RunMetrics metrics)
 		{
 			long targetMinor = catalog.CorporationRequirements.MinimumCapitalMinor;
-			GigDefinition gig = FindBestAvailableGig(state, catalog, true);
+			GigDefinition gig = FindBestAvailableGig(state, catalog, true, metrics.World?.Market);
 			double gigPerMinuteMinor = gig.RewardMinor * 60d / metrics.GetCommandSeconds(gig.DurationMinutes) * GigCommandShare;
 
 			while (true)

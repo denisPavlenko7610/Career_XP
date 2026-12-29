@@ -16,9 +16,10 @@ namespace CareerXP.Presentation
 		public const string SatietyName = "room-satiety";
 		public const string EnergyName = "room-energy";
 		public const string MenuButtonName = "room-menu";
-		public const string PrimaryButtonName = "room-primary";
 		public const string NewsButtonName = "room-news-open";
 		public const string HeadlineName = "room-news-headline";
+		public const string DayName = "room-day";
+		public const string YearName = "room-year";
 
 		private const float TopInset = 72f;
 		private const float BottomGap = 10f;
@@ -30,21 +31,22 @@ namespace CareerXP.Presentation
 		private readonly RoomDockView _dock;
 		private readonly RoomNewsView _news;
 		private readonly Button _headline;
+		private readonly Label _headlineTitle;
 		private readonly Label _headlineText;
 		private readonly VisualElement _headlineBadge;
 		private readonly RoomGoalView _goal;
 		private readonly Label _money;
 		private readonly Label _income;
 		private readonly Label _time;
+		private readonly Label _day;
+		private readonly Label _year;
 		private readonly NeedRingView _satietyRing;
 		private readonly NeedRingView _energyRing;
 		private readonly Label _satiety;
 		private readonly Label _energy;
 		private readonly VisualElement _top;
 		private readonly VisualElement _bottom;
-		private readonly Button _primary;
 		private GameSessionProjection _projection;
-		private RoomOption _recommended;
 		private Guid _operationId;
 		private float _safeTop;
 		private bool _commandBusy;
@@ -66,13 +68,13 @@ namespace CareerXP.Presentation
 			_scene.EnableCatPetting();
 
 			_bottom = RoomElements.CreateElement(_root, "room-bottom");
-			_headline = RoomElements.CreateButton(_bottom, NewsButtonName, "room-headline", OpenNews);
-			RoomElements.AddIcon(_headline, "news");
+			VisualElement papers = RoomElements.CreateElement(_bottom, "room-papers");
+			_headline = RoomElements.CreateButton(papers, NewsButtonName, "room-headline", OpenNews);
+			_headlineTitle = RoomElements.CreateLabel(_headline, "room-news-paper", "room-headline-title");
 			_headlineText = RoomElements.CreateLabel(_headline, HeadlineName, "room-headline-text");
 			_headlineBadge = RoomElements.CreateElement(_headline, "room-headline-badge");
-			_goal = new RoomGoalView(localization, () => ProfileRequested?.Invoke(), OnGoalStepSelected);
+			_goal = new RoomGoalView(localization, papers, OnGoalSelected, OnGoalStepSelected);
 			_bottom.Add(_goal);
-			_primary = RoomElements.CreateButton(_bottom, PrimaryButtonName, "room-cta", OnPrimaryClicked);
 			_bottom.RegisterCallback<GeometryChangedEvent>(change => UpdateInsets());
 			_root.RegisterCallback<GeometryChangedEvent>(change => UpdateInsets());
 
@@ -85,13 +87,16 @@ namespace CareerXP.Presentation
 			_root.Add(_news);
 
 			_top = RoomElements.CreateElement(_root, "room-top");
+			VisualElement calendar = RoomElements.CreateElement(_top, "room-calendar");
+			_year = RoomElements.CreateLabel(calendar, YearName, "room-year");
+			_day = RoomElements.CreateLabel(calendar, DayName, "room-day");
+			_time = RoomElements.CreateLabel(calendar, TimeName, "room-time");
 			VisualElement wallet = RoomElements.CreateElement(_top, "room-wallet");
 			_money = RoomElements.CreateLabel(wallet, MoneyName, "room-money");
 			_income = RoomElements.CreateLabel(wallet, IncomeName, "room-income");
-			_time = RoomElements.CreateLabel(wallet, TimeName, "room-time");
 			RoomElements.CreateElement(_top, "room-top-spacer");
-			_satietyRing = AddNeed(_top, SatietyName, "food", new Color32(169, 226, 178, 255), RoomOptionKind.Food, out _satiety);
-			_energyRing = AddNeed(_top, EnergyName, "energy", new Color32(243, 189, 118, 255), RoomOptionKind.Rest, out _energy);
+			_satietyRing = AddNeed(_top, SatietyName, "food", RoomOptionKind.Food, out _satiety);
+			_energyRing = AddNeed(_top, EnergyName, "energy", RoomOptionKind.Rest, out _energy);
 			Button menu = RoomElements.CreateButton(_top, MenuButtonName, "room-menu", () => MenuRequested?.Invoke());
 			RoomElements.AddIcon(menu, "settings");
 
@@ -114,6 +119,8 @@ namespace CareerXP.Presentation
 
 		public event Action<ContentId> SoftwarePurchaseSubmitted;
 
+		public event Action<ContentId> GoodsPurchaseSubmitted;
+
 		public event Action MenuRequested;
 
 		public event Action CityRequested;
@@ -132,8 +139,6 @@ namespace CareerXP.Presentation
 
 		public event Action PcRequested;
 
-		public event Action SoftwareRequested;
-
 		public event Action<WorldChoiceCommand> WorldChoiceSubmitted;
 
 		public VisualElement Root
@@ -142,6 +147,8 @@ namespace CareerXP.Presentation
 		}
 
 		public RoomSection CurrentSection { get; private set; }
+
+		public string Era { get; private set; } = RoomEra.Default;
 
 		private bool IsBusy
 		{
@@ -297,6 +304,7 @@ namespace CareerXP.Presentation
 			CourseStudySubmitted = null;
 			PartPurchaseSubmitted = null;
 			SoftwarePurchaseSubmitted = null;
+			GoodsPurchaseSubmitted = null;
 			MenuRequested = null;
 			CityRequested = null;
 			BankTransferSubmitted = null;
@@ -306,7 +314,6 @@ namespace CareerXP.Presentation
 			StudyRequested = null;
 			TournamentRequested = null;
 			PcRequested = null;
-			SoftwareRequested = null;
 			WorldChoiceSubmitted = null;
 			_root.RemoveFromHierarchy();
 		}
@@ -315,12 +322,11 @@ namespace CareerXP.Presentation
 		{
 			if (_projection == null)
 			{
-				_recommended = null;
 				_money.text = string.Empty;
 				_income.style.display = DisplayStyle.None;
 				_time.text = string.Empty;
-				_primary.text = string.Empty;
-				_primary.SetEnabled(false);
+				_day.text = string.Empty;
+				_year.text = string.Empty;
 				_headline.style.display = DisplayStyle.None;
 
 				return;
@@ -336,18 +342,35 @@ namespace CareerXP.Presentation
 			_income.style.display = incomeMinor > 0 ? DisplayStyle.Flex : DisplayStyle.None;
 			_income.text = _localization.Get("room.per_minute", "+" + RoomText.FormatMoney(incomeMinor, culture));
 			int minute = minuteOfDay % GameCalendar.MinutesPerHour;
-			_time.text = _projection.World == null
-				? _localization.Get("room.time", day, hour, minute)
-				: _localization.Get("room.time.year", _projection.World.Year, day, hour, minute);
+			_year.text = _projection.World == null
+				? _localization.Get("room.calendar.day")
+				: _projection.World.Year.ToString(CultureInfo.InvariantCulture);
+			_day.text = day.ToString(CultureInfo.InvariantCulture);
+			_time.text = _localization.Get("room.calendar.time", hour, minute);
+			Era = RoomEra.GetId(_projection.World?.Year);
+			RoomEra.Apply(_root, Era);
+			_headlineTitle.text = _localization.Get("room.paper." + Era);
 			_scene.SetHour(hour);
-			_scene.SetStage(RoomSceneView.GetStage(GetRankIndex()));
+			_section.SetPhase(_scene.Phase);
+			bool hasPurchasedRug = false;
+			if (_projection.Goods != null)
+			{
+				foreach (GoodsItemProjection item in _projection.Goods.Items)
+				{
+					if (item.IsOwned && item.Definition.Id.Value == "classic.goods.rug")
+					{
+						hasPurchasedRug = true;
+						break;
+					}
+				}
+			}
+
+			_scene.SetLook(RoomLookBuilder.Build(_projection), hasPurchasedRug);
 			_satietyRing.SetValue(snapshot.Satiety);
 			_satiety.text = snapshot.Satiety.ToString("N0", culture);
 			_energyRing.SetValue(snapshot.Energy);
 			_energy.text = snapshot.Energy.ToString("N0", culture);
-			_recommended = RoomOptionBuilder.GetRecommended(_projection);
 			_goal.Display(_projection, culture);
-			_primary.text = GetPrimaryText(culture);
 
 			foreach (RoomSection section in _dock.Sections)
 			{
@@ -361,7 +384,6 @@ namespace CareerXP.Presentation
 
 		private void RefreshBusy()
 		{
-			_primary.SetEnabled(_projection != null && !IsBusy);
 			_section.SetBusy(IsBusy);
 			_news.SetBusy(IsBusy);
 		}
@@ -396,84 +418,15 @@ namespace CareerXP.Presentation
 			_news.Display(world);
 		}
 
-		private int GetRankIndex()
+		private void OnGoalSelected()
 		{
-			CareerWorkProjection career = _projection.CareerWork;
-
-			if (career == null)
-			{
-				return 0;
-			}
-
-			for (int index = 0; index < career.Ranks.Count; index++)
-			{
-				if (career.Ranks[index].Id == career.CurrentRank.Id)
-				{
-					return index;
-				}
-			}
-
-			return 0;
-		}
-
-		private string GetPrimaryText(CultureInfo culture)
-		{
-			CareerRankProjection next = _projection.CareerWork?.NextRank;
-
-			if (next != null && next.IsAvailable)
-			{
-				return _localization.Get("room.promote", _localization.Get(next.NameKey));
-			}
-
-			if (_recommended == null)
-			{
-				return _localization.Get("room.work");
-			}
-
-			string money = RoomText.FormatMoney(Math.Abs(_recommended.MoneyDeltaMinor), culture);
-			string duration = RoomText.FormatDuration(_localization, _recommended.DurationMinutes);
-
-			switch (_recommended.Kind)
-			{
-				case RoomOptionKind.Food:
-					return _recommended.MoneyDeltaMinor == 0 ? _localization.Get("room.eat.free") : _localization.Get("room.eat", money);
-				case RoomOptionKind.Rest:
-					return _localization.Get("room.relax", duration);
-				case RoomOptionKind.Course:
-					return _localization.Get("room.learn", duration);
-				case RoomOptionKind.CourseBuy:
-					return _recommended.MoneyDeltaMinor == 0
-						? _localization.Get("room.take.course")
-						: _localization.Get("room.buy.course", money);
-				case RoomOptionKind.Part:
-					return _localization.Get("room.upgrade", money);
-				case RoomOptionKind.Tournament:
-					return _localization.Get("room.tournament", money);
-				default:
-					return _localization.Get("room.earn", money);
-			}
-		}
-
-		private void OnPrimaryClicked()
-		{
-			if (_projection == null || IsBusy)
-			{
-				return;
-			}
-
-			CareerRankProjection next = _projection.CareerWork?.NextRank;
-
-			if (next != null && next.IsAvailable)
-			{
-				PromotionSubmitted?.Invoke(next.Id);
-			}
-			else if (_recommended == null)
+			if (_projection != null && RoomOptionBuilder.GetPromotion(_projection) != null)
 			{
 				Open(RoomOptionKind.Work);
 			}
 			else
 			{
-				Submit(_recommended);
+				ProfileRequested?.Invoke();
 			}
 		}
 
@@ -494,7 +447,7 @@ namespace CareerXP.Presentation
 
 					break;
 				case RoomGoalStepKind.Tournament:
-					TournamentRequested?.Invoke();
+					Open(RoomOptionKind.Tournament);
 
 					break;
 				default:
@@ -527,10 +480,6 @@ namespace CareerXP.Presentation
 					break;
 				case RoomOptionKind.Part:
 					PcRequested?.Invoke();
-
-					break;
-				case RoomOptionKind.Software:
-					SoftwareRequested?.Invoke();
 
 					break;
 				default:
@@ -580,6 +529,10 @@ namespace CareerXP.Presentation
 					TournamentRequested?.Invoke();
 
 					return;
+				case RoomOptionKind.Promotion:
+					PromotionSubmitted?.Invoke(option.Id);
+
+					return;
 				case RoomOptionKind.Gig:
 					GigSubmitted?.Invoke(option.Id);
 
@@ -598,6 +551,10 @@ namespace CareerXP.Presentation
 					return;
 				case RoomOptionKind.Software:
 					SoftwarePurchaseSubmitted?.Invoke(option.Id);
+
+					return;
+				case RoomOptionKind.Goods:
+					GoodsPurchaseSubmitted?.Invoke(option.Id);
 
 					return;
 			}
@@ -645,12 +602,11 @@ namespace CareerXP.Presentation
 			VisualElement parent,
 			string name,
 			string icon,
-			Color color,
 			RoomOptionKind kind,
 			out Label value)
 		{
 			Button need = RoomElements.CreateButton(parent, name, "room-need", () => Open(kind));
-			NeedRingView ring = new NeedRingView(color);
+			NeedRingView ring = new NeedRingView(icon);
 			RoomElements.AddIcon(ring, icon);
 			need.Add(ring);
 			value = RoomElements.CreateLabel(need, name + "-value", "room-need-value");

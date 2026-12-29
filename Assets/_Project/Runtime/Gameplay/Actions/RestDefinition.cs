@@ -27,17 +27,22 @@ namespace CareerXP
 
 		public int EnergyGain { get; }
 
-		public int GetEffectiveDurationMinutes(int housingComfort)
+		public int GetEffectiveDurationMinutes(int housingComfort, int goodsBonusBps = 0)
 		{
 			if (housingComfort < 0 || housingComfort > 100)
 			{
 				throw new ArgumentOutOfRangeException(nameof(housingComfort), housingComfort, "comfort must be within 0 and 100");
 			}
 
+			if (goodsBonusBps < 0 || goodsBonusBps > GoodsState.MaximumRestBonusBps)
+			{
+				throw new ArgumentOutOfRangeException(nameof(goodsBonusBps), goodsBonusBps, "goods bonus is outside the supported range");
+			}
+
 			int reductionBasisPoints = Math.Min(
 				housingComfort * BasisPointsPerComfortPoint,
 				MaximumDurationReductionBasisPoints);
-			long remainingBasisPoints = BasisPointsPerWhole - reductionBasisPoints;
+			long remainingBasisPoints = BasisPointsPerWhole - reductionBasisPoints - goodsBonusBps;
 			long durationNumerator = (long)DurationMinutes * remainingBasisPoints;
 			long effectiveDuration = (durationNumerator + BasisPointsPerWhole - 1) / BasisPointsPerWhole;
 

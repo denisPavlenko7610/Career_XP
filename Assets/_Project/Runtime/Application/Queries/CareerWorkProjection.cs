@@ -122,7 +122,7 @@ namespace CareerXP
 
 		public ContentId? RequiredCourseId { get; }
 
-		public string RequiredCourseNameKey { get; }
+		public string RequiredCourseNameKey { get; internal set; }
 
 		public bool RequiredCourseCompleted { get; }
 
@@ -235,7 +235,7 @@ namespace CareerXP
 
 		public ContentId? RequiredSoftwareId { get; }
 
-		public string RequiredSoftwareNameKey { get; }
+		public string RequiredSoftwareNameKey { get; internal set; }
 
 		public WorldTopic? Topic { get; }
 
