@@ -45,3 +45,9 @@ world.choice.civic_data_cleanup,2010,2019,1,0,0,0,0,4,-10,2
 world.choice.indie_build_feedback,2010,2019,2,0,-8,0,0,4,-12,1
 world.choice.small_screen_redesign,2010,2019,1,1,-7,0,0,3,-10,2
 world.choice.dashboard_date_range,2010,2019,2,0,-8,0,0,4,-10,1
+world.choice.remote_handovers,2020,2029,2,1,-8,0,0,4,-12,1
+world.choice.model_answer_review,2020,2029,2,0,-8,0,0,4,-12,2
+world.choice.chip_delivery_shortlist,2020,2029,2,0,-8,0,0,3,-10,1
+world.choice.hybrid_room_setup,2020,2029,1,1,-8,0,0,3,-10,2
+world.choice.loaner_laptop_batch,2020,2029,2,0,0,0,0,4,-10,1
+world.choice.model_glossary_trial,2020,2029,1,0,0,0,0,4,-10,2
