@@ -296,6 +296,7 @@ namespace CareerXP
 				{
 					currentWallet = ChargeMonthlyMaintenance(
 						currentWallet,
+						account,
 						closedMonth,
 						currentHousing,
 						currentTransport,
@@ -314,6 +315,7 @@ namespace CareerXP
 
 		private static Money ChargeMonthlyMaintenance(
 			Money wallet,
+			BankAccount account,
 			long closedMonth,
 			HousingSnapshot housing,
 			TransportSnapshot transport,
@@ -335,7 +337,7 @@ namespace CareerXP
 
 					Money maintenance = Money.FromCents(definition.MaintenanceMinorMonthly);
 
-					if (currentWallet.TrySubtract(maintenance, out Money balanceAfterMaintenance))
+					if (TryPayMaintenance(currentWallet, account, maintenance, out Money balanceAfterMaintenance))
 					{
 						currentWallet = balanceAfterMaintenance;
 						housingMaintenancePaid?.Invoke(closedMonth, housingId, maintenance);
@@ -350,7 +352,7 @@ namespace CareerXP
 			{
 				Money maintenance = Money.FromCents(transportDefinition.MaintenanceMinorMonthly);
 
-				if (currentWallet.TrySubtract(maintenance, out Money balanceAfterMaintenance))
+				if (TryPayMaintenance(currentWallet, account, maintenance, out Money balanceAfterMaintenance))
 				{
 					currentWallet = balanceAfterMaintenance;
 					transportMaintenancePaid?.Invoke(closedMonth, transport.ActiveTransportId.Value, maintenance);
@@ -358,6 +360,20 @@ namespace CareerXP
 			}
 
 			return currentWallet;
+		}
+
+		private static bool TryPayMaintenance(Money wallet, BankAccount account, Money cost, out Money walletAfter)
+		{
+			if (wallet.TrySubtract(cost, out walletAfter))
+			{
+				return true;
+			}
+
+			Money shortfall = Money.FromCents(cost.Cents - wallet.Cents);
+			bool paid = account.TryDebitDeposit(shortfall);
+			walletAfter = paid ? Money.Zero : wallet;
+
+			return paid;
 		}
 	}
 }

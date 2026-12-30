@@ -55,13 +55,24 @@ namespace CareerXP
 		public bool TryWithdraw(Money amount)
 		{
 			if (amount.IsZero
-				|| !_depositBalance.TrySubtract(amount, out Money depositBalance)
-				|| !_wallet.Balance.TryAdd(amount, out Money walletBalance))
+				|| !_wallet.Balance.TryAdd(amount, out Money walletBalance)
+				|| !TryDebitDeposit(amount))
 			{
 				return false;
 			}
 
 			_wallet.Restore(walletBalance);
+
+			return true;
+		}
+
+		internal bool TryDebitDeposit(Money amount)
+		{
+			if (!_depositBalance.TrySubtract(amount, out Money depositBalance))
+			{
+				return false;
+			}
+
 			_depositBalance = depositBalance;
 
 			if (_depositBalance < _minimumBalanceThisMonth)

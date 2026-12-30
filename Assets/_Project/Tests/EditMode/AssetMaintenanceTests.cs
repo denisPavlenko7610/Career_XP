@@ -146,6 +146,44 @@ namespace CareerXP.Tests
 			Assert.AreEqual(1, repeated.LastInterestMonth);
 		}
 
+		[TestCase(0)]
+		[TestCase(100)]
+		public void Process_MaintenanceUsesDepositForWalletShortfall(long startingWallet)
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			HousingDefinition home = catalog.Housing.Get(ContentId.Create("classic.housing.06"));
+			TransportDefinition vehicle = catalog.Transports.Get(ContentId.Create("classic.transport.01"));
+			HousingSnapshot housing = new HousingSnapshot(home.Id, 0, 0, new[] { home.Id });
+			TransportSnapshot transport = new TransportSnapshot(vehicle.Id);
+			GameCalendar calendar = new GameCalendar(30);
+			long totalCost = home.MaintenanceMinorMonthly + vehicle.MaintenanceMinorMonthly;
+			Money deposit = Money.FromCents(totalCost - startingWallet);
+			long interest = BankAccount.CalculateMonthlyInterest(deposit).Cents;
+			long charged = 0;
+
+			BankAccountSnapshot after = PeriodScheduler.Process(
+				calendar,
+				0,
+				calendar.MinutesPerMonth,
+				new BankAccountSnapshot(deposit, deposit),
+				housing,
+				Money.FromCents(startingWallet),
+				transport,
+				catalog.Housing,
+				catalog.Transports,
+				null,
+				null,
+				(long month, ContentId id, Money amount) => charged += amount.Cents,
+				(long month, ContentId id, Money amount) => charged += amount.Cents,
+				out _,
+				out Money walletAfter);
+
+			Assert.AreEqual(totalCost, charged);
+			Assert.AreEqual(0, walletAfter.Cents);
+			Assert.AreEqual(interest, after.DepositBalance.Cents);
+			Assert.AreEqual(interest, after.MinimumBalanceThisMonth.Cents);
+		}
+
 		[Test]
 		public void Process_InsufficientMaintenanceFundsSkipThatAssetWithoutDebtOrRetry()
 		{
