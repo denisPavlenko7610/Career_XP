@@ -15,3 +15,9 @@ world.choice.hackathon,2005,2100,2,6,-25,0,0,0,15,0
 world.choice.model_secret,2023,2100,4,0,0,-3,0,4,0,1
 world.choice.robot_request,2032,2100,3,0,0,-1,0,5,-10,3
 world.choice.orbit_shift,2038,2100,5,2,-30,0,0,3,0,0
+world.choice.card_recount,1970,1979,2,0,-8,0,0,2,0,1
+world.choice.printer_ribbon,1970,1979,1,0,0,0,0,3,-8,0
+world.choice.school_terminal,1970,1979,0,3,-10,2,2,0,0,0
+world.choice.kit_parts,1970,1979,1,0,0,0,-1,5,-8,0
+world.choice.tape_index,1970,1979,2,0,-10,0,0,2,0,1
+world.choice.demo_fault,1970,1979,1,1,-8,0,0,3,-12,2

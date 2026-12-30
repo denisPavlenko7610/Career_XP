@@ -1144,3 +1144,27 @@ world.topic.networks,Networks,Мережі,Сети
 world.topic.games,Games,Ігри,Игры
 world.topic.data,Data,Дані,Данные
 world.topic.security,Security,Безпека,Безопасность
+world.choice.card_recount.title,A stack out of order,Колода не по порядку,Колода не по порядку
+world.choice.card_recount.body,A card deck came back shuffled. The operator will pay for an evening recount and the lab offers a short lesson in checking deck order.,"Колода перфокарт повернулася перемішаною. Оператор заплатить за вечірню перевірку, а лабораторія пропонує коротке заняття з перевірки порядку карт.","Колода перфокарт вернулась перемешанной. Оператор заплатит за вечернюю проверку, а лаборатория предлагает короткое занятие по проверке порядка карт."
+world.choice.card_recount.a,Recount the deck for pay,Перевірити колоду за оплату,Проверить колоду за плату
+world.choice.card_recount.b,Take the lab lesson,Відвідати заняття,Посетить занятие
+world.choice.printer_ribbon.title,A faint printout,Блідий роздрук,Бледная распечатка
+world.choice.printer_ribbon.body,The line printer has started fading. The operator can pay you to sort usable pages or show you how to reset the ribbon feed.,"Рядковий принтер почав друкувати блідо. Оператор може заплатити за сортування придатних сторінок або показати, як налагодити подавання стрічки.","Строчный принтер начал печатать бледно. Оператор может заплатить за сортировку годных страниц или показать, как настроить подачу ленты."
+world.choice.printer_ribbon.a,Sort the usable pages,Відібрати придатні сторінки,Отобрать годные страницы
+world.choice.printer_ribbon.b,Learn to adjust the ribbon feed,Навчитися налагоджувати подавання стрічки,Научиться настраивать подачу ленты
+world.choice.school_terminal.title,The school visits the lab,Школярі відвідують лабораторію,Школьники посещают лабораторию
+world.choice.school_terminal.body,"A school group is coming to try the lab terminal. A clerk can pay you to prepare sign-in cards, or you can stay to guide the group.","Група школярів прийде спробувати лабораторний термінал. Діловод може заплатити за підготовку карток реєстрації, або ви можете залишитися й допомогти групі.","Группа школьников придёт попробовать лабораторный терминал. Делопроизводитель может заплатить за подготовку карточек регистрации, или вы можете остаться и помочь группе."
+world.choice.school_terminal.a,Guide the group,Провести заняття для групи,Провести занятие для группы
+world.choice.school_terminal.b,Prepare the sign-in cards,Підготувати картки реєстрації,Подготовить карточки регистрации
+world.choice.kit_parts.title,A half-built kit,Недозібраний набір,Недособранный набор
+world.choice.kit_parts.body,A club member is selling a training kit with two parts missing. The club pays a small fee for sorting spare parts and sells a complete pair for practice.,Учасник клубу продає навчальний набір без двох деталей. Клуб трохи платить за сортування запасних деталей і продає пару для практики.,Участник клуба продаёт учебный набор без двух деталей. Клуб немного платит за сортировку запасных деталей и продаёт пару для практики.
+world.choice.kit_parts.a,Sort the club spares,Посортувати запаси клубу,Рассортировать запасы клуба
+world.choice.kit_parts.b,Buy the pair and practise assembly,Купити пару й потренуватися в складанні,Купить пару и потренироваться в сборке
+world.choice.tape_index.title,The tape index is missing,Зник покажчик стрічок,Пропал указатель лент
+world.choice.tape_index.body,The lab needs an index of unlabeled tapes. It offers paid work through the evening or a short supervised session to learn the indexing system.,Лабораторії потрібен покажчик непідписаних стрічок. Вона пропонує оплачувану роботу до вечора або коротке заняття з укладання покажчика під наглядом.,Лаборатории нужен указатель неподписанных лент. Она предлагает оплачиваемую работу до вечера или короткое занятие по составлению указателя под присмотром.
+world.choice.tape_index.a,Index the tapes for pay,Скласти покажчик за оплату,Составить указатель за плату
+world.choice.tape_index.b,Learn the indexing system,Вивчити систему покажчиків,Изучить систему указателей
+world.choice.demo_fault.title,The circuit demo stalls,Демонстрація схеми зупинилася,Демонстрация схемы остановилась
+world.choice.demo_fault.body,A training circuit has stopped responding before a public demonstration. The organiser offers a fee for setting up the working backup or a chance to diagnose the fault with the club.,Навчальна схема перестала реагувати перед відкритим показом. Організатор пропонує плату за підготовку справного запасного варіанта або нагоду шукати несправність разом із клубом.,Учебная схема перестала отвечать перед открытым показом. Организатор предлагает плату за подготовку исправного запасного варианта или возможность искать неисправность вместе с клубом.
+world.choice.demo_fault.a,Set up the working backup,Підготувати справний запасний варіант,Подготовить исправный запасной вариант
+world.choice.demo_fault.b,Diagnose the fault with the club,Знайти несправність разом із клубом,Найти неисправность вместе с клубом
