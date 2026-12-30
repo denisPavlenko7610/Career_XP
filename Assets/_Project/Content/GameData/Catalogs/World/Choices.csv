@@ -39,3 +39,9 @@ world.choice.forum_archive_move,2000,2009,2,0,-8,0,0,4,-10,1
 world.choice.repair_shop_worm_notice,2000,2009,2,0,-10,0,0,3,-8,2
 world.choice.cafe_accessibility_check,2000,2009,1,1,-8,0,0,3,-10,2
 world.choice.photo_site_upload,2000,2009,2,0,-8,0,0,4,-12,1
+world.choice.phone_help_desk,2010,2019,2,0,-8,0,0,3,-10,2
+world.choice.cloud_team_folder,2010,2019,2,1,-8,0,0,4,-12,1
+world.choice.civic_data_cleanup,2010,2019,1,0,0,0,0,4,-10,2
+world.choice.indie_build_feedback,2010,2019,2,0,-8,0,0,4,-12,1
+world.choice.small_screen_redesign,2010,2019,1,1,-7,0,0,3,-10,2
+world.choice.dashboard_date_range,2010,2019,2,0,-8,0,0,4,-10,1
