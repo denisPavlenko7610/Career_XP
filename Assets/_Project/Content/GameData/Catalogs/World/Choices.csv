@@ -33,3 +33,9 @@ world.choice.cd_catalogue,1990,1999,2,0,0,0,0,3,-8,1
 world.choice.date_rollover_trial,1990,1999,2,0,-9,0,0,4,-12,1
 world.choice.dialup_bulletin,1990,1999,1,0,0,0,0,3,-8,2
 world.choice.computer_fair_returns,1990,1999,2,1,-10,0,0,4,-12,1
+world.choice.studio_launch_check,2000,2009,2,1,-10,0,0,4,-12,1
+world.choice.open_manual_print,2000,2009,1,0,0,0,0,3,-8,2
+world.choice.forum_archive_move,2000,2009,2,0,-8,0,0,4,-10,1
+world.choice.repair_shop_worm_notice,2000,2009,2,0,-10,0,0,3,-8,2
+world.choice.cafe_accessibility_check,2000,2009,1,1,-8,0,0,3,-10,2
+world.choice.photo_site_upload,2000,2009,2,0,-8,0,0,4,-12,1
