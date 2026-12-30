@@ -21,3 +21,9 @@ world.choice.school_terminal,1970,1979,0,3,-10,2,2,0,0,0
 world.choice.kit_parts,1970,1979,1,0,0,0,-1,5,-8,0
 world.choice.tape_index,1970,1979,2,0,-10,0,0,2,0,1
 world.choice.demo_fault,1970,1979,1,1,-8,0,0,3,-12,2
+world.choice.cassette_labels,1980,1989,2,0,-8,0,0,3,0,1
+world.choice.disk_library,1980,1989,1,0,0,0,0,3,-8,1
+world.choice.magazine_errata,1980,1989,2,0,-8,0,0,3,-10,2
+world.choice.modem_demo,1980,1989,1,1,-8,0,0,4,-10,1
+world.choice.keyboard_workshop,1980,1989,2,0,-9,0,0,4,-12,1
+world.choice.computer_club_poster,1980,1989,1,0,0,0,0,2,-7,2
