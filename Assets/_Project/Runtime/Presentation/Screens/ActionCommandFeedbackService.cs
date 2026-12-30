@@ -120,6 +120,16 @@ namespace CareerXP.Presentation
 			}
 		}
 
+		public void ShowUnpaidRentWarning(CommandResult result)
+		{
+			if (!result.Succeeded || result.IsReplay || !result.UnpaidRent.HasValue)
+			{
+				return;
+			}
+
+			ShowUnpaidRentWarning(result.UnpaidRent.Value);
+		}
+
 		private async Task CompleteSaveAsync(AutoSaveCommandTicket ticket, CancellationToken cancellationToken)
 		{
 			try
@@ -150,6 +160,21 @@ namespace CareerXP.Presentation
 			string xpDelta = FormatSigned(result.XpDelta, culture);
 			string message = _localization.Get("action.result.success", moneyDelta, xpDelta);
 			_notifications.Post(new NotificationRequest(message, NotificationKind.Success, key: "action-result"));
+
+			ShowUnpaidRentWarning(result);
+		}
+
+		private void ShowUnpaidRentWarning(UnpaidRentEvent unpaidRent)
+		{
+			CultureInfo culture = GetCulture(_localization.CurrentLocale);
+			string rent = RoomText.FormatMoney(unpaidRent.RentMinor, culture);
+			string shortfall = RoomText.FormatMoney(unpaidRent.ShortfallMinor, culture);
+			string warning = _localization.Get("housing.rent.unpaid", rent, shortfall);
+			_notifications.Post(new NotificationRequest(
+				warning,
+				NotificationKind.Warning,
+				key: "housing-rent-unpaid",
+				priority: 20));
 		}
 
 		private void ShowCommandFailure(CommandResult result)

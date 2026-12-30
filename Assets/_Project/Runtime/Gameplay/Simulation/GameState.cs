@@ -5,6 +5,8 @@ namespace CareerXP
 {
 	public sealed class GameState
 	{
+		public const int MaximumProcessedOperationIds = 1024;
+
 		private int _pcRating;
 		private readonly PcEquipmentState _equipment;
 		private readonly SoftwareState _software;
@@ -16,7 +18,9 @@ namespace CareerXP
 		private readonly BusinessState _businesses;
 		private readonly CorporationState _corporation;
 		private readonly HashSet<Guid> _processedOperationIdLookup = new HashSet<Guid>();
-		private readonly List<Guid> _processedOperationIds = new List<Guid>();
+		private Queue<Guid> _processedOperationIds = new Queue<Guid>();
+		private readonly HashSet<Guid> _processedWorldChoiceOperationIdLookup = new HashSet<Guid>();
+		private readonly List<Guid> _processedWorldChoiceOperationIds = new List<Guid>();
 
 		public GameState(
 			CharacterState character,
@@ -124,7 +128,8 @@ namespace CareerXP
 
 		public bool HasProcessedOperation(Guid operationId)
 		{
-			return _processedOperationIdLookup.Contains(operationId);
+			return _processedOperationIdLookup.Contains(operationId)
+				|| _processedWorldChoiceOperationIdLookup.Contains(operationId);
 		}
 
 		public void RecordProcessedOperation(Guid operationId)
@@ -134,9 +139,49 @@ namespace CareerXP
 				throw new ArgumentException("operationId must not be empty", nameof(operationId));
 			}
 
+			if (_processedWorldChoiceOperationIdLookup.Contains(operationId))
+			{
+				return;
+			}
+
 			if (_processedOperationIdLookup.Add(operationId))
 			{
-				_processedOperationIds.Add(operationId);
+				_processedOperationIds.Enqueue(operationId);
+
+				while (_processedOperationIds.Count > MaximumProcessedOperationIds)
+				{
+					_processedOperationIdLookup.Remove(_processedOperationIds.Dequeue());
+				}
+			}
+		}
+
+		public void RecordWorldChoiceOperation(Guid operationId)
+		{
+			if (operationId == Guid.Empty)
+			{
+				throw new ArgumentException("operationId must not be empty", nameof(operationId));
+			}
+
+			if (_processedOperationIdLookup.Remove(operationId))
+			{
+				Queue<Guid> retainedOperationIds = new Queue<Guid>();
+
+				while (_processedOperationIds.Count > 0)
+				{
+					Guid existingOperationId = _processedOperationIds.Dequeue();
+
+					if (existingOperationId != operationId)
+					{
+						retainedOperationIds.Enqueue(existingOperationId);
+					}
+				}
+
+				_processedOperationIds = retainedOperationIds;
+			}
+
+			if (_processedWorldChoiceOperationIdLookup.Add(operationId))
+			{
+				_processedWorldChoiceOperationIds.Add(operationId);
 			}
 		}
 
@@ -162,7 +207,8 @@ namespace CareerXP
 				_transport.Capture(),
 				_businesses.Capture(),
 				_corporation.Capture(),
-				_processedOperationIds);
+				_processedOperationIds,
+				_processedWorldChoiceOperationIds);
 		}
 
 		public void Restore(GameStateSnapshot snapshot)
@@ -216,10 +262,17 @@ namespace CareerXP
 			Career.Restore(snapshot.Career);
 			_processedOperationIds.Clear();
 			_processedOperationIdLookup.Clear();
+			_processedWorldChoiceOperationIds.Clear();
+			_processedWorldChoiceOperationIdLookup.Clear();
 
 			for (int index = 0; index < snapshot.ProcessedOperationIds.Count; index++)
 			{
 				RecordProcessedOperation(snapshot.ProcessedOperationIds[index]);
+			}
+
+			for (int index = 0; index < snapshot.WorldChoiceOperationIds.Count; index++)
+			{
+				RecordWorldChoiceOperation(snapshot.WorldChoiceOperationIds[index]);
 			}
 		}
 

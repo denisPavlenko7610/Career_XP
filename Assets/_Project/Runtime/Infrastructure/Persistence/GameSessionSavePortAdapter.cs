@@ -125,7 +125,8 @@ namespace CareerXP.Infrastructure.Persistence
 					data.businessIncome.elapsedMilliseconds,
 					data.businessIncome.grossUnits,
 					data.businessIncome.upkeepUnits),
-				new GoodsSnapshot(ToContentIds(data.ownedGoodsIds)));
+				new GoodsSnapshot(ToContentIds(data.ownedGoodsIds)),
+				ToProcessedOperationIds(data.worldChoiceOperationIds));
 
 			return SaveResult<GameSessionSaveData>.Success(sessionData);
 		}
@@ -189,6 +190,7 @@ namespace CareerXP.Infrastructure.Persistence
 				tournamentCooldowns = ToTournamentCooldownData(data.Career),
 				tournamentRewardOperationIds = ToTournamentRewardOperationIds(data.Career),
 				processedOperationIds = ToProcessedOperationIdStrings(data.ProcessedOperationIds),
+				worldChoiceOperationIds = ToProcessedOperationIdStrings(data.WorldChoiceOperationIds),
 				housing = new SaveHousingData
 				{
 					activeHousingId = data.Housing.ActiveHousingId.Value,

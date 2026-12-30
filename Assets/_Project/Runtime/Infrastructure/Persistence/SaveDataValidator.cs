@@ -70,7 +70,8 @@ namespace CareerXP.Infrastructure.Persistence
 					ReadFinancialTransactions(root, totalMinutes);
 					ReadTournamentCooldowns(root, totalMinutes);
 					ReadTournamentRewardOperationIds(root);
-					ReadProcessedOperationIds(root);
+					HashSet<Guid> processedOperationIds = ReadProcessedOperationIds(root);
+					ReadWorldChoiceOperationIds(root, processedOperationIds);
 					ReadAdRewards(root);
 					ReadBusinessIncome(root);
 					ReadGoodsIds(root);
@@ -211,6 +212,12 @@ namespace CareerXP.Infrastructure.Persistence
 			ValidateTournamentCooldowns(data.tournamentCooldowns, data.clock.totalMinutes);
 			ValidateTournamentRewardOperationIds(data.tournamentRewardOperationIds);
 			ValidateProcessedOperationIds(data.processedOperationIds);
+			if (data.processedOperationIds.Length > GameState.MaximumProcessedOperationIds)
+			{
+				throw new InvalidSaveDataException("Processed operation ids exceed the supported limit.");
+			}
+
+			ValidateWorldChoiceOperationIds(data.worldChoiceOperationIds, data.processedOperationIds);
 			ValidateHousing(data.housing, data.clock.totalMinutes);
 			if (data.transport == null)
 			{
@@ -594,12 +601,17 @@ namespace CareerXP.Infrastructure.Persistence
 			}
 		}
 
-		private static void ReadProcessedOperationIds(JsonElement root)
+		private static HashSet<Guid> ReadProcessedOperationIds(JsonElement root)
 		{
 			if (!root.TryGetProperty("processedOperationIds", out JsonElement operationIds)
 				|| operationIds.ValueKind != JsonValueKind.Array)
 			{
 				throw new InvalidSaveDataException("Save JSON processed operation ids are missing or invalid.");
+			}
+
+			if (operationIds.GetArrayLength() > GameState.MaximumProcessedOperationIds)
+			{
+				throw new InvalidSaveDataException("Save JSON processed operation ids exceed the supported limit.");
 			}
 
 			HashSet<Guid> uniqueIds = new HashSet<Guid>();
@@ -614,6 +626,32 @@ namespace CareerXP.Infrastructure.Persistence
 					|| !uniqueIds.Add(operationId))
 				{
 					throw new InvalidSaveDataException("Save JSON processed operation ids must be unique non-empty GUIDs in N format.");
+				}
+			}
+
+			return uniqueIds;
+		}
+
+		private static void ReadWorldChoiceOperationIds(JsonElement root, HashSet<Guid> processedOperationIds)
+		{
+			if (!root.TryGetProperty("worldChoiceOperationIds", out JsonElement operationIds)
+				|| operationIds.ValueKind != JsonValueKind.Array)
+			{
+				throw new InvalidSaveDataException("Save JSON world choice operation ids are missing or invalid.");
+			}
+
+			HashSet<Guid> uniqueIds = new HashSet<Guid>();
+
+			foreach (JsonElement operationIdElement in operationIds.EnumerateArray())
+			{
+				if (operationIdElement.ValueKind != JsonValueKind.String
+					|| !Guid.TryParseExact(operationIdElement.GetString(), "N", out Guid operationId)
+					|| operationId == Guid.Empty
+					|| !WorldTimeline.IsChoiceOperationId(operationId)
+					|| processedOperationIds.Contains(operationId)
+					|| !uniqueIds.Add(operationId))
+				{
+					throw new InvalidSaveDataException("Save JSON world choice operation ids must be unique valid choice GUIDs in N format.");
 				}
 			}
 		}
@@ -658,6 +696,32 @@ namespace CareerXP.Infrastructure.Persistence
 			}
 		}
 
+		private static void ValidateWorldChoiceOperationIds(string[] operationIds, string[] processedOperationIds)
+		{
+			if (operationIds == null)
+			{
+				throw new InvalidSaveDataException("World choice operation ids are missing.");
+			}
+
+			HashSet<Guid> uniqueIds = new HashSet<Guid>();
+
+			foreach (string value in processedOperationIds)
+			{
+				uniqueIds.Add(Guid.ParseExact(value, "N"));
+			}
+
+			foreach (string value in operationIds)
+			{
+				if (!Guid.TryParseExact(value, "N", out Guid operationId)
+					|| operationId == Guid.Empty
+					|| !WorldTimeline.IsChoiceOperationId(operationId)
+					|| !uniqueIds.Add(operationId))
+				{
+					throw new InvalidSaveDataException("World choice operation ids must be unique valid choice GUIDs in N format.");
+				}
+			}
+		}
+
 		private static void ValidateFinancialTransaction(
 			SaveFinancialTransactionData entry,
 			long totalMinutes,
@@ -665,6 +729,8 @@ namespace CareerXP.Infrastructure.Persistence
 			ref long previousMinute,
 			ref bool hasPreviousMinute)
 		{
+			bool isUnpaidRent = entry != null && (FinancialTransactionType)entry.type == FinancialTransactionType.UnpaidRent;
+
 			if (entry == null
 				|| string.IsNullOrWhiteSpace(entry.operationId)
 				|| entry.operationId.Length > 128
@@ -675,7 +741,8 @@ namespace CareerXP.Infrastructure.Persistence
 				|| entry.minute < 0
 				|| entry.minute > totalMinutes
 				|| entry.amountCents <= 0
-				|| entry.walletDeltaCents == 0 && entry.depositDeltaCents == 0
+				|| !isUnpaidRent && entry.walletDeltaCents == 0 && entry.depositDeltaCents == 0
+				|| isUnpaidRent && (entry.walletDeltaCents != 0 || entry.depositDeltaCents != 0)
 				|| entry.walletDeltaCents == long.MinValue
 				|| entry.depositDeltaCents == long.MinValue
 				|| hasPreviousMinute && entry.minute < previousMinute)
@@ -686,7 +753,7 @@ namespace CareerXP.Infrastructure.Persistence
 			long walletMagnitude = entry.walletDeltaCents < 0 ? -entry.walletDeltaCents : entry.walletDeltaCents;
 			long depositMagnitude = entry.depositDeltaCents < 0 ? -entry.depositDeltaCents : entry.depositDeltaCents;
 
-			if (entry.amountCents != Math.Max(walletMagnitude, depositMagnitude))
+			if (!isUnpaidRent && entry.amountCents != Math.Max(walletMagnitude, depositMagnitude))
 			{
 				throw new InvalidSaveDataException("Financial transaction amount does not match its account changes.");
 			}
@@ -720,6 +787,9 @@ namespace CareerXP.Infrastructure.Persistence
 					break;
 				case FinancialTransactionType.Interest:
 					valid = entry.walletDeltaCents == 0 && entry.depositDeltaCents > 0;
+					break;
+				case FinancialTransactionType.UnpaidRent:
+					valid = entry.walletDeltaCents == 0 && entry.depositDeltaCents == 0;
 					break;
 				default:
 					valid = false;

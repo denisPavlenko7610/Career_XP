@@ -7,6 +7,7 @@ namespace CareerXP
 	public sealed class GameSessionSaveData
 	{
 		private readonly ReadOnlyCollection<Guid> _processedOperationIds;
+		private readonly ReadOnlyCollection<Guid> _worldChoiceOperationIds;
 
 		public GameSessionSaveData(
 			int contentVersion,
@@ -28,7 +29,8 @@ namespace CareerXP
 			IReadOnlyCollection<Guid> processedOperationIds = null,
 			AdRewardSnapshot adRewards = null,
 			BusinessIncomeSnapshot businessIncome = null,
-			GoodsSnapshot goods = null
+			GoodsSnapshot goods = null,
+			IReadOnlyCollection<Guid> worldChoiceOperationIds = null
 		)
 		{
 			if (contentVersion <= 0)
@@ -44,6 +46,11 @@ namespace CareerXP
 			if (pcRating < 0 || pcRating > StartingConfig.MaximumPcRating)
 			{
 				throw new ArgumentOutOfRangeException(nameof(pcRating), pcRating, "pcRating is outside the supported range");
+			}
+
+			if (processedOperationIds != null && processedOperationIds.Count > GameState.MaximumProcessedOperationIds)
+			{
+				throw new ArgumentOutOfRangeException(nameof(processedOperationIds), processedOperationIds.Count, "processedOperationIds exceeds the supported limit");
 			}
 
 			ContentVersion = contentVersion;
@@ -84,6 +91,24 @@ namespace CareerXP
 			}
 
 			_processedOperationIds = Array.AsReadOnly(operationIds);
+			Guid[] worldChoiceIds = new Guid[worldChoiceOperationIds != null ? worldChoiceOperationIds.Count : 0];
+			int worldChoiceIndex = 0;
+
+			if (worldChoiceOperationIds != null)
+			{
+				foreach (Guid operationId in worldChoiceOperationIds)
+				{
+					if (operationId == Guid.Empty || !uniqueOperationIds.Add(operationId))
+					{
+						throw new ArgumentException("World choice operation ids must be unique and non-empty", nameof(worldChoiceOperationIds));
+					}
+
+					worldChoiceIds[worldChoiceIndex] = operationId;
+					worldChoiceIndex++;
+				}
+			}
+
+			_worldChoiceOperationIds = Array.AsReadOnly(worldChoiceIds);
 		}
 
 		public int ContentVersion { get; }
@@ -127,6 +152,11 @@ namespace CareerXP
 		public IReadOnlyList<Guid> ProcessedOperationIds
 		{
 			get { return _processedOperationIds; }
+		}
+
+		public IReadOnlyList<Guid> WorldChoiceOperationIds
+		{
+			get { return _worldChoiceOperationIds; }
 		}
 	}
 }

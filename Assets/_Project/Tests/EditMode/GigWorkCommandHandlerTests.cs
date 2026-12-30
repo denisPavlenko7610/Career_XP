@@ -251,6 +251,33 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Handle_GigWithUnpaidRent_ReportsShortfall()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			GameState state = CreateCharacter(
+				pcRating: 25,
+				completedCourses: new[] { "classic.course.basics" },
+				ownedSoftware: new[] { "classic.software.ide" },
+				catalog: catalog);
+			SetRankForRequirementTest(state, catalog, 4);
+			GigDefinition gig = catalog.Gigs.Get(Id("classic.gig.08"));
+			long rentDueMinute = state.Clock.TotalMinutes + gig.DurationMinutes;
+			state.Housing.SetAddress(ContentId.Create("classic.housing.02"), state.Character.MoneyMinor + 1, rentDueMinute);
+			GigWorkCommandHandler handler = new GigWorkCommandHandler(
+				state,
+				catalog.Gigs,
+				catalog.Ranks,
+				housing: catalog.Housing);
+
+			CommandResult result = handler.Handle(new PerformGigCommand(gig.Id, Guid.NewGuid()));
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.IsTrue(result.UnpaidRent.HasValue);
+			Assert.AreEqual(1, result.UnpaidRent.Value.ShortfallMinor);
+			Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, state.Housing.ActiveHousingId.Value);
+		}
+
+		[Test]
 		public void Handle_CoursesUnlockMiddleGigsThroughTheirRequiredRanks()
 		{
 			ClassicCatalog catalog = LoadCatalog();

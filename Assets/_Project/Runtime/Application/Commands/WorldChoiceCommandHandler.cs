@@ -55,7 +55,7 @@ namespace CareerXP
 			{
 				Apply(outcome);
 				RecordTransaction(choice, operationId, outcome.MoneyMinor, minute);
-				_state.RecordProcessedOperation(operationId);
+				_state.RecordWorldChoiceOperation(operationId);
 			}
 			catch
 			{

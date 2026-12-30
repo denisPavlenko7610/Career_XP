@@ -128,10 +128,11 @@ namespace CareerXP
 			}
 
 			long scheduledWalletDeltaMinor;
+			UnpaidRentEvent? unpaidRent;
 
 			try
 			{
-				scheduledWalletDeltaMinor = Apply(action, equipmentAfter, additionalRefundMinor);
+				scheduledWalletDeltaMinor = Apply(action, equipmentAfter, additionalRefundMinor, out unpaidRent);
 			}
 			catch
 			{
@@ -164,10 +165,14 @@ namespace CareerXP
 
 			long xpDelta = _state.Character.Xp - before.Character.Xp;
 
-			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, xpDelta);
+			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, xpDelta, unpaidRent);
 		}
 
-		private long Apply(ActionDefinition action, PcEquipmentSnapshot equipment = null, long additionalRefundMinor = 0)
+		private long Apply(
+			ActionDefinition action,
+			PcEquipmentSnapshot equipment,
+			long additionalRefundMinor,
+			out UnpaidRentEvent? unpaidRent)
 		{
 			GameStateSnapshot outcome = ActionOutcomeCalculator.Calculate(
 				_state.Capture(),
@@ -175,6 +180,7 @@ namespace CareerXP
 				_state.Needs,
 				_state.Clock.Calendar,
 				out long scheduledWalletDeltaMinor,
+				out unpaidRent,
 				equipment,
 				additionalRefundMinor,
 				housingCatalog: _housing,

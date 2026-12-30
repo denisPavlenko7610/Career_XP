@@ -2,7 +2,9 @@ using System;
 using System.IO;
 using System.Text;
 using CareerXP.Infrastructure.Content;
+using CareerXP.Infrastructure.Persistence;
 using NUnit.Framework;
+using RD.Save;
 
 namespace CareerXP.Tests
 {
@@ -95,6 +97,47 @@ namespace CareerXP.Tests
 			}
 
 			Assert.AreEqual(12, state.Character.Xp);
+		}
+
+		[Test]
+		public void ProcessedOperations_AfterTwentyThousandRecords_KeepOnlyLatest1024()
+		{
+			GameState state = NewGame();
+			OperationLedger ledger = new OperationLedger(state);
+			Guid firstOperationId = Guid.NewGuid();
+			Guid latestOperationId = firstOperationId;
+
+			for (int index = 0; index < 20000; index++)
+			{
+				latestOperationId = index == 0 ? firstOperationId : Guid.NewGuid();
+				ledger.Record(latestOperationId, CommandResult.Success(state.Clock.TotalMinutes));
+			}
+
+			Assert.AreEqual(1024, state.Capture().ProcessedOperationIds.Count);
+			Assert.IsFalse(state.HasProcessedOperation(firstOperationId));
+			Assert.IsTrue(state.HasProcessedOperation(latestOperationId));
+
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+			Guid freshOperationId = Guid.NewGuid();
+			CommandResult first = handler.Handle(Study(freshOperationId));
+			long xpAfterFirst = state.Character.Xp;
+			CommandResult replay = handler.Handle(Study(freshOperationId));
+			GameStateSnapshot snapshot = state.Capture();
+			SaveData saveData = new SaveData();
+			saveData.processedOperationIds = new string[snapshot.ProcessedOperationIds.Count];
+
+			for (int index = 0; index < snapshot.ProcessedOperationIds.Count; index++)
+			{
+				saveData.processedOperationIds[index] = snapshot.ProcessedOperationIds[index].ToString("N");
+			}
+
+			string serializedSave = new UnityJsonSaveSerializer().Serialize(saveData);
+
+			Assert.IsTrue(first.Succeeded);
+			Assert.IsTrue(replay.IsReplay);
+			Assert.AreEqual(xpAfterFirst, state.Character.Xp);
+			Assert.AreEqual(1024, snapshot.ProcessedOperationIds.Count);
+			Assert.Less(serializedSave.Length, 40000);
 		}
 
 		[Test]

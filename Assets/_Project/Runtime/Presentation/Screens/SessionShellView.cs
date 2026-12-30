@@ -19,6 +19,7 @@ namespace CareerXP.Presentation
 		public const string SelectedTabClass = "shell-tab--selected";
 		public const string ActionCardsName = "shell-action-cards";
 		public const string RoomButtonName = "shell-room";
+		private const int MaximumInlineMoneyLength = 11;
 		public const string PromotionSceneName = "promotion-scene";
 		public const string PromotionSceneTitleName = "promotion-scene-title";
 		public const string PromotionSceneContinueName = "promotion-scene-continue";
@@ -30,6 +31,7 @@ namespace CareerXP.Presentation
 		private readonly SessionShellNavigation _navigation;
 		private readonly VisualElement _layoutRoot;
 		private readonly Label _money;
+		private readonly VisualElement _header;
 		private readonly Label _time;
 		private readonly Button _roomButton;
 		private readonly VisualElement _goal;
@@ -113,7 +115,8 @@ namespace CareerXP.Presentation
 			_roomButton = new Button(ShowRoom);
 			_roomButton.name = RoomButtonName;
 			_roomButton.AddToClassList("shell-room-button");
-			SessionShellElements.RequireClass(root, "shell-header").Insert(0, _roomButton);
+			_header = SessionShellElements.RequireClass(root, "shell-header");
+			_header.Insert(0, _roomButton);
 			_panels.Room.MenuRequested += OnRoomMenuRequested;
 			_panels.Room.CityRequested += OnRoomCityRequested;
 			_panels.Room.ProfileRequested += OnRoomProfileRequested;
@@ -292,7 +295,7 @@ namespace CareerXP.Presentation
 				return;
 			}
 
-			_money.text = _localization.Get("shell.header.money.value", _panels.Profile.FormatMoney(moneyMinor));
+			ShowMoney(moneyMinor);
 			_panels.ShowBalance(moneyMinor);
 		}
 
@@ -304,6 +307,13 @@ namespace CareerXP.Presentation
 		public void SetMotionEnabled(bool enabled)
 		{
 			_panels.Room.SetMotionEnabled(enabled);
+		}
+
+		private void ShowMoney(long moneyMinor)
+		{
+			string amount = _panels.Profile.FormatMoney(moneyMinor);
+			_money.text = _localization.Get("shell.header.money.value", amount);
+			_header.EnableInClassList("shell-header--long-balance", amount.Length > MaximumInlineMoneyLength);
 		}
 
 		public void SetSafeArea(RectOffset insets)
@@ -423,7 +433,7 @@ namespace CareerXP.Presentation
 				_rankXp.title = _localization.Get("shell.goal.xp", careerWork.CurrentXp, next.XpRequired);
 			}
 
-			_money.text = _localization.Get("shell.header.money.value", _panels.Profile.FormatMoney(snapshot.MoneyMinor));
+			ShowMoney(snapshot.MoneyMinor);
 
 			long day = snapshot.TotalMinutes / GameCalendar.MinutesPerDay + 1;
 			int minuteOfDay = (int)(snapshot.TotalMinutes % GameCalendar.MinutesPerDay);

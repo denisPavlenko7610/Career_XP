@@ -118,7 +118,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Open required course", courseSolution.text);
 
 			VisualElement gigs = root.Q<VisualElement>(CareerWorkPanelView.GigListName);
-			Assert.AreEqual(24, gigs.childCount);
+			Assert.AreEqual(33, gigs.childCount);
 			Assert.AreEqual("Required software: Line editor", root.Q<Label>(CareerWorkPanelView.GigCardPrefix + "classic.gig.07-software").text);
 			string firstGigName = CareerWorkPanelView.GigCardPrefix + "classic.gig.01";
 			Assert.AreEqual("Reward: $13.20", root.Q<Label>(firstGigName + "-reward").text);
@@ -145,14 +145,14 @@ namespace CareerXP.Tests
 				state,
 				catalogProvider.Catalog.Ranks,
 				catalogProvider.Catalog.Gigs).GetProjection();
-			Assert.AreEqual(21, catalogProjection.Gigs.Count);
+			Assert.AreEqual(30, catalogProjection.Gigs.Count);
 			search.value = "not-a-side-job";
 			yield return null;
 			Assert.AreEqual(1, gigs.childCount);
 			Assert.AreEqual(localization.Get("career.work.orders.empty"), root.Q<Label>("career-work-orders-empty").text);
 			search.value = string.Empty;
 			yield return null;
-			Assert.AreEqual(24, gigs.childCount);
+			Assert.AreEqual(33, gigs.childCount);
 			string lockedGigName = CareerWorkPanelView.GigCardPrefix + "classic.gig.04";
 			Assert.AreEqual("Rank: Beginner / Self-taught", root.Q<Label>(lockedGigName + "-rank-progress").text);
 			Button rankSolution = root.Q<Button>(lockedGigName + "-solution");
@@ -311,14 +311,14 @@ namespace CareerXP.Tests
 				state,
 				catalogProvider.Catalog.Ranks,
 				catalogProvider.Catalog.Gigs).GetProjection();
-			Assert.AreEqual(21, catalogProjection.Gigs.Count);
+			Assert.AreEqual(30, catalogProjection.Gigs.Count);
 			Assert.AreEqual(startingMoney, state.Character.MoneyMinor);
 			Assert.AreEqual(startingXp, state.Character.Xp);
 			Assert.AreEqual(startingMinutes, state.Clock.TotalMinutes);
 			Assert.AreEqual(startingRank, state.Career.CurrentRankId);
 			Submit(filter);
 			yield return null;
-			Assert.AreEqual(24, gigs.childCount);
+			Assert.AreEqual(33, gigs.childCount);
 
 			yield return localization.SetLocaleAsync("uk");
 			yield return null;

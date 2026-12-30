@@ -141,6 +141,8 @@ namespace CareerXP.Presentation
 					return "finance.journal.type.bank_withdrawal";
 				case FinancialTransactionType.Interest:
 					return "finance.journal.type.interest";
+				case FinancialTransactionType.UnpaidRent:
+					return "finance.journal.type.unpaid_rent";
 				default:
 					throw new ArgumentOutOfRangeException(nameof(type), type, "Unsupported financial transaction type");
 			}

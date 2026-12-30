@@ -313,6 +313,7 @@ namespace CareerXP.Tests
 			long rentDueMinute = 480 + calendar.MinutesPerMonth;
 			HousingSnapshot housing = new HousingSnapshot(rentalId, 10000, rentDueMinute);
 			int paymentCount = 0;
+			int unpaidRentCount = 0;
 			long paymentMinute = -1;
 
 			BankAccountSnapshot bank = PeriodScheduler.Process(
@@ -328,11 +329,13 @@ namespace CareerXP.Tests
 					paymentCount++;
 					paymentMinute = minute;
 				},
+				failure => unpaidRentCount++,
 				out HousingSnapshot housingAfter,
 				out Money walletAfter);
 
 			Assert.IsNull(bank);
 			Assert.AreEqual(1, paymentCount);
+			Assert.AreEqual(0, unpaidRentCount);
 			Assert.AreEqual(rentDueMinute, paymentMinute);
 			Assert.AreEqual(1, walletAfter.Cents);
 			Assert.AreEqual(rentalId, housingAfter.ActiveHousingId);
@@ -346,6 +349,8 @@ namespace CareerXP.Tests
 			long rentDueMinute = 480 + calendar.MinutesPerMonth;
 			HousingSnapshot housing = new HousingSnapshot(ContentId.Create("classic.housing.02"), 10000, rentDueMinute);
 			int paymentCount = 0;
+			int unpaidRentCount = 0;
+			UnpaidRentEvent unpaidRent = default;
 
 			PeriodScheduler.Process(
 				calendar,
@@ -356,6 +361,11 @@ namespace CareerXP.Tests
 				Money.FromCents(9999),
 				null,
 				(minute, rent) => paymentCount++,
+				failure =>
+				{
+					unpaidRentCount++;
+					unpaidRent = failure;
+				},
 				out HousingSnapshot housingAfter,
 				out Money walletAfter);
 
@@ -364,6 +374,11 @@ namespace CareerXP.Tests
 			Assert.IsFalse(housingAfter.HasRental);
 			Assert.AreEqual(0, housingAfter.NextRentPaymentMinute);
 			Assert.AreEqual(9999, walletAfter.Cents);
+			Assert.AreEqual(1, unpaidRentCount);
+			Assert.AreEqual(rentDueMinute, unpaidRent.Minute);
+			Assert.AreEqual(10000, unpaidRent.RentMinor);
+			Assert.AreEqual(9999, unpaidRent.AvailableMinor);
+			Assert.AreEqual(1, unpaidRent.ShortfallMinor);
 		}
 
 		[Test]
@@ -373,6 +388,7 @@ namespace CareerXP.Tests
 			long rentDueMinute = 480 + calendar.MinutesPerMonth;
 			HousingSnapshot housing = new HousingSnapshot(ContentId.Create("classic.housing.02"), 10000, rentDueMinute);
 			int paymentCount = 0;
+			int unpaidRentCount = 0;
 			long endMinute = rentDueMinute + 2 * calendar.MinutesPerMonth;
 
 			PeriodScheduler.Process(
@@ -384,13 +400,39 @@ namespace CareerXP.Tests
 				Money.FromCents(20000),
 				null,
 				(minute, rent) => paymentCount++,
+				failure => unpaidRentCount++,
 				out HousingSnapshot housingAfter,
 				out Money walletAfter);
 
 			Assert.AreEqual(2, paymentCount);
+			Assert.AreEqual(1, unpaidRentCount);
 			Assert.AreEqual(0, walletAfter.Cents);
 			Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, housingAfter.ActiveHousingId.Value);
 			Assert.IsFalse(housingAfter.HasRental);
+		}
+
+		[Test]
+		public void UnpaidRentEvent_MinimumShortfall_IsAccepted()
+		{
+			UnpaidRentEvent unpaidRent = new UnpaidRentEvent(0, 1, 0);
+
+			Assert.AreEqual(0, unpaidRent.Minute);
+			Assert.AreEqual(1, unpaidRent.RentMinor);
+			Assert.AreEqual(0, unpaidRent.AvailableMinor);
+			Assert.AreEqual(1, unpaidRent.ShortfallMinor);
+		}
+
+		[TestCase(-1, 1, 0)]
+		[TestCase(0, 0, 0)]
+		[TestCase(0, 1, -1)]
+		[TestCase(0, 1, 1)]
+		public void UnpaidRentEvent_InvalidValues_ThrowArgumentOutOfRangeException(
+			long minute,
+			long rentMinor,
+			long availableMinor)
+		{
+			Assert.Throws<System.ArgumentOutOfRangeException>(
+				() => new UnpaidRentEvent(minute, rentMinor, availableMinor));
 		}
 	}
 }

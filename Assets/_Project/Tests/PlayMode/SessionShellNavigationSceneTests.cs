@@ -271,7 +271,7 @@ namespace CareerXP.Tests
 			yield return null;
 			yield return null;
 
-			string fullAmount = "$1,234,567,890,123.45";
+			string fullAmount = "$1,234,567,890,123";
 			string fullHeaderBalance = fullAmount;
 			string fullProfileBalance = "Balance: " + fullAmount;
 			Assert.AreEqual(320f, layoutRoot.resolvedStyle.width, 1f);

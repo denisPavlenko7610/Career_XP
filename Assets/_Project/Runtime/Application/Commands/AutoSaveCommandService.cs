@@ -22,6 +22,18 @@ namespace CareerXP
 			get { return _pendingSaves > 0; }
 		}
 
+		public async Task WaitForPendingSavesAsync(CancellationToken cancellationToken = default)
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+
+			while (_pendingSaves > 0)
+			{
+				Task<SaveStatus?> saveTail = _saveTail;
+				await saveTail;
+				cancellationToken.ThrowIfCancellationRequested();
+			}
+		}
+
 		public Task<SaveStatus?> SaveChangeAsync(GameSession session, CancellationToken cancellationToken = default)
 		{
 			if (session == null)

@@ -9,6 +9,7 @@ namespace CareerXP
 			long minuteAfter,
 			long moneyDeltaMinor,
 			long xpDelta,
+			UnpaidRentEvent? unpaidRent,
 			bool isReplay = false
 		)
 		{
@@ -19,6 +20,7 @@ namespace CareerXP
 			MinuteAfter = minuteAfter;
 			MoneyDeltaMinor = moneyDeltaMinor;
 			XpDelta = xpDelta;
+			UnpaidRent = unpaidRent;
 		}
 
 		public CommandStatus Status { get; }
@@ -33,6 +35,8 @@ namespace CareerXP
 
 		public long XpDelta { get; }
 
+		public UnpaidRentEvent? UnpaidRent { get; }
+
 		public bool IsReplay { get; }
 
 		public bool Succeeded
@@ -40,19 +44,30 @@ namespace CareerXP
 			get { return Status == CommandStatus.Succeeded; }
 		}
 
-		public static CommandResult Success(long minuteAfter, long moneyDeltaMinor = 0, long xpDelta = 0)
+		public static CommandResult Success(
+			long minuteAfter,
+			long moneyDeltaMinor = 0,
+			long xpDelta = 0,
+			UnpaidRentEvent? unpaidRent = null)
 		{
-			return new CommandResult(CommandStatus.Succeeded, RequirementFailure.None, default, minuteAfter, moneyDeltaMinor, xpDelta);
+			return new CommandResult(
+				CommandStatus.Succeeded,
+				RequirementFailure.None,
+				default,
+				minuteAfter,
+				moneyDeltaMinor,
+				xpDelta,
+				unpaidRent);
 		}
 
 		public static CommandResult Refused(CommandStatus status, RequirementFailure failure, ContentId reference, long minute)
 		{
-			return new CommandResult(status, failure, reference, minute, 0, 0);
+			return new CommandResult(status, failure, reference, minute, 0, 0, null);
 		}
 
 		public CommandResult AsReplay()
 		{
-			return new CommandResult(Status, Failure, Reference, MinuteAfter, MoneyDeltaMinor, XpDelta, true);
+			return new CommandResult(Status, Failure, Reference, MinuteAfter, MoneyDeltaMinor, XpDelta, UnpaidRent, true);
 		}
 
 		public override string ToString()

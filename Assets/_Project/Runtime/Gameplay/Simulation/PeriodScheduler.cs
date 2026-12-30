@@ -2,6 +2,40 @@ using System;
 
 namespace CareerXP
 {
+	public readonly struct UnpaidRentEvent
+	{
+		public UnpaidRentEvent(long minute, long rentMinor, long availableMinor)
+		{
+			if (minute < 0)
+			{
+				throw new ArgumentOutOfRangeException(nameof(minute), minute, "minute must not be negative");
+			}
+
+			if (rentMinor <= 0)
+			{
+				throw new ArgumentOutOfRangeException(nameof(rentMinor), rentMinor, "rentMinor must be positive");
+			}
+
+			if (availableMinor < 0 || availableMinor >= rentMinor)
+			{
+				throw new ArgumentOutOfRangeException(nameof(availableMinor), availableMinor, "availableMinor must be below rentMinor");
+			}
+
+			Minute = minute;
+			RentMinor = rentMinor;
+			AvailableMinor = availableMinor;
+			ShortfallMinor = rentMinor - availableMinor;
+		}
+
+		public long Minute { get; }
+
+		public long RentMinor { get; }
+
+		public long AvailableMinor { get; }
+
+		public long ShortfallMinor { get; }
+	}
+
 	public static class PeriodScheduler
 	{
 		public static BankAccountSnapshot Process(
@@ -59,6 +93,39 @@ namespace CareerXP
 				rentPaid,
 				null,
 				null,
+				null,
+				out housingAfter,
+				out walletAfter);
+		}
+
+		public static BankAccountSnapshot Process(
+			GameCalendar calendar,
+			long fromMinute,
+			long toMinute,
+			BankAccountSnapshot bank,
+			HousingSnapshot housing,
+			Money wallet,
+			Action<long, long, Money> interestAccrued,
+			Action<long, Money> rentPaid,
+			Action<UnpaidRentEvent> rentUnpaid,
+			out HousingSnapshot housingAfter,
+			out Money walletAfter)
+		{
+			return Process(
+				calendar,
+				fromMinute,
+				toMinute,
+				bank,
+				housing,
+				wallet,
+				TransportSnapshot.Empty,
+				null,
+				null,
+				interestAccrued,
+				rentPaid,
+				rentUnpaid,
+				null,
+				null,
 				out housingAfter,
 				out walletAfter);
 		}
@@ -75,6 +142,43 @@ namespace CareerXP
 			ContentCatalog<TransportDefinition> transportCatalog,
 			Action<long, long, Money> interestAccrued,
 			Action<long, Money> rentPaid,
+			Action<long, ContentId, Money> housingMaintenancePaid,
+			Action<long, ContentId, Money> transportMaintenancePaid,
+			out HousingSnapshot housingAfter,
+			out Money walletAfter)
+		{
+			return Process(
+				calendar,
+				fromMinute,
+				toMinute,
+				bank,
+				housing,
+				wallet,
+				transport,
+				housingCatalog,
+				transportCatalog,
+				interestAccrued,
+				rentPaid,
+				null,
+				housingMaintenancePaid,
+				transportMaintenancePaid,
+				out housingAfter,
+				out walletAfter);
+		}
+
+		public static BankAccountSnapshot Process(
+			GameCalendar calendar,
+			long fromMinute,
+			long toMinute,
+			BankAccountSnapshot bank,
+			HousingSnapshot housing,
+			Money wallet,
+			TransportSnapshot transport,
+			ContentCatalog<HousingDefinition> housingCatalog,
+			ContentCatalog<TransportDefinition> transportCatalog,
+			Action<long, long, Money> interestAccrued,
+			Action<long, Money> rentPaid,
+			Action<UnpaidRentEvent> rentUnpaid,
 			Action<long, ContentId, Money> housingMaintenancePaid,
 			Action<long, ContentId, Money> transportMaintenancePaid,
 			out HousingSnapshot housingAfter,
@@ -179,6 +283,7 @@ namespace CareerXP
 					}
 					else
 					{
+						rentUnpaid?.Invoke(new UnpaidRentEvent(currentMinute, rent.Cents, currentWallet.Cents));
 						currentHousing = new HousingSnapshot(
 							HousingSnapshot.Starting.ActiveHousingId,
 							0,

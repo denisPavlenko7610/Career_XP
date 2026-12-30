@@ -57,7 +57,8 @@ namespace CareerXP.Infrastructure.Content
 				data.Transport,
 				data.Businesses,
 				data.Corporation,
-				data.ProcessedOperationIds));
+				data.ProcessedOperationIds,
+				data.WorldChoiceOperationIds));
 			state.AdRewards.Restore(data.AdRewards);
 			state.BusinessIncome.Restore(data.BusinessIncome);
 			state.Goods.Restore(data.Goods, _catalogProvider.Catalog.Goods);

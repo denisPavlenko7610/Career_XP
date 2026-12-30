@@ -61,6 +61,8 @@ namespace CareerXP.Tests
 
 			public SaveResult<GameSessionSaveData> SaveResponse { get; set; }
 
+			public TaskCompletionSource<bool> SaveCompletion { get; set; }
+
 			public GameSessionSaveData BackupData { get; set; }
 
 			public GameSessionSaveData SavedData { get; private set; }
@@ -92,6 +94,11 @@ namespace CareerXP.Tests
 			{
 				SaveCalls++;
 
+				if (SaveCompletion != null)
+				{
+					return SaveAfterCompletionAsync(data, SaveCompletion.Task);
+				}
+
 				if (SaveResponse.Succeeded)
 				{
 					SavedData = data;
@@ -111,15 +118,31 @@ namespace CareerXP.Tests
 
 				return Task.FromResult(DeleteResult);
 			}
+
+			private async Task<SaveResult<GameSessionSaveData>> SaveAfterCompletionAsync(
+				GameSessionSaveData data,
+				Task completionTask)
+			{
+				await completionTask;
+
+				if (SaveResponse.Succeeded)
+				{
+					SavedData = data;
+				}
+
+				return SaveResponse;
+			}
 		}
 
 		[Test]
 		public void Constructor_ValidDependencies_CreatesServiceWithoutCurrentSession()
 		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
 			GameSessionLifecycleService service = new GameSessionLifecycleService(
 				new GameSession(),
 				new FakeSessionFactory(),
-				new FakeSessionSavePort());
+				savePort,
+				new AutoSaveCommandService(savePort));
 
 			Assert.IsNotNull(service);
 			Assert.IsNull(service.CurrentSession);
@@ -129,7 +152,11 @@ namespace CareerXP.Tests
 		public void Constructor_NullSession_ThrowsArgumentNullException()
 		{
 			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
-				() => new GameSessionLifecycleService(null, new FakeSessionFactory(), new FakeSessionSavePort()));
+				() => new GameSessionLifecycleService(
+					null,
+					new FakeSessionFactory(),
+					new FakeSessionSavePort(),
+					new AutoSaveCommandService(new FakeSessionSavePort())));
 
 			Assert.AreEqual("session", exception.ParamName);
 		}
@@ -138,7 +165,11 @@ namespace CareerXP.Tests
 		public void Constructor_NullFactory_ThrowsArgumentNullException()
 		{
 			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
-				() => new GameSessionLifecycleService(new GameSession(), null, new FakeSessionSavePort()));
+				() => new GameSessionLifecycleService(
+					new GameSession(),
+					null,
+					new FakeSessionSavePort(),
+					new AutoSaveCommandService(new FakeSessionSavePort())));
 
 			Assert.AreEqual("factory", exception.ParamName);
 		}
@@ -147,9 +178,26 @@ namespace CareerXP.Tests
 		public void Constructor_NullSavePort_ThrowsArgumentNullException()
 		{
 			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
-				() => new GameSessionLifecycleService(new GameSession(), new FakeSessionFactory(), null));
+				() => new GameSessionLifecycleService(
+					new GameSession(),
+					new FakeSessionFactory(),
+					null,
+					new AutoSaveCommandService(new FakeSessionSavePort())));
 
 			Assert.AreEqual("savePort", exception.ParamName);
+		}
+
+		[Test]
+		public void Constructor_NullAutoSaveCommands_ThrowsArgumentNullException()
+		{
+			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
+				() => new GameSessionLifecycleService(
+					new GameSession(),
+					new FakeSessionFactory(),
+					new FakeSessionSavePort(),
+					null));
+
+			Assert.AreEqual("autoSaveCommands", exception.ParamName);
 		}
 
 		[Test]
@@ -292,6 +340,56 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public async Task ResetAsync_WaitsForPendingSaveBeforeDeletingData()
+		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
+			GameSessionLifecycleService service = CreateService(savePort, autoSave);
+			GameSession current = (await service.StartNewAsync(111)).Session;
+			TaskCompletionSource<bool> saveCompletion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+			savePort.SaveCompletion = saveCompletion;
+			Task<SaveStatus?> pendingSave = autoSave.SaveChangeAsync(current);
+
+			Assert.AreEqual(1, savePort.SaveCalls);
+
+			Task<SessionTransitionResult> resetTask = service.ResetAsync(true);
+			bool waitedForSave = !resetTask.IsCompleted;
+			saveCompletion.SetResult(true);
+			await pendingSave;
+			SessionTransitionResult result = await resetTask;
+
+			Assert.IsTrue(waitedForSave, "Reset must wait until queued saves have completed");
+			Assert.AreEqual(SessionTransitionStatus.Succeeded, result.Status);
+			Assert.IsNull(savePort.SavedData, "Reset must delete data written by the pending save");
+		}
+
+		[Test]
+		public async Task StartNewAsync_WaitsForPendingSaveBeforeSavingNewGame()
+		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
+			GameSessionLifecycleService service = CreateService(savePort, autoSave);
+			GameSession current = (await service.StartNewAsync(111)).Session;
+			TaskCompletionSource<bool> saveCompletion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+			savePort.SaveCompletion = saveCompletion;
+			Task<SaveStatus?> pendingSave = autoSave.SaveChangeAsync(current);
+
+			Assert.AreEqual(1, savePort.SaveCalls);
+
+			Task<SessionTransitionResult> startNewTask = service.StartNewAsync(222);
+			bool waitedForSave = !startNewTask.IsCompleted;
+			saveCompletion.SetResult(true);
+			await pendingSave;
+			SessionTransitionResult result = await startNewTask;
+			SaveStatus? newGameSave = await autoSave.SaveChangeAsync(result.Session);
+
+			Assert.IsTrue(waitedForSave, "Starting a game must wait until queued saves have completed");
+			Assert.AreEqual(SessionTransitionStatus.Succeeded, result.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, newGameSave);
+			Assert.AreEqual(222, savePort.SavedData.GameSeed);
+		}
+
+		[Test]
 		public async Task ContinueAsync_LoadedSnapshot_DoesNotAdvanceTimeOrApplyMonthlyAccrual()
 		{
 			long minutesBeforeMonthBoundary = new GameCalendar(30).MinutesPerMonth - 1;
@@ -318,7 +416,8 @@ namespace CareerXP.Tests
 			IGameSessionFactory factory = new ClassicGameSessionFactory(source, new ClassicCatalogProvider(source));
 			FakeSessionSavePort savePort = new FakeSessionSavePort();
 			GameSession session = new GameSession();
-			GameSessionLifecycleService newGame = new GameSessionLifecycleService(session, factory, savePort);
+			AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
+			GameSessionLifecycleService newGame = new GameSessionLifecycleService(session, factory, savePort, autoSave);
 			GameSessionLifecycleService continueGame = null;
 
 			try
@@ -329,7 +428,6 @@ namespace CareerXP.Tests
 				Assert.AreSame(session, started.Session);
 
 				ActionCommandHandler handler = new ActionCommandHandler(session.State, catalog.Actions, presets: catalog.Presets);
-				AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
 				GameSessionProjectionQueryService projectionQuery = new GameSessionProjectionQueryService(session, catalog.Actions);
 				ActionDefinition work = catalog.Actions.Get(ContentId.Create("classic.action.simple_order"));
 				ActionDefinition study = catalog.Actions.Get(ContentId.Create("classic.action.study"));
@@ -396,7 +494,7 @@ namespace CareerXP.Tests
 				newGame.Dispose();
 
 				GameSession resumedSession = new GameSession();
-				continueGame = new GameSessionLifecycleService(resumedSession, factory, savePort);
+				continueGame = new GameSessionLifecycleService(resumedSession, factory, savePort, autoSave);
 				SessionTransitionResult continued = await continueGame.ContinueAsync();
 
 				Assert.AreEqual(SessionTransitionStatus.Succeeded, continued.Status);
@@ -695,7 +793,9 @@ namespace CareerXP.Tests
 			Assert.AreEqual(expected.Character.Energy, actual.Character.Energy);
 		}
 
-		private static GameSessionLifecycleService CreateService(FakeSessionSavePort savePort)
+		private static GameSessionLifecycleService CreateService(
+			FakeSessionSavePort savePort,
+			AutoSaveCommandService autoSaveCommands = null)
 		{
 			StartingConfig starting = new StartingConfig(15000, 0, 0, 80, 85, 480);
 			NeedsConfig needs = new NeedsConfig(3);
@@ -703,8 +803,9 @@ namespace CareerXP.Tests
 			GameState state = GameState.StartNew(starting, needs, calendar, 5);
 			GameSession lifetime = new GameSession();
 			lifetime.ReplaceState(new GameSessionState(state, 5, 2));
+			autoSaveCommands = autoSaveCommands ?? new AutoSaveCommandService(savePort);
 
-			return new GameSessionLifecycleService(lifetime, new FakeSessionFactory(), savePort);
+			return new GameSessionLifecycleService(lifetime, new FakeSessionFactory(), savePort, autoSaveCommands);
 		}
 
 		private static GameSessionSaveData CreateRecoverySaveData(long moneyMinor, long gameSeed)

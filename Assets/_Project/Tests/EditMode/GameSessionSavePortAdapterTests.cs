@@ -44,6 +44,14 @@ namespace CareerXP.Tests
 					480,
 					250,
 					-250,
+					0),
+				new FinancialTransactionSnapshot(
+					"rent-shortfall-1",
+					FinancialTransactionType.UnpaidRent,
+					"finance.journal.source.housing_rent_unpaid",
+					481,
+					25,
+					0,
 					0)
 			});
 			HousingSnapshot housing = new HousingSnapshot(
@@ -61,6 +69,7 @@ namespace CareerXP.Tests
 					2345)
 			});
 			CorporationSnapshot corporation = new CorporationSnapshot(true, 98000);
+			Guid worldChoiceOperationId = new Guid(1, 0x4358, 0x4C57, 0xC4, 0x01, 0, 0, 0, 0, 0, 1);
 			GameSessionSaveData expected = new GameSessionSaveData(
 				2,
 				-123,
@@ -78,7 +87,8 @@ namespace CareerXP.Tests
 				transport,
 				businesses,
 				corporation,
-				processedOperationIds: new[] { Guid.ParseExact("0123456789abcdef0123456789abcdef", "N") });
+				processedOperationIds: new[] { Guid.ParseExact("0123456789abcdef0123456789abcdef", "N") },
+				worldChoiceOperationIds: new[] { worldChoiceOperationId });
 
 			SaveResult<GameSessionSaveData> saved = await adapter.SaveAsync(expected);
 			SaveResult<SaveData> stored = await savePort.LoadAsync();
@@ -110,13 +120,16 @@ namespace CareerXP.Tests
 			Assert.AreEqual(2345, stored.Data.ownedBusinesses[0].acquiredAtMinute);
 			Assert.IsTrue(stored.Data.corporationCreated);
 			Assert.AreEqual(98000, stored.Data.corporationCreatedAtMinute);
-			Assert.AreEqual(1, stored.Data.financialTransactions.Length);
+			Assert.AreEqual(2, stored.Data.financialTransactions.Length);
 			Assert.AreEqual("purchase-1", stored.Data.financialTransactions[0].operationId);
+			Assert.AreEqual((int)FinancialTransactionType.UnpaidRent, stored.Data.financialTransactions[1].type);
+			Assert.AreEqual(25, stored.Data.financialTransactions[1].amountCents);
 			Assert.AreEqual(1, stored.Data.tournamentCooldowns.Length);
 			Assert.AreEqual("classic.tournament.1", stored.Data.tournamentCooldowns[0].tournamentId);
 			Assert.AreEqual(2345, stored.Data.tournamentCooldowns[0].lastWinMinute);
 			CollectionAssert.AreEqual(new[] { "tournament-operation-1" }, stored.Data.tournamentRewardOperationIds);
 			CollectionAssert.AreEqual(new[] { "0123456789abcdef0123456789abcdef" }, stored.Data.processedOperationIds);
+			CollectionAssert.AreEqual(new[] { worldChoiceOperationId.ToString("N") }, stored.Data.worldChoiceOperationIds);
 			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
 			Assert.AreEqual(expected.ContentVersion, loaded.Data.ContentVersion);
 			Assert.AreEqual(expected.GameSeed, loaded.Data.GameSeed);
@@ -134,6 +147,7 @@ namespace CareerXP.Tests
 			CollectionAssert.AreEqual(
 				new[] { Guid.ParseExact("0123456789abcdef0123456789abcdef", "N") },
 				loaded.Data.ProcessedOperationIds);
+			CollectionAssert.AreEqual(new[] { worldChoiceOperationId }, loaded.Data.WorldChoiceOperationIds);
 			CollectionAssert.AreEqual(equipment.OwnedItemIds, loaded.Data.Equipment.OwnedItemIds);
 			CollectionAssert.AreEqual(equipment.EquippedItemIds, loaded.Data.Equipment.EquippedItemIds);
 			CollectionAssert.AreEqual(software.OwnedSoftwareIds, loaded.Data.Software.OwnedSoftwareIds);
@@ -153,9 +167,12 @@ namespace CareerXP.Tests
 			Assert.AreEqual(2345, loaded.Data.Businesses.OwnedBusinesses[0].AcquiredAtMinute);
 			Assert.IsTrue(loaded.Data.Corporation.IsCreated);
 			Assert.AreEqual(98000, loaded.Data.Corporation.CreatedAtMinute);
-			Assert.AreEqual(1, loaded.Data.FinancialJournal.Entries.Count);
+			Assert.AreEqual(2, loaded.Data.FinancialJournal.Entries.Count);
 			Assert.AreEqual("purchase-1", loaded.Data.FinancialJournal.Entries[0].OperationId);
 			Assert.AreEqual(-250, loaded.Data.FinancialJournal.Entries[0].WalletDeltaCents);
+			Assert.AreEqual(FinancialTransactionType.UnpaidRent, loaded.Data.FinancialJournal.Entries[1].Type);
+			Assert.AreEqual(25, loaded.Data.FinancialJournal.Entries[1].AmountCents);
+			Assert.AreEqual(0, loaded.Data.FinancialJournal.Entries[1].WalletDeltaCents);
 			BankAccount loadedBank = new BankAccount(new Wallet(Money.Zero));
 			loadedBank.Restore(loaded.Data.Bank);
 			bool repeatedAccrual = loadedBank.TryAccrueMonthlyInterest(6, out Money repeatedInterest);

@@ -3,8 +3,9 @@ from pathlib import Path
 from collections import Counter
 import csv
 import re
+import sys
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
 LANGS = ['en','uk','ru','es','pt-BR','de','fr','pl','tr','ja','ko','zh-Hans','it']
 FK = {'requiredCourseId','prerequisiteCourseId','requiredRankId','requiredSoftwareId','prerequisiteId','presetId','equipmentId','regionId','skillId','trainingId','professionId','providerId','actionId','rewardResourceId','scenarioId','resourceId','newsTemplateId','prerequisiteTechnologyId','unlockSkillId','requiredSkillId','nextEraId','eraId','fixedEraId','initialProfessionId','initialEngagementId'}
 

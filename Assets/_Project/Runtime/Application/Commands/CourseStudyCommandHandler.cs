@@ -93,6 +93,7 @@ namespace CareerXP
 			}
 
 			GameStateSnapshot before = _state.Capture();
+			UnpaidRentEvent? unpaidRent = null;
 
 			try
 			{
@@ -110,6 +111,8 @@ namespace CareerXP
 					action,
 					_state.Needs,
 					_state.Clock.Calendar,
+					out _,
+					out unpaidRent,
 					housingCatalog: _housing,
 					transportCatalog: _transports);
 				_state.Restore(outcome);
@@ -126,7 +129,7 @@ namespace CareerXP
 			_state.Log.Record(_state.Clock.TotalMinutes, "course.study." + course.Id.Value, CommandOutcome.Success);
 			long moneyDeltaMinor = _state.Character.MoneyMinor - before.Character.Money.Cents;
 
-			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, _state.Character.Xp - before.Character.Xp);
+			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, _state.Character.Xp - before.Character.Xp, unpaidRent);
 		}
 
 		private static ActionDefinition CreateStudyAction(CourseDefinition course, int studyMinutes, int xpReward, int energyCost)

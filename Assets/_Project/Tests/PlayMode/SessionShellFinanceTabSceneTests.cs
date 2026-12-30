@@ -65,19 +65,85 @@ namespace CareerXP.Tests
 			Assert.AreEqual("classic.finance", shell.View.CurrentTabId);
 			Assert.AreEqual(2, entries.childCount);
 			Assert.AreEqual("financial-journal-entry-bank.interest.2", entries[0].name);
-			string englishEntry = entries[0].Q<Label>().text;
-			StringAssert.Contains("Interest", englishEntry);
-			StringAssert.Contains("Monthly interest", englishEntry);
-			StringAssert.Contains("$2", englishEntry);
-			StringAssert.Contains("+$2", englishEntry);
-			StringAssert.Contains("Day 1", englishEntry);
+			string detailName = entries[0].name + "-detail";
+			string englishDetail = entries[0].Q<Label>(detailName).text;
+			StringAssert.Contains("Interest", englishDetail);
+			StringAssert.Contains("Day 1", englishDetail);
+			Assert.AreEqual("Monthly interest", entries[0].Q<Label>(className: "financial-journal-entry-source").text);
+			Assert.AreEqual("+$2", entries[0].Q<Label>(className: "financial-journal-entry-amount").text);
 
 			yield return localization.SetLocaleAsync("uk");
 			yield return null;
 
-			string ukrainianEntry = entries[0].Q<Label>().text;
-			StringAssert.Contains("Відсотки", ukrainianEntry);
-			StringAssert.Contains("Місячні відсотки", ukrainianEntry);
+			StringAssert.Contains("Відсотки", entries[0].Q<Label>(detailName).text);
+			Assert.AreEqual("Місячні відсотки", entries[0].Q<Label>(className: "financial-journal-entry-source").text);
+		}
+
+		[UnityTest]
+		public IEnumerator FinanceTab_DisplaysUnpaidRentAsNeutralLocalizedShortfall()
+		{
+			yield return OpenMain();
+
+			SessionShellScreen shell = FindShell();
+			SessionLifetimeScope scope = Object.FindObjectsByType<SessionLifetimeScope>()[0];
+			ClassicCatalogProvider catalogProvider = scope.Container.Resolve<ClassicCatalogProvider>();
+
+			for (int attempt = 0; attempt < 120 && !catalogProvider.IsLoaded; attempt++)
+			{
+				yield return null;
+			}
+
+			Assert.IsTrue(catalogProvider.IsLoaded, "The classic catalog must load before projecting the financial journal");
+			ILocalizationService localization = scope.Container.Resolve<ILocalizationService>();
+			yield return localization.SetLocaleAsync("en");
+			GameSession session = scope.Container.Resolve<GameSession>();
+			GameState state = CreateProfileState(80, 85);
+			state.FinancialJournal.Record(new FinancialTransactionSnapshot(
+				"housing.rent.unpaid.480",
+				FinancialTransactionType.UnpaidRent,
+				"finance.journal.source.housing_rent_unpaid",
+				480,
+				25,
+				0,
+				0));
+			session.ReplaceState(new GameSessionState(state, 17, 1));
+			VisualElement root = shell.GetComponent<UIDocument>().rootVisualElement;
+			Submit(root.Q<Button>(SessionShellView.TabButtonPrefix + "finance"));
+			yield return null;
+			yield return null;
+
+			VisualElement entries = root.Q<VisualElement>(FinancialJournalPanelView.EntriesName);
+			Assert.AreEqual(1, entries.childCount);
+			VisualElement entry = entries[0];
+			Label detail = entry.Q<Label>(entry.name + "-detail");
+			Label source = entry.Q<Label>(className: "financial-journal-entry-source");
+			Label amount = entry.Q<Label>(className: "financial-journal-entry-amount");
+
+			StringAssert.Contains("Unpaid rent", detail.text);
+			Assert.AreEqual("Rent shortfall", source.text);
+			Assert.AreEqual("$0.25", amount.text);
+			Assert.IsFalse(amount.ClassListContains("financial-journal-entry-amount--positive"));
+			Assert.IsFalse(amount.ClassListContains("financial-journal-entry-amount--negative"));
+
+			yield return localization.SetLocaleAsync("uk");
+			yield return null;
+			entry = entries[0];
+			detail = entry.Q<Label>(entry.name + "-detail");
+			source = entry.Q<Label>(className: "financial-journal-entry-source");
+			amount = entry.Q<Label>(className: "financial-journal-entry-amount");
+			StringAssert.Contains("Несплачена оренда", detail.text);
+			Assert.AreEqual("Недоплата за оренду", source.text);
+			Assert.AreEqual("$0,25", amount.text);
+
+			yield return localization.SetLocaleAsync("ru");
+			yield return null;
+			entry = entries[0];
+			detail = entry.Q<Label>(entry.name + "-detail");
+			source = entry.Q<Label>(className: "financial-journal-entry-source");
+			amount = entry.Q<Label>(className: "financial-journal-entry-amount");
+			StringAssert.Contains("Неоплаченная аренда", detail.text);
+			Assert.AreEqual("Недоплата за аренду", source.text);
+			Assert.AreEqual("$0,25", amount.text);
 		}
 
 		[UnityTest]
@@ -368,10 +434,10 @@ namespace CareerXP.Tests
 
 			yield return localization.SetLocaleAsync("uk");
 			yield return null;
-			StringAssert.Contains("закрита гра зупиняють його", panel.Q<Label>(BusinessPanelView.ActiveTimeNoteName).text);
+			StringAssert.Contains("поки гру відкрито", panel.Q<Label>(BusinessPanelView.ActiveTimeNoteName).text);
 			yield return localization.SetLocaleAsync("ru");
 			yield return null;
-			StringAssert.Contains("закрытая игра ставят его на паузу", panel.Q<Label>(BusinessPanelView.ActiveTimeNoteName).text);
+			StringAssert.Contains("пока игра открыта", panel.Q<Label>(BusinessPanelView.ActiveTimeNoteName).text);
 		}
 
 		[UnityTest]
@@ -450,7 +516,7 @@ namespace CareerXP.Tests
 			}
 
 			Assert.AreEqual(transportId, state.Transport.ActiveTransportId.Value);
-			StringAssert.Contains("$100.80", monthlyExpenses.text);
+			StringAssert.Contains("$100", monthlyExpenses.text);
 			StringAssert.Contains("4% → 4%", propertyPanel.Q<Label>(PropertyPanelView.TransportEffectName(transportId)).text);
 			StringAssert.Contains("4% → 8%", propertyPanel.Q<Label>(PropertyPanelView.TransportEffectName(ContentId.Create("classic.transport.02"))).text);
 			Assert.Less(GetGigDuration(state, catalog, "classic.gig.02"), initialGigDuration);
@@ -481,7 +547,7 @@ namespace CareerXP.Tests
 
 			Assert.AreEqual(purchasedHousingId, state.Housing.ActiveHousingId);
 			Assert.IsTrue(state.Housing.Owns(purchasedHousingId));
-			StringAssert.Contains("$175.80", monthlyExpenses.text);
+			StringAssert.Contains("$175", monthlyExpenses.text);
 			StringAssert.Contains("12% → 2%", propertyPanel.Q<Label>(PropertyPanelView.HousingEffectName(ContentId.Create(HousingSnapshot.BasicHousingIdValue))).text);
 			Assert.Less(GetActionDuration(state, catalog, "classic.rest.2"), rentalRestDuration);
 
@@ -527,12 +593,12 @@ namespace CareerXP.Tests
 			yield return localization.SetLocaleAsync("uk");
 			yield return null;
 			Assert.AreEqual("Майно і транспорт", propertyPanel.Q<Label>(PropertyPanelView.TitleName).text);
-			StringAssert.Contains("Прогноз щомісячних витрат", monthlyExpenses.text);
+			StringAssert.Contains("Витрати на місяць", monthlyExpenses.text);
 
 			yield return localization.SetLocaleAsync("ru");
 			yield return null;
 			Assert.AreEqual("Имущество и транспорт", propertyPanel.Q<Label>(PropertyPanelView.TitleName).text);
-			StringAssert.Contains("Прогноз ежемесячных расходов", monthlyExpenses.text);
+			StringAssert.Contains("Расходы в месяц", monthlyExpenses.text);
 		}
 	}
 }

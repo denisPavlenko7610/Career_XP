@@ -132,6 +132,92 @@ namespace CareerXP.Tests
 		}
 
 		[UnityTest]
+		public IEnumerator ActionFeedback_UnpaidRentShowsLocalizedShortfallWarning()
+		{
+			yield return OpenMain();
+
+			SessionLifetimeScope scope = Object.FindObjectsByType<SessionLifetimeScope>()[0];
+			ClassicCatalogProvider catalogProvider = scope.Container.Resolve<ClassicCatalogProvider>();
+
+			if (!catalogProvider.IsLoaded)
+			{
+				Task catalogLoadTask = catalogProvider.LoadAsync();
+
+				while (!catalogLoadTask.IsCompleted)
+				{
+					yield return null;
+				}
+
+				Assert.IsFalse(catalogLoadTask.IsFaulted, catalogLoadTask.Exception?.ToString());
+			}
+
+			ContentCatalog<ActionDefinition> actions = catalogProvider.Catalog.Actions;
+			ActionDefinition action = actions.Get(ContentId.Create("classic.action.simple_order"));
+			ILocalizationService localization = scope.Container.Resolve<ILocalizationService>();
+			NotificationCenter notifications = scope.Container.Resolve<NotificationCenter>();
+
+			using (GameSession session = new GameSession())
+			{
+				GameState state = CreateProfileState(100, 100, moneyMinor: 5000);
+				long rentMinor = state.Character.MoneyMinor - action.CostMinor + 1;
+				long rentDueMinute = state.Clock.TotalMinutes + action.DurationMinutes;
+				state.Housing.SetAddress(ContentId.Create("classic.housing.02"), rentMinor, rentDueMinute);
+				session.ReplaceState(new GameSessionState(state, 17, 1));
+				FakeSessionSavePort savePort = new FakeSessionSavePort();
+				ActionCommandFeedbackService feedback = new ActionCommandFeedbackService(
+					session,
+					new FixedActionHandlerProvider(new ActionCommandHandler(state, actions)),
+					new AutoSaveCommandService(savePort),
+					notifications,
+					localization);
+				Task task = feedback.ExecuteAsync(new PerformActionCommand(action.Id, action.DurationMinutes, Guid.NewGuid()));
+
+				while (!task.IsCompleted)
+				{
+					yield return null;
+				}
+
+				Assert.IsFalse(task.IsFaulted, task.Exception?.ToString());
+				Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, state.Housing.ActiveHousingId.Value);
+				Assert.AreEqual(1, savePort.SaveCalls);
+
+				Notification warning = null;
+
+				foreach (Notification notification in notifications.Visible)
+				{
+					if (notification.Key == "housing-rent-unpaid")
+					{
+						warning = notification;
+					}
+				}
+
+				CultureInfo culture = CultureInfo.GetCultureInfo("en-US");
+
+				if (localization.CurrentLocale == "uk")
+				{
+					culture = CultureInfo.GetCultureInfo("uk-UA");
+				}
+				else if (localization.CurrentLocale == "ru")
+				{
+					culture = CultureInfo.GetCultureInfo("ru-RU");
+				}
+
+				NumberFormatInfo numberFormat = (NumberFormatInfo)culture.NumberFormat.Clone();
+				numberFormat.CurrencySymbol = "$";
+				numberFormat.CurrencyPositivePattern = 0;
+				numberFormat.CurrencyNegativePattern = 1;
+				string rent = (rentMinor / 100m).ToString("C2", numberFormat);
+				string shortfall = (1 / 100m).ToString("C2", numberFormat);
+				string expectedMessage = localization.Get("housing.rent.unpaid", rent, shortfall);
+
+				Assert.IsNotNull(warning);
+				Assert.AreEqual(NotificationKind.Warning, warning.Kind);
+				Assert.AreEqual(20, warning.Priority);
+				Assert.AreEqual(expectedMessage, warning.Message);
+			}
+		}
+
+		[UnityTest]
 		public IEnumerator ActionFeedback_DelayedSaveBlocksDuplicateAndCoalescesSuccess()
 		{
 			yield return OpenMain();

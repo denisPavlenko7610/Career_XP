@@ -165,6 +165,21 @@
 	white-space: nowrap;
 }
 
+.shell-root .shell-header--long-balance {
+	flex-wrap: wrap;
+}
+
+.shell-root .shell-header--long-balance .shell-chip--money {
+	flex-shrink: 1;
+	max-width: 100%;
+	white-space: normal;
+}
+
+.shell-root .shell-header--long-balance .shell-chip--time {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
 .rewarded-offers {
 	flex-direction: row;
 	flex-wrap: wrap;

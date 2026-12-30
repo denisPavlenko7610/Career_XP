@@ -74,6 +74,7 @@ namespace CareerXP.Tests
 			string k = ranks ?? RanksHeader + "classic.rank.01,k,1,0,800,10,,-100,0\n";
 			string g = gigs ?? GigsHeader + "classic.gig.01,k,60,1200,10,8,classic.rank.01,10,,false\n";
 			string e = equipment ?? ReadGameDataEquipment();
+			string gd = ReadGameDataGoods();
 			string p = presets ?? ReadGameDataPresets();
 			string s = software ?? SoftwareHeader;
 			string ed = education ?? ReadGameDataEducation();
@@ -97,6 +98,7 @@ namespace CareerXP.Tests
 					case ClassicCatalogLoader.GigsPath: return g;
 					case ClassicCatalogLoader.EquipmentPath: return e;
 					case ClassicCatalogLoader.SoftwarePath: return s;
+					case ClassicCatalogLoader.GoodsPath: return gd;
 					case ClassicCatalogLoader.EducationPath: return ed;
 					case ClassicCatalogLoader.CoursesPath: return c;
 					case ClassicCatalogLoader.QuizQuestionsPath: return q;
@@ -136,6 +138,13 @@ namespace CareerXP.Tests
 		private static string ReadGameDataEquipment()
 		{
 			string path = ClassicCatalogLoader.EquipmentPath.Replace('/', Path.DirectorySeparatorChar);
+
+			return File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8);
+		}
+
+		private static string ReadGameDataGoods()
+		{
+			string path = ClassicCatalogLoader.GoodsPath.Replace('/', Path.DirectorySeparatorChar);
 
 			return File.ReadAllText(Path.Combine(GameDataRoot, path), Encoding.UTF8);
 		}
@@ -290,7 +299,7 @@ namespace CareerXP.Tests
 
 			ClassicCatalog catalog = loader.Load();
 
-			Assert.AreEqual(24, catalog.Actions.Count);
+			Assert.AreEqual(36, catalog.Actions.Count);
 			Assert.AreEqual(14, catalog.Food.Count);
 			Assert.AreEqual(12, catalog.Rest.Count);
 			Assert.AreEqual(10, catalog.Ranks.Count);

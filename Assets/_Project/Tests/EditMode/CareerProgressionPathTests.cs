@@ -177,7 +177,8 @@ namespace CareerXP.Tests
 			ClassicCatalogProvider catalogProvider = new ClassicCatalogProvider(source);
 			ClassicGameSessionFactory sessionFactory = new ClassicGameSessionFactory(source, catalogProvider);
 			GameSessionSavePortAdapter savePort = new GameSessionSavePortAdapter(new InMemorySavePort());
-			GameSessionLifecycleService newGameLifecycle = new GameSessionLifecycleService(new GameSession(), sessionFactory, savePort);
+			AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
+			GameSessionLifecycleService newGameLifecycle = new GameSessionLifecycleService(new GameSession(), sessionFactory, savePort, autoSave);
 			GameSessionLifecycleService continueLifecycle = null;
 
 			try
@@ -212,7 +213,6 @@ namespace CareerXP.Tests
 					catalog.Rest,
 					catalog.Housing,
 					catalog.Transports);
-				AutoSaveCommandService autoSave = new AutoSaveCommandService(savePort);
 				ContentId courseId = ContentId.Create("classic.course.basics");
 
 				AutoSaveCommandResult work = await autoSave.HandleAsync(
@@ -262,7 +262,7 @@ namespace CareerXP.Tests
 				Assert.AreEqual(60, expected.Courses.StudyProgress[0].RemainingMinutes);
 
 				newGameLifecycle.Dispose();
-				continueLifecycle = new GameSessionLifecycleService(new GameSession(), sessionFactory, savePort);
+				continueLifecycle = new GameSessionLifecycleService(new GameSession(), sessionFactory, savePort, autoSave);
 				SessionTransitionResult continued = await continueLifecycle.ContinueAsync();
 
 				Assert.AreEqual(SessionTransitionStatus.Succeeded, continued.Status);

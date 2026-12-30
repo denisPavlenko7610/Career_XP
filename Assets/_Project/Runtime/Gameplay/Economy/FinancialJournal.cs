@@ -9,7 +9,8 @@ namespace CareerXP
 		Expense,
 		BankDeposit,
 		BankWithdrawal,
-		Interest
+		Interest,
+		UnpaidRent
 	}
 
 	public readonly struct FinancialTransactionSnapshot
@@ -43,16 +44,20 @@ namespace CareerXP
 				throw new ArgumentOutOfRangeException(nameof(minute), minute, "minute must not be negative");
 			}
 
-			if (amountCents <= 0 || walletDeltaCents == 0 && depositDeltaCents == 0
+			bool isUnpaidRent = type == FinancialTransactionType.UnpaidRent;
+
+			if (amountCents <= 0
+				|| !isUnpaidRent && walletDeltaCents == 0 && depositDeltaCents == 0
+				|| isUnpaidRent && (walletDeltaCents != 0 || depositDeltaCents != 0)
 				|| walletDeltaCents == long.MinValue || depositDeltaCents == long.MinValue)
 			{
-				throw new ArgumentOutOfRangeException(nameof(amountCents), amountCents, "A transaction must describe a non-zero balance change and positive amount");
+				throw new ArgumentOutOfRangeException(nameof(amountCents), amountCents, "A transaction must have a positive amount and valid balance changes");
 			}
 
 			long walletMagnitude = walletDeltaCents < 0 ? -walletDeltaCents : walletDeltaCents;
 			long depositMagnitude = depositDeltaCents < 0 ? -depositDeltaCents : depositDeltaCents;
 
-			if (amountCents != Math.Max(walletMagnitude, depositMagnitude))
+			if (!isUnpaidRent && amountCents != Math.Max(walletMagnitude, depositMagnitude))
 			{
 				throw new ArgumentException("Amount must match the largest account balance change", nameof(amountCents));
 			}

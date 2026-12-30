@@ -109,10 +109,12 @@ finance.journal.type.expense,Expense,Витрата,Расход
 finance.journal.type.bank_deposit,Deposit,Внесення,Вклад
 finance.journal.type.bank_withdrawal,Withdrawal,Зняття,Снятие
 finance.journal.type.interest,Interest,Відсотки,Проценты
+finance.journal.type.unpaid_rent,Unpaid rent,Несплачена оренда,Неоплаченная аренда
 finance.journal.source.bank_deposit,Bank deposit,Банківський депозит,Банковский вклад
 finance.journal.source.bank_withdrawal,Bank withdrawal,Зняття з банку,Снятие со счёта
 finance.journal.source.interest,Monthly interest,Місячні відсотки,Месячные проценты
 finance.journal.source.housing_rent,Housing rent,Оренда житла,Аренда жилья
+finance.journal.source.housing_rent_unpaid,Rent shortfall,Недоплата за оренду,Недоплата за аренду
 finance.journal.source.housing_purchase,Housing purchase,Купівля житла,Покупка жилья
 finance.journal.source.business_purchase,Business purchase,Купівля бізнесу,Покупка бизнеса
 finance.journal.source.business_upgrade,Business upgrade,Покращення бізнесу,Улучшение бизнеса
@@ -322,6 +324,7 @@ action.card.busy,Working...,Виконується...,Выполняется...
 action.result.success,Money: {0}; XP: {1},Гроші: {0}; досвід: {1},Деньги: {0}; опыт: {1}
 action.result.busy,An action is already in progress.,Зараз уже виконується дія.,Действие уже выполняется.
 action.result.failed,Action could not be completed.,Не вдалося виконати дію.,Не удалось выполнить действие.
+housing.rent.unpaid,Not enough money for rent ({0}). Moved to basic housing; short by {1}.,Не вистачило грошей на оренду ({0}). Вас переселено до базового житла; бракує {1}.,Не хватило денег на аренду ({0}). Вы переехали в базовое жильё; не хватает {1}.
 action.card.locked.energy,Unavailable: not enough energy.,Недоступно: недостатньо енергії.,Недоступно: недостаточно энергии.
 action.card.locked.satiety.minimum,Unavailable: satiety is too low.,Недоступно: ситість надто низька.,Недоступно: сытость слишком низкая.
 action.card.locked.satiety.maximum,Unavailable: satiety is too high.,Недоступно: ситість надто висока.,Недоступно: сытость слишком высокая.

@@ -250,6 +250,9 @@ namespace CareerXP.Infrastructure.Persistence
 				processedOperationIds = data.processedOperationIds == null
 					? null
 					: (string[])data.processedOperationIds.Clone(),
+				worldChoiceOperationIds = data.worldChoiceOperationIds == null
+					? null
+					: (string[])data.worldChoiceOperationIds.Clone(),
 				equipment = equipment,
 				housing = housing,
 				transport = transport,

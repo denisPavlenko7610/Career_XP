@@ -143,7 +143,8 @@ namespace CareerXP.Tests
 					typeof(TournamentProjection),
 					typeof(PropertyProjection),
 					typeof(BusinessProjection),
-					typeof(WorldProjection)
+					typeof(WorldProjection),
+					typeof(GoodsProjection)
 				},
 				null);
 			Assert.IsNotNull(constructor, "GameSessionProjection constructor was not found");
@@ -153,6 +154,7 @@ namespace CareerXP.Tests
 				snapshot,
 				actions,
 				bank,
+				null,
 				null,
 				null,
 				null,

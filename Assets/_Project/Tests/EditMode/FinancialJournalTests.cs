@@ -98,6 +98,33 @@ namespace CareerXP.Tests
 			Assert.AreEqual("amountCents", exception.ParamName);
 		}
 
+		[Test]
+		public void FinancialTransactionSnapshot_UnpaidRentAllowsZeroBalanceChanges()
+		{
+			FinancialTransactionSnapshot snapshot = CreateSnapshot(
+				type: FinancialTransactionType.UnpaidRent,
+				amountCents: 25,
+				walletDeltaCents: 0,
+				depositDeltaCents: 0);
+
+			Assert.AreEqual(FinancialTransactionType.UnpaidRent, snapshot.Type);
+			Assert.AreEqual(25, snapshot.AmountCents);
+			Assert.AreEqual(0, snapshot.WalletDeltaCents);
+			Assert.AreEqual(0, snapshot.DepositDeltaCents);
+		}
+
+		[Test]
+		public void FinancialTransactionSnapshot_UnpaidRentWithBalanceChange_ThrowsArgumentOutOfRangeException()
+		{
+			ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(
+				() => CreateSnapshot(
+					type: FinancialTransactionType.UnpaidRent,
+					walletDeltaCents: 1,
+					depositDeltaCents: 0));
+
+			Assert.AreEqual("amountCents", exception.ParamName);
+		}
+
 		[TestCase(long.MinValue, 0L)]
 		[TestCase(0L, long.MinValue)]
 		public void FinancialTransactionSnapshot_MinimumBalanceDelta_ThrowsArgumentOutOfRangeException(

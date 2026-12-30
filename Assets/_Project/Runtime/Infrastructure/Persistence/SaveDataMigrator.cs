@@ -105,6 +105,10 @@ namespace CareerXP.Infrastructure.Persistence
 				{
 					payload = MigrateTwentyToTwentyOne(payload);
 				}
+				else if (version == 21)
+				{
+					payload = MigrateTwentyOneToTwentyTwo(payload);
+				}
 				else
 				{
 					throw new InvalidSaveDataException("The save schema version has no migration path.");
@@ -1147,6 +1151,97 @@ namespace CareerXP.Infrastructure.Persistence
 						}
 
 						writer.WriteStartArray("ownedGoodsIds");
+						writer.WriteEndArray();
+						writer.WriteEndObject();
+						writer.Flush();
+					}
+
+					return Encoding.UTF8.GetString(stream.ToArray());
+				}
+			}
+			catch (JsonException exception)
+			{
+				throw new InvalidSaveDataException("Save JSON is malformed.", exception);
+			}
+		}
+
+		private static string MigrateTwentyOneToTwentyTwo(string payload)
+		{
+			try
+			{
+				using (JsonDocument document = JsonDocument.Parse(payload))
+				using (MemoryStream stream = new MemoryStream())
+				{
+					if (!document.RootElement.TryGetProperty("processedOperationIds", out JsonElement operationIds)
+						|| operationIds.ValueKind != JsonValueKind.Array)
+					{
+						throw new InvalidSaveDataException("Save JSON processed operation ids are missing or invalid.");
+					}
+
+					List<string> processedOperationIds = new List<string>();
+					List<string> worldChoiceOperationIds = new List<string>();
+					HashSet<Guid> uniqueOperationIds = new HashSet<Guid>();
+
+					foreach (JsonElement operationIdElement in operationIds.EnumerateArray())
+					{
+						if (operationIdElement.ValueKind != JsonValueKind.String
+							|| !Guid.TryParseExact(operationIdElement.GetString(), "N", out Guid operationId)
+							|| operationId == Guid.Empty
+							|| !uniqueOperationIds.Add(operationId))
+						{
+							throw new InvalidSaveDataException("Save JSON processed operation ids must be unique non-empty GUIDs in N format.");
+						}
+
+						if (WorldTimeline.IsChoiceOperationId(operationId))
+						{
+							worldChoiceOperationIds.Add(operationId.ToString("N"));
+						}
+						else
+						{
+							processedOperationIds.Add(operationId.ToString("N"));
+						}
+					}
+
+					int excessOperationCount = processedOperationIds.Count - GameState.MaximumProcessedOperationIds;
+
+					if (excessOperationCount > 0)
+					{
+						processedOperationIds.RemoveRange(0, excessOperationCount);
+					}
+
+					Utf8JsonWriter writer = new Utf8JsonWriter(stream);
+
+					using (writer)
+					{
+						writer.WriteStartObject();
+
+						foreach (JsonProperty property in document.RootElement.EnumerateObject())
+						{
+							if (property.Name == "schemaVersion")
+							{
+								writer.WriteNumber("schemaVersion", 22);
+							}
+							else if (property.Name != "processedOperationIds" && property.Name != "worldChoiceOperationIds")
+							{
+								property.WriteTo(writer);
+							}
+						}
+
+						writer.WriteStartArray("processedOperationIds");
+
+						for (int index = 0; index < processedOperationIds.Count; index++)
+						{
+							writer.WriteStringValue(processedOperationIds[index]);
+						}
+
+						writer.WriteEndArray();
+						writer.WriteStartArray("worldChoiceOperationIds");
+
+						for (int index = 0; index < worldChoiceOperationIds.Count; index++)
+						{
+							writer.WriteStringValue(worldChoiceOperationIds[index]);
+						}
+
 						writer.WriteEndArray();
 						writer.WriteEndObject();
 						writer.Flush();

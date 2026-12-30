@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 using CareerXP.Editor.Content;
 using NUnit.Framework;
 
@@ -9,6 +11,20 @@ namespace CareerXP.Tests
 {
 	public sealed class ContentValidatorTests
 	{
+		private sealed class PythonResult
+		{
+			public readonly int ExitCode;
+			public readonly string StandardOutput;
+			public readonly string StandardError;
+
+			public PythonResult(int exitCode, string standardOutput, string standardError)
+			{
+				ExitCode = exitCode;
+				StandardOutput = standardOutput;
+				StandardError = standardError;
+			}
+		}
+
 		private string _root;
 
 		private static string RealRoot
@@ -50,6 +66,41 @@ namespace CareerXP.Tests
 			File.WriteAllText(path, text.Replace(find, replace), new UTF8Encoding(false));
 		}
 
+		private PythonResult RunPythonValidator()
+		{
+			string scriptPath = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "_Project", "Content", "GameData", "validate_gamedata.py"));
+			ProcessStartInfo startInfo = new ProcessStartInfo("python", "-I \"" + scriptPath + "\" \"" + _root + "\"")
+			{
+				RedirectStandardOutput = true,
+				RedirectStandardError = true,
+				UseShellExecute = false,
+				CreateNoWindow = true
+			};
+
+			using (Process process = Process.Start(startInfo))
+			{
+				Task<string> standardOutput = process.StandardOutput.ReadToEndAsync();
+				Task<string> standardError = process.StandardError.ReadToEndAsync();
+
+				if (!process.WaitForExit(60000))
+				{
+					process.Kill();
+					Assert.Fail("GameData validation script timed out.");
+				}
+
+				return new PythonResult(process.ExitCode, standardOutput.Result, standardError.Result);
+			}
+		}
+
+		private void AssertPythonValidationFails(string expectedIssue)
+		{
+			PythonResult result = RunPythonValidator();
+			string output = result.StandardOutput + result.StandardError;
+
+			Assert.AreEqual(1, result.ExitCode, output);
+			StringAssert.Contains(expectedIssue, output);
+		}
+
 		private static string Join(IReadOnlyList<ContentIssue> issues)
 		{
 			List<string> lines = new List<string>();
@@ -68,6 +119,76 @@ namespace CareerXP.Tests
 			IReadOnlyList<ContentIssue> issues = ContentValidator.Validate(RealRoot);
 
 			Assert.IsEmpty(issues, Join(issues));
+		}
+
+		[Test]
+		public void PythonValidator_ValidGameData_Passes()
+		{
+			PythonResult result = RunPythonValidator();
+
+			Assert.AreEqual(0, result.ExitCode, result.StandardError);
+			StringAssert.StartsWith("OK:", result.StandardOutput);
+		}
+
+		[Test]
+		[TestCase("")]
+		[TestCase(" ")]
+		public void PythonValidator_BlankTranslation_ReportsKeyAndLanguage(string translation)
+		{
+			Replace(
+				"Localization/Strings.csv",
+				"classic.action.report_project_risk.name,Report project risk accurately,Точно повідомити про ризик проєкту,",
+				"classic.action.report_project_risk.name,Report project risk accurately," + translation + ",");
+
+			PythonResult result = RunPythonValidator();
+			string output = result.StandardOutput + result.StandardError;
+
+			Assert.AreEqual(1, result.ExitCode, output);
+			StringAssert.Contains("classic.action.report_project_risk.name", output);
+			StringAssert.Contains("'uk'", output);
+			StringAssert.Contains("empty", output);
+		}
+
+		[Test]
+		public void PythonValidator_PlaceholderMismatch_ReportsKeyAndLanguage()
+		{
+			Replace("Localization/Strings.csv", "ui.day,Day {day},День {day},", "ui.day,Day {day},День,");
+
+			AssertPythonValidationFails("('ui.day', 'uk', 'placeholder mismatch')");
+		}
+
+		[Test]
+		public void PythonValidator_LanguageCatalogMismatch_IsRejected()
+		{
+			Replace("Localization/Languages.csv", "en,English,,starter_full", "xx,English,,starter_full");
+
+			PythonResult result = RunPythonValidator();
+
+			Assert.AreEqual(1, result.ExitCode, result.StandardOutput + result.StandardError);
+		}
+
+		[Test]
+		public void PythonValidator_DuplicateIdentifier_IsReported()
+		{
+			Replace("Catalogs/Classic/Food.csv", "classic.food.2,classic.food.2.name", "classic.food.1,classic.food.2.name");
+
+			AssertPythonValidationFails("('Catalogs/Classic/Food.csv', 'classic.food.1', 'duplicate id')");
+		}
+
+		[Test]
+		public void PythonValidator_UnknownLocalizationKey_IsReported()
+		{
+			Replace("Catalogs/Classic/Food.csv", "classic.food.1,classic.food.1.name", "classic.food.1,classic.food.unknown.name");
+
+			AssertPythonValidationFails("('Catalogs/Classic/Food.csv', 'nameKey', 'classic.food.unknown.name', 'missing localization')");
+		}
+
+		[Test]
+		public void PythonValidator_UnknownForeignKey_IsReported()
+		{
+			Replace("Catalogs/Classic/Gigs.csv", "classic.rank.01,10,,false", "classic.rank.99,10,,false");
+
+			AssertPythonValidationFails("('Catalogs/Classic/Gigs.csv', 'requiredRankId', 'classic.rank.99', 'missing reference')");
 		}
 
 		[Test]
@@ -97,14 +218,14 @@ namespace CareerXP.Tests
 		[Test]
 		public void Validate_RowCountMismatch_ReportsManifestLine()
 		{
-			Replace("CatalogManifest.csv", "Catalogs/Classic/Food.csv,8,", "Catalogs/Classic/Food.csv,9,");
+			Replace("CatalogManifest.csv", "Catalogs/Classic/Food.csv,14,", "Catalogs/Classic/Food.csv,15,");
 
 			IReadOnlyList<ContentIssue> issues = ContentValidator.Validate(_root);
 
 			Assert.AreEqual(1, issues.Count, Join(issues));
 			Assert.AreEqual("CatalogManifest.csv", issues[0].Path);
 			Assert.Greater(issues[0].Line, 1);
-			StringAssert.Contains("declares 9 rows, found 8", issues[0].Message);
+			StringAssert.Contains("declares 15 rows, found 14", issues[0].Message);
 		}
 
 		[Test]

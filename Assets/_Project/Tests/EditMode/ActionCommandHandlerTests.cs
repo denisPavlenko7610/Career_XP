@@ -927,6 +927,44 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Action_WhenRentIsUnpaid_RecordsShortfallInFinancialJournal()
+		{
+			GameState state = NewGame();
+			ActionDefinition action = Catalog.Actions.Get(ContentId.Create("classic.action.simple_order"));
+			long rentMinor = state.Character.MoneyMinor - action.CostMinor + 1;
+			long rentDueMinute = state.Clock.TotalMinutes + action.DurationMinutes;
+			state.Housing.SetAddress(ContentId.Create("classic.housing.02"), rentMinor, rentDueMinute);
+			ActionCommandHandler handler = new ActionCommandHandler(state, Catalog.Actions);
+			PerformActionCommand command = new PerformActionCommand(action.Id, action.DurationMinutes, Guid.NewGuid());
+
+			CommandResult result = handler.Handle(command);
+			CommandResult replay = handler.Handle(command);
+			int unpaidRentEntryCount = 0;
+			FinancialTransactionSnapshot unpaidRentEntry = default;
+
+			foreach (FinancialTransactionSnapshot entry in state.FinancialJournal.Capture().Entries)
+			{
+				if (entry.SourceKey == "finance.journal.source.housing_rent_unpaid")
+				{
+					unpaidRentEntryCount++;
+					unpaidRentEntry = entry;
+				}
+			}
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.IsTrue(replay.IsReplay);
+			Assert.IsTrue(result.UnpaidRent.HasValue);
+			Assert.IsTrue(replay.UnpaidRent.HasValue);
+			Assert.AreEqual(1, result.UnpaidRent.Value.ShortfallMinor);
+			Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, state.Housing.ActiveHousingId.Value);
+			Assert.AreEqual(1, unpaidRentEntryCount);
+			Assert.AreEqual(FinancialTransactionType.UnpaidRent, unpaidRentEntry.Type);
+			Assert.AreEqual(1, unpaidRentEntry.AmountCents);
+			Assert.AreEqual(0, unpaidRentEntry.WalletDeltaCents);
+			Assert.AreEqual(0, unpaidRentEntry.DepositDeltaCents);
+		}
+
+		[Test]
 		public void WorkBlock_ReplayedCommand_PaysAndAwardsXpOnlyOnce()
 		{
 			GameState state = NewGame();

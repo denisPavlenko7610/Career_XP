@@ -7,6 +7,7 @@ namespace CareerXP
 	public readonly struct GameStateSnapshot
 	{
 		private readonly ReadOnlyCollection<Guid> _processedOperationIds;
+		private readonly ReadOnlyCollection<Guid> _worldChoiceOperationIds;
 
 		public GameStateSnapshot(
 			CharacterSnapshot character,
@@ -23,7 +24,8 @@ namespace CareerXP
 			TransportSnapshot transport = null,
 			BusinessSnapshot businesses = null,
 			CorporationSnapshot corporation = null,
-			IReadOnlyCollection<Guid> processedOperationIds = null
+			IReadOnlyCollection<Guid> processedOperationIds = null,
+			IReadOnlyCollection<Guid> worldChoiceOperationIds = null
 		)
 		{
 			if (pcRating < 0 || pcRating > StartingConfig.MaximumPcRating)
@@ -64,6 +66,24 @@ namespace CareerXP
 			}
 
 			_processedOperationIds = Array.AsReadOnly(operationIds);
+			Guid[] worldChoiceIds = new Guid[worldChoiceOperationIds != null ? worldChoiceOperationIds.Count : 0];
+			int worldChoiceIndex = 0;
+
+			if (worldChoiceOperationIds != null)
+			{
+				foreach (Guid operationId in worldChoiceOperationIds)
+				{
+					if (operationId == Guid.Empty || !uniqueOperationIds.Add(operationId))
+					{
+						throw new ArgumentException("World choice operation ids must be unique and non-empty", nameof(worldChoiceOperationIds));
+					}
+
+					worldChoiceIds[worldChoiceIndex] = operationId;
+					worldChoiceIndex++;
+				}
+			}
+
+			_worldChoiceOperationIds = Array.AsReadOnly(worldChoiceIds);
 		}
 
 		public CharacterSnapshot Character { get; }
@@ -97,6 +117,11 @@ namespace CareerXP
 		public IReadOnlyList<Guid> ProcessedOperationIds
 		{
 			get { return _processedOperationIds ?? Array.AsReadOnly(new Guid[0]); }
+		}
+
+		public IReadOnlyList<Guid> WorldChoiceOperationIds
+		{
+			get { return _worldChoiceOperationIds ?? Array.AsReadOnly(new Guid[0]); }
 		}
 	}
 }

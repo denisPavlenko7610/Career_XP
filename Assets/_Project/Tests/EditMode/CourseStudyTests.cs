@@ -199,6 +199,28 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Handle_StudyBlockWithUnpaidRent_ReportsShortfallOnce()
+		{
+			ClassicCatalog catalog = LoadCatalog();
+			CourseDefinition course = catalog.Courses.Get(ContentId.Create("classic.course.csharp"));
+			GameState state = CreateState(catalog, course.CostMinor);
+			PurchaseCourse(state, course);
+			long rentDueMinute = state.Clock.TotalMinutes + course.BlockMinutes;
+			state.Housing.SetAddress(ContentId.Create("classic.housing.02"), 1, rentDueMinute);
+			CourseStudyCommandHandler handler = new CourseStudyCommandHandler(state, catalog.Courses);
+			CourseStudyCommand command = new CourseStudyCommand(course.Id, Guid.NewGuid());
+
+			CommandResult result = handler.Handle(command);
+			CommandResult replay = handler.Handle(command);
+
+			Assert.IsTrue(result.Succeeded, result.ToString());
+			Assert.IsTrue(result.UnpaidRent.HasValue);
+			Assert.AreEqual(1, result.UnpaidRent.Value.ShortfallMinor);
+			Assert.IsTrue(replay.IsReplay);
+			Assert.AreEqual(HousingSnapshot.BasicHousingIdValue, state.Housing.ActiveHousingId.Value);
+		}
+
+		[Test]
 		public void Handle_UnownedCourseRefusesWithoutChangingState()
 		{
 			ClassicCatalog catalog = LoadCatalog();

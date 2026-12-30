@@ -9,14 +9,20 @@ namespace CareerXP
 		private readonly GameSession _session;
 		private readonly IGameSessionFactory _factory;
 		private readonly IGameSessionSavePort _savePort;
+		private readonly AutoSaveCommandService _autoSaveCommands;
 		private bool _busy;
 		private bool _disposed;
 
-		public GameSessionLifecycleService(GameSession session, IGameSessionFactory factory, IGameSessionSavePort savePort)
+		public GameSessionLifecycleService(
+			GameSession session,
+			IGameSessionFactory factory,
+			IGameSessionSavePort savePort,
+			AutoSaveCommandService autoSaveCommands)
 		{
 			_session = session ?? throw new ArgumentNullException(nameof(session));
 			_factory = factory ?? throw new ArgumentNullException(nameof(factory));
 			_savePort = savePort ?? throw new ArgumentNullException(nameof(savePort));
+			_autoSaveCommands = autoSaveCommands ?? throw new ArgumentNullException(nameof(autoSaveCommands));
 		}
 
 		public GameSession CurrentSession { get; private set; }
@@ -34,6 +40,7 @@ namespace CareerXP
 
 			try
 			{
+				await _autoSaveCommands.WaitForPendingSavesAsync(cancellationToken);
 				GameSessionState next = await _factory.CreateNewAsync(seed, cancellationToken);
 
 				if (next.State == null)
@@ -176,6 +183,7 @@ namespace CareerXP
 
 			try
 			{
+				await _autoSaveCommands.WaitForPendingSavesAsync(cancellationToken);
 				SaveResult<GameSessionSaveData> deleted = await _savePort.DeleteAsync(cancellationToken);
 
 				if (!deleted.Succeeded)

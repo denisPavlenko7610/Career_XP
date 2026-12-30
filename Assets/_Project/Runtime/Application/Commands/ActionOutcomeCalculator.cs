@@ -38,6 +38,31 @@ namespace CareerXP
 			ContentCatalog<HousingDefinition> housingCatalog = null,
 			ContentCatalog<TransportDefinition> transportCatalog = null)
 		{
+			return Calculate(
+				before,
+				action,
+				needs,
+				calendar,
+				out scheduledWalletDeltaMinor,
+				out _,
+				equipment,
+				additionalRefundMinor,
+				housingCatalog,
+				transportCatalog);
+		}
+
+		public static GameStateSnapshot Calculate(
+			GameStateSnapshot before,
+			ActionDefinition action,
+			NeedsConfig needs,
+			GameCalendar calendar,
+			out long scheduledWalletDeltaMinor,
+			out UnpaidRentEvent? rentPaymentFailure,
+			PcEquipmentSnapshot equipment = null,
+			long additionalRefundMinor = 0,
+			ContentCatalog<HousingDefinition> housingCatalog = null,
+			ContentCatalog<TransportDefinition> transportCatalog = null)
+		{
 			CharacterSnapshot initial = before.Character;
 			CharacterState character = CharacterState.StartNew(new StartingConfig(
 				initial.Money.Cents,
@@ -60,6 +85,7 @@ namespace CareerXP
 
 			long minuteAfter = before.Minute + action.DurationMinutes;
 			FinancialJournal financialJournal = new FinancialJournal(before.FinancialJournal);
+			UnpaidRentEvent? processedRentPaymentFailure = null;
 			Money walletBeforeScheduledPayments = character.Wallet.Balance;
 			BankAccountSnapshot bank = PeriodScheduler.Process(
 				calendar,
@@ -87,6 +113,18 @@ namespace CareerXP
 					rent.Cents,
 					-rent.Cents,
 					0)),
+				unpaidRent =>
+				{
+					processedRentPaymentFailure = unpaidRent;
+					financialJournal.Record(new FinancialTransactionSnapshot(
+						"housing.rent.unpaid." + unpaidRent.Minute.ToString(CultureInfo.InvariantCulture),
+						FinancialTransactionType.UnpaidRent,
+						"finance.journal.source.housing_rent_unpaid",
+						unpaidRent.Minute,
+						unpaidRent.ShortfallMinor,
+						0,
+						0));
+				},
 				(closedMonth, housingId, maintenance) => financialJournal.Record(new FinancialTransactionSnapshot(
 					"housing.maintenance." + housingId.Value + "." + closedMonth.ToString(CultureInfo.InvariantCulture),
 					FinancialTransactionType.Expense,
@@ -105,6 +143,7 @@ namespace CareerXP
 					0)),
 				out HousingSnapshot housingAfter,
 				out Money walletAfter);
+			rentPaymentFailure = processedRentPaymentFailure;
 			scheduledWalletDeltaMinor = walletAfter.Cents - walletBeforeScheduledPayments.Cents;
 			character.Wallet.Restore(walletAfter);
 			character.DecaySatiety(action.DurationMinutes, needs.SatietyLossPerHour);
@@ -149,7 +188,8 @@ namespace CareerXP
 				before.Transport,
 				before.Businesses,
 				before.Corporation,
-				before.ProcessedOperationIds);
+				before.ProcessedOperationIds,
+				before.WorldChoiceOperationIds);
 		}
 	}
 }

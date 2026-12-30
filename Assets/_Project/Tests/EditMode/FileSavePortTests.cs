@@ -334,6 +334,37 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public async Task LoadAsync_SchemaTwentyOneBoundsOperationsAndPreservesWorldChoices()
+		{
+			SaveData legacyData = CreateSaveData(1234);
+			string[] operationIds = new string[GameState.MaximumProcessedOperationIds + 2];
+
+			for (int index = 0; index < GameState.MaximumProcessedOperationIds + 1; index++)
+			{
+				operationIds[index] = new Guid(index + 1, 0x1234, 0x5678, 0xC4, 0x01, 0, 0, 0, 0, 0, 1).ToString("N");
+			}
+
+			Guid worldChoiceOperationId = new Guid(1, 0x4358, 0x4C57, 0xC4, 0x01, 0, 0, 0, 0, 0, 1);
+			operationIds[operationIds.Length - 1] = worldChoiceOperationId.ToString("N");
+			legacyData.processedOperationIds = operationIds;
+			string payload = new UnityJsonSaveSerializer().Serialize(legacyData)
+				.Replace(",\"worldChoiceOperationIds\":[]", string.Empty)
+				.Replace("\"schemaVersion\":" + SaveData.CurrentSchemaVersion, "\"schemaVersion\":21");
+			StringAssert.DoesNotContain("worldChoiceOperationIds", payload);
+			Directory.CreateDirectory(_saveDirectory);
+			File.WriteAllText(Path.Combine(_saveDirectory, "profile.json"), payload);
+
+			SaveResult<SaveData> loaded = await _port.LoadAsync();
+			string[] expectedOperationIds = new string[GameState.MaximumProcessedOperationIds];
+			Array.Copy(operationIds, 1, expectedOperationIds, 0, expectedOperationIds.Length);
+
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual(SaveData.CurrentSchemaVersion, loaded.Data.schemaVersion);
+			CollectionAssert.AreEqual(expectedOperationIds, loaded.Data.processedOperationIds);
+			CollectionAssert.AreEqual(new[] { worldChoiceOperationId.ToString("N") }, loaded.Data.worldChoiceOperationIds);
+		}
+
+		[Test]
 		public async Task SaveAsync_Goods_RoundTripsAndRefusesDuplicates()
 		{
 			SaveData data = CreateSaveData(1234);
@@ -349,6 +380,33 @@ namespace CareerXP.Tests
 			SaveResult<SaveData> refused = await _port.SaveAsync(data);
 
 			Assert.AreEqual(SaveStatus.InvalidData, refused.Status);
+		}
+
+		[Test]
+		public async Task SaveAsync_ProcessedOperationIdsAboveLimit_IsRefused()
+		{
+			SaveData data = CreateSaveData(1234);
+			data.processedOperationIds = new string[GameState.MaximumProcessedOperationIds + 1];
+
+			for (int index = 0; index < data.processedOperationIds.Length; index++)
+			{
+				data.processedOperationIds[index] = new Guid(index + 1, 0x1234, 0x5678, 0xC4, 0x01, 0, 0, 0, 0, 0, 1).ToString("N");
+			}
+
+			SaveResult<SaveData> saved = await _port.SaveAsync(data);
+
+			Assert.AreEqual(SaveStatus.InvalidData, saved.Status);
+		}
+
+		[Test]
+		public async Task SaveAsync_InvalidWorldChoiceOperationId_IsRefused()
+		{
+			SaveData data = CreateSaveData(1234);
+			data.worldChoiceOperationIds = new[] { Guid.NewGuid().ToString("N") };
+
+			SaveResult<SaveData> saved = await _port.SaveAsync(data);
+
+			Assert.AreEqual(SaveStatus.InvalidData, saved.Status);
 		}
 
 		[Test]
@@ -713,6 +771,121 @@ namespace CareerXP.Tests
 			Assert.AreEqual(SaveStatus.Succeeded, backup.Status);
 			Assert.AreEqual(1000, backup.Data.wallet.balanceCents);
 			Assert.AreEqual(corruptPayload, File.ReadAllText(primaryPath));
+		}
+
+		[Test]
+		public async Task SaveAsync_WhenPrimaryIsCorrupt_PreservesCorruptFileAndGoodBackup()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+			await _port.SaveAsync(CreateSaveData(2000));
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			string backupPath = primaryPath + ".bak";
+			string corruptPayload = "{";
+			File.WriteAllText(primaryPath, corruptPayload);
+
+			SaveResult<SaveData> primaryBeforeRecovery = await _port.LoadAsync();
+			SaveResult<SaveData> backupBeforeRecovery = await _port.LoadBackupAsync();
+			SaveResult<SaveData> restored = await _port.SaveAsync(backupBeforeRecovery.Data);
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+			string[] files = Directory.GetFiles(_saveDirectory);
+			string corruptFilePath = null;
+
+			foreach (string filePath in files)
+			{
+				if (filePath != primaryPath && filePath != backupPath)
+				{
+					corruptFilePath = filePath;
+				}
+			}
+
+			Assert.AreEqual(SaveStatus.InvalidData, primaryBeforeRecovery.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, backupBeforeRecovery.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, restored.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, primary.Status);
+			Assert.AreEqual(1000, primary.Data.wallet.balanceCents);
+			Assert.AreEqual(SaveStatus.Succeeded, backup.Status);
+			Assert.AreEqual(1000, backup.Data.wallet.balanceCents);
+			Assert.AreEqual(3, files.Length);
+			Assert.IsNotNull(corruptFilePath);
+			Assert.AreEqual(corruptPayload, File.ReadAllText(corruptFilePath));
+		}
+
+		[Test]
+		public async Task SaveAsync_WhenCorruptPrimaryReplacementIsInvalid_KeepsOriginalFiles()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+			await _port.SaveAsync(CreateSaveData(2000));
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			string corruptPayload = "{";
+			File.WriteAllText(primaryPath, corruptPayload);
+			await _port.LoadAsync();
+			SaveData invalidData = CreateSaveData(3000);
+			invalidData.character.energy = -1;
+
+			SaveResult<SaveData> failed = await _port.SaveAsync(invalidData);
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+			string[] files = Directory.GetFiles(_saveDirectory);
+
+			Assert.AreEqual(SaveStatus.InvalidData, failed.Status);
+			Assert.AreEqual(corruptPayload, File.ReadAllText(primaryPath));
+			Assert.AreEqual(SaveStatus.Succeeded, backup.Status);
+			Assert.AreEqual(1000, backup.Data.wallet.balanceCents);
+			Assert.AreEqual(2, files.Length);
+		}
+
+		[Test]
+		public async Task SaveAsync_WhenWriteFailsAfterDetectingCorruptPrimary_RestoresOriginalFiles()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+			await _port.SaveAsync(CreateSaveData(2000));
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			string corruptPayload = "{";
+			File.WriteAllText(primaryPath, corruptPayload);
+			SaveResult<SaveData> primaryBeforeRecovery = await _port.LoadAsync();
+			SaveResult<SaveData> backupBeforeRecovery = await _port.LoadBackupAsync();
+			SetAfterTempWritten(_port, _ => throw new IOException("Injected interruption."));
+
+			SaveResult<SaveData> failed = await _port.SaveAsync(backupBeforeRecovery.Data);
+
+			SetAfterTempWritten(_port, null);
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+			string[] files = Directory.GetFiles(_saveDirectory);
+
+			Assert.AreEqual(SaveStatus.InvalidData, primaryBeforeRecovery.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, backupBeforeRecovery.Status);
+			Assert.AreEqual(SaveStatus.Failed, failed.Status);
+			Assert.AreEqual(SaveStatus.InvalidData, primary.Status);
+			Assert.AreEqual(corruptPayload, File.ReadAllText(primaryPath));
+			Assert.AreEqual(SaveStatus.Succeeded, backup.Status);
+			Assert.AreEqual(1000, backup.Data.wallet.balanceCents);
+			Assert.AreEqual(2, files.Length);
+		}
+
+		[Test]
+		public async Task SaveAsync_WhenPrimaryIsMissing_DoesNotCreateCorruptArchive()
+		{
+			await _port.SaveAsync(CreateSaveData(1000));
+			await _port.SaveAsync(CreateSaveData(2000));
+			string primaryPath = Path.Combine(_saveDirectory, "profile.json");
+			File.Delete(primaryPath);
+
+			SaveResult<SaveData> missingPrimary = await _port.LoadAsync();
+			SaveResult<SaveData> backupBeforeSave = await _port.LoadBackupAsync();
+			SaveResult<SaveData> saved = await _port.SaveAsync(backupBeforeSave.Data);
+			SaveResult<SaveData> primary = await _port.LoadAsync();
+			SaveResult<SaveData> backup = await _port.LoadBackupAsync();
+			string[] files = Directory.GetFiles(_saveDirectory);
+
+			Assert.AreEqual(SaveStatus.NotFound, missingPrimary.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, backupBeforeSave.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, saved.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, primary.Status);
+			Assert.AreEqual(1000, primary.Data.wallet.balanceCents);
+			Assert.AreEqual(SaveStatus.Succeeded, backup.Status);
+			Assert.AreEqual(1000, backup.Data.wallet.balanceCents);
+			Assert.AreEqual(2, files.Length);
 		}
 
 		[Test]

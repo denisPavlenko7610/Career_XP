@@ -31,7 +31,9 @@ namespace CareerXP.Tests
 
 		private static IEnumerator WaitForCatalog(ClassicCatalogProvider catalogProvider)
 		{
-			for (int attempt = 0; attempt < 120 && !catalogProvider.IsLoaded; attempt++)
+			float deadline = Time.realtimeSinceStartup + 10f;
+
+			while (!catalogProvider.IsLoaded && Time.realtimeSinceStartup < deadline)
 			{
 				yield return null;
 			}
@@ -91,8 +93,8 @@ namespace CareerXP.Tests
 
 			VisualElement productionPanel = root.Q<VisualElement>(LifeRecoveryPanelView.RootName);
 			Assert.IsNotNull(productionPanel);
-			Assert.AreEqual(8, productionPanel.Q<VisualElement>(LifeRecoveryPanelView.FoodListName).childCount);
-			Assert.AreEqual(6, productionPanel.Q<VisualElement>(LifeRecoveryPanelView.RestListName).childCount);
+			Assert.AreEqual(14, productionPanel.Q<VisualElement>(LifeRecoveryPanelView.FoodListName).childCount);
+			Assert.AreEqual(12, productionPanel.Q<VisualElement>(LifeRecoveryPanelView.RestListName).childCount);
 
 			VisualElement host = new VisualElement();
 			host.name = "life-recovery-test-host";

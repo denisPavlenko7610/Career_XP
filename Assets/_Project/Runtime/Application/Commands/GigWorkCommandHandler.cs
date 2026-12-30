@@ -119,6 +119,7 @@ namespace CareerXP
 
 			GameStateSnapshot before = _state.Capture();
 			long scheduledWalletDeltaMinor;
+			UnpaidRentEvent? unpaidRent = null;
 
 			try
 			{
@@ -128,6 +129,7 @@ namespace CareerXP
 					_state.Needs,
 					_state.Clock.Calendar,
 					out scheduledWalletDeltaMinor,
+					out unpaidRent,
 					housingCatalog: _housing,
 					transportCatalog: _transports);
 				_state.Restore(outcome);
@@ -159,7 +161,7 @@ namespace CareerXP
 
 			long xpDelta = _state.Character.Xp - before.Character.Xp;
 
-			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, xpDelta);
+			return CommandResult.Success(_state.Clock.TotalMinutes, moneyDeltaMinor, xpDelta, unpaidRent);
 		}
 
 		private bool TryGetGig(ContentId gigId, out GigDefinition gig)

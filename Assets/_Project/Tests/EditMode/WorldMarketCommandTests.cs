@@ -171,6 +171,56 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public void Choice_ReplayAfterTwentyThousandOtherCommands_DoesNotGrantRewardAgain()
+		{
+			WorldChoiceDefinition choice = FindChoice(item => item.MoneyHours > 0 && item.Energy >= 0, out int day, out int option);
+			GameState state = CreateState(day);
+			Assert.IsTrue(_market.Timeline.TryGetChoice(state.Clock.TotalMinutes, out _, out Guid choiceOperationId));
+			WorldChoiceCommandHandler handler = CreateChoiceHandler(state);
+			WorldChoiceCommand command = new WorldChoiceCommand(choice.Id, option);
+			CommandResult first = handler.Handle(command);
+			long moneyAfterFirst = state.Character.MoneyMinor;
+			long xpAfterFirst = state.Character.Xp;
+			int karmaAfterFirst = state.Character.Karma;
+
+			for (int index = 0; index < 20000; index++)
+			{
+				state.RecordProcessedOperation(Guid.NewGuid());
+			}
+
+			state.Restore(state.Capture());
+			CommandResult replay = handler.Handle(new WorldChoiceCommand(choice.Id, 1 - option));
+			GameStateSnapshot snapshot = state.Capture();
+
+			Assert.IsTrue(first.Succeeded);
+			Assert.IsTrue(replay.IsReplay);
+			Assert.AreEqual(moneyAfterFirst, state.Character.MoneyMinor);
+			Assert.AreEqual(xpAfterFirst, state.Character.Xp);
+			Assert.AreEqual(karmaAfterFirst, state.Character.Karma);
+			Assert.AreEqual(1024, snapshot.ProcessedOperationIds.Count);
+			CollectionAssert.Contains(snapshot.WorldChoiceOperationIds, choiceOperationId);
+		}
+
+		[Test]
+		public void Choice_AfterWorkInTheSameWindow_DoesNotGrantRewardAgain()
+		{
+			WorldChoiceDefinition choice = FindChoice(item => item.MoneyHours > 0 && item.Energy >= 0, out int day, out int option);
+			GameState state = CreateState(day);
+			CommandResult first = CreateChoiceHandler(state).Handle(new WorldChoiceCommand(choice.Id, option));
+			CommandResult work = CreateGigHandler(state).Handle(
+				new PerformGigCommand(ContentId.Create("classic.gig.01"), Guid.NewGuid()));
+			Assert.IsTrue(_market.Timeline.TryGetChoice(state.Clock.TotalMinutes, out WorldChoiceDefinition current, out _));
+			Assert.AreEqual(choice.Id, current.Id);
+			long moneyAfterWork = state.Character.MoneyMinor;
+			CommandResult replay = CreateChoiceHandler(state).Handle(new WorldChoiceCommand(choice.Id, option));
+
+			Assert.IsTrue(first.Succeeded);
+			Assert.IsTrue(work.Succeeded, work.ToString());
+			Assert.IsTrue(replay.IsReplay);
+			Assert.AreEqual(moneyAfterWork, state.Character.MoneyMinor);
+		}
+
+		[Test]
 		public void Choice_WithoutMoneyOrEnergy_IsRefusedWithoutChanges()
 		{
 			WorldChoiceDefinition paid = FindChoice(item => item.MoneyHours < 0, out int paidDay, out int paidOption);

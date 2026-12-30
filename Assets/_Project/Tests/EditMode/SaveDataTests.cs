@@ -290,6 +290,43 @@ namespace CareerXP.Tests
 		}
 
 		[Test]
+		public async Task SaveData_UnpaidRentTransactionWithZeroBalanceChanges_IsAccepted()
+		{
+			SaveData saveData = CreateSaveData();
+			SaveFinancialTransactionData unpaidRent = saveData.financialTransactions[0];
+			unpaidRent.type = (int)FinancialTransactionType.UnpaidRent;
+			unpaidRent.sourceKey = "finance.journal.source.housing_rent_unpaid";
+			unpaidRent.amountCents = 25;
+			unpaidRent.walletDeltaCents = 0;
+			unpaidRent.depositDeltaCents = 0;
+			InMemorySavePort savePort = new InMemorySavePort();
+
+			SaveResult<SaveData> saved = await savePort.SaveAsync(saveData);
+			SaveResult<SaveData> loaded = await savePort.LoadAsync();
+
+			Assert.AreEqual(SaveStatus.Succeeded, saved.Status);
+			Assert.AreEqual(SaveStatus.Succeeded, loaded.Status);
+			Assert.AreEqual((int)FinancialTransactionType.UnpaidRent, loaded.Data.financialTransactions[0].type);
+			Assert.AreEqual(25, loaded.Data.financialTransactions[0].amountCents);
+			Assert.AreEqual(0, loaded.Data.financialTransactions[0].walletDeltaCents);
+			Assert.AreEqual(0, loaded.Data.financialTransactions[0].depositDeltaCents);
+		}
+
+		[Test]
+		public async Task SaveData_UnpaidRentTransactionWithBalanceChange_IsRejected()
+		{
+			SaveData saveData = CreateSaveData();
+			saveData.financialTransactions[0].type = (int)FinancialTransactionType.UnpaidRent;
+			saveData.financialTransactions[0].amountCents = 100;
+			saveData.financialTransactions[0].walletDeltaCents = -100;
+			InMemorySavePort savePort = new InMemorySavePort();
+
+			SaveResult<SaveData> result = await savePort.SaveAsync(saveData);
+
+			Assert.AreEqual(SaveStatus.InvalidData, result.Status);
+		}
+
+		[Test]
 		public async Task SaveData_InvalidActiveTransportId_IsRejected()
 		{
 			InMemorySavePort savePort = new InMemorySavePort();

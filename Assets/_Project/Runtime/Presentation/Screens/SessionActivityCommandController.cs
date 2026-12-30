@@ -229,6 +229,12 @@ namespace CareerXP.Presentation
 				{
 					AutoSaveCommandResult result = await command();
 					_runner.ShowRoomResult(_view, result);
+
+					if (!_view.IsRoomVisible)
+					{
+						_feedback.ShowUnpaidRentWarning(result.CommandResult);
+					}
+
 					_view.Commands.ShowLearningCommandResult(courseId, result.CommandResult);
 				},
 				() => _view.Commands.ShowLearningCommandError(courseId),

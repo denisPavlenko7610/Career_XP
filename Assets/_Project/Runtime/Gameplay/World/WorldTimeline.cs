@@ -137,6 +137,13 @@ namespace CareerXP
 			return choice != null;
 		}
 
+		public static bool IsChoiceOperationId(Guid operationId)
+		{
+			int slot = BitConverter.ToInt32(operationId.ToByteArray(), 0);
+
+			return slot > 0 && GetChoiceOperationId(slot) == operationId;
+		}
+
 		private static Guid GetChoiceOperationId(int slot)
 		{
 			return new Guid(slot, 0x4358, 0x4C57, 0xC4, 0x01, 0, 0, 0, 0, 0, 1);
