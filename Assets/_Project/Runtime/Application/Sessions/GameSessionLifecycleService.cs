@@ -48,6 +48,14 @@ namespace CareerXP
 					return SessionTransitionResult.Failure(SessionTransitionStatus.Failed);
 				}
 
+				ThrowIfDisposed();
+
+				SaveResult<GameSessionSaveData> saved = await _savePort.SaveAsync(GameSession.CaptureSaveData(next), cancellationToken);
+				if (!saved.Succeeded)
+				{
+					return SessionTransitionResult.Failure(MapStatus(saved.Status));
+				}
+
 				ReplaceSession(next);
 
 				return SessionTransitionResult.Success(_session);

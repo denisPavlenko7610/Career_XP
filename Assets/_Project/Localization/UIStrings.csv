@@ -342,6 +342,7 @@ menu.open,Menu,Меню,Меню
 menu.title,Career XP,Career XP,Career XP
 menu.continue,Continue,Продовжити,Продолжить
 menu.new-game,New Game,Нова гра,Новая игра
+menu.new-game.confirmation,Starting a new game replaces your current save.,Початок нової гри замінить поточне збереження.,Начало новой игры заменит текущее сохранение.
 menu.settings,Settings,Налаштування,Настройки
 menu.exit,Exit,Вийти,Выйти
 settings.title,Settings,Налаштування,Настройки

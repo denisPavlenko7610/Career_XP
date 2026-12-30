@@ -53,6 +53,7 @@ namespace CareerXP.Presentation
 		private readonly Button _backButton;
 		private readonly Button _resetButton;
 		private readonly Button _privacyButton;
+		private readonly ConfirmationDialogView _newGameDialog;
 		private readonly ConfirmationDialogView _resetDialog;
 		private readonly ConfirmationDialogView _backupRecoveryDialog;
 		private readonly Button _recoveryRetryButton;
@@ -233,6 +234,17 @@ namespace CareerXP.Presentation
 			Root.Add(_careerPath);
 			Root.Add(_settingsPanel);
 			Root.Add(_recoveryPanel);
+			_newGameDialog = new ConfirmationDialogView(
+				Root,
+				_localization,
+				"session-menu-new-game-panel",
+				"session-menu-new-game-title",
+				"session-menu-new-game-message",
+				"session-menu-new-game-confirm",
+				"session-menu-new-game-cancel",
+				true,
+				"menu.new-game",
+				"settings.reset.cancel");
 			_resetDialog = new ConfirmationDialogView(
 				Root,
 				_localization,
@@ -407,6 +419,7 @@ namespace CareerXP.Presentation
 			_isSettingsVisible = false;
 			_isRecoveryVisible = false;
 			_isResetConfirmationVisible = false;
+			_newGameDialog.Dismiss();
 			_resetDialog.Dismiss();
 			_backupRecoveryDialog.Dismiss();
 			Root.style.display = DisplayStyle.Flex;
@@ -427,6 +440,7 @@ namespace CareerXP.Presentation
 			_isSettingsVisible = true;
 			_isRecoveryVisible = false;
 			_isResetConfirmationVisible = false;
+			_newGameDialog.Dismiss();
 			_resetDialog.Dismiss();
 			_backupRecoveryDialog.Dismiss();
 			Root.style.display = DisplayStyle.Flex;
@@ -447,6 +461,7 @@ namespace CareerXP.Presentation
 			_isSettingsVisible = false;
 			_isRecoveryVisible = true;
 			_isResetConfirmationVisible = false;
+			_newGameDialog.Dismiss();
 			_resetDialog.Dismiss();
 			_backupRecoveryDialog.Dismiss();
 			Root.style.display = DisplayStyle.Flex;
@@ -499,6 +514,7 @@ namespace CareerXP.Presentation
 			IsVisible = false;
 			_isRecoveryVisible = false;
 			_isResetConfirmationVisible = false;
+			_newGameDialog.Dismiss();
 			_resetDialog.Dismiss();
 			_backupRecoveryDialog.Dismiss();
 			Root.style.display = DisplayStyle.None;
@@ -578,6 +594,7 @@ namespace CareerXP.Presentation
 			_volumeSlider.UnregisterValueChangedCallback(OnVolumeChanged);
 			_vibrationToggle.UnregisterValueChangedCallback(OnVibrationChanged);
 			_animationsToggle.UnregisterValueChangedCallback(OnAnimationsChanged);
+			_newGameDialog.Dispose();
 			_resetDialog.Dispose();
 			_backupRecoveryDialog.Dispose();
 			_menuButton.RemoveFromHierarchy();
@@ -629,7 +646,11 @@ namespace CareerXP.Presentation
 
 		private void OnNewGameClicked()
 		{
-			NewGameRequested?.Invoke();
+			_newGameDialog.Show(
+				"menu.new-game",
+				"menu.new-game.confirmation",
+				() => NewGameRequested?.Invoke(),
+				() => { });
 		}
 
 		private void OnRecoveryRetryClicked()
@@ -781,6 +802,7 @@ namespace CareerXP.Presentation
 			_resetButton.text = _localization.Get("settings.reset");
 			_privacyButton.text = _localization.Get("settings.ad-privacy");
 			_creditsLabel.text = _localization.Get("settings.credits.icons");
+			_newGameDialog.RefreshLocalizedText();
 			_resetDialog.RefreshLocalizedText();
 			_backupRecoveryDialog.RefreshLocalizedText();
 			SharedUiComponents.SetStatusText(_mainStatus, _mainStatusKey == null ? string.Empty : _localization.Get(_mainStatusKey));

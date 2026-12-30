@@ -65,7 +65,7 @@ namespace CareerXP.Tests
 
 			public GameSessionSaveData BackupData { get; set; }
 
-			public GameSessionSaveData SavedData { get; private set; }
+			public GameSessionSaveData SavedData { get; set; }
 
 			public int SaveCalls { get; private set; }
 
@@ -350,7 +350,7 @@ namespace CareerXP.Tests
 			savePort.SaveCompletion = saveCompletion;
 			Task<SaveStatus?> pendingSave = autoSave.SaveChangeAsync(current);
 
-			Assert.AreEqual(1, savePort.SaveCalls);
+			Assert.AreEqual(2, savePort.SaveCalls);
 
 			Task<SessionTransitionResult> resetTask = service.ResetAsync(true);
 			bool waitedForSave = !resetTask.IsCompleted;
@@ -374,19 +374,50 @@ namespace CareerXP.Tests
 			savePort.SaveCompletion = saveCompletion;
 			Task<SaveStatus?> pendingSave = autoSave.SaveChangeAsync(current);
 
-			Assert.AreEqual(1, savePort.SaveCalls);
+			Assert.AreEqual(2, savePort.SaveCalls);
 
 			Task<SessionTransitionResult> startNewTask = service.StartNewAsync(222);
 			bool waitedForSave = !startNewTask.IsCompleted;
 			saveCompletion.SetResult(true);
 			await pendingSave;
 			SessionTransitionResult result = await startNewTask;
-			SaveStatus? newGameSave = await autoSave.SaveChangeAsync(result.Session);
 
 			Assert.IsTrue(waitedForSave, "Starting a game must wait until queued saves have completed");
 			Assert.AreEqual(SessionTransitionStatus.Succeeded, result.Status);
-			Assert.AreEqual(SaveStatus.Succeeded, newGameSave);
 			Assert.AreEqual(222, savePort.SavedData.GameSeed);
+		}
+
+		[Test]
+		public async Task StartNewAsync_ContinueWithoutGameplay_RestoresNewGame()
+		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			using GameSessionLifecycleService first = CreateService(savePort);
+			await first.StartNewAsync(111);
+			SessionTransitionResult started = await first.StartNewAsync(222);
+			Assert.AreEqual(SessionTransitionStatus.Succeeded, started.Status);
+
+			using GameSessionLifecycleService reopened = CreateService(savePort);
+			SessionTransitionResult continued = await reopened.ContinueAsync();
+
+			Assert.AreEqual(SessionTransitionStatus.Succeeded, continued.Status);
+			Assert.AreEqual(222, continued.Session.GameSeed);
+		}
+
+		[Test]
+		public async Task StartNewAsync_WhenWriteFails_PreservesActiveGameAndSave()
+		{
+			FakeSessionSavePort savePort = new FakeSessionSavePort();
+			using GameSessionLifecycleService service = CreateService(savePort);
+			GameSession current = (await service.StartNewAsync(111)).Session;
+			GameSessionSaveData previous = savePort.SavedData;
+			savePort.SaveResponse = SaveResult<GameSessionSaveData>.Failure(SaveStatus.Failed);
+
+			SessionTransitionResult result = await service.StartNewAsync(222);
+
+			Assert.AreEqual(SessionTransitionStatus.Failed, result.Status);
+			Assert.AreSame(previous, savePort.SavedData);
+			Assert.AreSame(current, service.CurrentSession);
+			Assert.AreEqual(111, current.GameSeed);
 		}
 
 		[Test]
@@ -486,7 +517,7 @@ namespace CareerXP.Tests
 				Assert.IsTrue(snackResult.CommandResult.Succeeded, snackResult.CommandResult.ToString());
 				Assert.IsTrue(sleepResult.CommandResult.Succeeded, sleepResult.CommandResult.ToString());
 				AssertProfileProjection(projectionQuery, 100, 102, 76, 93, 1610, 25);
-				Assert.AreEqual(14, savePort.SaveCalls);
+				Assert.AreEqual(15, savePort.SaveCalls);
 
 				GameSessionSaveData savedData = savePort.SavedData;
 
@@ -530,6 +561,7 @@ namespace CareerXP.Tests
 			FakeSessionSavePort savePort = new FakeSessionSavePort();
 			GameSessionLifecycleService service = CreateService(savePort);
 			GameSession current = (await service.StartNewAsync(17)).Session;
+			savePort.SavedData = null;
 
 			SessionTransitionResult result = await service.ContinueAsync();
 
@@ -546,6 +578,7 @@ namespace CareerXP.Tests
 			savePort.BackupData = CreateRecoverySaveData(12345, 99);
 			GameSessionLifecycleService service = CreateService(savePort);
 			GameSession current = (await service.StartNewAsync(17)).Session;
+			savePort.SavedData = null;
 			GameSessionSaveData before = current.CaptureSaveData();
 
 			SessionTransitionResult result = await service.ContinueFromBackupAsync(false);
@@ -553,7 +586,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(SessionTransitionStatus.Cancelled, result.Status);
 			Assert.AreSame(current, service.CurrentSession);
 			Assert.AreEqual(0, savePort.BackupLoadCalls);
-			Assert.AreEqual(0, savePort.SaveCalls);
+			Assert.AreEqual(1, savePort.SaveCalls);
 			AssertSaveDataEqual(before, current.CaptureSaveData());
 			Assert.AreEqual(SaveStatus.InvalidData, savePort.LoadResult.Status);
 		}
@@ -567,6 +600,7 @@ namespace CareerXP.Tests
 			savePort.BackupData = backup;
 			GameSessionLifecycleService service = CreateService(savePort);
 			GameSession current = (await service.StartNewAsync(17)).Session;
+			savePort.SavedData = null;
 
 			SessionTransitionResult result = await service.ContinueFromBackupAsync(true);
 
@@ -578,7 +612,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual(987, current.State.Character.Xp);
 			Assert.AreEqual(1234, current.State.Clock.TotalMinutes);
 			Assert.AreEqual(1, savePort.BackupLoadCalls);
-			Assert.AreEqual(1, savePort.SaveCalls);
+			Assert.AreEqual(2, savePort.SaveCalls);
 			Assert.AreSame(backup, savePort.SavedData);
 		}
 
@@ -590,6 +624,7 @@ namespace CareerXP.Tests
 			savePort.BackupResult = SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
 			GameSessionLifecycleService service = CreateService(savePort);
 			GameSession current = (await service.StartNewAsync(17)).Session;
+			savePort.SavedData = null;
 			GameSessionSaveData before = current.CaptureSaveData();
 
 			SessionTransitionResult result = await service.ContinueFromBackupAsync(true);
@@ -598,7 +633,7 @@ namespace CareerXP.Tests
 			Assert.AreSame(current, service.CurrentSession);
 			AssertSaveDataEqual(before, current.CaptureSaveData());
 			Assert.AreEqual(SaveStatus.InvalidData, savePort.LoadResult.Status);
-			Assert.AreEqual(0, savePort.SaveCalls);
+			Assert.AreEqual(1, savePort.SaveCalls);
 		}
 
 		[Test]
@@ -607,9 +642,10 @@ namespace CareerXP.Tests
 			FakeSessionSavePort savePort = new FakeSessionSavePort();
 			savePort.LoadResult = SaveResult<GameSessionSaveData>.Failure(SaveStatus.InvalidData);
 			savePort.BackupData = CreateRecoverySaveData(23456, 99);
-			savePort.SaveResponse = SaveResult<GameSessionSaveData>.Failure(SaveStatus.Failed);
 			GameSessionLifecycleService service = CreateService(savePort);
 			GameSession current = (await service.StartNewAsync(17)).Session;
+			savePort.SavedData = null;
+			savePort.SaveResponse = SaveResult<GameSessionSaveData>.Failure(SaveStatus.Failed);
 			GameSessionSaveData before = current.CaptureSaveData();
 
 			SessionTransitionResult result = await service.ContinueFromBackupAsync(true);
@@ -619,7 +655,7 @@ namespace CareerXP.Tests
 			AssertSaveDataEqual(before, current.CaptureSaveData());
 			Assert.AreEqual(SaveStatus.InvalidData, savePort.LoadResult.Status);
 			Assert.IsNull(savePort.SavedData);
-			Assert.AreEqual(1, savePort.SaveCalls);
+			Assert.AreEqual(2, savePort.SaveCalls);
 		}
 
 		[Test]
@@ -630,6 +666,7 @@ namespace CareerXP.Tests
 			savePort.BackupData = CreateRecoverySaveData(6000, 4);
 			GameSessionLifecycleService service = CreateService(savePort);
 			GameSession current = (await service.StartNewAsync(17)).Session;
+			savePort.SavedData = null;
 			GameSessionSaveData before = current.CaptureSaveData();
 
 			SessionTransitionResult result = await service.ContinueFromBackupAsync(true);
@@ -638,7 +675,7 @@ namespace CareerXP.Tests
 			Assert.AreSame(current, service.CurrentSession);
 			AssertSaveDataEqual(before, current.CaptureSaveData());
 			Assert.AreEqual(0, savePort.BackupLoadCalls);
-			Assert.AreEqual(0, savePort.SaveCalls);
+			Assert.AreEqual(1, savePort.SaveCalls);
 		}
 
 		[Test]

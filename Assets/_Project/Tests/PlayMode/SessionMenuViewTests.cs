@@ -1,4 +1,5 @@
 using System.Collections;
+using System.IO;
 using CareerXP.Bootstrap;
 using CareerXP.Presentation;
 using NUnit.Framework;
@@ -16,6 +17,28 @@ namespace CareerXP.Tests
 	public sealed class SessionMenuViewTests
 	{
 		private const string MainScene = "Main";
+
+		private string _previousSaveDirectory;
+		private string _saveDirectory;
+
+		[SetUp]
+		public void UseIsolatedSaveDirectory()
+		{
+			string variable = ApplicationInstaller.SaveDirectoryVariable;
+			_previousSaveDirectory = System.Environment.GetEnvironmentVariable(variable);
+			_saveDirectory = Path.Combine(Path.GetTempPath(), "CareerXP.SessionMenu." + System.Guid.NewGuid().ToString("N"));
+			System.Environment.SetEnvironmentVariable(variable, _saveDirectory);
+		}
+
+		[TearDown]
+		public void RestoreSaveDirectory()
+		{
+			System.Environment.SetEnvironmentVariable(ApplicationInstaller.SaveDirectoryVariable, _previousSaveDirectory);
+			if (Directory.Exists(_saveDirectory))
+			{
+				Directory.Delete(_saveDirectory, true);
+			}
+		}
 
 		private static IEnumerator OpenMain()
 		{
@@ -206,6 +229,7 @@ namespace CareerXP.Tests
 				}
 
 				Submit(root.Q<Button>(SessionMenuView.NewGameButtonName));
+				Submit(root.Q<Button>("session-menu-new-game-confirm"));
 
 				for (int frame = 0; frame < 300 && !session.HasState; frame++)
 				{
@@ -335,6 +359,13 @@ namespace CareerXP.Tests
 			screens[0].Menu.NewGameRequested += () => newGameRequests++;
 
 			Submit(newGameButton);
+			Submit(root.Q<Button>("session-menu-new-game-cancel"));
+
+			Assert.AreEqual(0, newGameRequests);
+			Assert.IsFalse(session.HasState);
+
+			Submit(newGameButton);
+			Submit(root.Q<Button>("session-menu-new-game-confirm"));
 
 			for (int frame = 0; frame < 300 && !session.HasState; frame++)
 			{
@@ -346,6 +377,32 @@ namespace CareerXP.Tests
 				session.HasState,
 				$"New Game must create a session through the lifecycle service; requests={newGameRequests}, enabled={newGameButton.enabledSelf}, status={status}");
 			Assert.IsFalse(screens[0].Menu.IsVisible, "A successful new game must close the menu");
+
+			long savedSeed = session.GameSeed;
+			yield return OpenMain();
+
+			scopes = Object.FindObjectsByType<SessionLifetimeScope>();
+			screens = Object.FindObjectsByType<SessionShellScreen>();
+			session = scopes[0].Container.Resolve<GameSession>();
+			root = screens[0].GetComponent<UIDocument>().rootVisualElement;
+			Button continueButton = root.Q<Button>(SessionMenuView.ContinueButtonName);
+			for (int frame = 0; frame < 300 && !continueButton.enabledSelf; frame++)
+			{
+				yield return null;
+			}
+
+			Assert.IsTrue(continueButton.enabledSelf, "The initial save must be available immediately");
+			Submit(root.Q<Button>(SessionMenuView.NewGameButtonName));
+			Submit(root.Q<Button>("session-menu-new-game-cancel"));
+			Submit(continueButton);
+
+			for (int frame = 0; frame < 300 && !session.HasState; frame++)
+			{
+				yield return null;
+			}
+
+			Assert.IsTrue(session.HasState);
+			Assert.AreEqual(savedSeed, session.GameSeed);
 		}
 	}
 }

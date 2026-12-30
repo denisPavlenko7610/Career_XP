@@ -549,6 +549,7 @@ namespace CareerXP.Presentation
 				}
 				else
 				{
+					_menuView.SetContinueStatus(SaveStatus.Succeeded);
 					_menuView.Hide();
 				}
 			}

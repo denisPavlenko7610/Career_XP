@@ -79,11 +79,17 @@ namespace CareerXP
 				throw new InvalidOperationException("The session has no active game state");
 			}
 
-			GameStateSnapshot snapshot = State.Capture();
+			return CaptureSaveData(new GameSessionState(State, GameSeed, ContentVersion));
+		}
+
+		internal static GameSessionSaveData CaptureSaveData(GameSessionState session)
+		{
+			GameState state = session.State;
+			GameStateSnapshot snapshot = state.Capture();
 
 			return new GameSessionSaveData(
-				ContentVersion,
-				GameSeed,
+				session.ContentVersion,
+				session.GameSeed,
 				snapshot.Character,
 				snapshot.Minute,
 				snapshot.RandomState,
@@ -99,9 +105,9 @@ namespace CareerXP
 				snapshot.Businesses,
 				snapshot.Corporation,
 				snapshot.ProcessedOperationIds,
-				State.AdRewards.Capture(),
-				State.BusinessIncome.Capture(),
-				State.Goods.Capture(),
+				state.AdRewards.Capture(),
+				state.BusinessIncome.Capture(),
+				state.Goods.Capture(),
 				snapshot.WorldChoiceOperationIds);
 		}
 
