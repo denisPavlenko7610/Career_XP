@@ -2,7 +2,7 @@ using System;
 
 namespace CareerXP
 {
-	public sealed class WorldChoiceCommandHandler
+	public sealed class WorldChoiceCommandHandler : ISessionCommandHandler<WorldChoiceCommand>
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<CareerRankDefinition> _ranks;

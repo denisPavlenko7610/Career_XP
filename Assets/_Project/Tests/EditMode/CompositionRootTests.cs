@@ -94,7 +94,7 @@ namespace CareerXP.Tests
 			using (Container application = BuildApplication())
 			using (Container session = BuildSession(application))
 			{
-				IGameSessionGigWorkCommandHandlerProvider provider = session.Resolve<IGameSessionGigWorkCommandHandlerProvider>();
+				IGameSessionCommandHandlerProvider<GigWorkCommandHandler> provider = session.Resolve<IGameSessionCommandHandlerProvider<GigWorkCommandHandler>>();
 
 				Assert.IsNotNull(provider);
 				Assert.IsFalse(provider.TryGetHandler(out GigWorkCommandHandler handler));
@@ -108,11 +108,11 @@ namespace CareerXP.Tests
 			using (Container application = BuildApplication())
 			using (Container session = BuildSession(application))
 			{
-				IGameSessionHousingSaleCommandHandlerProvider housingProvider = session.Resolve<IGameSessionHousingSaleCommandHandlerProvider>();
-				IGameSessionTransportTradeCommandHandlerProvider transportProvider = session.Resolve<IGameSessionTransportTradeCommandHandlerProvider>();
-				IGameSessionBusinessPurchaseCommandHandlerProvider businessProvider = session.Resolve<IGameSessionBusinessPurchaseCommandHandlerProvider>();
-				IGameSessionBusinessUpgradeCommandHandlerProvider businessUpgradeProvider = session.Resolve<IGameSessionBusinessUpgradeCommandHandlerProvider>();
-				IGameSessionCorporationCommandHandlerProvider corporationProvider = session.Resolve<IGameSessionCorporationCommandHandlerProvider>();
+				IGameSessionCommandHandlerProvider<HousingSaleCommandHandler> housingProvider = session.Resolve<IGameSessionCommandHandlerProvider<HousingSaleCommandHandler>>();
+				IGameSessionCommandHandlerProvider<TransportTradeCommandHandler> transportProvider = session.Resolve<IGameSessionCommandHandlerProvider<TransportTradeCommandHandler>>();
+				IGameSessionCommandHandlerProvider<BusinessPurchaseCommandHandler> businessProvider = session.Resolve<IGameSessionCommandHandlerProvider<BusinessPurchaseCommandHandler>>();
+				IGameSessionCommandHandlerProvider<BusinessUpgradeCommandHandler> businessUpgradeProvider = session.Resolve<IGameSessionCommandHandlerProvider<BusinessUpgradeCommandHandler>>();
+				IGameSessionCommandHandlerProvider<OpenCorporationCommandHandler> corporationProvider = session.Resolve<IGameSessionCommandHandlerProvider<OpenCorporationCommandHandler>>();
 
 				Assert.IsNotNull(housingProvider);
 				Assert.IsNotNull(transportProvider);
@@ -138,7 +138,7 @@ namespace CareerXP.Tests
 			using (Container application = BuildApplication())
 			using (Container session = BuildSession(application))
 			{
-				IGameSessionCoursePurchaseCommandHandlerProvider provider = session.Resolve<IGameSessionCoursePurchaseCommandHandlerProvider>();
+				IGameSessionCommandHandlerProvider<CoursePurchaseCommandHandler> provider = session.Resolve<IGameSessionCommandHandlerProvider<CoursePurchaseCommandHandler>>();
 
 				Assert.IsNotNull(provider);
 				Assert.IsFalse(provider.TryGetHandler(out CoursePurchaseCommandHandler handler));
@@ -152,7 +152,7 @@ namespace CareerXP.Tests
 			using (Container application = BuildApplication())
 			using (Container session = BuildSession(application))
 			{
-				IGameSessionHousingPurchaseCommandHandlerProvider provider = session.Resolve<IGameSessionHousingPurchaseCommandHandlerProvider>();
+				IGameSessionCommandHandlerProvider<HousingPurchaseCommandHandler> provider = session.Resolve<IGameSessionCommandHandlerProvider<HousingPurchaseCommandHandler>>();
 
 				Assert.IsNotNull(provider);
 				Assert.IsFalse(provider.TryGetHandler(out HousingPurchaseCommandHandler handler));
@@ -166,7 +166,7 @@ namespace CareerXP.Tests
 			using (Container application = BuildApplication())
 			using (Container session = BuildSession(application))
 			{
-				IGameSessionBankTransferCommandHandlerProvider provider = session.Resolve<IGameSessionBankTransferCommandHandlerProvider>();
+				IGameSessionCommandHandlerProvider<BankTransferCommandHandler> provider = session.Resolve<IGameSessionCommandHandlerProvider<BankTransferCommandHandler>>();
 
 				Assert.IsNotNull(provider);
 				Assert.IsFalse(provider.TryGetHandler(out BankTransferCommandHandler handler));
@@ -180,7 +180,7 @@ namespace CareerXP.Tests
 			using (Container application = BuildApplication())
 			using (Container session = BuildSession(application))
 			{
-				IGameSessionTournamentPlayCommandHandlerProvider provider = session.Resolve<IGameSessionTournamentPlayCommandHandlerProvider>();
+				IGameSessionCommandHandlerProvider<TournamentPlayCommandHandler> provider = session.Resolve<IGameSessionCommandHandlerProvider<TournamentPlayCommandHandler>>();
 
 				Assert.IsNotNull(provider);
 				Assert.IsFalse(provider.TryGetHandler(out TournamentPlayCommandHandler handler));

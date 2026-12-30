@@ -2,7 +2,7 @@ using System;
 
 namespace CareerXP
 {
-	public sealed class OpenCorporationCommandHandler
+	public sealed class OpenCorporationCommandHandler : ISessionCommandHandler<OpenCorporationCommand>
 	{
 		private static readonly ContentId CorporationId = ContentId.Create("classic.corporation");
 		private readonly GameState _state;
@@ -17,6 +17,8 @@ namespace CareerXP
 		}
 
 		public bool IsBusy { get; private set; }
+
+		GameState ISessionCommandHandler<OpenCorporationCommand>.State => State;
 
 		internal GameState State
 		{

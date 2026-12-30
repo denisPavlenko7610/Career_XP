@@ -2,7 +2,7 @@ using System;
 
 namespace CareerXP
 {
-	public sealed class PromotionCommandHandler
+	public sealed class PromotionCommandHandler : ISessionCommandHandler<PromoteCareerCommand>
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<CareerRankDefinition> _ranks;
@@ -16,6 +16,8 @@ namespace CareerXP
 		}
 
 		public bool IsBusy { get; private set; }
+
+		GameState ISessionCommandHandler<PromoteCareerCommand>.State => State;
 
 		internal GameState State
 		{

@@ -14,19 +14,19 @@ namespace CareerXP.Presentation
 		private readonly SessionCommandRunner _runner;
 		private readonly NotificationCenter _notifications;
 		private readonly ILocalizationService _localization;
-		private readonly IGameSessionPromotionCommandHandlerProvider _promotionHandlers;
-		private readonly IGameSessionPcEquipmentTradeCommandHandlerProvider _equipmentTradeHandlers;
-		private readonly IGameSessionSoftwarePurchaseCommandHandlerProvider _softwarePurchaseHandlers;
-		private readonly IGameSessionGoodsPurchaseCommandHandlerProvider _goodsPurchaseHandlers;
-		private readonly IGameSessionTournamentPlayCommandHandlerProvider _tournamentPlayHandlers;
-		private readonly IGameSessionHousingChangeCommandHandlerProvider _housingChangeHandlers;
-		private readonly IGameSessionHousingPurchaseCommandHandlerProvider _housingPurchaseHandlers;
-		private readonly IGameSessionHousingSaleCommandHandlerProvider _housingSaleHandlers;
-		private readonly IGameSessionTransportTradeCommandHandlerProvider _transportTradeHandlers;
-		private readonly IGameSessionBusinessPurchaseCommandHandlerProvider _businessPurchaseHandlers;
-		private readonly IGameSessionBusinessUpgradeCommandHandlerProvider _businessUpgradeHandlers;
-		private readonly IGameSessionBankTransferCommandHandlerProvider _bankTransferHandlers;
-		private readonly IGameSessionWorldChoiceCommandHandlerProvider _worldChoiceHandlers;
+		private readonly IGameSessionCommandHandlerProvider<PromotionCommandHandler> _promotionHandlers;
+		private readonly IGameSessionCommandHandlerProvider<PcEquipmentTradeCommandHandler> _equipmentTradeHandlers;
+		private readonly IGameSessionCommandHandlerProvider<SoftwarePurchaseCommandHandler> _softwarePurchaseHandlers;
+		private readonly IGameSessionCommandHandlerProvider<GoodsPurchaseCommandHandler> _goodsPurchaseHandlers;
+		private readonly IGameSessionCommandHandlerProvider<TournamentPlayCommandHandler> _tournamentPlayHandlers;
+		private readonly IGameSessionCommandHandlerProvider<HousingChangeCommandHandler> _housingChangeHandlers;
+		private readonly IGameSessionCommandHandlerProvider<HousingPurchaseCommandHandler> _housingPurchaseHandlers;
+		private readonly IGameSessionCommandHandlerProvider<HousingSaleCommandHandler> _housingSaleHandlers;
+		private readonly IGameSessionCommandHandlerProvider<TransportTradeCommandHandler> _transportTradeHandlers;
+		private readonly IGameSessionCommandHandlerProvider<BusinessPurchaseCommandHandler> _businessPurchaseHandlers;
+		private readonly IGameSessionCommandHandlerProvider<BusinessUpgradeCommandHandler> _businessUpgradeHandlers;
+		private readonly IGameSessionCommandHandlerProvider<BankTransferCommandHandler> _bankTransferHandlers;
+		private readonly IGameSessionCommandHandlerProvider<WorldChoiceCommandHandler> _worldChoiceHandlers;
 		private SessionShellView _view;
 		private bool _equipmentPurchaseBusy;
 		private bool _softwarePurchaseBusy;
@@ -45,19 +45,19 @@ namespace CareerXP.Presentation
 			SessionCommandRunner runner,
 			NotificationCenter notifications,
 			ILocalizationService localization,
-			IGameSessionPromotionCommandHandlerProvider promotionHandlers,
-			IGameSessionPcEquipmentTradeCommandHandlerProvider equipmentTradeHandlers,
-			IGameSessionSoftwarePurchaseCommandHandlerProvider softwarePurchaseHandlers,
-			IGameSessionGoodsPurchaseCommandHandlerProvider goodsPurchaseHandlers,
-			IGameSessionTournamentPlayCommandHandlerProvider tournamentPlayHandlers,
-			IGameSessionHousingChangeCommandHandlerProvider housingChangeHandlers,
-			IGameSessionHousingPurchaseCommandHandlerProvider housingPurchaseHandlers,
-			IGameSessionHousingSaleCommandHandlerProvider housingSaleHandlers,
-			IGameSessionTransportTradeCommandHandlerProvider transportTradeHandlers,
-			IGameSessionBusinessPurchaseCommandHandlerProvider businessPurchaseHandlers,
-			IGameSessionBusinessUpgradeCommandHandlerProvider businessUpgradeHandlers,
-			IGameSessionBankTransferCommandHandlerProvider bankTransferHandlers,
-			IGameSessionWorldChoiceCommandHandlerProvider worldChoiceHandlers
+			IGameSessionCommandHandlerProvider<PromotionCommandHandler> promotionHandlers,
+			IGameSessionCommandHandlerProvider<PcEquipmentTradeCommandHandler> equipmentTradeHandlers,
+			IGameSessionCommandHandlerProvider<SoftwarePurchaseCommandHandler> softwarePurchaseHandlers,
+			IGameSessionCommandHandlerProvider<GoodsPurchaseCommandHandler> goodsPurchaseHandlers,
+			IGameSessionCommandHandlerProvider<TournamentPlayCommandHandler> tournamentPlayHandlers,
+			IGameSessionCommandHandlerProvider<HousingChangeCommandHandler> housingChangeHandlers,
+			IGameSessionCommandHandlerProvider<HousingPurchaseCommandHandler> housingPurchaseHandlers,
+			IGameSessionCommandHandlerProvider<HousingSaleCommandHandler> housingSaleHandlers,
+			IGameSessionCommandHandlerProvider<TransportTradeCommandHandler> transportTradeHandlers,
+			IGameSessionCommandHandlerProvider<BusinessPurchaseCommandHandler> businessPurchaseHandlers,
+			IGameSessionCommandHandlerProvider<BusinessUpgradeCommandHandler> businessUpgradeHandlers,
+			IGameSessionCommandHandlerProvider<BankTransferCommandHandler> bankTransferHandlers,
+			IGameSessionCommandHandlerProvider<WorldChoiceCommandHandler> worldChoiceHandlers
 		)
 		{
 			_session = session ?? throw new ArgumentNullException(nameof(session));

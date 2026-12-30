@@ -2,7 +2,7 @@ using System;
 
 namespace CareerXP
 {
-	public sealed class BankTransferCommandHandler
+	public sealed class BankTransferCommandHandler : ISessionCommandHandler<BankTransferCommand>
 	{
 		private readonly GameState _state;
 		private readonly OperationLedger _ledger;
@@ -14,6 +14,8 @@ namespace CareerXP
 		}
 
 		public bool IsBusy { get; private set; }
+
+		GameState ISessionCommandHandler<BankTransferCommand>.State => State;
 
 		internal GameState State
 		{

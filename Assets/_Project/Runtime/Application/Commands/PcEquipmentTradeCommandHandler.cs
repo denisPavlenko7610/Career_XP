@@ -2,7 +2,7 @@ using System;
 
 namespace CareerXP
 {
-	public sealed class PcEquipmentTradeCommandHandler
+	public sealed class PcEquipmentTradeCommandHandler : ISessionCommandHandler<PcEquipmentTradeCommand>
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<PcEquipmentDefinition> _equipment;
@@ -19,6 +19,8 @@ namespace CareerXP
 		}
 
 		public bool IsBusy { get; private set; }
+
+		GameState ISessionCommandHandler<PcEquipmentTradeCommand>.State => State;
 
 		internal GameState State
 		{

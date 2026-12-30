@@ -2,7 +2,7 @@ using System;
 
 namespace CareerXP
 {
-	public sealed class GigWorkCommandHandler
+	public sealed class GigWorkCommandHandler : ISessionCommandHandler<PerformGigCommand>
 	{
 		private const int MinimumEnergy = 15;
 		private const int MinimumSatiety = 20;
@@ -34,6 +34,8 @@ namespace CareerXP
 		}
 
 		public bool IsBusy { get; private set; }
+
+		GameState ISessionCommandHandler<PerformGigCommand>.State => State;
 
 		internal GameState State
 		{

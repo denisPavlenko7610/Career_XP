@@ -2,7 +2,7 @@ using System;
 
 namespace CareerXP
 {
-	public sealed class BusinessUpgradeCommandHandler
+	public sealed class BusinessUpgradeCommandHandler : ISessionCommandHandler<UpgradeBusinessCommand>
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<BusinessDefinition> _businesses;
@@ -19,6 +19,8 @@ namespace CareerXP
 		}
 
 		public bool IsBusy { get; private set; }
+
+		GameState ISessionCommandHandler<UpgradeBusinessCommand>.State => State;
 
 		internal GameState State
 		{

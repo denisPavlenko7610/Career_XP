@@ -54,6 +54,26 @@ namespace CareerXP.Tests
 			}
 		}
 
+		private sealed class TestCommandHandler : ISessionCommandHandler<bool>
+		{
+			public TestCommandHandler(GameState state)
+			{
+				State = state;
+			}
+
+			public GameState State { get; }
+
+			public CommandResult Handle(bool succeeds)
+			{
+				if (!succeeds)
+				{
+					return CommandResult.Refused(CommandStatus.RequirementNotMet, RequirementFailure.NotEnoughMoney, default, State.Clock.TotalMinutes);
+				}
+
+				return CommandResult.Success(State.Clock.TotalMinutes);
+			}
+		}
+
 		private static ClassicCatalog _catalog;
 
 		private static ClassicCatalog Catalog
@@ -110,6 +130,22 @@ namespace CareerXP.Tests
 			ActionDefinition action = Catalog.Actions.Get(ContentId.Create(actionId));
 
 			return new PerformActionCommand(action.Id, action.DurationMinutes, operationId);
+		}
+
+		[TestCase(false, 0)]
+		[TestCase(true, 1)]
+		public async Task HandleAsync_CustomCommand_SavesOnlySuccess(bool succeeds, int expectedSaves)
+		{
+			GameState state = NewGame();
+			using GameSession session = CreateSession(state);
+			FakeSavePort savePort = new FakeSavePort();
+			AutoSaveCommandService service = new AutoSaveCommandService(savePort);
+
+			AutoSaveCommandResult result = await service.HandleAsync(session, new TestCommandHandler(state), succeeds);
+
+			Assert.AreEqual(succeeds, result.CommandResult.Succeeded);
+			Assert.AreEqual(expectedSaves, savePort.SaveCalls);
+			Assert.AreEqual(expectedSaves, session.Revision);
 		}
 
 		[Test]
@@ -1052,7 +1088,7 @@ namespace CareerXP.Tests
 			AutoSaveCommandService service = new AutoSaveCommandService(new FakeSavePort());
 
 			ArgumentNullException exception = Assert.Throws<ArgumentNullException>(
-				() => service.Begin(session, null, command));
+				() => service.Begin(session, (TournamentPlayCommandHandler)null, command));
 
 			Assert.AreEqual("handler", exception.ParamName);
 		}

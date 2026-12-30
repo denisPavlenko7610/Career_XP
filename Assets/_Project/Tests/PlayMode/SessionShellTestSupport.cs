@@ -57,7 +57,7 @@ namespace CareerXP.Tests
 			}
 		}
 
-		internal sealed class FixedActionHandlerProvider : IGameSessionActionCommandHandlerProvider
+		internal sealed class FixedActionHandlerProvider : IGameSessionCommandHandlerProvider<ActionCommandHandler>
 		{
 			private readonly ActionCommandHandler _handler;
 

@@ -9,7 +9,7 @@ namespace CareerXP.Presentation
 		private const double MaximumTickSeconds = 1d;
 
 		private readonly GameSession _session;
-		private readonly IGameSessionBusinessIncomeCommandHandlerProvider _handlerProvider;
+		private readonly IGameSessionCommandHandlerProvider<BusinessIncomeCommandHandler> _handlerProvider;
 		private readonly AutoSaveCommandService _autoSave;
 		private Guid _sessionId;
 		private double _pendingMilliseconds;
@@ -17,7 +17,7 @@ namespace CareerXP.Presentation
 
 		public BusinessIncomeTicker(
 			GameSession session,
-			IGameSessionBusinessIncomeCommandHandlerProvider handlerProvider,
+			IGameSessionCommandHandlerProvider<BusinessIncomeCommandHandler> handlerProvider,
 			AutoSaveCommandService autoSave)
 		{
 			_session = session ?? throw new ArgumentNullException(nameof(session));

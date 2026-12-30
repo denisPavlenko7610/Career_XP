@@ -13,9 +13,9 @@ namespace CareerXP.Presentation
 		private readonly ActionCommandFeedbackService _feedback;
 		private readonly SessionActivityGate _gate;
 		private readonly SessionCommandRunner _runner;
-		private readonly IGameSessionGigWorkCommandHandlerProvider _gigWorkHandlers;
-		private readonly IGameSessionCoursePurchaseCommandHandlerProvider _coursePurchaseHandlers;
-		private readonly IGameSessionCourseStudyCommandHandlerProvider _courseStudyHandlers;
+		private readonly IGameSessionCommandHandlerProvider<GigWorkCommandHandler> _gigWorkHandlers;
+		private readonly IGameSessionCommandHandlerProvider<CoursePurchaseCommandHandler> _coursePurchaseHandlers;
+		private readonly IGameSessionCommandHandlerProvider<CourseStudyCommandHandler> _courseStudyHandlers;
 		private readonly HashSet<ContentId> _busyActionIds = new HashSet<ContentId>();
 		private readonly Dictionary<Guid, ContentId> _busyActionIdsByOperation = new Dictionary<Guid, ContentId>();
 		private SessionShellView _view;
@@ -31,9 +31,9 @@ namespace CareerXP.Presentation
 			ActionCommandFeedbackService feedback,
 			SessionActivityGate gate,
 			SessionCommandRunner runner,
-			IGameSessionGigWorkCommandHandlerProvider gigWorkHandlers,
-			IGameSessionCoursePurchaseCommandHandlerProvider coursePurchaseHandlers,
-			IGameSessionCourseStudyCommandHandlerProvider courseStudyHandlers
+			IGameSessionCommandHandlerProvider<GigWorkCommandHandler> gigWorkHandlers,
+			IGameSessionCommandHandlerProvider<CoursePurchaseCommandHandler> coursePurchaseHandlers,
+			IGameSessionCommandHandlerProvider<CourseStudyCommandHandler> courseStudyHandlers
 		)
 		{
 			_session = session ?? throw new ArgumentNullException(nameof(session));

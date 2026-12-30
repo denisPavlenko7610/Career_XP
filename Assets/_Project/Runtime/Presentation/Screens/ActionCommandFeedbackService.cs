@@ -10,14 +10,14 @@ namespace CareerXP.Presentation
 	public sealed class ActionCommandFeedbackService
 	{
 		private readonly GameSession _session;
-		private readonly IGameSessionActionCommandHandlerProvider _handlerProvider;
+		private readonly IGameSessionCommandHandlerProvider<ActionCommandHandler> _handlerProvider;
 		private readonly AutoSaveCommandService _autoSave;
 		private readonly NotificationCenter _notifications;
 		private readonly ILocalizationService _localization;
 
 		public ActionCommandFeedbackService(
 			GameSession session,
-			IGameSessionActionCommandHandlerProvider handlerProvider,
+			IGameSessionCommandHandlerProvider<ActionCommandHandler> handlerProvider,
 			AutoSaveCommandService autoSave,
 			NotificationCenter notifications,
 			ILocalizationService localization

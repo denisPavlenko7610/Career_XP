@@ -1,6 +1,6 @@
 namespace CareerXP.Bootstrap
 {
-	public sealed class SessionBankTransferCommandHandlerProvider : IGameSessionBankTransferCommandHandlerProvider
+	public sealed class SessionBankTransferCommandHandlerProvider : IGameSessionCommandHandlerProvider<BankTransferCommandHandler>
 	{
 		private readonly GameSession _session;
 		private GameState _state;

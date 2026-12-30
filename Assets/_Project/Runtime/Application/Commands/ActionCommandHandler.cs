@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace CareerXP
 {
-	public sealed class ActionCommandHandler
+	public sealed class ActionCommandHandler : ISessionCommandHandler<PerformActionCommand>
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<ActionDefinition> _actions;
@@ -35,6 +35,8 @@ namespace CareerXP
 		}
 
 		public bool IsBusy { get; private set; }
+
+		GameState ISessionCommandHandler<PerformActionCommand>.State => State;
 
 		internal GameState State
 		{

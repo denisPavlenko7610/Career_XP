@@ -67,7 +67,7 @@ namespace CareerXP.Tests
 			}
 		}
 
-		private sealed class Provider : IGameSessionBusinessIncomeCommandHandlerProvider
+		private sealed class Provider : IGameSessionCommandHandlerProvider<BusinessIncomeCommandHandler>
 		{
 			private readonly GameSession _session;
 

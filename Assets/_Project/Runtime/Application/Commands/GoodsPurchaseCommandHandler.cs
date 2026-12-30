@@ -2,7 +2,7 @@ using System;
 
 namespace CareerXP
 {
-	public sealed class GoodsPurchaseCommandHandler
+	public sealed class GoodsPurchaseCommandHandler : ISessionCommandHandler<GoodsPurchaseCommand>
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<GoodsDefinition> _goods;
@@ -22,6 +22,8 @@ namespace CareerXP
 		}
 
 		public bool IsBusy { get; private set; }
+
+		GameState ISessionCommandHandler<GoodsPurchaseCommand>.State => State;
 
 		internal GameState State
 		{

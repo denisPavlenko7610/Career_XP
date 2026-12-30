@@ -7,13 +7,13 @@ namespace CareerXP.Presentation
 	{
 		private readonly GameSession _session;
 		private readonly IAdvertisingPort _advertising;
-		private readonly IGameSessionAdRewardCommandHandlerProvider _handlerProvider;
+		private readonly IGameSessionCommandHandlerProvider<AdRewardCommandHandler> _handlerProvider;
 		private readonly AutoSaveCommandService _autoSave;
 
 		public RewardedAdService(
 			GameSession session,
 			IAdvertisingPort advertising,
-			IGameSessionAdRewardCommandHandlerProvider handlerProvider,
+			IGameSessionCommandHandlerProvider<AdRewardCommandHandler> handlerProvider,
 			AutoSaveCommandService autoSave)
 		{
 			_session = session ?? throw new ArgumentNullException(nameof(session));

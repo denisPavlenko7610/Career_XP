@@ -52,7 +52,7 @@ namespace CareerXP.Tests
 			}
 		}
 
-		private sealed class Provider : IGameSessionAdRewardCommandHandlerProvider
+		private sealed class Provider : IGameSessionCommandHandlerProvider<AdRewardCommandHandler>
 		{
 			private readonly AdRewardCommandHandler _handler;
 

@@ -2,7 +2,7 @@ using CareerXP.Infrastructure.Content;
 
 namespace CareerXP.Bootstrap
 {
-	public sealed class SessionBusinessPurchaseCommandHandlerProvider : IGameSessionBusinessPurchaseCommandHandlerProvider
+	public sealed class SessionBusinessPurchaseCommandHandlerProvider : IGameSessionCommandHandlerProvider<BusinessPurchaseCommandHandler>
 	{
 		private readonly GameSession _session;
 		private readonly ClassicCatalogProvider _catalogProvider;

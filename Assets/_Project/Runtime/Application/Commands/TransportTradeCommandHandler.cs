@@ -2,7 +2,7 @@ using System;
 
 namespace CareerXP
 {
-	public sealed class TransportTradeCommandHandler
+	public sealed class TransportTradeCommandHandler : ISessionCommandHandler<TransportTradeCommand>
 	{
 		private readonly GameState _state;
 		private readonly ContentCatalog<TransportDefinition> _transports;
@@ -16,6 +16,8 @@ namespace CareerXP
 		}
 
 		public bool IsBusy { get; private set; }
+
+		GameState ISessionCommandHandler<TransportTradeCommand>.State => State;
 
 		internal GameState State
 		{
