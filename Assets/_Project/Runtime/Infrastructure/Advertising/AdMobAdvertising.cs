@@ -15,6 +15,7 @@ namespace CareerXP.Infrastructure.Advertising
 		private Action<RewardedAdResult> _showCallback;
 		private bool _earned;
 		private bool _initializeRequested;
+		private bool _sdkInitializeRequested;
 		private bool _sdkReady;
 		private bool _loading;
 
@@ -106,7 +107,7 @@ namespace CareerXP.Infrastructure.Advertising
 					Debug.LogWarning("Privacy options form failed: " + formError.Message);
 				}
 
-				LoadRewarded();
+				InitializeSdkOrLoadRewarded();
 			}));
 		}
 
@@ -124,11 +125,31 @@ namespace CareerXP.Infrastructure.Advertising
 					Debug.LogWarning("Consent form failed: " + formError.Message);
 				}
 
-				if (ConsentInformation.CanRequestAds())
-				{
-					MobileAds.Initialize(_ => MobileAdsEventExecutor.ExecuteInUpdate(OnSdkInitialized));
-				}
+				InitializeSdkOrLoadRewarded();
 			}));
+		}
+
+		private void InitializeSdkOrLoadRewarded()
+		{
+			if (!ConsentInformation.CanRequestAds())
+			{
+				return;
+			}
+
+			if (_sdkReady)
+			{
+				LoadRewarded();
+
+				return;
+			}
+
+			if (_sdkInitializeRequested)
+			{
+				return;
+			}
+
+			_sdkInitializeRequested = true;
+			MobileAds.Initialize(_ => MobileAdsEventExecutor.ExecuteInUpdate(OnSdkInitialized));
 		}
 
 		private void OnSdkInitialized()
