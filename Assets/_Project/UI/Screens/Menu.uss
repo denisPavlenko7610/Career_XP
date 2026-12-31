@@ -10,19 +10,6 @@
 	top: 0;
 }
 
-.confirmation-dialog-panel {
-	align-self: center;
-	background-color: var(--color-surface-raised);
-	border-color: var(--color-border);
-	border-radius: var(--radius-large);
-	border-top-color: var(--color-accent);
-	border-width: var(--border-width);
-	flex-direction: column;
-	max-width: 480px;
-	padding: var(--space-6);
-	width: 100%;
-}
-
 .confirmation-dialog-title {
 	margin-bottom: var(--space-2);
 }
@@ -33,39 +20,10 @@
 	white-space: normal;
 }
 
-.confirmation-dialog-actions {
-	flex-direction: column;
-	width: 100%;
-}
-
 .confirmation-dialog-button {
 	margin-top: var(--space-2);
 	min-height: var(--touch-target);
 	width: 100%;
-}
-
-.session-menu-button {
-	flex-grow: 0;
-	flex-shrink: 0;
-	margin-left: auto;
-	max-width: var(--shell-menu-button-width);
-	min-height: 40px;
-	min-width: var(--shell-menu-button-width);
-	width: var(--shell-menu-button-width);
-}
-
-.session-menu-overlay {
-	align-items: center;
-	background-color: var(--color-background-deep);
-	background-image: none;
-	background-size: cover;
-	bottom: 0;
-	justify-content: center;
-	left: 0;
-	padding: var(--space-4);
-	position: absolute;
-	right: 0;
-	top: 0;
 }
 
 .session-menu-panel {
@@ -90,6 +48,8 @@
 	margin-bottom: var(--space-2);
 	min-height: 52px;
 	width: 100%;
+	border-radius: 18px;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
 .session-menu-label {
@@ -119,7 +79,11 @@
 	flex-grow: 0;
 }
 
-.shell-root .session-menu-button {
+.session-menu-button {
+	flex-grow: 0;
+	flex-shrink: 0;
+	margin-left: auto;
+	min-height: 52px;
 	max-width: 72px;
 	min-width: 72px;
 	width: 72px;
@@ -134,16 +98,18 @@
 }
 
 .session-menu-overlay {
+	background-color: var(--color-background-deep);
+	background-image: none;
+	background-size: cover;
+	bottom: 0;
+	justify-content: center;
+	left: 0;
+	position: absolute;
+	right: 0;
+	top: 0;
 	align-items: flex-start;
 	padding: 0;
 	overflow: hidden;
-}
-
-#session-menu-settings-panel,
-#session-menu-recovery-panel {
-	position: absolute;
-	align-self: center;
-	top: 10%;
 }
 
 #session-menu-main {
@@ -167,16 +133,6 @@
 
 #session-menu-tagline {
 	margin-bottom: var(--space-6);
-}
-
-.session-menu-career {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	flex-direction: row;
-	padding: var(--space-4) var(--space-4) var(--space-3);
-	background-color: var(--color-background);
 }
 
 .session-menu-rank {
@@ -210,35 +166,30 @@
 	-unity-text-align: upper-center;
 	font-size: var(--font-size-small);
 	color: var(--color-text-secondary);
+	display: none;
 }
 
 .session-menu-rank--current > .session-menu-rank-name {
 	color: var(--color-accent);
-}
-
-.shell-root .session-menu-rank-name {
-	display: none;
-}
-
-.shell-root .session-menu-rank--current > .session-menu-rank-name {
 	display: flex;
 	width: 120px;
 }
 
-.shell-root #session-menu-settings-panel,
-.shell-root #session-menu-recovery-panel {
+#session-menu-settings-panel,
+#session-menu-recovery-panel {
+	align-self: center;
 	position: relative;
 	top: 0;
 }
 
-.shell-root .session-menu-career {
-	padding-left: 48px;
-	padding-right: 48px;
-}
-
-.shell-root .session-menu-action {
-	border-radius: 18px;
-	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
+.session-menu-career {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	flex-direction: row;
+	padding: var(--space-4) 48px var(--space-3);
+	background-color: var(--color-background);
 }
 
 .shell-root--tablet #session-menu-main {

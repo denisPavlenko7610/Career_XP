@@ -47,7 +47,7 @@ namespace CareerXP.Presentation
 			}
 		}
 
-		public void SetBadge(RoomOptionFact badge)
+		public void SetBadge(RoomOptionFact badge, string badgeName = null)
 		{
 			if (badge == null)
 			{
@@ -61,17 +61,17 @@ namespace CareerXP.Presentation
 				RoomElements.AddIcon(chip, badge.Icon);
 			}
 
-			RoomElements.CreateLabel(chip, null, "room-card-badge-text").text = badge.Text;
+			RoomElements.CreateLabel(chip, badgeName, "room-card-badge-text").text = badge.Text;
 		}
 
-		public void AddFact(RoomOptionFact fact)
+		public void AddFact(RoomOptionFact fact, string factName = null)
 		{
-			RoomElements.AddFact(_facts, fact);
+			RoomElements.AddFact(_facts, fact, factName);
 		}
 
-		public void SetPrice(string price)
+		public void SetPrice(string price, string priceName = null)
 		{
-			RoomElements.CreateLabel(_footer, null, "room-card-price").text = price;
+			RoomElements.CreateLabel(_footer, priceName, "room-card-price").text = price;
 		}
 
 		public void SetProgress(float progress)

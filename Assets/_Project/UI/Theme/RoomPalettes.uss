@@ -61,35 +61,10 @@
 	--color-info-soft: rgba(31, 90, 150, 0.14);
 	--color-focus: rgb(31, 90, 150);
 	--color-track: rgb(220, 199, 156);
-	--color-classic-chrome: rgb(243, 227, 195);
-	--color-classic-section: rgb(255, 246, 224);
 	--color-classic-row: rgb(255, 246, 224);
-	--color-classic-row-alt: rgb(241, 227, 197);
 	--color-classic-ink: rgb(61, 36, 24);
 	--color-classic-muted-ink: rgb(107, 74, 54);
-	--color-card-shell: rgb(255, 246, 224);
-	--color-shell-glass: rgba(243, 227, 195, 0.94);
-	--color-tab-active: rgb(241, 227, 197);
-	--color-study-green: rgb(255, 246, 224);
-	--color-study-amber: rgb(255, 246, 224);
-	--color-study-teal: rgb(255, 246, 224);
-	--color-study-blue: rgb(255, 246, 224);
-	--shell-nav-pane: rgb(243, 227, 195);
-	--shell-section-line: rgb(220, 199, 156);
-	--shell-heading: rgb(61, 36, 24);
 	--shell-label: rgb(107, 74, 54);
-	--shell-reward: rgb(154, 58, 18);
-	--shell-button-gold: rgb(241, 227, 197);
-	--shell-button-pine: rgb(241, 227, 197);
-	--shell-button-blue: rgb(241, 227, 197);
-	--shell-button-purple: rgb(241, 227, 197);
-	--shell-teal: rgb(241, 227, 197);
-	--shell-ink: rgb(243, 227, 195);
-	--shell-meter-track: rgb(220, 199, 156);
-	--shell-meter-amber: rgb(220, 199, 156);
-	--shell-meter-mint: rgb(220, 199, 156);
-	--shell-meter-fill: rgb(168, 60, 22);
-	--shell-accent-line: rgb(168, 60, 22);
 }
 
 .room-era--home_computer {
@@ -155,35 +130,10 @@
 	--color-info-soft: rgba(168, 200, 245, 0.14);
 	--color-focus: rgb(168, 200, 245);
 	--color-track: rgb(84, 70, 143);
-	--color-classic-chrome: rgb(42, 33, 80);
-	--color-classic-section: rgb(61, 49, 112);
 	--color-classic-row: rgb(61, 49, 112);
-	--color-classic-row-alt: rgb(70, 57, 124);
 	--color-classic-ink: rgb(255, 255, 255);
 	--color-classic-muted-ink: rgb(214, 204, 242);
-	--color-card-shell: rgb(61, 49, 112);
-	--color-shell-glass: rgba(42, 33, 80, 0.94);
-	--color-tab-active: rgb(70, 57, 124);
-	--color-study-green: rgb(61, 49, 112);
-	--color-study-amber: rgb(61, 49, 112);
-	--color-study-teal: rgb(61, 49, 112);
-	--color-study-blue: rgb(61, 49, 112);
-	--shell-nav-pane: rgb(42, 33, 80);
-	--shell-section-line: rgb(84, 70, 143);
-	--shell-heading: rgb(255, 255, 255);
 	--shell-label: rgb(214, 204, 242);
-	--shell-reward: rgb(255, 192, 138);
-	--shell-button-gold: rgb(70, 57, 124);
-	--shell-button-pine: rgb(70, 57, 124);
-	--shell-button-blue: rgb(70, 57, 124);
-	--shell-button-purple: rgb(70, 57, 124);
-	--shell-teal: rgb(70, 57, 124);
-	--shell-ink: rgb(42, 33, 80);
-	--shell-meter-track: rgb(84, 70, 143);
-	--shell-meter-amber: rgb(84, 70, 143);
-	--shell-meter-mint: rgb(84, 70, 143);
-	--shell-meter-fill: rgb(255, 208, 90);
-	--shell-accent-line: rgb(255, 208, 90);
 }
 
 .room-era--early_internet {
@@ -249,35 +199,10 @@
 	--color-info-soft: rgba(31, 90, 150, 0.14);
 	--color-focus: rgb(31, 90, 150);
 	--color-track: rgb(183, 178, 158);
-	--color-classic-chrome: rgb(216, 212, 196);
-	--color-classic-section: rgb(236, 233, 221);
 	--color-classic-row: rgb(236, 233, 221);
-	--color-classic-row-alt: rgb(215, 211, 196);
 	--color-classic-ink: rgb(34, 37, 43);
 	--color-classic-muted-ink: rgb(76, 80, 88);
-	--color-card-shell: rgb(236, 233, 221);
-	--color-shell-glass: rgba(216, 212, 196, 0.94);
-	--color-tab-active: rgb(215, 211, 196);
-	--color-study-green: rgb(236, 233, 221);
-	--color-study-amber: rgb(236, 233, 221);
-	--color-study-teal: rgb(236, 233, 221);
-	--color-study-blue: rgb(236, 233, 221);
-	--shell-nav-pane: rgb(216, 212, 196);
-	--shell-section-line: rgb(183, 178, 158);
-	--shell-heading: rgb(34, 37, 43);
 	--shell-label: rgb(76, 80, 88);
-	--shell-reward: rgb(138, 58, 16);
-	--shell-button-gold: rgb(215, 211, 196);
-	--shell-button-pine: rgb(215, 211, 196);
-	--shell-button-blue: rgb(215, 211, 196);
-	--shell-button-purple: rgb(215, 211, 196);
-	--shell-teal: rgb(215, 211, 196);
-	--shell-ink: rgb(216, 212, 196);
-	--shell-meter-track: rgb(183, 178, 158);
-	--shell-meter-amber: rgb(183, 178, 158);
-	--shell-meter-mint: rgb(183, 178, 158);
-	--shell-meter-fill: rgb(29, 63, 142);
-	--shell-accent-line: rgb(29, 63, 142);
 }
 
 .room-era--web_era {
@@ -343,35 +268,10 @@
 	--color-info-soft: rgba(31, 90, 150, 0.14);
 	--color-focus: rgb(31, 90, 150);
 	--color-track: rgb(201, 219, 232);
-	--color-classic-chrome: rgb(234, 243, 250);
-	--color-classic-section: rgb(255, 255, 255);
 	--color-classic-row: rgb(255, 255, 255);
-	--color-classic-row-alt: rgb(233, 241, 246);
 	--color-classic-ink: rgb(31, 52, 71);
 	--color-classic-muted-ink: rgb(75, 99, 119);
-	--color-card-shell: rgb(255, 255, 255);
-	--color-shell-glass: rgba(234, 243, 250, 0.94);
-	--color-tab-active: rgb(233, 241, 246);
-	--color-study-green: rgb(255, 255, 255);
-	--color-study-amber: rgb(255, 255, 255);
-	--color-study-teal: rgb(255, 255, 255);
-	--color-study-blue: rgb(255, 255, 255);
-	--shell-nav-pane: rgb(234, 243, 250);
-	--shell-section-line: rgb(201, 219, 232);
-	--shell-heading: rgb(31, 52, 71);
 	--shell-label: rgb(75, 99, 119);
-	--shell-reward: rgb(162, 66, 10);
-	--shell-button-gold: rgb(233, 241, 246);
-	--shell-button-pine: rgb(233, 241, 246);
-	--shell-button-blue: rgb(233, 241, 246);
-	--shell-button-purple: rgb(233, 241, 246);
-	--shell-teal: rgb(233, 241, 246);
-	--shell-ink: rgb(234, 243, 250);
-	--shell-meter-track: rgb(201, 219, 232);
-	--shell-meter-amber: rgb(201, 219, 232);
-	--shell-meter-mint: rgb(201, 219, 232);
-	--shell-meter-fill: rgb(178, 70, 10);
-	--shell-accent-line: rgb(178, 70, 10);
 }
 
 .room-era--mobile_cloud {
@@ -437,35 +337,10 @@
 	--color-info-soft: rgba(31, 90, 150, 0.14);
 	--color-focus: rgb(31, 90, 150);
 	--color-track: rgb(220, 215, 205);
-	--color-classic-chrome: rgb(246, 244, 240);
-	--color-classic-section: rgb(255, 255, 255);
 	--color-classic-row: rgb(255, 255, 255);
-	--color-classic-row-alt: rgb(241, 239, 235);
 	--color-classic-ink: rgb(36, 39, 44);
 	--color-classic-muted-ink: rgb(90, 96, 106);
-	--color-card-shell: rgb(255, 255, 255);
-	--color-shell-glass: rgba(246, 244, 240, 0.94);
-	--color-tab-active: rgb(241, 239, 235);
-	--color-study-green: rgb(255, 255, 255);
-	--color-study-amber: rgb(255, 255, 255);
-	--color-study-teal: rgb(255, 255, 255);
-	--color-study-blue: rgb(255, 255, 255);
-	--shell-nav-pane: rgb(246, 244, 240);
-	--shell-section-line: rgb(220, 215, 205);
-	--shell-heading: rgb(36, 39, 44);
 	--shell-label: rgb(90, 96, 106);
-	--shell-reward: rgb(176, 67, 47);
-	--shell-button-gold: rgb(241, 239, 235);
-	--shell-button-pine: rgb(241, 239, 235);
-	--shell-button-blue: rgb(241, 239, 235);
-	--shell-button-purple: rgb(241, 239, 235);
-	--shell-teal: rgb(241, 239, 235);
-	--shell-ink: rgb(246, 244, 240);
-	--shell-meter-track: rgb(220, 215, 205);
-	--shell-meter-amber: rgb(220, 215, 205);
-	--shell-meter-mint: rgb(220, 215, 205);
-	--shell-meter-fill: rgb(36, 39, 44);
-	--shell-accent-line: rgb(36, 39, 44);
 }
 
 .room-era--modern {
@@ -573,35 +448,10 @@
 	--color-info-soft: rgba(31, 90, 150, 0.14);
 	--color-focus: rgb(31, 90, 150);
 	--color-track: rgb(200, 216, 232);
-	--color-classic-chrome: rgb(234, 241, 248);
-	--color-classic-section: rgb(255, 255, 255);
 	--color-classic-row: rgb(255, 255, 255);
-	--color-classic-row-alt: rgb(233, 239, 246);
 	--color-classic-ink: rgb(21, 50, 74);
 	--color-classic-muted-ink: rgb(69, 96, 120);
-	--color-card-shell: rgb(255, 255, 255);
-	--color-shell-glass: rgba(234, 241, 248, 0.94);
-	--color-tab-active: rgb(233, 239, 246);
-	--color-study-green: rgb(255, 255, 255);
-	--color-study-amber: rgb(255, 255, 255);
-	--color-study-teal: rgb(255, 255, 255);
-	--color-study-blue: rgb(255, 255, 255);
-	--shell-nav-pane: rgb(234, 241, 248);
-	--shell-section-line: rgb(200, 216, 232);
-	--shell-heading: rgb(21, 50, 74);
 	--shell-label: rgb(69, 96, 120);
-	--shell-reward: rgb(163, 74, 18);
-	--shell-button-gold: rgb(233, 239, 246);
-	--shell-button-pine: rgb(233, 239, 246);
-	--shell-button-blue: rgb(233, 239, 246);
-	--shell-button-purple: rgb(233, 239, 246);
-	--shell-teal: rgb(233, 239, 246);
-	--shell-ink: rgb(234, 241, 248);
-	--shell-meter-track: rgb(200, 216, 232);
-	--shell-meter-amber: rgb(200, 216, 232);
-	--shell-meter-mint: rgb(200, 216, 232);
-	--shell-meter-fill: rgb(11, 107, 128);
-	--shell-accent-line: rgb(11, 107, 128);
 }
 
 .room-era--far_future {
@@ -667,33 +517,8 @@
 	--color-info-soft: rgba(168, 200, 245, 0.14);
 	--color-focus: rgb(168, 200, 245);
 	--color-track: rgb(75, 59, 142);
-	--color-classic-chrome: rgb(31, 22, 66);
-	--color-classic-section: rgb(50, 37, 106);
 	--color-classic-row: rgb(50, 37, 106);
-	--color-classic-row-alt: rgb(60, 46, 120);
 	--color-classic-ink: rgb(244, 238, 255);
 	--color-classic-muted-ink: rgb(207, 194, 240);
-	--color-card-shell: rgb(50, 37, 106);
-	--color-shell-glass: rgba(31, 22, 66, 0.94);
-	--color-tab-active: rgb(60, 46, 120);
-	--color-study-green: rgb(50, 37, 106);
-	--color-study-amber: rgb(50, 37, 106);
-	--color-study-teal: rgb(50, 37, 106);
-	--color-study-blue: rgb(50, 37, 106);
-	--shell-nav-pane: rgb(31, 22, 66);
-	--shell-section-line: rgb(75, 59, 142);
-	--shell-heading: rgb(244, 238, 255);
 	--shell-label: rgb(207, 194, 240);
-	--shell-reward: rgb(255, 192, 138);
-	--shell-button-gold: rgb(60, 46, 120);
-	--shell-button-pine: rgb(60, 46, 120);
-	--shell-button-blue: rgb(60, 46, 120);
-	--shell-button-purple: rgb(60, 46, 120);
-	--shell-teal: rgb(60, 46, 120);
-	--shell-ink: rgb(31, 22, 66);
-	--shell-meter-track: rgb(75, 59, 142);
-	--shell-meter-amber: rgb(75, 59, 142);
-	--shell-meter-mint: rgb(75, 59, 142);
-	--shell-meter-fill: rgb(125, 240, 208);
-	--shell-accent-line: rgb(125, 240, 208);
 }

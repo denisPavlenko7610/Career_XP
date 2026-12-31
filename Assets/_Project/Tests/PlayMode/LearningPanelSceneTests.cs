@@ -136,8 +136,9 @@ namespace CareerXP.Tests
 				panel.Display(query.GetProjection());
 				Submit(purchasedFilter);
 
-				ProgressBar progress = host.Q<ProgressBar>(LearningPanelView.CourseCardPrefix + course.Id.Value + "-progress");
-				Assert.AreEqual((float)(course.DurationMinutes - course.BlockMinutes), progress.value);
+				Assert.AreEqual(
+					FormatDuration(localization, course.DurationMinutes - course.BlockMinutes) + " / " + FormatDuration(localization, course.DurationMinutes),
+					host.Q<Label>(LearningPanelView.CourseCardPrefix + course.Id.Value + "-duration").text);
 				Button studyButton = host.Q<Button>(LearningPanelView.StudyButtonPrefix + course.Id.Value);
 				Assert.IsTrue(studyButton.enabledSelf);
 				Submit(studyButton);
@@ -188,7 +189,7 @@ namespace CareerXP.Tests
 				Button purchaseButton = host.Q<Button>(LearningPanelView.PurchaseButtonPrefix + course.Id.Value);
 
 				Assert.IsFalse(purchaseButton.enabledSelf);
-				Assert.AreEqual("Not enough money", host.Q<Label>(LearningPanelView.CourseCardPrefix + course.Id.Value + "-status").text);
+				Assert.AreEqual("Not enough money", purchaseButton.text);
 				Submit(purchaseButton);
 				Assert.AreEqual(0, purchaseCount);
 
@@ -208,13 +209,17 @@ namespace CareerXP.Tests
 				panel.Display(completedQuery.GetProjection());
 				Submit(host.Q<Button>(LearningPanelView.PurchasedFilterName));
 
-				ProgressBar progress = host.Q<ProgressBar>(LearningPanelView.CourseCardPrefix + course.Id.Value + "-progress");
 				Button studyButton = host.Q<Button>(LearningPanelView.StudyButtonPrefix + course.Id.Value);
-				Assert.AreEqual((float)course.DurationMinutes, progress.value);
 				Assert.IsFalse(studyButton.enabledSelf);
+				Assert.AreEqual(localization.Get("learning.course.action.completed"), studyButton.text);
 			}
 
 			host.RemoveFromHierarchy();
+		}
+
+		private static string FormatDuration(ILocalizationService localization, int minutes)
+		{
+			return localization.Get("room.duration.hours", minutes / GameCalendar.MinutesPerHour);
 		}
 	}
 }

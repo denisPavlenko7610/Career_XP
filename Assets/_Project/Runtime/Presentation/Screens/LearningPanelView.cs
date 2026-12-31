@@ -67,6 +67,7 @@ namespace CareerXP.Presentation
 			_courseList = new VisualElement();
 			_courseList.name = CourseListName;
 			_courseList.AddToClassList("learning-course-list");
+			_courseList.AddToClassList("room-cards");
 			courseSection.Add(courseTitle);
 			courseSection.Add(filterRow);
 			courseSection.Add(_courseList);
@@ -247,11 +248,6 @@ namespace CareerXP.Presentation
 			}
 		}
 
-		private static string FormatMoney(long cents, CultureInfo culture)
-		{
-			return RoomText.FormatMoney(cents, culture);
-		}
-
 		private static string GetFailureKey(CommandStatus status)
 		{
 			switch (status)
@@ -318,34 +314,47 @@ namespace CareerXP.Presentation
 				level.text = _localization.Get("learning.education.level", education.Level.ToString("N0", culture));
 				card.Add(level);
 
-				Label summary = CreateLabel(card.name + "-summary", "education-summary");
-				summary.text = _localization.Get("learning.education.summary",
-					FormatMoney(education.CostMinor, culture), RoomText.FormatDuration(_localization, education.DurationMinutes));
-				card.Add(summary);
+				VisualElement facts = RoomElements.CreateElement(card, "room-card-facts");
 
-				Label reward = CreateLabel(card.name + "-reward", "education-reward");
-				reward.text = _localization.Get("learning.education.xp", education.RewardXp.ToString("N0", culture));
-				card.Add(reward);
-
-				Label requirement = CreateLabel(card.name + "-status", "education-requirement");
-				requirement.text = education.IsStarting
-					? _localization.Get("learning.education.starting")
-					: _localization.Get("learning.education.prerequisite", _localization.Get(education.PrerequisiteNameKey));
-				card.Add(requirement);
+				if (education.IsStarting)
+				{
+					RoomElements.AddFact(
+						facts,
+						new RoomOptionFact("check", _localization.Get("learning.education.starting"), true),
+						card.name + "-status");
+				}
+				else
+				{
+					RoomElements.AddFact(facts, new RoomOptionFact("wallet", RoomText.FormatPrice(education.CostMinor, culture), false));
+					RoomElements.AddFact(
+						facts,
+						new RoomOptionFact("clock", RoomText.FormatDuration(_localization, education.DurationMinutes), false));
+					RoomElements.AddFact(
+						facts,
+						new RoomOptionFact(null, _localization.Get("room.xp", education.RewardXp.ToString("N0", culture)), true));
+				}
 
 				if (education.Level >= 1 && education.Level <= 4)
 				{
-					AddEducationDetails(card, education.Level);
+					AddEducationDetails(card, education);
 				}
 
 				_educationList.Add(card);
 			}
 		}
 
-		private void AddEducationDetails(VisualElement card, int level)
+		private void AddEducationDetails(VisualElement card, EducationLevelProjection education)
 		{
 			Label description = CreateLabel(card.name + "-description", "education-description");
-			description.text = _localization.Get("learning.education.description." + level.ToString(CultureInfo.InvariantCulture));
+			description.text = _localization.Get("learning.education.description." + education.Level.ToString(CultureInfo.InvariantCulture));
+
+			if (!education.IsStarting)
+			{
+				description.text += "\n" + _localization.Get(
+					"learning.education.prerequisite",
+					_localization.Get(education.PrerequisiteNameKey));
+			}
+
 			description.style.display = DisplayStyle.None;
 			card.Add(description);
 
@@ -400,126 +409,88 @@ namespace CareerXP.Presentation
 
 		private VisualElement CreateCourseCard(LearningCourseProjection course, CultureInfo culture)
 		{
-			VisualElement card = new VisualElement();
-			card.name = CourseCardPrefix + course.Id.Value;
+			string cardName = CourseCardPrefix + course.Id.Value;
+			RoomCardView card = new RoomCardView(
+				cardName,
+				RoomOptionBuilder.GetPicture("course", course.Id),
+				_localization.Get(course.NameKey));
+			card.name = cardName;
 			card.AddToClassList("learning-course-card");
-			SharedUiComponents.AddCardBanner(card, "course");
-			card.AddToClassList("layout-column");
-
-			Label name = CreateLabel(card.name + "-name", "text-title");
-			name.text = _localization.Get(course.NameKey);
-			Label status = CreateLabel(card.name + "-status", "text-secondary");
-			status.text = GetCourseStatus(course);
-			Label price = CreateLabel(card.name + "-price", "text-secondary");
-			price.text = _localization.Get("learning.course.price", FormatMoney(course.CostMinor, culture));
-			Label duration = CreateLabel(card.name + "-duration", "text-secondary");
-			duration.text = _localization.Get("learning.course.duration", RoomText.FormatDuration(_localization, course.DurationMinutes));
-			Label reward = CreateLabel(card.name + "-reward", "text-secondary");
-			reward.text = _localization.Get("learning.course.reward", course.RewardXp.ToString("N0", culture));
-			card.Add(name);
-			card.Add(status);
-			card.Add(price);
-			card.Add(duration);
-			card.Add(reward);
-
-			if (!string.IsNullOrWhiteSpace(course.PrerequisiteNameKey))
-			{
-				Label prerequisite = CreateLabel(card.name + "-prerequisite", "text-secondary");
-				prerequisite.text = _localization.Get(
-					"learning.course.prerequisite",
-					_localization.Get(course.PrerequisiteNameKey));
-				card.Add(prerequisite);
-			}
-
-			if (course.RequiredRankNameKeys.Count == 0)
-			{
-				Label noRank = CreateLabel(card.name + "-required-rank-empty", "text-secondary");
-				noRank.text = _localization.Get("learning.course.no-required-ranks");
-				card.Add(noRank);
-			}
-			else
-			{
-				foreach (string rankNameKey in course.RequiredRankNameKeys)
-				{
-					Label requiredRank = CreateLabel(card.name + "-required-rank-" + card.childCount, "text-secondary");
-					requiredRank.text = _localization.Get("learning.course.required-rank", _localization.Get(rankNameKey));
-					card.Add(requiredRank);
-				}
-			}
-
-			int studiedMinutes = course.DurationMinutes - course.RemainingMinutes;
-			Label progressLabel = CreateLabel(card.name + "-progress-label", "text-secondary");
-			progressLabel.text = _localization.Get(
-				"learning.course.progress",
-				RoomText.FormatDuration(_localization, studiedMinutes),
-				RoomText.FormatDuration(_localization, course.DurationMinutes));
-			ProgressBar progress = new ProgressBar();
-			progress.name = card.name + "-progress";
-			progress.lowValue = 0;
-			progress.highValue = Math.Max(course.DurationMinutes, 1);
-			progress.value = studiedMinutes;
-			progress.AddToClassList("learning-course-progress");
-			card.Add(progressLabel);
-			card.Add(progress);
+			card.SetState(course.IsPurchased || course.CanPurchase, course.IsCompleted);
+			card.SetBadge(
+				new RoomOptionFact(null, _localization.Get("room.xp", course.RewardXp.ToString("N0", culture)), true),
+				cardName + "-reward");
+			AddCourseFacts(card, cardName, course);
 
 			if (_courseFeedback.TryGetValue(course.Id.Value, out string feedbackKey))
 			{
-				Label feedback = CreateLabel(card.name + "-feedback", "text-warning");
-				feedback.text = _localization.Get(feedbackKey);
-				card.Add(feedback);
-			}
-
-			Button action = new Button();
-			action.AddToClassList("button");
-			action.AddToClassList("button-secondary");
-			action.AddToClassList("learning-course-action");
-
-			if (course.IsCompleted)
-			{
-				action.name = StudyButtonPrefix + course.Id.Value;
-				action.text = _localization.Get("learning.course.action.completed");
-				action.SetEnabled(false);
-			}
-			else if (course.IsPurchased)
-			{
-				action.name = StudyButtonPrefix + course.Id.Value;
-				action.text = _localization.Get(_commandsBusy
-					? "learning.course.action.busy"
-					: "learning.course.action.continue");
-				action.SetEnabled(!_commandsBusy && course.CanStudy);
-				action.clicked += () => OnStudyClicked(course.Id);
-			}
-			else
-			{
-				action.name = PurchaseButtonPrefix + course.Id.Value;
-				action.text = _localization.Get(course.CanPurchase
-					? "learning.course.action.purchase"
-				: "learning.course.action.unaffordable");
-				action.SetEnabled(!_commandsBusy && course.CanPurchase);
-				action.clicked += () => OnPurchaseClicked(course.Id);
-			}
-
-			card.Add(action);
-			SharedUiComponents.ArrangeAsRow(card);
-
-			return card;
-		}
-
-		private string GetCourseStatus(LearningCourseProjection course)
-		{
-			if (course.IsCompleted)
-			{
-				return _localization.Get("learning.course.status.completed");
+				card.SetReason(cardName + "-feedback", _localization.Get(feedbackKey));
 			}
 
 			if (course.IsPurchased)
 			{
-				return _localization.Get("learning.course.status.in-progress");
+				bool canStudy = !_commandsBusy && !course.IsCompleted && course.CanStudy;
+				Button study = card.AddAction(StudyButtonPrefix + course.Id.Value, GetStudyText(course), () => OnStudyClicked(course.Id));
+				study.SetEnabled(canStudy);
+
+				return card;
 			}
 
-			return _localization.Get(course.CanPurchase
-				? "learning.course.status.available"
-				: "learning.course.status.insufficient-funds");
+			string price = course.CostMinor == 0
+				? _localization.Get("room.act.start")
+				: RoomText.FormatPrice(course.CostMinor, culture);
+
+			if (!course.CanPurchase)
+			{
+				card.SetPrice(price, cardName + "-price");
+				price = _localization.Get("room.need.money");
+			}
+
+			Button purchase = card.AddAction(PurchaseButtonPrefix + course.Id.Value, price, () => OnPurchaseClicked(course.Id));
+			purchase.SetEnabled(!_commandsBusy && course.CanPurchase);
+
+			return card;
+		}
+
+		private void AddCourseFacts(RoomCardView card, string cardName, LearningCourseProjection course)
+		{
+			string duration = RoomText.FormatDuration(_localization, course.DurationMinutes);
+
+			if (course.IsPurchased && !course.IsCompleted)
+			{
+				int studiedMinutes = course.DurationMinutes - course.RemainingMinutes;
+				duration = RoomText.FormatDuration(_localization, studiedMinutes) + " / " + duration;
+				card.SetProgress(studiedMinutes / (float)Math.Max(course.DurationMinutes, 1));
+			}
+
+			card.AddFact(new RoomOptionFact("clock", duration, false), cardName + "-duration");
+
+			if (course.IsCompleted)
+			{
+				return;
+			}
+
+			if (!course.IsPurchased && !string.IsNullOrWhiteSpace(course.PrerequisiteNameKey))
+			{
+				card.AddFact(
+					new RoomOptionFact("study", _localization.Get(course.PrerequisiteNameKey), false),
+					cardName + "-prerequisite");
+			}
+
+			foreach (string rankNameKey in course.RequiredRankNameKeys)
+			{
+				card.AddFact(new RoomOptionFact("rank", _localization.Get(rankNameKey), false));
+			}
+		}
+
+		private string GetStudyText(LearningCourseProjection course)
+		{
+			if (course.IsCompleted)
+			{
+				return _localization.Get("learning.course.action.completed");
+			}
+
+			return _localization.Get(_commandsBusy ? "learning.course.action.busy" : "room.act.study");
 		}
 
 		private void OnPurchasedFilterClicked()

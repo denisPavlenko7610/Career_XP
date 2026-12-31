@@ -56,13 +56,15 @@ namespace CareerXP.Tests
 			string secondPreset = PcEquipmentPanelView.PresetPrefix + "classic.preset.2";
 			Assert.IsNotNull(presetList);
 			Assert.AreEqual(5, presetList.childCount);
-			Assert.AreEqual(localization.Get("world.item.preset_1_1970.name"), root.Q<Label>(firstPreset + "-name").text);
-			Assert.AreEqual("Tier 1; full build price: $0; target rating: 10", root.Q<Label>(firstPreset + "-details").text);
-			Assert.AreEqual("Current configuration", root.Q<Label>(firstPreset + "-current").text);
+			Assert.AreEqual(localization.Get("world.item.preset_1_1970.name"), root.Q<Label>(firstPreset + "-title").text);
+			Assert.AreEqual("10", root.Q<Label>(firstPreset + "-rating").text);
+			Assert.IsNotEmpty(root.Q<Label>(secondPreset + "-price").text);
+			Assert.AreEqual("Installed", root.Q<Label>(firstPreset + "-current").text);
 			Assert.IsNull(root.Q<Label>(secondPreset + "-current"));
 			Assert.AreEqual(6, root.Q<VisualElement>(PcEquipmentPanelView.SlotListName).childCount);
-			StringAssert.Contains("1.5", root.Q<Label>(PcEquipmentPanelView.SlotPrefix + "internet-current").text);
-			StringAssert.Contains("tier 1", root.Q<Label>(PcEquipmentPanelView.SlotPrefix + "internet-current").text);
+			Assert.AreEqual(
+				localization.Get("world.item.internet_1_1970.name"),
+				root.Q<Label>(PcEquipmentPanelView.SlotPrefix + "internet-current").text);
 
 			PcEquipmentDefinition candidate = GetEquipmentItem(catalog, PcEquipmentSlot.Cpu, 2);
 			string itemName = PcEquipmentPanelView.ItemPrefix + candidate.Id.Value;
@@ -70,26 +72,24 @@ namespace CareerXP.Tests
 
 			Assert.AreEqual("classic.pc", shell.View.CurrentTabId);
 			Assert.AreEqual("PC rating: 10", root.Q<Label>(PcEquipmentPanelView.RatingName).text);
-			Assert.AreEqual("Part rating: 2.5 → 6.25; total PC rating: 10 → 14", root.Q<Label>(itemName + "-comparison").text);
-			Assert.AreEqual("Price: $62.50", root.Q<Label>(itemName + "-price").text);
-			Assert.AreEqual("Trade-in: $0", root.Q<Label>(itemName + "-refund").text);
-			Assert.AreEqual("Net cost: $62.50", root.Q<Label>(itemName + "-net").text);
+			Assert.AreEqual("PC 10 → 14", root.Q<Label>(itemName + "-comparison").text);
+			Assert.AreEqual("+4", root.Q<Label>(itemName + "-gain").text);
 			Assert.IsTrue(purchase.enabledSelf);
-			Assert.AreEqual("Purchase", purchase.text);
+			Assert.AreEqual("$62.50", purchase.text);
 
 			yield return localization.SetLocaleAsync("uk");
 			yield return null;
-			StringAssert.StartsWith("Чиста вартість:", root.Q<Label>(itemName + "-net").text);
+			Assert.AreEqual("ПК 10 → 14", root.Q<Label>(itemName + "-comparison").text);
 			Assert.AreEqual("Пресети ПК", root.Q<Label>(PcEquipmentPanelView.PresetSectionName + "-title").text);
-			Assert.AreEqual("Поточна конфігурація", root.Q<Label>(firstPreset + "-current").text);
-			StringAssert.Contains("рівень 1", root.Q<Label>(PcEquipmentPanelView.SlotPrefix + "internet-current").text);
+			Assert.AreEqual("Встановлено", root.Q<Label>(firstPreset + "-current").text);
+			Assert.AreEqual("Зв'язок", root.Q<Label>(PcEquipmentPanelView.SlotPrefix + "internet-title").text);
 
 			yield return localization.SetLocaleAsync("ru");
 			yield return null;
-			StringAssert.StartsWith("Чистая стоимость:", root.Q<Label>(itemName + "-net").text);
+			Assert.AreEqual("ПК 10 → 14", root.Q<Label>(itemName + "-comparison").text);
 			Assert.AreEqual("Пресеты ПК", root.Q<Label>(PcEquipmentPanelView.PresetSectionName + "-title").text);
-			Assert.AreEqual("Текущая конфигурация", root.Q<Label>(firstPreset + "-current").text);
-			StringAssert.Contains("уровень 1", root.Q<Label>(PcEquipmentPanelView.SlotPrefix + "internet-current").text);
+			Assert.AreEqual("Установлено", root.Q<Label>(firstPreset + "-current").text);
+			Assert.AreEqual("Связь", root.Q<Label>(PcEquipmentPanelView.SlotPrefix + "internet-title").text);
 		}
 
 		[UnityTest]
@@ -212,7 +212,7 @@ namespace CareerXP.Tests
 			long startingCommands = state.Log.TotalRecorded;
 
 			Assert.IsFalse(purchase.enabledSelf);
-			Assert.AreEqual(localization.Get("pc.equipment.unaffordable"), purchase.text);
+			Assert.AreEqual(localization.Get("room.need.money"), purchase.text);
 			Submit(purchase);
 
 			Assert.AreEqual(DisplayStyle.None, dialog.resolvedStyle.display);
@@ -266,7 +266,7 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Price: $15", root.Q<Label>(licenseName + "-price").text);
 			Assert.IsTrue(purchase.enabledSelf);
 			Assert.AreEqual("Purchase", purchase.text);
-			Assert.AreEqual(localization.Get("action.card.locked.software"), linkedOrder.text);
+			Assert.AreEqual(localization.Get("room.need.software"), linkedOrder.text);
 			shell.View.Commands.SetSoftwarePurchasesBusy(true);
 			purchase = root.Q<Button>(SoftwarePanelView.PurchaseButtonPrefix + software.Id.Value);
 			Assert.AreEqual(localization.Get("software.panel.busy"), purchase.text);

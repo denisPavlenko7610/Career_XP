@@ -6,23 +6,9 @@
 	margin-left: var(--space-2);
 }
 
-.shell-body {
-	flex-direction: column;
-	flex-grow: 1;
-	min-height: 0;
-	width: 100%;
-}
-
 .shell-pages {
 	flex-grow: 1;
 	min-height: 0;
-	width: 100%;
-}
-
-.shell-page {
-	display: none;
-	flex-grow: 1;
-	padding: var(--page-padding-compact);
 	width: 100%;
 }
 
@@ -37,15 +23,6 @@
 	margin-bottom: var(--space-3);
 }
 
-.financial-journal-panel {
-	background-color: var(--color-surface);
-	border-color: var(--color-border-subtle);
-	border-radius: var(--radius-medium);
-	border-width: var(--border-width);
-	margin-bottom: var(--space-4);
-	padding: var(--space-4);
-}
-
 .financial-journal-empty {
 	color: var(--color-text-muted);
 	padding: var(--space-3);
@@ -53,46 +30,42 @@
 	-unity-text-align: middle-center;
 }
 
-.financial-journal-entry {
-	border-left-color: var(--color-accent-line);
-	border-left-width: var(--border-width-accent);
-}
-
-.financial-journal-entry-detail {
-	white-space: normal;
-}
-
-.shell-root .shell-body {
+.shell-body {
+	flex-grow: 1;
+	min-height: 0;
+	width: 100%;
 	flex-direction: column;
 }
 
-.shell-page > .text-title {
-	align-self: center;
-	font-size: var(--font-size-hero);
-	margin-bottom: var(--space-3);
-	margin-top: var(--space-1);
-	max-width: var(--content-max-width);
-	width: 100%;
-	-unity-background-image-tint-color: var(--color-accent);
-	background-position-x: left 0;
-	background-position-y: center;
-	background-size: 30px 30px;
-	padding-left: 44px;
+.session-menu-panel .button-primary {
+	overflow: hidden;
+	background-size: 100% 100%;
+	min-height: var(--touch-target);
+	font-size: var(--font-size-card-title);
 }
 
-.financial-journal-title {
-	background-image: url("project://database/Assets/_Project/UI/Icons/icon-journal.svg");
-	-unity-background-image-tint-color: var(--color-text-secondary);
+#shell-title-profile {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-profile.svg");
 }
 
-.action-card {
-	border-left-color: var(--color-warning);
+#shell-title-finance {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-wallet.svg");
 }
 
-.shell-root .shell-page > .text-title {
-	font-size: var(--font-size-title);
-	background-size: 24px 24px;
-	padding-left: 34px;
+#shell-title-pc {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-pc.svg");
+}
+
+#shell-title-software {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-software.svg");
+}
+
+#shell-title-career {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-career.svg");
+}
+
+#shell-title-life {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-life.svg");
 }
 
 .shell-root {
@@ -100,82 +73,43 @@
 	flex-grow: 1;
 	height: 100%;
 	flex-direction: column;
-	background-image: none;
 	background-size: 100% 100%;
-}
-
-.session-menu-panel .button-primary {
-	overflow: hidden;
-	background-size: 100% 100%;
-	border-radius: var(--radius-small);
-	min-height: var(--touch-target);
-	font-size: var(--font-size-card-title);
-}
-
-#shell-title-profile {
-	background-image: url("project://database/Assets/_Project/UI/Icons/tab-profile.svg");
-	-unity-background-image-tint-color: var(--color-text-secondary);
-}
-
-#shell-title-finance {
-	background-image: url("project://database/Assets/_Project/UI/Icons/icon-wallet.svg");
-	-unity-background-image-tint-color: var(--color-text-secondary);
-}
-
-#shell-title-pc {
-	background-image: url("project://database/Assets/_Project/UI/Icons/tab-pc.svg");
-	-unity-background-image-tint-color: var(--color-text-secondary);
-}
-
-#shell-title-software {
-	background-image: url("project://database/Assets/_Project/UI/Icons/tab-software.svg");
-	-unity-background-image-tint-color: var(--color-text-secondary);
-}
-
-#shell-title-career {
-	background-image: url("project://database/Assets/_Project/UI/Icons/tab-career.svg");
-	-unity-background-image-tint-color: var(--color-text-secondary);
-}
-
-#shell-title-life {
-	background-image: url("project://database/Assets/_Project/UI/Icons/tab-life.svg");
-	-unity-background-image-tint-color: var(--color-text-secondary);
-}
-
-.shell-root,
-.shell-root .shell-page {
 	background-image: none;
 }
 
-.shell-page > .text-title,
-.bank-summary-title,
-.business-title,
-.property-title,
-.financial-journal-title,
-.career-work-rank-card--current,
-.career-work-rank-card--next {
-	-unity-background-image-tint-color: rgb(255, 255, 255);
+.shell-page {
+	display: none;
+	flex-grow: 1;
+	padding: var(--page-padding-compact);
+	width: 100%;
+	background-image: none;
 }
 
-.shell-root .shell-header {
-	flex-wrap: nowrap;
+.shell-page > .text-title {
+	align-self: center;
+	margin-bottom: var(--space-3);
+	margin-top: var(--space-1);
+	max-width: var(--content-max-width);
+	width: 100%;
+	background-position-x: left 0;
+	background-position-y: center;
+	font-size: var(--font-size-title);
+	background-size: 24px 24px;
+	padding-left: 34px;
+	-unity-background-image-tint-color: var(--color-text-secondary);
 }
 
-.shell-root .shell-header .shell-chip--money {
-	white-space: nowrap;
-}
-
-.shell-root .shell-header--long-balance {
+.shell-header--long-balance {
 	flex-wrap: wrap;
 }
 
-.shell-root .shell-header--long-balance .shell-chip--money {
+.shell-header--long-balance .shell-chip--money {
 	flex-shrink: 1;
 	max-width: 100%;
 	white-space: normal;
 }
 
-.shell-root .shell-header--long-balance .shell-chip--time {
+.shell-header--long-balance .shell-chip--time {
 	flex-shrink: 0;
 	white-space: nowrap;
 }

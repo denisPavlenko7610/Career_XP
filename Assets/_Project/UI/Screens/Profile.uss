@@ -15,31 +15,6 @@
 	display: none;
 }
 
-.profile-section--hero {
-	min-height: 440px;
-	border-radius: var(--radius-large);
-	overflow: hidden;
-}
-
-.profile-hero-backdrop {
-	position: absolute;
-	left: 0;
-	right: 0;
-	top: 0;
-	bottom: 0;
-	background-image: url("project://database/Assets/_Project/Art/Room/scene-study.png");
-	-unity-background-scale-mode: scale-and-crop;
-}
-
-.profile-section--hero .profile-section-content {
-	flex-grow: 1;
-	justify-content: center;
-	padding: var(--space-8);
-	min-height: 440px;
-	background-image: url("project://database/Assets/_Project/Art/Room/scrim-left.png");
-	-unity-background-scale-mode: stretch-to-fill;
-}
-
 .profile-hero-row {
 	flex-direction: row;
 	flex-shrink: 0;
@@ -52,13 +27,6 @@
 .profile-hero-identity {
 	align-items: flex-start;
 	max-width: 460px;
-}
-
-.profile-rank-title {
-	font-size: 40px;
-	white-space: normal;
-	margin: 0 0 var(--space-2) 0;
-	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
 .profile-karma-chip {
@@ -113,12 +81,6 @@
 	display: none;
 }
 
-.profile-meter {
-	width: 100%;
-	margin-bottom: var(--space-3);
-	flex-shrink: 0;
-}
-
 .profile-section--actions .profile-section-content {
 	flex-direction: row;
 	flex-wrap: wrap;
@@ -143,36 +105,55 @@
 	min-height: 56px;
 	margin: 0;
 	white-space: normal;
+	background-color: transparent;
+	color: var(--color-accent);
+	border-color: var(--color-accent-line);
 }
 
-.shell-root .profile-section--actions .profile-quick-action--work {
+.profile-quick-action--work {
 	background-color: var(--color-accent);
 	color: var(--color-on-accent);
 	border-color: var(--color-accent);
 }
 
-.shell-root .profile-section--hero {
+.profile-section--hero {
+	border-radius: var(--radius-large);
+	overflow: hidden;
 	min-height: 0;
 	background-color: var(--color-surface);
 }
 
-.shell-root .profile-hero-backdrop {
+.profile-hero-backdrop {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	background-image: url("project://database/Assets/_Project/Art/Room/scene-study.png");
+	-unity-background-scale-mode: scale-and-crop;
 	bottom: auto;
 	height: 170px;
 }
 
-.shell-root .profile-section--hero .profile-section-content {
+.profile-section--hero .profile-section-content {
+	flex-grow: 1;
+	-unity-background-scale-mode: stretch-to-fill;
 	min-height: 0;
 	justify-content: flex-start;
 	padding: 186px var(--space-4) var(--space-4) var(--space-4);
 	background-image: none;
 }
 
-.shell-root .profile-rank-title {
+.profile-rank-title {
+	white-space: normal;
+	margin: 0 0 var(--space-2) 0;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 	font-size: var(--font-size-hero);
 }
 
 .profile-meter {
+	width: 100%;
+	margin-bottom: var(--space-3);
+	flex-shrink: 0;
 	padding: 0 0 0 26px;
 	border-width: 0;
 	background-color: transparent;

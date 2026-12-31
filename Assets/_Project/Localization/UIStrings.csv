@@ -149,18 +149,10 @@ career.work.requirement.karma,Minimum karma: {0},Мінімальна карма
 career.work.requirement.tournament,Tournament wins required: {0},Потрібно перемог у турнірах: {0},Требуется побед в турнирах: {0}
 career.work.ranks.title,Career ladder,Кар'єрна драбина,Карьерная лестница
 career.work.rank.title,Rank {0}: {1},Ранг {0}: {1},Ранг {0}: {1}
-career.work.rank.pay,Hourly pay: {0},Оплата за годину: {0},Оплата за час: {0}
 career.work.rank.status.current,Current,Поточний,Текущий
 career.work.rank.status.reached,Reached,Досягнуто,Достигнут
 career.work.rank.status.next,Next,Наступний,Следующий
 career.work.rank.status.future,Future,Майбутній,Будущий
-career.work.requirement.met,Met,Виконано,Выполнено
-career.work.requirement.unmet,Not met,Не виконано,Не выполнено
-career.work.rank.requirement.xp,XP: {0} / {1} ({2}),XP: {0} / {1} ({2}),XP: {0} / {1} ({2})
-career.work.rank.requirement.pc,PC rating: {0} / {1} ({2}),Рейтинг ПК: {0} / {1} ({2}),Рейтинг ПК: {0} / {1} ({2})
-career.work.rank.requirement.karma,Karma: {0} / {1} ({2}),Карма: {0} / {1} ({2}),Карма: {0} / {1} ({2})
-career.work.rank.requirement.tournament,Tournament wins: {0} / {1} ({2}),Перемоги в турнірах: {0} / {1} ({2}),Победы в турнирах: {0} / {1} ({2})
-career.work.rank.requirement.course,Course: {0} ({1}),Курс: {0} ({1}),Курс: {0} ({1})
 career.work.requirement.rank,Required rank: {0},Потрібен ранг: {0},Требуется ранг: {0}
 career.work.requirement.software,Software required: {0},Потрібне ПЗ: {0},Требуется ПО: {0}
 tournament.title,Tournaments,Турніри,Турниры
@@ -201,18 +193,7 @@ career.work.order.energy,Energy: {0},Енергія: {0},Энергия: {0}
 career.work.order.required-rank,Required rank: {0},Потрібен ранг: {0},Требуется ранг: {0}
 career.work.order.required-pc,Minimum PC rating: {0},Мінімальний рейтинг ПК: {0},Минимальный рейтинг ПК: {0}
 career.work.order.required-software,Required software: {0},Потрібне ПЗ: {0},Требуется ПО: {0}
-career.work.order.rank-progress,Rank: {0} / {1},Ранг: {0} / {1},Ранг: {0} / {1}
-career.work.order.pc-progress,PC rating: {0} / {1},Рейтинг ПК: {0} / {1},Рейтинг ПК: {0} / {1}
-career.work.order.energy-progress,Energy: {0} / {1},Енергія: {0} / {1},Энергия: {0} / {1}
-career.work.order.software-progress,Software: not owned / {0},ПЗ: не придбано / {0},ПО: не приобретено / {0}
-career.work.requirement.course-progress,Course: {0} / {1},Курс: {0} / {1},Курс: {0} / {1}
-career.work.course.completed,Completed,Завершено,Завершён
-career.work.course.incomplete,Not completed,Не завершено,Не завершён
-career.work.solution.rank,Review rank requirements,Переглянути вимоги до рангу,Посмотреть требования к рангу
 career.work.solution.course,Open required course,Відкрити потрібний курс,Открыть необходимый курс
-career.work.solution.pc,Upgrade your computer,Оновити комп'ютер,Улучшить компьютер
-career.work.solution.software,Browse programs,Переглянути програми,Посмотреть программы
-career.work.solution.needs,Restore energy and satiety,Відновити енергію та ситість,Восстановить энергию и сытость
 software.panel.title,Programs,Програми,Программы
 software.panel.balance,Wallet balance: {0},Баланс гаманця: {0},Баланс кошелька: {0}
 software.panel.unavailable,Start or load a game to manage software,Почніть гру або завантажте збереження щоб керувати програмами,Начните или загрузите игру чтобы управлять программами
@@ -238,12 +219,6 @@ shell.tab.life,Rest / Life,Життя,Отдых / жизнь
 life.recovery.title,Food and rest,Їжа та відпочинок,Еда и отдых
 life.recovery.food.title,Food,Їжа,Еда
 life.recovery.rest.title,Rest and sleep,Відпочинок і сон,Отдых и сон
-life.recovery.cost,Cost: {0},Вартість: {0},Стоимость: {0}
-life.recovery.time,Time: {0},Час: {0},Время: {0}
-life.recovery.satiety,Satiety after action: {0} → {1},Ситість після дії: {0} → {1},Сытость после действия: {0} → {1}
-life.recovery.energy,Energy after action: {0} → {1},Енергія після дії: {0} → {1},Энергия после действия: {0} → {1}
-life.recovery.action.food,Eat,З'їсти,Съесть
-life.recovery.action.rest,Rest,Відпочити,Отдохнуть
 life.recovery.action.busy,Processing…,Обробка…,Обработка…
 action.card.time,Time: {0},Час: {0},Время: {0}
 action.card.cost,Cost: {0},Вартість: {0},Стоимость: {0}
@@ -256,8 +231,6 @@ learning.panel.empty.available,No available courses,Немає доступни�
 learning.education.level,Level {0},Рівень {0},Уровень {0}
 learning.education.details,Details,Докладніше,Подробнее
 learning.education.collapse,Hide details,Згорнути,Свернуть
-learning.education.summary,{0}  ·  {1},{0}  ·  {1},{0}  ·  {1}
-learning.education.xp,+{0} XP,+{0} XP,+{0} XP
 learning.education.description.1,Explore programming on your own with books and practice projects.,Вивчайте програмування самостійно за книгами й на практиці.,Изучайте программирование самостоятельно по книгам и на практике.
 learning.education.description.2,Study hardware and electronics in a technical workshop.,Вивчайте обладнання й електроніку в технічній майстерні.,Изучайте оборудование и электронику в технической мастерской.
 learning.education.description.3,Study computer science and design software in a university lab.,Вивчайте інформатику та проєктуйте програми в університетській лабораторії.,Изучайте информатику и проектируйте программы в университетской лаборатории.
@@ -265,22 +238,10 @@ learning.education.description.4,Specialize in a field and carry out an independ
 shell.goal.xp,{0} / {1} XP,{0} / {1} XP,{0} / {1} XP
 learning.education.starting,Starting level,Стартовий рівень,Стартовый уровень
 learning.education.prerequisite,Previous level: {0},Попередній рівень: {0},Предыдущий уровень: {0}
-learning.course.price,Price: {0},Ціна: {0},Цена: {0}
-learning.course.duration,Duration: {0},Тривалість: {0},Длительность: {0}
-learning.course.reward,Completion reward: {0} XP,Нагорода за завершення: {0} XP,Награда за завершение: {0} XP
-learning.course.prerequisite,Prerequisite course: {0},Попередній курс: {0},Предыдущий курс: {0}
-learning.course.required-rank,Required for rank: {0},Потрібен для рангу: {0},Нужен для ранга: {0}
-learning.course.no-required-ranks,No current rank requires this course,Жоден поточний ранг не вимагає цей курс,Ни один текущий ранг не требует этот курс
-learning.course.progress,Progress: {0} / {1},Прогрес: {0} / {1},Прогресс: {0} / {1}
-learning.course.status.available,Available to buy,Доступний для придбання,Доступен для покупки
-learning.course.status.in-progress,In progress,У процесі,В процессе
 learning.course.status.completed,Completed,Завершено,Завершено
 learning.course.status.insufficient-funds,Not enough money,Недостатньо коштів,Недостаточно денег
 learning.course.status.already-purchased,Already purchased,Уже придбано,Уже куплено
 learning.course.status.not-purchased,Course not purchased,Курс не придбано,Курс не куплен
-learning.course.action.purchase,Purchase,Придбати,Купить
-learning.course.action.unaffordable,Need more money,Потрібно більше коштів,Нужно больше денег
-learning.course.action.continue,Study next block,Навчатися далі,Учиться дальше
 learning.course.action.completed,Completed,Завершено,Завершено
 learning.course.action.busy,Processing…,Обробка…,Обработка…
 action.card.reward,Reward: {0},Нагорода: {0},Награда: {0}
@@ -294,24 +255,15 @@ pc.equipment.rating,PC rating: {0},Рейтинг ПК: {0},Рейтинг ПК:
 pc.equipment.balance,Wallet balance: {0},Баланс кошелька: {0},Баланс кошелька: {0}
 pc.equipment.unavailable,Start or load a game to manage computer parts,"Почніть або завантажте гру, щоб керувати деталями комп'ютера","Начните или загрузите игру, чтобы управлять деталями компьютера"
 pc.equipment.presets.title,PC presets,Пресети ПК,Пресеты ПК
-pc.equipment.preset.details,Tier {0}; full build price: {1}; target rating: {2},Рівень {0}; повна ціна комплекту: {1}; цільовий рейтинг: {2},Уровень {0}; полная цена комплекта: {1}; целевой рейтинг: {2}
-pc.equipment.preset.current,Current configuration,Поточна конфігурація,Текущая конфигурация
 pc.equipment.empty-slot,No component installed,Компонент не встановлено,Компонент не установлен
-pc.equipment.current,Installed: {0} (tier {1}; rating {2}),Встановлено: {0} (рівень {1}; рейтинг {2}),Установлено: {0} (уровень {1}; рейтинг {2})
 pc.equipment.slot.cpu,Processor,Процесор,Процессор
 pc.equipment.slot.gpu,Graphics,Графіка,Графика
 pc.equipment.slot.ram,Memory,Пам'ять,Память
 pc.equipment.slot.ssd,Storage,Накопичувач,Накопитель
 pc.equipment.slot.monitor,Display,Екран,Экран
 pc.equipment.slot.internet,Connection,Зв'язок,Связь
-pc.equipment.comparison,Part rating: {0} → {1}; total PC rating: {2} → {3},Рейтинг деталі: {0} → {1}; загальний рейтинг ПК: {2} → {3},Рейтинг детали: {0} → {1}; общий рейтинг ПК: {2} → {3}
-pc.equipment.price,Price: {0},Ціна: {0},Цена: {0}
-pc.equipment.refund,Trade-in: {0},Повернення за стару деталь: {0},Возврат за старую деталь: {0}
-pc.equipment.net,Net cost: {0},Чиста вартість: {0},Чистая стоимость: {0}
 pc.equipment.confirm.purchase,Buy {0} for {1}? Trade-in: {2}; net cost: {3}; PC rating: {4} → {5}.,Купити {0} за {1}? Повернення за стару деталь: {2}; чиста вартість: {3}; рейтинг ПК: {4} → {5}.,Купить {0} за {1}? Возврат за старую деталь: {2}; чистая стоимость: {3}; рейтинг ПК: {4} → {5}.
-pc.equipment.purchase,Purchase,Придбати,Купить
 pc.equipment.owned,Already owned,Вже придбано,Уже куплено
-pc.equipment.unaffordable,Insufficient funds,Недостатньо коштів,Недостаточно средств
 pc.equipment.busy,Processing,Обробка,Обработка
 action.card.requirements,Requirements,Вимоги,Требования
 action.card.requirements.none,No additional requirements,Додаткових вимог немає,Дополнительных требований нет

@@ -2,6 +2,26 @@
 	background-image: url("project://database/Assets/_Project/UI/Icons/icon-check.svg");
 }
 
+.room-icon--karma {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-karma.svg");
+}
+
+.room-icon--rank {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-rank.svg");
+}
+
+.room-icon--software {
+	background-image: url("project://database/Assets/_Project/UI/Icons/tab-software.svg");
+}
+
+.room-icon--wallet {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-wallet.svg");
+}
+
+.room-icon--xp {
+	background-image: url("project://database/Assets/_Project/UI/Icons/icon-xp.svg");
+}
+
 .room-icon--lock {
 	background-image: url("project://database/Assets/_Project/UI/Icons/icon-lock.svg");
 }
@@ -155,7 +175,7 @@
 	-unity-background-image-tint-color: var(--room-badge-ink);
 }
 
-.room .room-card-badge-text {
+.shell-root .room-card-badge-text {
 	margin: 0;
 	padding: 0;
 	font-size: 14px;
@@ -222,7 +242,7 @@
 	background-color: var(--room-tier-4);
 }
 
-.room .room-card-title {
+.shell-root .room-card-title {
 	flex-shrink: 0;
 	margin: 0 0 4px 0;
 	padding: 0;
@@ -245,14 +265,14 @@
 	margin-top: 8px;
 }
 
-.room .room-card-price {
+.shell-root .room-card-price {
 	margin: 0 0 4px 0;
 	padding: 0;
 	font-size: 16px;
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
-.room .room-card-reason {
+.shell-root .room-card-reason {
 	min-height: 48px;
 	margin: 0;
 	padding: 0;
@@ -262,12 +282,12 @@
 	color: var(--color-text-secondary);
 }
 
-.room .room-card--owned .room-card-reason {
+.shell-root .room-card--owned .room-card-reason {
 	color: var(--color-positive);
 }
 
-.room .room-card-action,
-.room .room-card-action:hover {
+.shell-root .room-card-action,
+.shell-root .room-card-action:hover {
 	width: 100%;
 	max-width: 100%;
 	margin: 0;
@@ -279,13 +299,13 @@
 	margin: 0 0 8px 0;
 }
 
-.room .room-card-action--sell {
+.shell-root .room-card-action--sell {
 	margin-top: 6px;
 	color: var(--color-text-primary);
 	background-color: var(--room-track);
 }
 
-.room .room-card-action--sell:hover {
+.shell-root .room-card-action--sell:hover {
 	margin-top: 6px;
 	color: var(--color-text-primary);
 	background-color: var(--room-night);
@@ -297,7 +317,7 @@
 	margin-bottom: 2px;
 }
 
-.room .room-tag {
+.shell-root .room-tag {
 	margin: 0 5px 3px 0;
 	padding: 1px 8px;
 	font-size: 13px;
@@ -306,16 +326,16 @@
 	background-color: var(--room-badge);
 }
 
-.room .room-tag--best {
+.shell-root .room-tag--best {
 	color: var(--color-on-accent);
 	background-color: var(--room-accent);
 }
 
-.room .room-tag--temporary {
+.shell-root .room-tag--temporary {
 	background-color: var(--room-tier-2);
 }
 
-.room .room-tag--down {
+.shell-root .room-tag--down {
 	color: var(--color-text-primary);
 	background-color: var(--room-track);
 }

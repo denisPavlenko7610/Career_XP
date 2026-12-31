@@ -346,7 +346,7 @@ namespace CareerXP.Presentation
 				foreach (CareerGigProjection gig in projection.CareerWork.Gigs)
 				{
 					string category = GetGigPicture(gig);
-					string picture = gig.IsVacancy ? category : "gig-" + GetSuffix(gig.Id);
+					string picture = GetGigCardPicture(gig);
 					bool isAvailable = gig.IsAvailable && needFailure == RequirementFailure.None;
 
 					if (!gig.IsAvailable && ++lockedGigs > VisibleLockedGigs)
@@ -383,6 +383,16 @@ namespace CareerXP.Presentation
 			}
 
 			return available.AsReadOnly();
+		}
+
+		public static string GetGigCardPicture(CareerGigProjection gig)
+		{
+			if (gig == null)
+			{
+				throw new ArgumentNullException(nameof(gig));
+			}
+
+			return gig.IsVacancy ? GetGigPicture(gig) : GetPicture("gig", gig.Id);
 		}
 
 		private static string GetGigPicture(CareerGigProjection gig)
@@ -1004,7 +1014,7 @@ namespace CareerXP.Presentation
 			}
 		}
 
-		private static string GetPartPicture(PcEquipmentSlot slot, int tier)
+		public static string GetPartPicture(PcEquipmentSlot slot, int tier)
 		{
 			return "part-" + slot.ToString().ToLowerInvariant() + "-" + tier;
 		}

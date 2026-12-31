@@ -347,12 +347,15 @@ namespace CareerXP.Presentation
 				VisualElement order = new VisualElement();
 				order.name = OrderPrefix + gig.Id.Value;
 				order.AddToClassList("software-order");
-				Label name = CreateLabel(order.name + "-name", "text-body");
+				RoomElements.CreateElement(order, "software-order-picture")
+					.AddToClassList("room-item--" + RoomOptionBuilder.GetPicture("gig", gig.Id));
+				Label name = CreateLabel(order.name + "-name", "software-order-name");
 				name.text = _localization.Get(gig.NameKey);
 				Label availability = CreateLabel(order.name + "-status", "text-secondary");
 				availability.AddToClassList("software-order-status");
 				availability.text = _localization.Get(
-					gig.IsAvailable ? "software.panel.order-available" : ActionCardView.GetFailureKey(gig.Failure));
+					gig.IsAvailable ? "software.panel.order-available" : RoomText.GetReasonKey(gig.Failure));
+				availability.EnableInClassList("software-order-status--available", gig.IsAvailable);
 				order.Add(name);
 				order.Add(availability);
 				orders.Add(order);

@@ -1,36 +1,17 @@
-.shell-root .software-panel {
+.software-panel {
+	align-self: center;
+	flex-direction: column;
 	width: 100%;
 	max-width: 100%;
 }
 
-.software-stage {
-	flex-direction: row;
-	align-items: flex-start;
-	flex-shrink: 0;
-}
-
-.software-stage > .program-preview {
-	flex-grow: 1;
-	flex-shrink: 1;
-	height: 330px;
-	margin-right: var(--space-4);
-	border-width: var(--border-width);
-	border-color: var(--color-border);
-	border-radius: var(--radius-large);
-	overflow: hidden;
-}
-
-.software-stage > .software-license-list {
-	width: 420px;
-	flex-shrink: 0;
-}
-
-.shell-root .software-license-list > .software-license {
+.software-license-list > .software-license {
 	width: 100%;
 	margin: 0;
 }
 
-.shell-root .software-license {
+.software-license {
+	width: 100%;
 	background-image: none;
 	border-width: 0;
 	border-radius: var(--radius-large);
@@ -40,11 +21,11 @@
 	flex-grow: 1;
 }
 
-.shell-root .software-license > .ui-card-banner {
+.software-license > .ui-card-banner {
 	display: none;
 }
 
-.shell-root .software-license .software-purchase {
+.software-license .software-purchase {
 	width: 100%;
 	min-height: var(--touch-target);
 	margin: var(--space-3) 0 0 0;
@@ -53,7 +34,7 @@
 	color: var(--color-on-accent);
 }
 
-.shell-root .software-license .software-purchase:disabled {
+.software-license .software-purchase:disabled {
 	border-color: var(--color-border);
 	background-color: var(--color-surface-raised);
 	color: var(--color-text-secondary);
@@ -68,7 +49,6 @@
 }
 
 .software-pick {
-	width: 19%;
 	margin: 0 0 var(--space-2) 0;
 	padding: var(--space-2);
 	align-items: stretch;
@@ -76,6 +56,7 @@
 	border-color: transparent;
 	border-radius: var(--radius-large);
 	background-color: var(--color-surface);
+	width: 48.5%;
 }
 
 .software-pick:hover,
@@ -116,25 +97,37 @@
 	color: var(--color-positive);
 }
 
-.shell-root .software-stage {
+.software-stage {
+	flex-shrink: 0;
 	flex-direction: column;
 	align-items: stretch;
 }
 
-.shell-root .software-stage > .program-preview {
+.software-stage > .program-preview {
+	flex-grow: 1;
+	flex-shrink: 1;
+	border-width: var(--border-width);
+	border-color: var(--color-border);
+	border-radius: var(--radius-large);
+	overflow: hidden;
 	height: 190px;
 	margin: 0 0 var(--space-3) 0;
 }
 
-.shell-root .software-stage > .software-license-list {
+.software-stage > .software-license-list {
+	flex-shrink: 0;
 	width: 100%;
 }
 
-.shell-root .software-pick {
-	width: 48.5%;
-}
-
 .confirmation-dialog-panel {
+	align-self: center;
+	border-color: var(--color-border);
+	border-radius: var(--radius-large);
+	border-top-color: var(--color-accent);
+	border-width: var(--border-width);
+	flex-direction: column;
+	padding: var(--space-6);
+	width: 100%;
 	max-width: 560px;
 	background-color: var(--color-surface);
 }
@@ -209,6 +202,7 @@
 }
 
 .confirmation-dialog-actions {
+	width: 100%;
 	flex-direction: row-reverse;
 }
 

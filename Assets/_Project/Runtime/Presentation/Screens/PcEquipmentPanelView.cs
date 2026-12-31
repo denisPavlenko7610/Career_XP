@@ -79,11 +79,13 @@ namespace CareerXP.Presentation
 			_presetList = new VisualElement();
 			_presetList.name = PresetListName;
 			_presetList.AddToClassList("pc-equipment-presets");
+			_presetList.AddToClassList("room-cards");
 			_presetSection.Add(_presetHeading);
 			_presetSection.Add(_presetList);
 			_slotList = new VisualElement();
 			_slotList.name = SlotListName;
 			_slotList.AddToClassList("pc-equipment-slots");
+			_slotList.AddToClassList("room-cards");
 			VisualElement content = SharedUiComponents.CreateSplit(_root, PictureName, out VisualElement picture);
 			picture.AddToClassList("split-picture--pc");
 			picture.Add(_rating);
@@ -207,30 +209,24 @@ namespace CareerXP.Presentation
 
 		private VisualElement CreatePreset(PcPresetProjection preset, CultureInfo culture)
 		{
-			VisualElement card = new VisualElement();
-			card.name = PresetPrefix + preset.Id.Value;
-			card.AddToClassList("pc-equipment-item");
-			SharedUiComponents.AddCardBanner(card, "pc");
-
-			Label name = CreateLabel(card.name + "-name", "text-primary");
-			name.text = _localization.Get(preset.NameKey);
-			Label details = CreateLabel(card.name + "-details", "text-secondary");
-			details.text = _localization.Get(
-				"pc.equipment.preset.details",
-				preset.Tier.ToString("N0", culture),
-				FormatMoney(preset.ExpectedPriceMinor, culture),
-				preset.ExpectedRating.ToString("N0", culture));
-			card.Add(name);
-			card.Add(details);
+			string cardName = PresetPrefix + preset.Id.Value;
+			RoomCardView card = new RoomCardView(
+				cardName,
+				RoomOptionBuilder.GetPartPicture(PcEquipmentSlot.Monitor, preset.Tier),
+				_localization.Get(preset.NameKey));
+			card.name = cardName;
+			card.SetState(true, preset.IsCurrentConfiguration);
+			card.SetTier(preset.Tier);
+			card.SetBadge(new RoomOptionFact("pc", preset.ExpectedRating.ToString("N0", culture), true), cardName + "-rating");
 
 			if (preset.IsCurrentConfiguration)
 			{
-				Label current = CreateLabel(card.name + "-current", "text-secondary");
-				current.text = _localization.Get("pc.equipment.preset.current");
-				card.Add(current);
+				card.SetReason(cardName + "-current", _localization.Get("room.installed"));
 			}
-
-			SharedUiComponents.ArrangeAsRow(card);
+			else
+			{
+				card.SetPrice(RoomText.FormatPrice(preset.ExpectedPriceMinor, culture), cardName + "-price");
+			}
 
 			return card;
 		}
@@ -240,41 +236,37 @@ namespace CareerXP.Presentation
 			string slotId = slot.Slot.ToString().ToLowerInvariant();
 			VisualElement section = new VisualElement();
 			section.name = SlotPrefix + slotId;
-			section.AddToClassList("pc-equipment-section");
 			section.AddToClassList("pc-equipment-slot");
 
 			Label heading = CreateLabel(section.name + "-title", "text-title");
 			heading.text = _localization.Get("pc.equipment.slot." + slotId);
 			section.Add(heading);
 
-			Label current = CreateLabel(section.name + "-current", "text-body");
-			current.text = slot.CurrentItemId.HasValue
-				? _localization.Get(
-					"pc.equipment.current",
-					_localization.Get(slot.CurrentItemNameKey),
-					slot.CurrentItemTier.ToString("N0", culture),
-					FormatRating(slot.CurrentRatingPoints, culture))
+			VisualElement installed = RoomElements.CreateElement(section, "pc-equipment-installed");
+			RoomElements.AddIcon(installed, slot.CurrentItemId.HasValue ? "check" : "lock");
+			RoomElements.CreateLabel(installed, section.name + "-current", "pc-equipment-installed-name").text = slot.CurrentItemId.HasValue
+				? _localization.Get(slot.CurrentItemNameKey)
 				: _localization.Get("pc.equipment.empty-slot");
-			section.Add(current);
 
 			bool isExpanded = _expandedSlots.Contains(slotId);
-			bool hasNext = false;
+			section.EnableInClassList("pc-equipment-slot--expanded", isExpanded);
+			VisualElement cards = RoomElements.CreateElement(section, "room-cards");
+			PcEquipmentItemProjection shown = GetShownItem(slot);
 			int otherCount = 0;
 
 			foreach (PcEquipmentItemProjection item in slot.Items)
 			{
-				if (item.IsEquipped)
+				bool isShown = item == shown;
+
+				if (item.IsEquipped && !isShown)
 				{
 					continue;
 				}
 
-				VisualElement card = CreateItem(item, culture);
-				bool isNext = !hasNext && !item.IsOwned && item.ItemRatingPoints > slot.CurrentRatingPoints;
-				hasNext = hasNext || isNext;
-				otherCount += isNext ? 0 : 1;
-				card.EnableInClassList("pc-equipment-item--next", isNext);
-				card.style.display = isNext || isExpanded ? DisplayStyle.Flex : DisplayStyle.None;
-				section.Add(card);
+				RoomCardView card = CreateItem(item, slot.Slot, culture);
+				otherCount += isShown ? 0 : 1;
+				card.style.display = isShown || isExpanded ? DisplayStyle.Flex : DisplayStyle.None;
+				cards.Add(card);
 			}
 
 			if (otherCount > 0)
@@ -287,6 +279,26 @@ namespace CareerXP.Presentation
 			}
 
 			return section;
+		}
+
+		private static PcEquipmentItemProjection GetShownItem(PcEquipmentSlotProjection slot)
+		{
+			PcEquipmentItemProjection equipped = null;
+
+			foreach (PcEquipmentItemProjection item in slot.Items)
+			{
+				if (!item.IsOwned && item.ItemRatingPoints > slot.CurrentRatingPoints)
+				{
+					return item;
+				}
+
+				if (item.IsEquipped)
+				{
+					equipped = item;
+				}
+			}
+
+			return equipped;
 		}
 
 		private void ShowPresets(bool showPresets)
@@ -308,61 +320,72 @@ namespace CareerXP.Presentation
 			RefreshContent();
 		}
 
-		private VisualElement CreateItem(PcEquipmentItemProjection item, CultureInfo culture)
+		private RoomCardView CreateItem(PcEquipmentItemProjection item, PcEquipmentSlot slot, CultureInfo culture)
 		{
-			VisualElement card = new VisualElement();
-			card.name = ItemPrefix + item.Id.Value;
-			card.AddToClassList("pc-equipment-item");
-			SharedUiComponents.AddCardBanner(card, "pc");
+			string cardName = ItemPrefix + item.Id.Value;
+			int gain = item.ProjectedPcRating - item.CurrentPcRating;
+			bool isEnabled = !_purchaseBusy && item.CanPurchase;
+			RoomCardView card = new RoomCardView(
+				cardName,
+				RoomOptionBuilder.GetPartPicture(slot, item.Tier),
+				_localization.Get(item.NameKey));
+			card.name = cardName;
+			card.SetState(item.CanPurchase, item.IsOwned);
+			card.SetTier(item.Tier);
 
-			Label name = CreateLabel(card.name + "-name", "text-primary");
-			name.text = _localization.Get(item.NameKey);
-			Label comparison = CreateLabel(card.name + "-comparison", "text-secondary");
-			comparison.text = _localization.Get(
-				"pc.equipment.comparison",
-				FormatRating(item.CurrentRatingPoints, culture),
-				FormatRating(item.ItemRatingPoints, culture),
-				item.CurrentPcRating.ToString("N0", culture),
-				item.ProjectedPcRating.ToString("N0", culture));
-			Label price = CreateLabel(card.name + "-price", "text-secondary");
-			price.text = _localization.Get("pc.equipment.price", FormatMoney(item.PriceMinor, culture));
-			Label refund = CreateLabel(card.name + "-refund", "text-secondary");
-			refund.text = _localization.Get("pc.equipment.refund", FormatMoney(item.SaleRefundMinor, culture));
-			Label net = CreateLabel(card.name + "-net", "text-secondary");
-			net.text = _localization.Get("pc.equipment.net", FormatMoney(item.NetCostMinor, culture));
-			Button purchase = new Button();
-			purchase.name = PurchaseButtonPrefix + item.Id.Value;
-			purchase.AddToClassList("button");
-			purchase.AddToClassList("button-secondary");
-			purchase.AddToClassList("pc-equipment-purchase");
-			bool enabled = !_purchaseBusy && item.CanPurchase;
-			purchase.text = _localization.Get(GetPurchaseKey(item, enabled));
-			purchase.SetEnabled(enabled);
-			purchase.clicked += () => OnPurchaseClicked(item.Id);
-			card.Add(name);
-			card.Add(comparison);
-			card.Add(price);
-			card.Add(refund);
-			card.Add(net);
-			card.Add(purchase);
-			SharedUiComponents.ArrangeAsRow(card);
+			if (!item.IsOwned && gain > 0)
+			{
+				card.SetBadge(new RoomOptionFact("pc", "+" + gain.ToString("N0", culture), true), cardName + "-gain");
+			}
+
+			if (!item.IsOwned)
+			{
+				card.AddFact(
+					new RoomOptionFact(null, _localization.Get("room.rating", item.CurrentPcRating, item.ProjectedPcRating), false),
+					cardName + "-comparison");
+			}
+
+			if (!item.IsOwned && !item.CanPurchase)
+			{
+				card.SetPrice(RoomText.FormatPrice(item.PriceMinor, culture), cardName + "-price");
+			}
+
+			Button purchase = card.AddAction(
+				PurchaseButtonPrefix + item.Id.Value,
+				GetPurchaseText(item, culture),
+				() => OnPurchaseClicked(item.Id));
+			purchase.SetEnabled(isEnabled);
 
 			return card;
 		}
 
-		private string GetPurchaseKey(PcEquipmentItemProjection item, bool enabled)
+		private string GetPurchaseText(PcEquipmentItemProjection item, CultureInfo culture)
 		{
 			if (_purchaseBusy)
 			{
-				return "pc.equipment.busy";
+				return _localization.Get("pc.equipment.busy");
 			}
 
 			if (item.IsOwned)
 			{
-				return "pc.equipment.owned";
+				return _localization.Get(item.IsEquipped ? "room.installed" : "pc.equipment.owned");
 			}
 
-			return enabled ? "pc.equipment.purchase" : "pc.equipment.unaffordable";
+			return item.CanPurchase
+				? FormatNetCost(item.NetCostMinor, culture)
+				: _localization.Get("room.need.money");
+		}
+
+		private string FormatNetCost(long netCostMinor, CultureInfo culture)
+		{
+			if (netCostMinor == 0)
+			{
+				return _localization.Get("room.free");
+			}
+
+			return netCostMinor > 0
+				? RoomText.FormatPrice(netCostMinor, culture)
+				: "+" + FormatMoney(-netCostMinor, culture);
 		}
 
 		private void OnPurchaseClicked(ContentId equipmentId)
@@ -428,11 +451,6 @@ namespace CareerXP.Presentation
 			label.AddToClassList("pc-equipment-detail");
 
 			return label;
-		}
-
-		private static string FormatRating(decimal rating, CultureInfo culture)
-		{
-			return rating.ToString("0.##", culture);
 		}
 
 		private static string FormatMoney(long minorUnits, CultureInfo culture)

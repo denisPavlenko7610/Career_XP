@@ -1,5 +1,3 @@
-.financial-journal-panel,
-.software-panel,
 .career-work-panel,
 .tournament-panel,
 .learning-panel {
@@ -9,30 +7,10 @@
 	width: 100%;
 }
 
-.software-license,
-.career-work-section,
-.tournament-section,
-.learning-section,
-.bank-summary-panel,
-.property-panel,
-.business-panel {
-	background-color: var(--color-surface);
-	border-color: var(--color-border-subtle);
-	border-radius: var(--radius-medium);
-	border-width: var(--border-width);
-	margin-bottom: var(--space-4);
-	padding: var(--space-4);
-	width: 100%;
-}
-
 .career-work-section > .text-title,
 .tournament-section > .text-title,
 .learning-section > .text-title,
 .software-panel > .text-title,
-.bank-summary-title,
-.property-title,
-.business-title,
-.financial-journal-title,
 .career-work-title {
 	border-left-color: var(--color-accent);
 	border-left-width: var(--border-width-accent);
@@ -42,11 +20,7 @@
 }
 
 .property-card,
-.business-card,
-.financial-journal-entry,
-.software-order,
-.career-work-rank-card,
-.tournament-card {
+.business-card {
 	background-color: var(--color-classic-row);
 	border-color: var(--color-border-subtle);
 	border-radius: var(--radius-small);
@@ -59,17 +33,24 @@
 	transition-duration: 0.15s, 0.15s;
 }
 
+.tournament-card {
+	margin-bottom: 0;
+	margin-top: var(--space-2);
+	padding: var(--space-3);
+	width: 100%;
+	transition-property: border-color, background-color;
+	transition-duration: 0.15s, 0.15s;
+}
+
 .property-card:hover,
 .business-card:hover,
-.career-work-rank-card:hover,
-.tournament-card:hover {
+.career-work-rank-card:hover {
 	border-color: var(--color-border-strong);
 }
 
 .software-detail,
 .career-work-detail,
-.tournament-detail,
-.bank-summary-value {
+.tournament-detail {
 	color: var(--color-text-secondary);
 	margin-bottom: var(--space-1);
 	white-space: normal;
@@ -95,14 +76,25 @@
 	margin-bottom: 2px;
 }
 
-.software-license,
 .career-work-section,
-.tournament-section,
-.learning-section,
-.bank-summary-panel,
-.property-panel,
-.business-panel,
-.financial-journal-panel {
+.tournament-section {
+	border-radius: var(--radius-medium);
+	border-width: var(--border-width);
+	margin-bottom: var(--space-4);
+	padding: var(--space-4);
+	width: 100%;
 	background-color: var(--color-surface);
-	border-color: rgba(148, 163, 184, 0.14);
+	border-color: var(--color-border-faint);
+}
+
+.learning-section {
+	margin-bottom: var(--space-4);
+	width: 100%;
+}
+
+#career-work-rank-ladder-section,
+#career-work-orders-section {
+	padding: 0;
+	border-width: 0;
+	background-color: transparent;
 }

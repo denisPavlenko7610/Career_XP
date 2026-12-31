@@ -19,7 +19,6 @@ namespace CareerXP.Presentation
 		public const string RestTitleName = "life-recovery-rest-title";
 		public const string CardPrefix = "life-recovery-card-";
 		public const string ButtonPrefix = "life-recovery-action-";
-		public const string FailureSuffix = "-failure";
 		public const string SatietySuffix = "-satiety";
 		public const string EnergySuffix = "-energy";
 		public const string CostSuffix = "-cost";
@@ -39,7 +38,7 @@ namespace CareerXP.Presentation
 		private readonly Button _restTab;
 		private readonly Dictionary<string, Button> _buttons = new Dictionary<string, Button>();
 		private readonly Dictionary<string, bool> _buttonAvailability = new Dictionary<string, bool>();
-		private readonly Dictionary<string, string> _buttonLocalizationKeys = new Dictionary<string, string>();
+		private readonly Dictionary<string, string> _buttonTexts = new Dictionary<string, string>();
 		private readonly Dictionary<string, Guid> _busyOperationIdsByAction = new Dictionary<string, Guid>();
 		private FoodRestProjection _projection;
 		private string _locale = "en";
@@ -98,11 +97,6 @@ namespace CareerXP.Presentation
 		public static string ButtonName(ContentId id)
 		{
 			return ButtonPrefix + id.Value;
-		}
-
-		public static string FailureName(ContentId id)
-		{
-			return CardName(id) + FailureSuffix;
 		}
 
 		public static string SatietyName(ContentId id)
@@ -198,7 +192,7 @@ namespace CareerXP.Presentation
 			_restList.Clear();
 			_buttons.Clear();
 			_buttonAvailability.Clear();
-			_buttonLocalizationKeys.Clear();
+			_buttonTexts.Clear();
 			_root.RemoveFromHierarchy();
 			ActionSubmitted = null;
 		}
@@ -228,7 +222,7 @@ namespace CareerXP.Presentation
 			VisualElement list = new VisualElement();
 			list.name = name;
 			list.AddToClassList("life-recovery-list");
-			list.AddToClassList("layout-column");
+			list.AddToClassList("room-cards");
 
 			return list;
 		}
@@ -249,7 +243,7 @@ namespace CareerXP.Presentation
 			_restList.Clear();
 			_buttons.Clear();
 			_buttonAvailability.Clear();
-			_buttonLocalizationKeys.Clear();
+			_buttonTexts.Clear();
 
 			if (_projection == null)
 			{
@@ -269,61 +263,62 @@ namespace CareerXP.Presentation
 
 		private void AddOption(VisualElement parent, FoodRestOptionProjection option, bool isFood)
 		{
-			CultureInfo culture = GetCulture(_locale);
-			VisualElement card = new VisualElement();
-			card.name = CardName(option.Id);
-			card.AddToClassList("life-recovery-card");
-			SharedUiComponents.AddCardBanner(card, isFood ? "food" : "rest");
-			card.AddToClassList("layout-column");
-			card.AddToClassList("surface");
-			card.AddToClassList("padding-4");
+			CultureInfo culture = RoomText.GetCulture(_locale);
+			string cardName = CardName(option.Id);
+			int satietyDelta = option.SatietyAfter - option.SatietyBefore;
+			int energyDelta = option.EnergyAfter - option.EnergyBefore;
+			RoomCardView card = new RoomCardView(
+				cardName,
+				RoomOptionBuilder.GetPicture(isFood ? "food" : "rest", option.Id),
+				_localization.Get(option.NameKey));
+			card.name = cardName;
+			card.SetState(option.IsAvailable, false);
+			RoomOptionFact satiety = new RoomOptionFact("food", FormatDelta(satietyDelta, culture), satietyDelta > 0);
+			RoomOptionFact energy = new RoomOptionFact("energy", FormatDelta(energyDelta, culture), energyDelta > 0);
 
-			Label title = CreateLabel(card.name + "-title", "text-title");
-			title.text = _localization.Get(option.NameKey);
-			card.Add(title);
+			if (isFood)
+			{
+				card.SetBadge(satiety, SatietyName(option.Id));
+			}
+			else
+			{
+				card.SetBadge(energy, EnergyName(option.Id));
+			}
 
-			Label cost = CreateLabel(CostName(option.Id), "text-body");
-			cost.text = _localization.Get("life.recovery.cost", FormatMoney(option.CostMinor, culture));
-			card.Add(cost);
+			card.AddFact(
+				new RoomOptionFact("clock", RoomText.FormatDuration(_localization, option.DurationMinutes), false),
+				TimeName(option.Id));
 
-			Label time = CreateLabel(TimeName(option.Id), "text-body");
-			time.text = _localization.Get("life.recovery.time", RoomText.FormatDuration(_localization, option.DurationMinutes));
-			card.Add(time);
+			if (isFood && energyDelta != 0)
+			{
+				card.AddFact(energy, EnergyName(option.Id));
+			}
 
-			Label satiety = CreateLabel(SatietyName(option.Id), "text-body");
-			satiety.text = _localization.Get(
-				"life.recovery.satiety",
-				option.SatietyBefore.ToString("N0", culture),
-				option.SatietyAfter.ToString("N0", culture));
-			card.Add(satiety);
+			if (!isFood && satietyDelta != 0)
+			{
+				card.AddFact(satiety, SatietyName(option.Id));
+			}
 
-			Label energy = CreateLabel(EnergyName(option.Id), "text-body");
-			energy.text = _localization.Get(
-				"life.recovery.energy",
-				option.EnergyBefore.ToString("N0", culture),
-				option.EnergyAfter.ToString("N0", culture));
-			card.Add(energy);
+			string price = option.CostMinor == 0
+				? _localization.Get("room.free")
+				: RoomText.FormatPrice(option.CostMinor, culture);
+			string text = isFood || option.CostMinor > 0 ? price : _localization.Get("room.act.rest");
 
-			Label failure = CreateLabel(FailureName(option.Id), "text-warning");
-			failure.text = option.IsAvailable ? string.Empty : _localization.Get(ActionCardView.GetFailureKey(option.Failure));
-			failure.style.display = option.IsAvailable ? DisplayStyle.None : DisplayStyle.Flex;
-			card.Add(failure);
+			if (!option.IsAvailable)
+			{
+				card.SetPrice(price, CostName(option.Id));
+				text = _localization.Get(RoomText.GetReasonKey(option.Failure));
+			}
 
-			Button button = new Button();
-			button.name = ButtonName(option.Id);
-			button.AddToClassList("button");
-			button.AddToClassList("button-primary");
-			button.AddToClassList("life-recovery-action");
-			string buttonLocalizationKey = isFood ? "life.recovery.action.food" : "life.recovery.action.rest";
 			bool isBusy = _busyOperationIdsByAction.ContainsKey(option.Id.Value);
-			button.text = _localization.Get(isBusy ? "life.recovery.action.busy" : buttonLocalizationKey);
-			button.clicked += () => OnActionClicked(option);
-			card.Add(button);
-			SharedUiComponents.ArrangeAsRow(card);
+			Button button = card.AddAction(
+				ButtonName(option.Id),
+				isBusy ? _localization.Get("life.recovery.action.busy") : text,
+				() => OnActionClicked(option));
 			parent.Add(card);
 			_buttons.Add(option.Id.Value, button);
 			_buttonAvailability.Add(option.Id.Value, option.IsAvailable);
-			_buttonLocalizationKeys.Add(option.Id.Value, buttonLocalizationKey);
+			_buttonTexts.Add(option.Id.Value, text);
 			button.SetEnabled(!isBusy && option.IsAvailable);
 		}
 
@@ -355,27 +350,14 @@ namespace CareerXP.Presentation
 			foreach (KeyValuePair<string, Button> button in _buttons)
 			{
 				bool isBusy = _busyOperationIdsByAction.ContainsKey(button.Key);
-				button.Value.text = _localization.Get(isBusy ? "life.recovery.action.busy" : _buttonLocalizationKeys[button.Key]);
+				button.Value.text = isBusy ? _localization.Get("life.recovery.action.busy") : _buttonTexts[button.Key];
 				button.Value.SetEnabled(!isBusy && _buttonAvailability[button.Key]);
 			}
 		}
 
-		private static string FormatMoney(long minorUnits, CultureInfo culture)
+		private static string FormatDelta(int delta, CultureInfo culture)
 		{
-			return RoomText.FormatMoney(minorUnits, culture);
-		}
-
-		private static CultureInfo GetCulture(string locale)
-		{
-			switch (locale)
-			{
-				case "uk":
-					return CultureInfo.GetCultureInfo("uk-UA");
-				case "ru":
-					return CultureInfo.GetCultureInfo("ru-RU");
-				default:
-					return CultureInfo.GetCultureInfo("en-US");
-			}
+			return (delta < 0 ? "−" : "+") + Math.Abs(delta).ToString("N0", culture);
 		}
 	}
 }

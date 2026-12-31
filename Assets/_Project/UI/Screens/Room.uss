@@ -542,6 +542,7 @@
 
 .room-fact {
 	flex-direction: row;
+	max-width: 100%;
 	align-items: center;
 	margin-right: 10px;
 }
@@ -553,12 +554,16 @@
 	-unity-background-image-tint-color: var(--color-text-secondary);
 }
 
-.room .room-fact-text {
+.shell-root .room-fact-text {
+	flex-shrink: 1;
+	margin: 0;
+	padding: 0;
+	white-space: normal;
 	font-size: 15px;
 	color: var(--color-text-secondary);
 }
 
-.room .room-fact--gain > .room-fact-text {
+.shell-root .room-fact--gain > .room-fact-text {
 	color: var(--color-positive);
 }
 
@@ -568,19 +573,14 @@
 
 .shell-root .shell-room-button {
 	min-height: 48px;
-	margin: 0 var(--space-4) 0 0;
-	padding: 0 16px;
+	margin: 0 var(--space-2) 0 0;
+	padding: 0 10px;
 	font-size: 16px;
 	border-width: 0;
 	border-radius: 16px;
 	color: var(--color-on-accent);
 	background-color: var(--color-accent);
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
-}
-
-.shell-root .shell-room-button {
-	margin-right: var(--space-2);
-	padding: 0 10px;
 }
 
 .room-item--food-1 {
@@ -1125,7 +1125,9 @@
 	background-color: var(--room-raised);
 }
 
-.room .room-option-action {
+.shell-root .room-option-action {
+	white-space: normal;
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 	flex-shrink: 0;
 	min-width: 90px;
 	max-width: 142px;
@@ -1140,29 +1142,29 @@
 	background-color: var(--room-accent);
 }
 
-.room .room-option-action:hover {
+.shell-root .room-option-action:hover {
 	background-color: var(--color-accent-hover);
 }
 
-.room .room-option-action:focus {
+.shell-root .room-option-action:focus {
 	border-color: var(--color-text-primary);
 }
 
-.room .room-option-action:disabled {
+.shell-root .room-option-action:disabled {
 	color: var(--color-text-secondary);
 	background-color: var(--room-track);
 }
 
-.room .room-option-action--locked,
-.room .room-option-action--locked:hover {
+.shell-root .room-option-action--locked,
+.shell-root .room-option-action--locked:hover {
 	max-width: 116px;
 	font-size: 14px;
 	color: var(--color-warning);
 	background-color: var(--room-panel);
 }
 
-.room .room-option-action--locked:hover,
-.room .room-option-action--locked:focus {
+.shell-root .room-option-action--locked:hover,
+.shell-root .room-option-action--locked:focus {
 	border-color: var(--room-accent);
 }
 

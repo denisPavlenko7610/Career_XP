@@ -11,6 +11,19 @@
 	width: 100%;
 }
 
+.career-work-current-facts {
+	margin-bottom: var(--space-3);
+}
+
+.career-work-requirements {
+	margin-bottom: var(--space-2);
+}
+
+.career-work-requirements > .button {
+	margin-top: var(--space-2);
+	width: 100%;
+}
+
 .career-work-rank-status {
 	color: var(--color-text-secondary);
 	font-size: var(--font-size-small);
@@ -20,10 +33,21 @@
 
 .career-work-rank-card {
 	-unity-background-image-tint-color: var(--color-text-secondary);
+	flex-shrink: 0;
 	background-image: url("project://database/Assets/_Project/UI/Icons/icon-rank.svg");
 	background-position-x: right 14px;
 	background-position-y: top 14px;
 	background-size: 22px 22px;
+	background-color: var(--color-classic-row);
+	border-color: var(--color-border-subtle);
+	border-radius: var(--radius-small);
+	border-width: var(--border-width);
+	margin-bottom: 0;
+	margin-top: var(--space-2);
+	padding: var(--space-3);
+	width: 100%;
+	transition-property: border-color, background-color;
+	transition-duration: 0.15s, 0.15s;
 }
 
 .career-work-rank-card--current {

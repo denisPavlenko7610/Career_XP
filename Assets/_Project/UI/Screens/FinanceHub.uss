@@ -3,38 +3,8 @@
 	flex-shrink: 0;
 }
 
-.finance-hero {
-	flex-direction: row;
-	align-items: stretch;
-	flex-shrink: 0;
-	min-height: 230px;
-	padding: var(--space-4);
-	margin-bottom: var(--space-3);
-	border-radius: var(--radius-large);
-	background-image: url("project://database/Assets/_Project/Art/Room/scene-city.png");
-	background-size: cover;
-	background-position-x: center;
-	background-position-y: center;
-	background-repeat: no-repeat;
-}
-
-.finance-summary {
-	flex-shrink: 0;
-	min-width: 300px;
-	justify-content: center;
-	padding: var(--space-4) var(--space-6);
-	border-radius: var(--radius-large);
-	background-color: var(--color-background);
-}
-
 .finance-summary-title {
 	color: var(--color-text-secondary);
-}
-
-.finance-summary-total {
-	font-size: 46px;
-	color: var(--color-text-primary);
-	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
 .finance-summary-change {
@@ -46,29 +16,11 @@
 	color: var(--color-negative);
 }
 
-.money-chart {
-	flex-grow: 1;
-	margin-left: var(--space-4);
-	min-height: 120px;
-}
-
 .finance-cards {
 	flex-direction: row;
 	flex-wrap: wrap;
 	justify-content: space-between;
 	flex-shrink: 0;
-}
-
-.finance-card {
-	width: 24%;
-	margin: 0 0 var(--space-3) 0;
-	padding: 0 0 var(--space-3) 0;
-	align-items: stretch;
-	overflow: hidden;
-	border-width: var(--border-width);
-	border-color: var(--color-border);
-	border-radius: var(--radius-large);
-	background-color: var(--color-surface);
 }
 
 .finance-card:hover,
@@ -125,7 +77,15 @@
 	font-size: var(--font-size-small);
 }
 
-.shell-root .finance-hero {
+.finance-hero {
+	align-items: stretch;
+	flex-shrink: 0;
+	margin-bottom: var(--space-3);
+	border-radius: var(--radius-large);
+	background-size: cover;
+	background-position-x: center;
+	background-position-y: center;
+	background-repeat: no-repeat;
 	background-image: none;
 	background-color: var(--color-surface);
 	flex-direction: column;
@@ -133,24 +93,38 @@
 	padding: var(--space-3);
 }
 
-.shell-root .finance-summary {
+.finance-summary {
+	flex-shrink: 0;
+	justify-content: center;
+	border-radius: var(--radius-large);
 	background-color: transparent;
 	min-width: 0;
 	align-self: stretch;
 	padding: var(--space-3);
 }
 
-.shell-root .finance-summary-total {
+.finance-summary-total {
+	color: var(--color-text-primary);
+	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 	font-size: 36px;
 }
 
-.shell-root .money-chart {
+.money-chart {
+	flex-grow: 1;
 	margin: var(--space-3) 0 0 0;
 	height: 110px;
 	min-height: 110px;
 }
 
-.shell-root .finance-card {
+.finance-card {
+	margin: 0 0 var(--space-3) 0;
+	padding: 0 0 var(--space-3) 0;
+	align-items: stretch;
+	overflow: hidden;
+	border-width: var(--border-width);
+	border-color: var(--color-border);
+	border-radius: var(--radius-large);
+	background-color: var(--color-surface);
 	width: 48.5%;
 }
 
@@ -230,7 +204,7 @@
 	color: var(--color-positive);
 }
 
-.shell-root .property-list > .ui-card--bannered.ui-row {
+.property-list > .ui-card--bannered.ui-row {
 	width: 100%;
 	margin: 0;
 	padding: var(--space-3);
@@ -240,7 +214,6 @@
 }
 
 .finance-section .property-list {
-	padding: var(--space-4);
 	border-radius: var(--radius-large);
 	align-items: flex-start;
 	background-image: url("project://database/Assets/_Project/Art/Room/scene-rest.png");
@@ -248,32 +221,20 @@
 	background-position-x: center;
 	background-position-y: center;
 	background-repeat: no-repeat;
-}
-
-.shell-root .finance-section .property-list > .ui-card--bannered.ui-row {
-	flex-direction: column;
-	align-items: stretch;
-	width: 440px;
-	margin: 0;
-	padding: var(--space-4);
-	border-width: 0;
-}
-
-.shell-root .finance-section .property-list {
 	padding: var(--space-3);
 }
 
-.shell-root .finance-section .property-list > .ui-card--bannered.ui-row {
+.finance-section .property-list > .ui-card--bannered.ui-row {
+	flex-direction: column;
+	align-items: stretch;
+	margin: 0;
+	padding: var(--space-4);
+	border-width: 0;
 	width: 100%;
 }
 
-.finance-section .property-list .ui-row-info {
-	flex-grow: 0;
-	margin: 0 0 var(--space-2) 0;
-}
-
-.shell-root .finance-section .business-action,
-.shell-root .finance-section .property-action {
+.finance-section .business-action,
+.finance-section .property-action {
 	white-space: normal;
 	width: 100%;
 	max-width: 100%;
@@ -285,17 +246,14 @@
 	color: var(--color-on-accent);
 }
 
-.shell-root .finance-section .business-action:disabled,
-.shell-root .finance-section .property-action:disabled {
+.finance-section .business-action:disabled,
+.finance-section .property-action:disabled {
 	border-color: var(--color-border);
 	background-color: var(--color-surface-raised);
 	color: var(--color-text-secondary);
 }
 
-.property-street .unity-scroller--horizontal .unity-repeat-button {
-	display: none;
-}
-
+.property-street .unity-scroller--horizontal .unity-repeat-button,
 .property-street .unity-scroller--horizontal {
 	display: none;
 }
@@ -313,12 +271,14 @@
 	background-repeat: no-repeat;
 }
 
-.shell-root .business-list > .ui-card--pictured {
+.business-list > .ui-card--pictured {
 	min-height: 112px;
 	padding: var(--space-3) var(--space-3) var(--space-3) 112px;
 }
 
-.shell-root .finance-section .property-list .ui-row-info {
+.finance-section .property-list .ui-row-info {
+	flex-grow: 0;
+	margin: 0 0 var(--space-2) 0;
 	flex-direction: column;
 	flex-wrap: nowrap;
 	align-items: flex-start;
@@ -326,29 +286,39 @@
 	padding-left: 112px;
 }
 
-.shell-root .finance-section #property-transport-list {
+.finance-section #property-transport-list {
 	padding: 0;
 	background-image: none;
 }
 
-.shell-root .finance-section #property-transport-list > .ui-card--bannered.ui-row {
+.finance-section #property-transport-list > .ui-card--bannered.ui-row {
 	padding: var(--space-3);
 	margin-bottom: var(--space-3);
 	border-width: var(--border-width);
 	border-color: var(--color-border);
 }
 
-.shell-root .finance-section .business-detail {
+.finance-section .business-detail {
 	margin: 0;
 	padding: 0;
 }
 
-.shell-root .finance-section .business-detail--income {
+.finance-section .business-detail--income {
 	color: var(--color-positive);
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
 }
 
-.shell-root .financial-journal-entry {
+.financial-journal-entry {
+	background-color: var(--color-classic-row);
+	border-color: var(--color-border-subtle);
+	border-radius: var(--radius-small);
+	border-width: var(--border-width);
+	margin-bottom: 0;
+	margin-top: var(--space-2);
+	padding: var(--space-3);
+	width: 100%;
+	transition-property: border-color, background-color;
+	transition-duration: 0.15s, 0.15s;
 	flex-direction: row;
 	align-items: center;
 	justify-content: space-between;
@@ -365,7 +335,7 @@
 	color: var(--color-text-primary);
 }
 
-.shell-root .financial-journal-entry-detail {
+.financial-journal-entry-detail {
 	white-space: normal;
 	font-size: var(--font-size-small);
 	color: var(--color-text-secondary);

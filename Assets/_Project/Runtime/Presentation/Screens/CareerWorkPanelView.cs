@@ -30,8 +30,7 @@ namespace CareerXP.Presentation
 		private readonly Label _rankLadderTitle;
 		private readonly VisualElement _rankLadder;
 		private readonly Label _currentRank;
-		private readonly Label _currentXp;
-		private readonly Label _currentPay;
+		private readonly VisualElement _currentFacts;
 		private readonly Label _nextRank;
 		private readonly VisualElement _nextRequirements;
 		private readonly Label _promotionStatus;
@@ -72,15 +71,11 @@ namespace CareerXP.Presentation
 			_title.AddToClassList("career-work-title");
 			_currentRank = CreateLabel(CurrentRankName, "text-primary");
 			_currentRank.AddToClassList("career-work-detail");
-			_currentXp = CreateLabel(CurrentXpName, "text-secondary");
-			_currentXp.AddToClassList("career-work-detail");
-			_currentPay = CreateLabel(CurrentPayName, "text-secondary");
-			_currentPay.AddToClassList("career-work-detail");
 			_nextRank = CreateLabel(NextRankName, "text-title");
 			_nextRank.AddToClassList("career-work-detail");
 			_nextRequirements = new VisualElement();
 			_nextRequirements.name = NextRequirementsName;
-			_nextRequirements.AddToClassList("layout-column");
+			_nextRequirements.AddToClassList("career-work-requirements");
 			_promotionStatus = CreateLabel(PromotionStatusName, "text-warning");
 			_promotionStatus.AddToClassList("career-work-status");
 			_promotionButton = new Button(OnPromotionClicked);
@@ -92,8 +87,8 @@ namespace CareerXP.Presentation
 			_promotionFeedback.AddToClassList("career-work-status");
 			rankSection.Add(_title);
 			rankSection.Add(_currentRank);
-			rankSection.Add(_currentXp);
-			rankSection.Add(_currentPay);
+			_currentFacts = RoomElements.CreateElement(rankSection, "room-card-facts");
+			_currentFacts.AddToClassList("career-work-current-facts");
 			rankSection.Add(_nextRank);
 			rankSection.Add(_nextRequirements);
 			rankSection.Add(_promotionStatus);
@@ -127,6 +122,7 @@ namespace CareerXP.Presentation
 			_gigList = new VisualElement();
 			_gigList.name = GigListName;
 			_gigList.AddToClassList("career-work-gig-list");
+			_gigList.AddToClassList("room-cards");
 			ordersSection.Add(_ordersTitle);
 			ordersSection.Add(_search);
 			ordersSection.Add(_filter);
@@ -299,8 +295,7 @@ namespace CareerXP.Presentation
 			{
 				string unavailable = _localization.Get("profile.value.unavailable");
 				_currentRank.text = _localization.Get("career.work.current-rank", unavailable);
-				_currentXp.text = _localization.Get("career.work.current-xp", unavailable);
-				_currentPay.text = _localization.Get("career.work.current-pay", unavailable);
+				_currentFacts.Clear();
 				_nextRank.text = unavailable;
 				_nextRequirements.Clear();
 				_promotionStatus.text = string.Empty;
@@ -316,8 +311,15 @@ namespace CareerXP.Presentation
 			}
 
 			_currentRank.text = _localization.Get("career.work.current-rank", _localization.Get(_projection.CurrentRank.NameKey));
-			_currentXp.text = _localization.Get("career.work.current-xp", _projection.CurrentXp.ToString("N0", culture));
-			_currentPay.text = _localization.Get("career.work.current-pay", FormatMoney(_projection.CurrentRank.PayMinorPerHour, culture));
+			_currentFacts.Clear();
+			RoomElements.AddFact(
+				_currentFacts,
+				new RoomOptionFact("xp", _projection.CurrentXp.ToString("N0", culture), false),
+				CurrentXpName);
+			RoomElements.AddFact(
+				_currentFacts,
+				new RoomOptionFact("wallet", FormatMoney(_projection.CurrentRank.PayMinorPerHour, culture), false),
+				CurrentPayName);
 			RefreshNextRank(culture);
 			RefreshRankLadder(culture);
 			RefreshGigList();
@@ -358,61 +360,18 @@ namespace CareerXP.Presentation
 			Label status = CreateLabel(card.name + "-status", "text-secondary");
 			status.AddToClassList("career-work-rank-status");
 			status.text = _localization.Get(GetRankStatusKey(rank));
+			SharedUiComponents.SetVisible(status, rank.IsCurrent || rank.IsReached || rank.IsNext);
 			card.Add(status);
 
-			AddDetail(card, card.name + "-pay", "career.work.rank.pay", FormatMoney(rank.PayMinorPerHour, culture));
-			AddRankRequirementDetail(
-				card,
-				card.name + "-xp",
-				"career.work.rank.requirement.xp",
-				rank.CurrentXp.ToString("N0", culture),
-				rank.XpRequired.ToString("N0", culture),
-				rank.XpRequirementMet);
+			VisualElement facts = RoomElements.CreateElement(card, "room-card-facts");
+			RoomElements.AddFact(
+				facts,
+				new RoomOptionFact("wallet", FormatMoney(rank.PayMinorPerHour, culture), rank.IsCurrent),
+				card.name + "-pay");
 
-			if (rank.MinPcRating > 0)
+			if (!rank.IsReached && !rank.IsCurrent)
 			{
-				AddRankRequirementDetail(
-					card,
-					card.name + "-pc",
-					"career.work.rank.requirement.pc",
-					rank.CurrentPcRating.ToString("N0", culture),
-					rank.MinPcRating.ToString("N0", culture),
-					rank.PcRatingRequirementMet);
-			}
-
-			if (rank.MinKarma != 0)
-			{
-				AddRankRequirementDetail(
-					card,
-					card.name + "-karma",
-					"career.work.rank.requirement.karma",
-					rank.CurrentKarma.ToString("N0", culture),
-					rank.MinKarma.ToString("N0", culture),
-					rank.KarmaRequirementMet);
-			}
-
-			if (rank.TournamentWinsRequired > 0)
-			{
-				AddRankRequirementDetail(
-					card,
-					card.name + "-tournament",
-					"career.work.rank.requirement.tournament",
-					rank.CurrentTournamentWins.ToString("N0", culture),
-					rank.TournamentWinsRequired.ToString("N0", culture),
-					rank.TournamentWinsRequirementMet);
-			}
-
-			if (!string.IsNullOrWhiteSpace(rank.RequiredCourseNameKey))
-			{
-				string courseStatus = _localization.Get(rank.RequiredCourseCompleted
-					? "career.work.course.completed"
-					: "career.work.course.incomplete");
-				AddDetail(
-					card,
-					card.name + "-course",
-					"career.work.rank.requirement.course",
-					_localization.Get(rank.RequiredCourseNameKey),
-					courseStatus);
+				AddRequirements(facts, card.name, rank, culture);
 			}
 
 			return card;
@@ -438,22 +397,57 @@ namespace CareerXP.Presentation
 			return "career.work.rank.status.future";
 		}
 
-		private void AddRankRequirementDetail(
+		private void AddRequirements(VisualElement parent, string name, CareerRankProjection rank, CultureInfo culture)
+		{
+			AddRequirement(parent, name + "-xp", "xp", rank.CurrentXp, rank.XpRequired, rank.XpRequirementMet, culture);
+
+			if (rank.MinPcRating > 0)
+			{
+				AddRequirement(parent, name + "-pc", "pc", rank.CurrentPcRating, rank.MinPcRating, rank.PcRatingRequirementMet, culture);
+			}
+
+			if (rank.MinKarma > 0 || !rank.KarmaRequirementMet)
+			{
+				AddRequirement(parent, name + "-karma", "karma", rank.CurrentKarma, rank.MinKarma, rank.KarmaRequirementMet, culture);
+			}
+
+			if (rank.TournamentWinsRequired > 0)
+			{
+				AddRequirement(
+					parent,
+					name + "-tournament",
+					"trophy",
+					rank.CurrentTournamentWins,
+					rank.TournamentWinsRequired,
+					rank.TournamentWinsRequirementMet,
+					culture);
+			}
+
+			if (!string.IsNullOrWhiteSpace(rank.RequiredCourseNameKey))
+			{
+				RoomElements.AddFact(
+					parent,
+					new RoomOptionFact(
+						rank.RequiredCourseCompleted ? "check" : "study",
+						_localization.Get(rank.RequiredCourseNameKey),
+						rank.RequiredCourseCompleted),
+					name + "-course");
+			}
+		}
+
+		private static void AddRequirement(
 			VisualElement parent,
 			string name,
-			string key,
-			string current,
-			string required,
-			bool isMet)
+			string icon,
+			long current,
+			long required,
+			bool isMet,
+			CultureInfo culture)
 		{
-			Label detail = CreateLabel(name, "text-secondary");
-			detail.AddToClassList("career-work-detail");
-			detail.text = _localization.Get(
-				key,
-				current,
-				required,
-				_localization.Get(isMet ? "career.work.requirement.met" : "career.work.requirement.unmet"));
-			parent.Add(detail);
+			RoomElements.AddFact(
+				parent,
+				new RoomOptionFact(isMet ? "check" : icon, FormatProgress(current, required, culture), isMet),
+				name);
 		}
 
 		private void RefreshNextRank(CultureInfo culture)
@@ -480,41 +474,22 @@ namespace CareerXP.Presentation
 				? "career.work.promotion.busy"
 				: "career.work.promotion.action");
 			_promotionButton.SetEnabled(nextRank.IsAvailable && !_promotionBusy && !_disposed);
-			AddDetail(_nextRequirements, "career-work-next-xp", "career.work.requirement.xp", nextRank.XpRequired.ToString("N0", culture));
-			AddDetail(_nextRequirements, "career-work-next-pc", "career.work.requirement.pc", nextRank.MinPcRating.ToString("N0", culture));
-			AddDetail(_nextRequirements, "career-work-next-karma", "career.work.requirement.karma", nextRank.MinKarma.ToString("N0", culture));
-			AddDetail(_nextRequirements, "career-work-next-tournament", "career.work.requirement.tournament", nextRank.TournamentWinsRequired.ToString("N0", culture));
+			VisualElement facts = RoomElements.CreateElement(_nextRequirements, "room-card-facts");
+			AddRequirements(facts, NextRequirementsName, nextRank, culture);
 
-			if (!string.IsNullOrWhiteSpace(nextRank.RequiredCourseNameKey))
+			if (!nextRank.RequiredCourseCompleted && nextRank.RequiredCourseId.HasValue)
 			{
-				AddDetail(
-					_nextRequirements,
-					"career-work-next-course",
-					"career.work.requirement.course",
-					_localization.Get(nextRank.RequiredCourseNameKey));
-				AddDetail(
-					_nextRequirements,
-					NextRequirementsName + "-course-progress",
-					"career.work.requirement.course-progress",
-					_localization.Get(nextRank.RequiredCourseCompleted
-						? "career.work.course.completed"
-						: "career.work.course.incomplete"),
-					_localization.Get("career.work.course.completed"));
-
-				if (!nextRank.RequiredCourseCompleted && nextRank.RequiredCourseId.HasValue)
-				{
-					Button courseSolution = new Button(() => OnCourseSolutionClicked(nextRank.RequiredCourseId.Value));
-					courseSolution.name = NextRequirementsName + "-course-solution";
-					courseSolution.AddToClassList("button");
-					courseSolution.AddToClassList("button-secondary");
-					courseSolution.text = _localization.Get("career.work.solution.course");
-					_nextRequirements.Add(courseSolution);
-				}
+				Button courseSolution = new Button(() => OnCourseSolutionClicked(nextRank.RequiredCourseId.Value));
+				courseSolution.name = NextRequirementsName + "-course-solution";
+				courseSolution.AddToClassList("button");
+				courseSolution.AddToClassList("button-secondary");
+				courseSolution.text = _localization.Get("career.work.solution.course");
+				_nextRequirements.Add(courseSolution);
 			}
 
 			_promotionStatus.text = nextRank.IsAvailable
 				? _localization.Get("career.work.status.promotion-ready")
-				: _localization.Get(ActionCardView.GetFailureKey(nextRank.Failure));
+				: _localization.Get(RoomText.GetReasonKey(nextRank.Failure));
 			_promotionStatus.EnableInClassList("text-positive", nextRank.IsAvailable);
 			_promotionStatus.EnableInClassList("text-warning", !nextRank.IsAvailable);
 		}
@@ -588,122 +563,82 @@ namespace CareerXP.Presentation
 
 		private VisualElement CreateGigCard(CareerGigProjection gig)
 		{
-			VisualElement card = new VisualElement();
-			card.name = GigCardPrefix + gig.Id.Value;
-			card.AddToClassList("career-work-section");
-			card.AddToClassList("career-work-gig-card");
-			SharedUiComponents.AddCardBanner(card, "gig");
-			card.AddToClassList("layout-column");
+			CultureInfo culture = RoomText.GetCulture(_locale);
+			string cardName = GigCardPrefix + gig.Id.Value;
+			RoomCardView card = new RoomCardView(cardName, RoomOptionBuilder.GetGigCardPicture(gig), _localization.Get(gig.NameKey));
+			card.name = cardName;
+			card.SetState(gig.IsAvailable, false);
+			card.SetBadge(new RoomOptionFact(null, "+" + FormatMoney(gig.RewardMinor, culture), true), cardName + "-reward");
+			card.AddFact(
+				new RoomOptionFact("clock", RoomText.FormatDuration(_localization, gig.DurationMinutes), false),
+				cardName + "-duration");
+			card.AddFact(new RoomOptionFact("energy", "−" + gig.EnergyCost.ToString("N0", culture), false), cardName + "-energy");
+			card.AddFact(
+				new RoomOptionFact(null, _localization.Get("room.xp", gig.RewardXp.ToString("N0", culture)), false),
+				cardName + "-xp");
 
-			Label title = CreateLabel(card.name + "-title", "text-title");
-			title.text = _localization.Get(gig.NameKey);
-			title.AddToClassList("career-work-gig-title");
-			card.Add(title);
-			CultureInfo culture = GetCulture(_locale);
-			AddDetail(card, card.name + "-reward", "career.work.order.reward", FormatMoney(gig.RewardMinor, culture));
-			AddDetail(card, card.name + "-xp", "career.work.order.xp", gig.RewardXp.ToString("N0", culture));
-			AddDetail(card, card.name + "-duration", "career.work.order.duration", RoomText.FormatDuration(_localization, gig.DurationMinutes));
-			AddDetail(card, card.name + "-energy", "career.work.order.energy", gig.EnergyCost.ToString("N0", culture));
-			AddDetail(card, card.name + "-rank", "career.work.order.required-rank", _localization.Get(gig.RequiredRankNameKey));
-			AddDetail(card, card.name + "-pc", "career.work.order.required-pc", gig.MinPcRating.ToString("N0", culture));
-
-			if (!string.IsNullOrWhiteSpace(gig.RequiredSoftwareNameKey))
+			if (gig.IsAvailable)
 			{
-				AddDetail(
-					card,
-					card.name + "-software",
-					"career.work.order.required-software",
-					_localization.Get(gig.RequiredSoftwareNameKey));
+				card.SetReason(cardName + "-status", _localization.Get("career.work.status.available"));
+
+				return card;
 			}
 
-			if (!gig.IsAvailable)
+			AddRequirementProgress(card, cardName, gig, culture);
+			string reason = _localization.Get(RoomText.GetReasonKey(gig.Failure));
+
+			if (HasSolution(gig.Failure))
 			{
-				AddRequirementProgress(card, gig, culture);
+				card.AddAction(cardName + GigSolutionSuffix, reason, () => OnSolutionClicked(gig.Failure))
+					.AddToClassList("room-option-action--locked");
 			}
-
-			Label status = CreateLabel(card.name + "-status", gig.IsAvailable ? "text-positive" : "text-warning");
-			status.text = gig.IsAvailable
-				? _localization.Get("career.work.status.available")
-				: _localization.Get(ActionCardView.GetFailureKey(gig.Failure));
-			card.Add(status);
-			string solutionKey = GetSolutionKey(gig.Failure);
-
-			if (!gig.IsAvailable && solutionKey != null)
+			else
 			{
-				Button solution = new Button(() => OnSolutionClicked(gig.Failure));
-				solution.name = card.name + GigSolutionSuffix;
-				solution.AddToClassList("button");
-				solution.AddToClassList("button-secondary");
-				solution.text = _localization.Get(solutionKey);
-				card.Add(solution);
+				card.SetReason(cardName + "-status", reason);
 			}
-
-			SharedUiComponents.ArrangeAsRow(card);
 
 			return card;
 		}
 
-		private void AddRequirementProgress(VisualElement card, CareerGigProjection gig, CultureInfo culture)
+		private void AddRequirementProgress(RoomCardView card, string cardName, CareerGigProjection gig, CultureInfo culture)
 		{
 			switch (gig.Failure)
 			{
 				case RequirementFailure.RankTooLow:
-					AddDetail(
-						card,
-						card.name + "-rank-progress",
-						"career.work.order.rank-progress",
-						_localization.Get(gig.CurrentRankNameKey),
-						_localization.Get(gig.RequiredRankNameKey));
+					card.AddFact(new RoomOptionFact("rank", _localization.Get(gig.RequiredRankNameKey), false), cardName + "-rank-progress");
+
 					break;
 				case RequirementFailure.PcRatingTooLow:
-					AddDetail(
-						card,
-						card.name + "-pc-progress",
-						"career.work.order.pc-progress",
-						gig.CurrentPcRating.ToString("N0", culture),
-						gig.MinPcRating.ToString("N0", culture));
+					card.AddFact(
+						new RoomOptionFact("pc", FormatProgress(gig.CurrentPcRating, gig.MinPcRating, culture), false),
+						cardName + "-pc-progress");
+
 					break;
-				case RequirementFailure.SoftwareMissing:
-					if (!string.IsNullOrWhiteSpace(gig.RequiredSoftwareNameKey))
-					{
-						AddDetail(
-							card,
-						card.name + "-software-progress",
-						"career.work.order.software-progress",
-						_localization.Get(gig.RequiredSoftwareNameKey));
-					}
+				case RequirementFailure.SoftwareMissing when !string.IsNullOrWhiteSpace(gig.RequiredSoftwareNameKey):
+					card.AddFact(
+						new RoomOptionFact("software", _localization.Get(gig.RequiredSoftwareNameKey), false),
+						cardName + "-software-progress");
 
 					break;
 				case RequirementFailure.EnergyTooLow:
-					AddDetail(
-						card,
-						card.name + "-energy-progress",
-						"career.work.order.energy-progress",
-						gig.CurrentEnergy.ToString("N0", culture),
-						gig.EnergyCost.ToString("N0", culture));
+					card.AddFact(
+						new RoomOptionFact("energy", FormatProgress(gig.CurrentEnergy, gig.EnergyCost, culture), false),
+						cardName + "-energy-progress");
+
 					break;
 			}
 		}
 
-		private static string GetSolutionKey(RequirementFailure failure)
+		private static string FormatProgress(long current, long required, CultureInfo culture)
 		{
-			switch (failure)
-			{
-				case RequirementFailure.RankTooLow:
-					return "career.work.solution.rank";
-				case RequirementFailure.CourseMissing:
-					return "career.work.solution.course";
-				case RequirementFailure.PcRatingTooLow:
-					return "career.work.solution.pc";
-				case RequirementFailure.SoftwareMissing:
-					return "career.work.solution.software";
-				case RequirementFailure.EnergyTooLow:
-				case RequirementFailure.SatietyTooLow:
-				case RequirementFailure.SatietyTooHigh:
-					return "career.work.solution.needs";
-				default:
-					return null;
-			}
+			return current.ToString("N0", culture) + " / " + required.ToString("N0", culture);
+		}
+
+		private static bool HasSolution(RequirementFailure failure)
+		{
+			return failure == RequirementFailure.RankTooLow
+				|| failure == RequirementFailure.CourseMissing
+				|| GetSolutionRoute(failure) != null;
 		}
 
 		private void OnCourseSolutionClicked(ContentId courseId)
@@ -756,22 +691,6 @@ namespace CareerXP.Presentation
 				default:
 					return null;
 			}
-		}
-
-		private void AddDetail(VisualElement parent, string name, string key, string value)
-		{
-			Label detail = CreateLabel(name, "text-secondary");
-			detail.AddToClassList("career-work-detail");
-			detail.text = _localization.Get(key, value);
-			parent.Add(detail);
-		}
-
-		private void AddDetail(VisualElement parent, string name, string key, string firstValue, string secondValue)
-		{
-			Label detail = CreateLabel(name, "text-secondary");
-			detail.AddToClassList("career-work-detail");
-			detail.text = _localization.Get(key, firstValue, secondValue);
-			parent.Add(detail);
 		}
 
 		private void OnFilterClicked()

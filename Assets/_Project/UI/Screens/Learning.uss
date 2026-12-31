@@ -1,30 +1,12 @@
 .learning-education-list {
 	flex-direction: row;
 	flex-wrap: wrap;
+	justify-content: space-between;
 	width: 100%;
 }
 
-.learning-education-card {
-	flex-grow: 1;
-	flex-basis: 22%;
-	min-width: 220px;
-
-	justify-content: flex-end;
-	margin: 0 var(--space-3) var(--space-3) 0;
-	padding: var(--space-4);
-	border-width: var(--border-width);
-	border-color: var(--color-border);
-	border-radius: var(--radius-large);
-	background-color: var(--color-surface);
-	overflow: hidden;
-}
-
-.learning-education-card .ui-card-banner-icon {
-	display: none;
-}
-
 .education-heading {
-	font-size: var(--font-size-title);
+	font-size: var(--font-size-card-title);
 	white-space: normal;
 	margin: 0;
 	-unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/NotoSans-Bold SDF.asset");
@@ -35,9 +17,6 @@
 	margin: 0 0 var(--space-2) 0;
 }
 
-.education-summary,
-.education-reward,
-.education-requirement,
 .education-description {
 	white-space: normal;
 	margin: 0 0 var(--space-1) 0;
@@ -50,10 +29,13 @@
 	width: 100%;
 }
 
-.shell-root .learning-education-card {
-	flex-basis: 100%;
+.learning-education-card {
+	width: 48.5%;
+	margin: 0 0 var(--space-3) 0;
+	padding: var(--space-4);
+	background-color: var(--color-surface);
+	overflow: hidden;
 	min-height: 0;
-	margin-right: 0;
 }
 
 .education-level-1 > .ui-card-banner {
@@ -72,25 +54,21 @@
 	background-image: url("project://database/Assets/_Project/Art/Room/scene-research.png");
 }
 
-.shell-root .learning-education-card.ui-card--bannered {
+.learning-education-card.ui-card--bannered {
 	background-color: var(--color-surface);
 	padding: var(--space-3);
 }
 
-.shell-root .learning-education-card.ui-card--bannered > .ui-card-banner {
+.learning-education-card.ui-card--bannered > .ui-card-banner {
 	display: flex;
-	height: 130px;
+	height: 90px;
 	margin: 0 0 var(--space-3) 0;
 	padding: 0;
 	border-radius: var(--radius-small);
 	-unity-background-scale-mode: scale-and-crop;
 }
 
-.shell-root .learning-education-card.ui-card--bannered > .ui-card-banner > .ui-card-banner-emblem {
-	display: none;
-}
-
-.shell-root .learning-education-card.ui-card--bannered > .education-heading {
+.learning-education-card.ui-card--bannered > .education-heading {
 	background-image: none;
 	padding: 0;
 	min-height: 0;

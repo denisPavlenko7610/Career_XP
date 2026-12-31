@@ -1,4 +1,9 @@
 .tournament-availability {
+	background-color: var(--color-warning-soft);
+	border-radius: var(--radius-small);
+	color: var(--color-warning);
+	padding: var(--space-2);
+	white-space: normal;
 	margin-bottom: var(--space-1);
 	margin-top: 0;
 }
@@ -14,12 +19,4 @@
 	border-color: var(--color-accent);
 	border-width: var(--border-width-focus);
 	color: var(--color-accent);
-}
-
-.tournament-card {
-	-unity-background-image-tint-color: var(--color-text-secondary);
-	background-image: url("project://database/Assets/_Project/UI/Icons/icon-trophy.svg");
-	background-position-x: right 14px;
-	background-position-y: top 14px;
-	background-size: 22px 22px;
 }

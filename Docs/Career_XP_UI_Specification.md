@@ -91,7 +91,7 @@ localized and must be shown in full without rounding or truncation.
 |---|---|---|---|
 | Profile | Header → six-item top navigation → XP/rank/karma section → satiety and energy rows → Work/Study/Eat/Rest quick actions in a 2×2 grid. Work opens rank requirements and orders; Study opens courses. | Same order with comfortable row spacing; keep the four quick actions together below the status sections. | Left navigation → profile summary and needs in the center → work/study/food/rest actions beside the summary; optional context rail is nonessential. |
 | Work | Header and top navigation → current-job section → filters in a sheet → stacked offer cards, each showing pay period, requirements and a visible action. | Header and top navigation → current-job card → compact filter row → stacked offer cards with full pay and action visible. | Left navigation → filters and offer list in the center → selected-offer details in the right rail when space permits; keep the apply action on the offer card. |
-| PC | Header and top navigation → compact PC summary → one slot per row → upgrade cards stacked with full price and effect → compare in a sheet. | Same single-column order; slot values and upgrade prices remain visible without horizontal scrolling. | Left navigation → build summary and slot list in the center → selected part comparison and requirements in the optional right rail. |
+| PC | Header and top navigation → compact PC summary → two slot columns, each with the installed part and the next upgrade card showing its picture, rating gain and price → all options open in place. | Same order in three columns; upgrade prices remain visible without horizontal scrolling. | Left navigation → build summary and slot list in the center → selected part comparison and requirements in the optional right rail. |
 | Finance / bank | Header and top navigation → full balance card → bank actions/account → property comparison and business cards stacked vertically. Property cards show ownership, active status, effects, prices and monthly costs. | Same single-column order with the balance prominent and account actions immediately below it; property comparisons remain stacked and readable. | Left navigation → balance and account/ledger in the center → property and business cards in the adjacent content column or context rail. |
 
 At every width, the six Classic routes remain Profile, Finance, Computer, Programs, Study/Work and Rest/Life; narrow labels
@@ -126,9 +126,9 @@ canonical for `Assets/_Project/UI/Theme/Tokens.uss`.
 | Token group | Approved values |
 |---|---|
 | Spacing | 4 / 8 / 12 / 16 / 24 / 32 logical units (`--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-6`, `--space-8`) |
-| Page padding | 12 compact / 20 medium / 24 wide logical units |
-| Shell navigation | `--shell-navigation-height` 72; `--shell-navigation-item-height-medium` 64; `--shell-menu-button-width` 88 logical units |
-| Tab icon layout | `--shell-navigation-icon-size` 20; compact icon/caption offsets 6/26; wide icon/caption insets 12/44 logical units |
+| Page padding | `--page-padding-compact` 12 logical units on phones and tablets |
+| Shell navigation | `--shell-navigation-height` 68; `--touch-target` 48 for every button; menu button 72 wide |
+| Tab icon layout | Icon 22 with an offset of 8 from the top; caption 34 from the top; logical units |
 | Card gap | 8–12 logical units |
 | Corner radius | 8 / 12 / 16 logical units |
 | Minimum touch target | 48 × 48 logical units |
@@ -167,7 +167,7 @@ reported 110 DPI differs from a 160 DPI target, so do not treat it as device-sca
 remain under `UI-A01.03`.
 
 Implementation decision: replace the probe's earlier palette with these canonical tokens; use USS variables for colors,
-spacing, radii, focus width and type sizes. Lists use one row per item on a surface panel with thin dividers. The standard UI icon box is 24 logical units; documented exceptions may use 20 or 32, while
+spacing, radii, focus width and type sizes. Item lists use picture cards in two columns on a phone and three on a tablet, with icon facts in place of label phrases. The standard UI icon box is 24 logical units; documented exceptions may use 20 or 32, while
 illustrations use 64/96. A critical action always retains a text label.
 Support default/hover/focus/pressed/
 selected/disabled/busy/success/error states. Respect reduced-motion settings; keep ordinary animations to 100–200 ms

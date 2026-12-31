@@ -36,7 +36,7 @@ namespace CareerXP.Presentation
 			return label;
 		}
 
-		public static void AddFact(VisualElement parent, RoomOptionFact fact)
+		public static void AddFact(VisualElement parent, RoomOptionFact fact, string name = null)
 		{
 			VisualElement element = CreateElement(parent, "room-fact");
 			element.EnableInClassList("room-fact--gain", fact.IsGain);
@@ -46,7 +46,7 @@ namespace CareerXP.Presentation
 				AddIcon(element, fact.Icon);
 			}
 
-			CreateLabel(element, null, "room-fact-text").text = fact.Text;
+			CreateLabel(element, name, "room-fact-text").text = fact.Text;
 		}
 
 		public static void AddIcon(VisualElement parent, string icon)

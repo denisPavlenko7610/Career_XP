@@ -30,6 +30,7 @@ Localization: EN, UK, RU.
   stays `[ ]` until the acceptance criterion is met. Work on one id at a time: check its inputs and the existing code, name
   the files you will change, implement the task with tests for the normal path, refusal and boundaries, and report the id,
   changes, commands and results. Do not mark `[x]` before the acceptance criterion holds.
+- When a small, clear fix is quicker to make than to describe as a task (for example, a formatting fix), make it directly instead of adding a task.
 - A missing dependency ID does not block queue selection unless the current status explicitly says that work remains incomplete or blocked. This does not bypass acceptance or Gate rules.
 - Both files are large (GDD about 200 KB, Tasks.md about 360 KB): search for the heading or task id and read only that section. Re-read
   the exact section before editing it, and never cite a file you only searched.

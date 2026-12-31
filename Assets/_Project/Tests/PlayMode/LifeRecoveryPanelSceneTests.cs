@@ -109,11 +109,11 @@ namespace CareerXP.Tests
 				Button sandwichButton = host.Q<Button>(LifeRecoveryPanelView.ButtonName(sandwichId));
 				Assert.IsNotNull(sandwichButton);
 				Assert.IsFalse(sandwichButton.enabledSelf);
-				Assert.AreEqual(localization.Get("action.card.locked.money"), host.Q<Label>(LifeRecoveryPanelView.FailureName(sandwichId)).text);
-				Assert.AreEqual("Cost: $2", host.Q<Label>(LifeRecoveryPanelView.CostName(sandwichId)).text);
-				Assert.AreEqual("Time: 15 min", host.Q<Label>(LifeRecoveryPanelView.TimeName(sandwichId)).text);
-				Assert.AreEqual("Time: 7 h 51 min", host.Q<Label>(LifeRecoveryPanelView.TimeName(ContentId.Create("classic.rest.2"))).text);
-				Assert.AreEqual("Satiety after action: 80 → 80", host.Q<Label>(LifeRecoveryPanelView.SatietyName(sandwichId)).text);
+				Assert.AreEqual(localization.Get("room.need.money"), sandwichButton.text);
+				Assert.AreEqual("$2", host.Q<Label>(LifeRecoveryPanelView.CostName(sandwichId)).text);
+				Assert.AreEqual("15 min", host.Q<Label>(LifeRecoveryPanelView.TimeName(sandwichId)).text);
+				Assert.AreEqual("7 h 51 min", host.Q<Label>(LifeRecoveryPanelView.TimeName(ContentId.Create("classic.rest.2"))).text);
+				Assert.AreEqual("+0", host.Q<Label>(LifeRecoveryPanelView.SatietyName(sandwichId)).text);
 
 				yield return localization.SetLocaleAsync("uk");
 				panel.SetLocale("uk");
@@ -138,8 +138,9 @@ namespace CareerXP.Tests
 				sandwichButton = host.Q<Button>(LifeRecoveryPanelView.ButtonName(sandwichId));
 
 				Assert.IsTrue(sandwichButton.enabledSelf);
-				Assert.AreEqual(string.Empty, host.Q<Label>(LifeRecoveryPanelView.FailureName(sandwichId)).text);
-				Assert.AreEqual("Satiety after action: 80 → 98", host.Q<Label>(LifeRecoveryPanelView.SatietyName(sandwichId)).text);
+				Assert.AreEqual("$2", sandwichButton.text);
+				Assert.IsNull(host.Q<Label>(LifeRecoveryPanelView.CostName(sandwichId)), "The price is on the button while the option is affordable");
+				Assert.AreEqual("+18", host.Q<Label>(LifeRecoveryPanelView.SatietyName(sandwichId)).text);
 				Submit(sandwichButton);
 
 				Assert.AreEqual(sandwichId, submitted.ActionId);

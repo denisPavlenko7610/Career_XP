@@ -8,19 +8,37 @@
 	margin-top: var(--space-2);
 }
 
-.software-order-status {
-	color: var(--color-text-secondary);
-	margin-top: var(--space-1);
+.software-order-picture {
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	margin-right: var(--space-3);
+	background-size: contain;
+	background-repeat: no-repeat;
 }
 
-.software-license {
-	border-left-width: var(--border-width-accent);
-	-unity-background-image-tint-color: var(--color-text-secondary);
-	background-image: url("project://database/Assets/_Project/UI/Icons/tab-software.svg");
-	background-position-x: right 16px;
-	background-position-y: top 16px;
-	background-size: 24px 24px;
-	border-left-color: var(--color-accent);
+.software-order-name {
+	flex-grow: 1;
+	flex-shrink: 1;
+	flex-basis: 0;
+	margin: 0;
+	white-space: normal;
+	color: var(--color-text-primary);
+	font-size: var(--font-size-small);
+}
+
+.shell-root .software-order-status {
+	flex-shrink: 1;
+	max-width: 45%;
+	margin: 0 0 0 var(--space-2);
+	-unity-text-align: middle-right;
+	white-space: normal;
+	font-size: var(--font-size-small);
+	color: var(--color-text-muted);
+}
+
+.shell-root .software-order-status--available {
+	color: var(--color-positive);
 }
 
 .software-license .text-title {
@@ -31,10 +49,20 @@
 }
 
 .software-order {
+	flex-direction: row;
+	align-items: center;
+	border-color: var(--color-border-subtle);
+	border-radius: var(--radius-small);
+	border-width: var(--border-width);
+	margin-bottom: 0;
+	margin-top: var(--space-2);
+	padding: var(--space-2);
+	width: 100%;
+	transition-property: border-color, background-color;
+	transition-duration: 0.15s, 0.15s;
 	background-color: var(--color-surface-sunken);
 }
 
-#software-panel-balance,
-#pc-equipment-balance {
+#software-panel-balance {
 	display: none;
 }

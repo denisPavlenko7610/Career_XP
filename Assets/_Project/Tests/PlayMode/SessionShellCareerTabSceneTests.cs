@@ -103,13 +103,12 @@ namespace CareerXP.Tests
 			Assert.AreEqual("Rank 1: Beginner", root.Q<Label>("career-work-rank-classic.rank.01-title").text);
 			Assert.AreEqual("Current", root.Q<Label>("career-work-rank-classic.rank.01-status").text);
 			Assert.AreEqual("Next", root.Q<Label>("career-work-rank-classic.rank.02-status").text);
-			Assert.AreEqual("XP: 0 / 80 (Not met)", root.Q<Label>("career-work-rank-classic.rank.02-xp").text);
-			StringAssert.Contains("Not completed", root.Q<Label>("career-work-rank-classic.rank.02-course").text);
+			Assert.AreEqual("0 / 80", root.Q<Label>("career-work-rank-classic.rank.02-xp").text);
+			Assert.IsNotEmpty(root.Q<Label>("career-work-rank-classic.rank.02-course").text);
+			Assert.IsNull(root.Q<Label>("career-work-rank-classic.rank.01-xp"), "A reached rank must not repeat its requirements");
 			Assert.AreEqual("Rank 10: IT Expert", root.Q<Label>("career-work-rank-classic.rank.10-title").text);
-			Assert.AreEqual(7, root.Q<VisualElement>(CareerWorkPanelView.NextRequirementsName).childCount);
-			Assert.AreEqual(
-				"Course: Not completed / Completed",
-				root.Q<Label>(CareerWorkPanelView.NextRequirementsName + "-course-progress").text);
+			Assert.AreEqual("0 / 80", root.Q<Label>(CareerWorkPanelView.NextRequirementsName + "-xp").text);
+			Assert.IsFalse(IsRequirementMet(root, "-course"));
 			Button promotionButton = root.Q<Button>(CareerWorkPanelView.PromotionButtonName);
 			Assert.IsNotNull(promotionButton);
 			Assert.AreEqual("Promote", promotionButton.text);
@@ -119,14 +118,12 @@ namespace CareerXP.Tests
 
 			VisualElement gigs = root.Q<VisualElement>(CareerWorkPanelView.GigListName);
 			Assert.AreEqual(33, gigs.childCount);
-			Assert.AreEqual("Required software: Line editor", root.Q<Label>(CareerWorkPanelView.GigCardPrefix + "classic.gig.07-software").text);
 			string firstGigName = CareerWorkPanelView.GigCardPrefix + "classic.gig.01";
-			Assert.AreEqual("Reward: $13.20", root.Q<Label>(firstGigName + "-reward").text);
-			Assert.AreEqual("XP: 10", root.Q<Label>(firstGigName + "-xp").text);
-			Assert.AreEqual("Time: 1 h", root.Q<Label>(firstGigName + "-duration").text);
-			Assert.AreEqual("Energy: 8", root.Q<Label>(firstGigName + "-energy").text);
-			Assert.AreEqual("Required rank: Beginner", root.Q<Label>(firstGigName + "-rank").text);
-			Assert.AreEqual("Minimum PC rating: 10", root.Q<Label>(firstGigName + "-pc").text);
+			Assert.AreEqual("+$13.20", root.Q<Label>(firstGigName + "-reward").text);
+			Assert.AreEqual("+10 XP", root.Q<Label>(firstGigName + "-xp").text);
+			Assert.AreEqual("1 h", root.Q<Label>(firstGigName + "-duration").text);
+			Assert.AreEqual("−8", root.Q<Label>(firstGigName + "-energy").text);
+			Assert.AreEqual("Available", root.Q<Label>(firstGigName + "-status").text);
 			TextField search = root.Q<TextField>(CareerWorkPanelView.SearchName);
 			Assert.IsNotNull(search);
 			Assert.AreEqual("Search side jobs", search.label);
@@ -154,9 +151,9 @@ namespace CareerXP.Tests
 			yield return null;
 			Assert.AreEqual(33, gigs.childCount);
 			string lockedGigName = CareerWorkPanelView.GigCardPrefix + "classic.gig.04";
-			Assert.AreEqual("Rank: Beginner / Self-taught", root.Q<Label>(lockedGigName + "-rank-progress").text);
+			Assert.AreEqual("Self-taught", root.Q<Label>(lockedGigName + "-rank-progress").text);
 			Button rankSolution = root.Q<Button>(lockedGigName + "-solution");
-			Assert.AreEqual("Review rank requirements", rankSolution.text);
+			Assert.AreEqual("Higher rank needed", rankSolution.text);
 			Assert.IsNull(root.Q<Button>(CareerWorkPanelView.GigCardPrefix + "classic.gig.01-solution"));
 			ScrollView careerScroll = root.Q<ScrollView>("shell-career-scroll");
 			Submit(rankSolution);
@@ -204,10 +201,6 @@ namespace CareerXP.Tests
 			Assert.AreEqual(startingSessionId, session.SessionId);
 			Submit(root.Q<Button>(LearningPanelView.PurchasedFilterName));
 			yield return null;
-			Assert.AreEqual(
-				localization.Get("learning.course.status.in-progress"),
-				root.Q<Label>(LearningPanelView.CourseCardPrefix + courseId.Value + "-status").text);
-
 			FindShell().Menu.Hide();
 			int remainingMinutes = -1;
 			Button studyCourse = null;
@@ -226,6 +219,7 @@ namespace CareerXP.Tests
 
 			Assert.IsNotNull(studyCourse);
 			Assert.IsTrue(studyCourse.enabledSelf);
+			Assert.AreEqual(localization.Get("room.act.study"), studyCourse.text);
 			Submit(studyCourse);
 
 			for (int attempt = 0; attempt < 120; attempt++)
@@ -271,12 +265,10 @@ namespace CareerXP.Tests
 			}
 
 			Assert.AreEqual(0, remainingMinutes);
+			Assert.IsTrue(IsRequirementMet(root, "-course"));
 			Assert.AreEqual(
-				"Course: Completed / Completed",
-				root.Q<Label>(CareerWorkPanelView.NextRequirementsName + "-course-progress").text);
-			Assert.AreEqual(
-				localization.Get("learning.course.status.completed"),
-				root.Q<Label>(LearningPanelView.CourseCardPrefix + courseId.Value + "-status").text);
+				localization.Get("learning.course.action.completed"),
+				root.Q<Button>(LearningPanelView.StudyButtonPrefix + courseId.Value).text);
 			Assert.IsTrue(root.Q<Button>(CareerWorkPanelView.PromotionButtonName).enabledSelf);
 			Assert.AreEqual(startingSessionId, session.SessionId);
 			Assert.IsTrue(shell.View.TryNavigateBack());
@@ -591,10 +583,9 @@ namespace CareerXP.Tests
 			Button solution = root.Q<Button>(gigName + "-solution");
 
 			Assert.IsNotNull(pcProgress);
-			Assert.AreEqual("PC rating: 9 / 10", pcProgress.text);
-			Assert.IsNotEmpty(root.Q<Label>(gigName + "-status").text);
+			Assert.AreEqual("9 / 10", pcProgress.text);
 			Assert.IsNotNull(solution);
-			Assert.AreEqual("Upgrade your computer", solution.text);
+			Assert.AreEqual("Better PC needed", solution.text);
 			ScrollView careerScroll = root.Q<ScrollView>("shell-career-scroll");
 			VisualElement retainedContent = new VisualElement();
 			retainedContent.style.height = 1200f;
@@ -658,10 +649,9 @@ namespace CareerXP.Tests
 			Button solution = root.Q<Button>(gigName + "-solution");
 
 			Assert.IsNotNull(energyProgress);
-			Assert.AreEqual("Energy: 7 / 8", energyProgress.text);
-			Assert.IsNotEmpty(root.Q<Label>(gigName + "-status").text);
+			Assert.AreEqual("7 / 8", energyProgress.text);
 			Assert.IsNotNull(solution);
-			Assert.AreEqual("Restore energy and satiety", solution.text);
+			Assert.AreEqual("Not enough energy", solution.text);
 			Submit(solution);
 			yield return null;
 			yield return null;
@@ -712,10 +702,9 @@ namespace CareerXP.Tests
 			Button solution = root.Q<Button>(gigName + "-solution");
 
 			Assert.IsNotNull(softwareProgress);
-			Assert.AreEqual("Software: not owned / Line editor", softwareProgress.text);
-			Assert.IsNotEmpty(root.Q<Label>(gigName + "-status").text);
+			Assert.AreEqual("Line editor", softwareProgress.text);
 			Assert.IsNotNull(solution);
-			Assert.AreEqual("Browse programs", solution.text);
+			Assert.AreEqual("Program needed", solution.text);
 			Submit(solution);
 			yield return null;
 			yield return null;
@@ -729,6 +718,13 @@ namespace CareerXP.Tests
 			}
 
 			Assert.AreEqual("classic.career", shell.View.CurrentTabId);
+		}
+
+		private static bool IsRequirementMet(VisualElement root, string suffix)
+		{
+			Label requirement = root.Q<Label>(CareerWorkPanelView.NextRequirementsName + suffix);
+
+			return requirement.parent.ClassListContains("room-fact--gain");
 		}
 	}
 }
